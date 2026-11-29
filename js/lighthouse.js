@@ -404,17 +404,21 @@ function lhCatalogBanner() {
       </a>`;
 }
 
+/**
+ * 내 항해 일지 — 완료 이력(로컬 저장). 랜딩과 결과 카드 아래에 함께 두어, 목표가 잠긴 동안에도
+ * 달성 수와 완료 목록을 볼 수 있다. 이력이 없어도 자리를 비우지 않고 빈 안내를 보인다.
+ */
 function lhHistoryHtml() {
   const history = state.lh.history || [];
-  if (!history.length) return '';
   const rows = [...history].reverse().slice(0, 8);
   return `
     <section class="lh-history" id="lhHistory">
       <div class="section-head">
-        <h2>${esc(t('lh.historyTitle'))}</h2>
+        <h2>${esc(t('lh.historyTitle'))} <span class="lh-history-total">${esc(t('lh.historyTotal', { n: history.length }))}</span></h2>
         <span class="section-hint">${esc(t('lh.historyCount', { n: history.length, s: state.lh.skips }))}</span>
       </div>
-      <div class="lh-history-list">
+      ${history.length
+        ? `<div class="lh-history-list">
         ${rows
           .map((row) => {
             const rec = recordById(row.item_id);
@@ -426,9 +430,41 @@ function lhHistoryHtml() {
             const diff = LH_DIFFICULTIES.includes(row.difficulty) ? t(`lh.diff.${row.difficulty}`) : '';
             return `<span class="lh-badge" title="${esc(title || '')}">${rec ? iconHtml(rec, 'small') : ''}<span class="lh-badge-text">${esc(rec?.name || row.item_id)}<b>${esc(title || '')}</b></span>${diff ? `<span class="lh-badge-diff">${esc(diff)}</span>` : ''}<span class="lh-badge-date">${esc(dateText)}</span></span>`;
           })
-          .join('')}
-      </div>
+          .join('')}</div>`
+        : `<p class="lh-history-empty">${esc(t('lh.historyEmpty'))}</p>`}
     </section>`;
+}
+
+/** 랜딩의 예시 목표 — 데이터에서 실제 퀘스트를 골라 '무엇을 받는지' 먼저 보여 준다. */
+function lhSampleGoals() {
+  const picks = [
+    ['sekiro', 2, 'hardcore'],
+    ['elden-ring', 3, 'hardcore'],
+    ['parasite', 1, 'hardcore'],
+  ];
+  const rows = [];
+  for (const [id, tier, difficulty] of picks) {
+    const entry = lhEntryById(id);
+    const quest = entry ? lhQuestOf(entry, tier, difficulty) : null;
+    const rec = recordById(id);
+    if (!entry || !quest || !rec) continue;
+    rows.push({ entry, quest, rec });
+  }
+  if (!rows.length) return '';
+  return `
+    <div class="lh-samples" aria-label="${esc(t('lh.samples.aria'))}">
+      <p class="lh-samples-kicker">${esc(t('lh.samples.kicker'))}</p>
+      <ul class="lh-samples-list">
+        ${rows
+          .map(
+            (row) => `<li class="lh-sample">
+              ${iconHtml(row.rec, 'small')}
+              <span class="lh-sample-text"><b>${esc(lhText(row.quest, 'title'))}</b><span>${esc(row.rec.name)} · ${esc(lhText(lhTierMeta(row.quest.tier), 'label'))}</span></span>
+            </li>`,
+          )
+          .join('')}
+      </ul>
+    </div>`;
 }
 
 function lhLandingHtml() {
@@ -444,6 +480,8 @@ function lhLandingHtml() {
           <span>${esc(t('lh.landing.l1'))}</span>
           <span class="hl">${esc(t('lh.landing.l2'))}</span>
         </h1>
+        <p class="lh-landing-lede">${t('lh.landing.lede')}</p>
+        ${lhSampleGoals()}
         <button type="button" class="primary-btn lh-start" data-lh-goto="pledge">${esc(t('lh.start'))}</button>
       </div>
       ${lhHistoryHtml()}
@@ -638,6 +676,11 @@ function lhResultHtml() {
   const isGame = entry.category === 'game';
   const verdict = engine.VERDICT_META[rec.verdict] || engine.VERDICT_META.conditional;
   const scoreText = typeof rec.score === 'number' ? rec.score.toFixed(1) : '—';
+  // 카드의 주인공은 '구매 판정'이 아니라 '검수된 목표' — 추천만 그대로 보이고, 조건이 붙는 작품은
+  // 거름/조건부 배지를 그대로 붙이지 않고 '조건 확인'으로 안내한다(상세에 사유가 있다).
+  const verdictChip = rec.verdict === 'recommend'
+    ? `<span class="verdict verdict--ok"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>`
+    : `<span class="lh-chip lh-chip--check" title="${esc(t('lh.review.condTitle'))}">${rec.verdict === 'avoid' ? '🔴' : '🟡'} ${esc(t('lh.review.check'))}</span>`;
   const statusChip = isGame
     ? (entry.free_to_play ? t('lh.badge.free') : t('lh.badge.paid'))
     : lhMediaStatusChip(rec);
@@ -656,7 +699,8 @@ function lhResultHtml() {
               ${lhCategoryBadge(entry.category)}
               <span class="lh-chip">${esc(statusChip)}</span>
               ${platformChip}
-              <span class="verdict verdict--${verdict.tone}"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>
+              <span class="lh-chip lh-chip--review" title="${esc(t('lh.review.chipTitle'))}">🏮 ${esc(t('lh.review.chip'))}</span>
+              ${verdictChip}
               <span class="lh-score">${esc(t('lh.score', { score: scoreText }))}</span>
             </div>
             <h1 class="lh-game-name">${esc(rec.name)}</h1>
@@ -671,6 +715,7 @@ function lhResultHtml() {
         </div>
         <p class="lh-locked">${esc(t('lh.lockedNote'))}</p>
       </article>
+      ${lhHistoryHtml()}
     </section>`;
 }
 

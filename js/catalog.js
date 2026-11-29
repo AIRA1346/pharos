@@ -7,9 +7,9 @@
  */
 
 import * as engine from './engine.js';
-import { searchRecords } from './data.js';
+import { searchIntent, searchRecords } from './data.js';
 import { t, labeled, days } from './i18n.js';
-import { $, PRESETS, SORT_KEYS, contract, esc, iconHtml, indexRecords, locale, num, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
+import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, esc, iconHtml, indexRecords, locale, num, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
 import { openDetail } from './detail.js';
 import { navigate, render, renderSeq, syncUrl, toast } from './app.js';
 
@@ -143,15 +143,15 @@ export function renderBreadcrumb() {
 export function renderDatasetChip() {
   const chip = $('datasetChip');
   if (!chip) return;
-  const version = state.core?.schema?.title?.match(/v([\d.]+)/)?.[1] || contract().schema_version || '?';
   const idx = state.core.index;
   chip.textContent = t('dataset.chip', {
-    v: version,
+    v: criteriaVersion(),
     n: num(idx.counts.items),
     a: idx.counts.arenas,
   });
   chip.title = t('dataset.chipTitle', {
-    v: version,
+    v: criteriaVersion(),
+    s: contract().schema_version || '0.4.0',
     d: idx.counts.domains,
     c: idx.counts.categories,
     a: idx.counts.arenas,
@@ -189,7 +189,7 @@ export function renderHome() {
         <span>${t('home.meta.items', { n: num(counts.items) })}</span>
         <span>${t('home.meta.domains', { n: counts.domains })}</span>
         <span>${t('home.meta.arenas', { n: counts.arenas })}</span>
-        <span>${esc(t('home.meta.schema', { v: contract().schema_version || '0.4.0' }))}</span>
+        <span>${esc(t('home.meta.schema', { v: criteriaVersion() }))}</span>
         ${lastAssessed ? `<span>${esc(t('home.meta.lastAssessed', { date: lastAssessed }))}</span>` : ''}
         <span class="hero-meta-actions">
           <button type="button" class="text-btn" data-action="open-method">${esc(t('home.meta.method'))}</button>
@@ -381,14 +381,20 @@ export function renderHomeSearch() {
     return;
   }
   const rows = searchRecords(state.core.index, state.cat, q);
+  const intent = searchIntent(state.core.index, state.cat, q);
   wrap.hidden = false;
+  const head = intent
+    ? `<span class="mini-label">${esc(t('search.intentHead'))}</span>
+       <strong>${esc(intent.subject.name)}</strong>
+       ${intent.arenaLabels.length ? `<span class="chip chip--arena">${esc(intent.arenaLabels.join(' · '))}</span>` : ''}
+       <span class="muted">${esc(t('search.intentCount', { n: rows.length }))}</span>
+       <button type="button" class="text-btn" data-action="clear-search">${esc(t('search.clear'))}</button>`
+    : `<span class="mini-label">${esc(t('search.head'))}</span>
+       <strong>‘${esc(q)}’</strong>
+       <span class="muted">${esc(t('search.count', { n: rows.length }))}</span>
+       <button type="button" class="text-btn" data-action="clear-search">${esc(t('search.clear'))}</button>`;
   wrap.innerHTML = `
-    <div class="search-result-head">
-      <span class="mini-label">${esc(t('search.head'))}</span>
-      <strong>‘${esc(q)}’</strong>
-      <span class="muted">${esc(t('search.count', { n: rows.length }))}</span>
-      <button type="button" class="text-btn" data-action="clear-search">${esc(t('search.clear'))}</button>
-    </div>
+    <div class="search-result-head">${head}</div>
     <div class="search-rows">
       ${
         rows.length
@@ -521,7 +527,7 @@ export async function renderArena(seq) {
 function arenaPool() {
   const items = state.arenaItems || [];
   if (!state.query.trim()) return items;
-  const rows = searchRecords(state.core.index, state.cat, state.query).map((row) => row.record.id);
+  const rows = searchRecords(state.core.index, state.cat, state.query, { intent: false }).map((row) => row.record.id);
   const allowed = new Set(rows.filter((id) => recordById(id)?.arenas.includes(state.route.arena)));
   return items.filter((item) => allowed.has(item.id));
 }

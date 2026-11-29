@@ -17,7 +17,7 @@
 import * as engine from './engine.js';
 import { loadCore, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
-import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
+import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
 import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
@@ -641,6 +641,8 @@ function closeTune() {
 function buildMethodBody() {
   const axes = contract().axes || [];
   const rules = contract().verdict_rules || [];
+  const media = contract().media_independence || null;
+  const merit = media?.merit_axis || null;
   const axisWhy = {
     user_rating: t('method.b.user'),
     objective: t('method.b.objective'),
@@ -648,6 +650,7 @@ function buildMethodBody() {
     personal_fit: t('method.b.fit'),
   };
   $('methodBody').innerHTML = `
+    <p class="method-version">${t('method.versionline', { v: criteriaVersion(), s: contract().schema_version || '0.4.0' })}</p>
     <section class="m-sec">
       <div class="m-sec-head"><span class="sec-num">A</span><h3>${esc(t('method.a.title'))}</h3></div>
       <p class="m-sec-note">${t('method.a.note')}</p>
@@ -705,6 +708,22 @@ function buildMethodBody() {
       </table></div>
       <p class="m-sec-note">${t('method.b2.note2')}</p>
     </section>
+
+    ${merit ? `<section class="m-sec m-sec--media">
+      <div class="m-sec-head"><span class="sec-num">B3</span><h3>${esc(t('method.b3.title'))}</h3></div>
+      <p class="m-sec-note">${t('method.b3.note1')}</p>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>${esc(t('method.b3.scale'))}</th><th>${esc(t('method.b3.delta'))}</th></tr></thead>
+        <tbody>
+          <tr><td>${esc(t('method.b3.base'))}</td><td>${merit.base}</td></tr>
+          ${(merit.awards || []).map((row) => `<tr><td>${esc(t('method.b3.awards', { min: row.min }))}</td><td>+${row.delta}</td></tr>`).join('')}
+          ${(merit.nominations || []).map((row) => `<tr><td>${esc(t('method.b3.noms', { min: row.min }))}</td><td>+${row.delta}</td></tr>`).join('')}
+          ${(merit.documentation || []).map((row) => `<tr><td>${esc(t('method.b3.docs', { min: row.min }))}</td><td>+${row.delta}</td></tr>`).join('')}
+          <tr><td>${esc(t('method.b3.cap', { cap: merit.cap }))}</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p class="m-sec-note">${t('method.b3.note2')}</p>
+    </section>` : ''}
 
     <section class="m-sec">
       <div class="m-sec-head"><span class="sec-num">C</span><h3>${esc(t('method.c.title'))}</h3></div>

@@ -147,6 +147,12 @@ document.addEventListener(
 
 export const schemaVersion = () => state.core?.schema?.['x-pharos']?.schema_version || contract().schema_version || '0.4.0';
 
+/** 지금 화면이 따르는 평가 기준표의 버전(criteria.md) — 규칙 문구가 아니라 '현재 기준' 하나로 보여 준다. */
+export const criteriaVersion = () => {
+  const raw = state.core?.schema?.['x-pharos']?.criteria_version || 'v0.8.0';
+  return raw.startsWith('v') ? raw : `v${raw}`;
+};
+
 export const indexRecords = () => state.core?.index?.items || [];
 
 export const recordById = (id) => indexRecords().find((rec) => rec.id === id) || null;

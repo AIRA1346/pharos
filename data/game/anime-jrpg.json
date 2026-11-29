@@ -29,7 +29,7 @@
   "keywords": [],
   "assessed_at": "2026-11-26",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "feature_complete",
   "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독(본편이 완결된 1회 구매 패키지이며 온라인 모드가 없다). 마지막 업데이트 2024-09-06(811일 전) 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다(근거 등급 A).",
   "sources": [
@@ -224,7 +224,7 @@
       "source_ids": []
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -264,36 +264,37 @@
     ]
    },
    "ai_review": {
-    "score": 57.0,
-    "signal": "yellow",
+    "score": 92.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 57.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 12개월 방치(-8) · 표본 37,068건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "high",
+    "summary": "등대 검수 92: 일상 시뮬레이션과 턴제 전투를 한 학년 동안 맞물린 JRPG — 추가 시나리오까지 포함해 완결됐다.",
     "source_ids": [
      "steam-persona-5-royal"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "steam",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green",
+    "personal_fit": "unknown"
    },
-   "one_liner": "조건부 — ₩69,800 (할인 70% ₩20,940) · 마지막 업데이트 2024-09-06. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "one_liner": "추천 — 등대 검수 92점 · 가중 점수 85.8",
    "reasons": [
-    "Steam 누적 96% 긍정(37,068건) · 최근 30일 95%(1,149건).",
-    "₩69,800 (할인 70% ₩20,940) · 마지막 업데이트 2024-09-06(811일 전).",
-    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+    "일상 시뮬레이션과 턴제 전투를 한 학년 동안 맞물린 JRPG — 추가 시나리오까지 포함해 완결됐다.",
+    "등대 수록작 검수(2026-11-29) — 사용자 97.7 · 객관 56 · 작품성 92 → 가중 85.8.",
+    "기본 필터(강제 광고·확률형·P2W·12개월 방치) 적중 없음."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
     "가격은 2026-11-26 스토어 표기 기준이다.",
-    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단(등급 A)이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단(등급 A)이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다.",
+    "등대 검수(2026-11-29) 기준 — 판정 규칙 사유: score=85.85."
    ]
   },
   "review_snapshot": {
@@ -385,15 +386,14 @@
    "summary": "₩69,800 (할인 70% ₩20,940). 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
     "확률형 상품·과금 함정",
     "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집·내보내기 범위"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "등대 검수(2026-11-29) — 출시·가격·완결 여부는 스토어·Wikidata 공개 값, 작품성은 등대 검수로 채웠다. 확률형 상품·구독·데이터 수집 판단은 순차 심층 검수에서 확정한다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 96% 긍정(37,068건) · 최근 30일 95%(1,149건) → 표본 가중 평균 96.0. 표본 37,068건. v0.6.0 표본 규모 보정: 누적 표본 37,068건 → 로그 보정 +1.71 × 평점 게이트 1.00 = +1.70 (96.0 → 97.7).",
@@ -468,6 +468,12 @@
      "url": "https://www.atlus.com/p5r"
     }
    ]
+  },
+  "lighthouse_review": {
+   "reviewed_at": "2026-11-29",
+   "quests": 1,
+   "basis": "등대 수록작 — '꼭 해야 할 명작' 목록에 오른 작품을 사실(출시·가격·완결 여부)과 본질 경험(AI 검토)으로 다시 검수했다.",
+   "ai_score": 92.0
   }
  },
  {

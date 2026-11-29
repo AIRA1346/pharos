@@ -35,7 +35,10 @@
       "pattern": "^[a-z0-9][a-z0-9-]*$",
       "description": "정적 사이트의 안정 식별자(슬러그). URL·파일명으로 그대로 쓴다."
     },
-    "name": { "type": "string", "minLength": 1 },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
     "icon": {
       "type": "string",
       "pattern": "^assets/icons/[a-z0-9][a-z0-9-]*\\.(png|jpg|jpeg|webp)$",
@@ -43,7 +46,9 @@
     },
     "aliases": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "domain": {
       "type": "string",
@@ -57,60 +62,105 @@
     },
     "keywords": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "통합 검색 보조 키워드(선택). 이름·별칭·개발사·장르·취향 태그·한 줄 정의로 잡히지 않는 검색어(옛 이름, 대체 대상 등)를 적는다."
     },
     "arenas": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
       "description": "이 아이템이 속한 비교군(Arena) id 목록. 하나의 아이템이 여러 비교군에 들어갈 수 있다. 정의(도메인·대분류·데이터 파일)는 data/catalog.json 의 arenas 에 있고, 여기서는 id만 참조한다."
     },
     "arena_notes": {
       "type": "object",
       "additionalProperties": false,
       "patternProperties": {
-        "^[a-z0-9][a-z0-9-]*$": { "type": "string", "minLength": 1 }
+        "^[a-z0-9][a-z0-9-]*$": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "description": "비교군별 핵심 비교 포인트 한 줄. 키는 arenas 에 포함된 id 여야 한다(validate.py 가 검사)."
     },
     "genres": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "platforms": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/platform" }
+      "items": {
+        "$ref": "#/$defs/platform"
+      }
     },
-    "developer": { "type": "string" },
-    "publisher": { "type": ["string", "null"] },
-    "release_date": { "type": ["string", "null"], "format": "date" },
+    "developer": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "release_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
     "one_liner": {
       "type": "string",
       "description": "마케팅 문구를 걷어낸 한 줄 정의."
     },
     "taste_tags": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "취향 결 매칭용 태그(local-first, minimal-ui, one-time-purchase, no-account 등)."
     },
-    "assessed_at": { "type": "string", "format": "date" },
+    "assessed_at": {
+      "type": "string",
+      "format": "date"
+    },
     "method": {
       "type": "string",
-      "enum": ["desk_research", "hands_on", "mixed"],
+      "enum": [
+        "desk_research",
+        "hands_on",
+        "mixed"
+      ],
       "description": "평가 방법. 데스크 리서치면 직접 플레이·설치 없이 공개 정보만 썼다는 뜻."
     },
     "review_tier": {
       "type": "string",
-      "enum": ["verified", "auto_fact"],
+      "enum": [
+        "verified",
+        "auto_fact"
+      ],
       "default": "verified",
       "description": "이 기록의 발행 단계(2단계 발행 구조). verified=사람이 약관·과금·문장까지 검토한 항목(review_tier 가 없으면 기본값). auto_fact=공개 스토어·저장소 API 값만으로 만든 1차 판정 — 세부 약관·과금 함정·본질 검토는 순차 심층 검수에서 확정한다. UI 는 auto_fact 항목의 카드·상세에 '자동 수집' 배지를 붙이고 상세 상단에 1차 판정 안내를 띄운다(x-pharos.client.review_tiers)."
     },
+    "lighthouse_review": {
+      "$ref": "#/$defs/lighthouseReview"
+    },
     "maintenance_status": {
       "type": "string",
-      "enum": ["active", "feature_complete", "stale_unknown", "abandoned"],
+      "enum": [
+        "active",
+        "feature_complete",
+        "stale_unknown",
+        "abandoned"
+      ],
       "description": "제품이 지금 어떤 수명 단계인가. active=업데이트·운영이 이어짐, feature_complete=개발사가 완결을 선언(패키지 게임 등)해 업데이트 공백이 방치가 아님, stale_unknown=오래 멈췄고 완결·방치 여부를 확인하지 못함, abandoned=12개월 이상 중단 + 공약 미이행. feature_complete 만 stale_over_12m 필터에서 면제된다(x-pharos.client.stale_exemption)."
     },
     "maintenance_note": {
@@ -121,27 +171,54 @@
     "sources": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/source" }
+      "items": {
+        "$ref": "#/$defs/source"
+      }
     },
-    "flags": { "$ref": "#/$defs/flags" },
+    "flags": {
+      "$ref": "#/$defs/flags"
+    },
     "tiers": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/tier" }
+      "items": {
+        "$ref": "#/$defs/tier"
+      }
     },
-    "axes": { "$ref": "#/$defs/axes" },
-    "verdict": { "$ref": "#/$defs/verdict" },
-    "review_snapshot": { "$ref": "#/$defs/reviewSnapshot" },
-    "update_profile": { "$ref": "#/$defs/updateProfile" },
-    "monetization": { "$ref": "#/$defs/monetization" },
-    "data_quality": { "$ref": "#/$defs/dataQuality" },
+    "axes": {
+      "$ref": "#/$defs/axes"
+    },
+    "verdict": {
+      "$ref": "#/$defs/verdict"
+    },
+    "review_snapshot": {
+      "$ref": "#/$defs/reviewSnapshot"
+    },
+    "update_profile": {
+      "$ref": "#/$defs/updateProfile"
+    },
+    "monetization": {
+      "$ref": "#/$defs/monetization"
+    },
+    "data_quality": {
+      "$ref": "#/$defs/dataQuality"
+    },
     "score_notes": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "user_rating": { "type": "string", "minLength": 1 },
-        "objective": { "type": "string", "minLength": 1 },
-        "ai_review": { "type": "string", "minLength": 1 }
+        "user_rating": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ai_review": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "description": "v0.5.0 축 점수 산정 메모 — 사실(스토어 평점·표본 수·플래그)은 그대로 두고, 어떤 원칙(표본 규모 검증·비편향 객관 평가)이 점수를 움직였는지만 남긴다. 점수가 바뀐 축에는 반드시 채운다."
     },
@@ -153,62 +230,149 @@
   "$defs": {
     "grade": {
       "type": "string",
-      "enum": ["A", "B", "C", "A/B", "A/C", "B/C", "unknown"],
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "A/B",
+        "A/C",
+        "B/C",
+        "unknown"
+      ],
       "description": "A=스토어·공식 직접 확인, B=언론·공식 발표 인용, C=3자 집계·개별 리뷰·커뮤니티."
     },
     "tri": {
       "type": "string",
-      "enum": ["yes", "no", "unknown", "not_assessed"],
+      "enum": [
+        "yes",
+        "no",
+        "unknown",
+        "not_assessed"
+      ],
       "description": "3값 사실 + 미평가. unknown/not_assessed는 통과로 치지 않고 '주의'로 표시한다."
     },
     "signal": {
       "type": "string",
-      "enum": ["green", "yellow", "red", "unknown"]
+      "enum": [
+        "green",
+        "yellow",
+        "red",
+        "unknown"
+      ]
     },
     "verdictValue": {
       "type": "string",
-      "enum": ["recommend", "conditional", "avoid"]
+      "enum": [
+        "recommend",
+        "conditional",
+        "avoid"
+      ]
     },
     "platform": {
       "type": "string",
-      "enum": ["steam", "android", "ios", "windows", "macos", "linux", "web", "console", "other", "cinema", "streaming", "tv", "print", "anilist", "letterboxd"]
+      "enum": [
+        "steam",
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web",
+        "console",
+        "other",
+        "cinema",
+        "streaming",
+        "tv",
+        "print",
+        "anilist",
+        "letterboxd"
+      ]
     },
     "sourceIdList": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$"
+      },
       "description": "sources[].id 참조."
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "url", "type", "grade", "accessed_at"],
+      "required": [
+        "id",
+        "title",
+        "url",
+        "type",
+        "grade",
+        "accessed_at"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-        "title": { "type": "string" },
-        "url": { "type": "string", "format": "uri" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
         "type": {
           "type": "string",
-          "enum": ["store", "official", "press", "aggregator", "community"]
+          "enum": [
+            "store",
+            "official",
+            "press",
+            "aggregator",
+            "community"
+          ]
         },
-        "grade": { "$ref": "#/$defs/grade" },
-        "accessed_at": { "type": "string", "format": "date" },
-        "note": { "type": "string" }
+        "grade": {
+          "$ref": "#/$defs/grade"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
     "fact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "evidence_grade", "source_ids", "note"],
+      "required": [
+        "value",
+        "evidence_grade",
+        "source_ids",
+        "note"
+      ],
       "properties": {
-        "value": { "$ref": "#/$defs/tri" },
-        "evidence_grade": { "$ref": "#/$defs/grade" },
-        "source_ids": { "$ref": "#/$defs/sourceIdList" },
+        "value": {
+          "$ref": "#/$defs/tri"
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/grade"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIdList"
+        },
         "verification": {
           "type": "string",
-          "enum": ["direct", "reported_only", "inferred", "absent"],
+          "enum": [
+            "direct",
+            "reported_only",
+            "inferred",
+            "absent"
+          ],
           "description": "direct=직접 화면/문서 확인, reported_only=3자 서술 인용, inferred=정황 추론, absent=부재 근거(보도·불만 없음)."
         },
-        "note": { "type": "string" }
+        "note": {
+          "type": "string"
+        }
       }
     },
     "flags": {
@@ -224,32 +388,68 @@
         "iap_required_to_progress"
       ],
       "properties": {
-        "contains_ads": { "$ref": "#/$defs/fact" },
-        "gacha_random_items": { "$ref": "#/$defs/fact" },
-        "forced_ad_before_use": { "$ref": "#/$defs/fact" },
-        "bait_ad": { "$ref": "#/$defs/fact" },
-        "p2w": { "$ref": "#/$defs/fact" },
-        "iap_required_to_progress": { "$ref": "#/$defs/fact" },
-        "subscription_required": { "$ref": "#/$defs/fact" },
-        "account_required": { "$ref": "#/$defs/fact" },
-        "stale_over_12m": { "$ref": "#/$defs/fact" },
+        "contains_ads": {
+          "$ref": "#/$defs/fact"
+        },
+        "gacha_random_items": {
+          "$ref": "#/$defs/fact"
+        },
+        "forced_ad_before_use": {
+          "$ref": "#/$defs/fact"
+        },
+        "bait_ad": {
+          "$ref": "#/$defs/fact"
+        },
+        "p2w": {
+          "$ref": "#/$defs/fact"
+        },
+        "iap_required_to_progress": {
+          "$ref": "#/$defs/fact"
+        },
+        "subscription_required": {
+          "$ref": "#/$defs/fact"
+        },
+        "account_required": {
+          "$ref": "#/$defs/fact"
+        },
+        "stale_over_12m": {
+          "$ref": "#/$defs/fact"
+        },
         "compat_risk": {
           "$ref": "#/$defs/fact",
           "description": "보안·OS 호환성 이슈라는 별도 신호(선택). maintenance_status 'feature_complete' 로 stale_over_12m 을 면제받은 항목이라도 이 값이 yes 면 추천까지 가지 않고 '조건부 경고'로 내린다."
         },
-        "data_collected": { "$ref": "#/$defs/fact" },
+        "data_collected": {
+          "$ref": "#/$defs/fact"
+        },
         "data_export": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["value", "evidence_grade", "source_ids", "note"],
+          "required": [
+            "value",
+            "evidence_grade",
+            "source_ids",
+            "note"
+          ],
           "properties": {
             "value": {
               "type": "string",
-              "enum": ["full", "partial", "none", "unknown"]
+              "enum": [
+                "full",
+                "partial",
+                "none",
+                "unknown"
+              ]
             },
-            "evidence_grade": { "$ref": "#/$defs/grade" },
-            "source_ids": { "$ref": "#/$defs/sourceIdList" },
-            "note": { "type": "string" }
+            "evidence_grade": {
+              "$ref": "#/$defs/grade"
+            },
+            "source_ids": {
+              "$ref": "#/$defs/sourceIdList"
+            },
+            "note": {
+              "type": "string"
+            }
           }
         }
       }
@@ -257,30 +457,64 @@
     "money": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["amount", "currency"],
+      "required": [
+        "amount",
+        "currency"
+      ],
       "properties": {
-        "amount": { "type": "number", "minimum": 0 },
-        "currency": { "type": "string", "enum": ["KRW", "USD", "EUR", "JPY", "GBP"] }
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "KRW",
+            "USD",
+            "EUR",
+            "JPY",
+            "GBP"
+          ]
+        }
       }
     },
     "hardFilterResult": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "evidence_grade", "note"],
+      "required": [
+        "status",
+        "evidence_grade",
+        "note"
+      ],
       "properties": {
         "status": {
           "type": "string",
-          "enum": ["pass", "fail", "unknown", "exempt"],
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "exempt"
+          ],
           "description": "pass=필터에 걸리지 않음, fail=걸림, unknown=근거 부족 → '주의', exempt=필터 대상이지만 면제 규칙 적용으로 거름 아님(현재 stale_over_12m + maintenance_status 'feature_complete' 에서만 허용). fail 이 항상 거름은 아니다 — impact 'optional' 은 strict_monetization 이 꺼져 있으면 '선택 과금' 배지로만 쓰인다(x-pharos.client.monetization_impact)."
         },
         "impact": {
           "type": "string",
-          "enum": ["none", "optional", "core"],
+          "enum": [
+            "none",
+            "optional",
+            "core"
+          ],
           "description": "확률형·P2W 상품의 강제성 3단계(v0.4). none=상품 자체가 없음(status 'pass'), optional=상품은 있지만 인게임 재화·무과금으로 본편·핵심 콘텐츠를 충분히 즐길 수 있음(status 'fail' 이어도 기본 모드에서 거름 아님 → '선택 과금 · 무과금 가능' 배지), core=과금·확률형 뽑기 없이는 성장 벽에 막히거나 진행·경쟁이 실질적으로 불가능(status 'fail' → 즉시 거름). gacha_random_items·p2w 에만 쓰며, 값이 없으면 상태에서 추론한다(pass→none, fail→core). impact 가 optional 이면 item.monetization.free_play.value 가 'sufficient' 여야 한다(validate.py 검사)."
         },
-        "evidence_grade": { "$ref": "#/$defs/grade" },
-        "note": { "type": "string" },
-        "source_ids": { "$ref": "#/$defs/sourceIdList" }
+        "evidence_grade": {
+          "$ref": "#/$defs/grade"
+        },
+        "note": {
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIdList"
+        }
       }
     },
     "hardFilters": {
@@ -299,15 +533,33 @@
         "data_collection"
       ],
       "properties": {
-        "forced_ads": { "$ref": "#/$defs/hardFilterResult" },
-        "gacha_random_items": { "$ref": "#/$defs/hardFilterResult" },
-        "bait_ad": { "$ref": "#/$defs/hardFilterResult" },
-        "p2w": { "$ref": "#/$defs/hardFilterResult" },
-        "iap_required_to_progress": { "$ref": "#/$defs/hardFilterResult" },
-        "stale_over_12m": { "$ref": "#/$defs/hardFilterResult" },
-        "subscription_required": { "$ref": "#/$defs/hardFilterResult" },
-        "account_required": { "$ref": "#/$defs/hardFilterResult" },
-        "data_collection": { "$ref": "#/$defs/hardFilterResult" }
+        "forced_ads": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "gacha_random_items": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "bait_ad": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "p2w": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "iap_required_to_progress": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "stale_over_12m": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "subscription_required": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "account_required": {
+          "$ref": "#/$defs/hardFilterResult"
+        },
+        "data_collection": {
+          "$ref": "#/$defs/hardFilterResult"
+        }
       }
     },
     "tier": {
@@ -324,80 +576,182 @@
         "recommended_path"
       ],
       "properties": {
-        "tier_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-        "label": { "type": "string" },
+        "tier_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "label": {
+          "type": "string"
+        },
         "kind": {
           "type": "string",
-          "enum": ["free", "freemium", "demo", "one_time", "subscription", "license", "consumable"]
+          "enum": [
+            "free",
+            "freemium",
+            "demo",
+            "one_time",
+            "subscription",
+            "license",
+            "consumable"
+          ]
         },
         "price": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["amount", "currency", "period", "display"],
+          "required": [
+            "amount",
+            "currency",
+            "period",
+            "display"
+          ],
           "properties": {
-            "amount": { "type": ["number", "null"], "minimum": 0 },
-            "currency": { "type": "string", "enum": ["KRW", "USD", "EUR", "JPY", "GBP", "none"] },
-            "period": { "type": "string", "enum": ["none", "month", "year", "one_time"] },
-            "display": { "type": "string", "description": "사람이 읽는 가격 표기(플랫폼별 차이 포함)." }
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "enum": [
+                "KRW",
+                "USD",
+                "EUR",
+                "JPY",
+                "GBP",
+                "none"
+              ]
+            },
+            "period": {
+              "type": "string",
+              "enum": [
+                "none",
+                "month",
+                "year",
+                "one_time"
+              ]
+            },
+            "display": {
+              "type": "string",
+              "description": "사람이 읽는 가격 표기(플랫폼별 차이 포함)."
+            }
           }
         },
         "limits": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "무료 한도·제약(노트 수, 기기 수, 저장량 등)."
         },
-        "hard_filters": { "$ref": "#/$defs/hardFilters" },
+        "hard_filters": {
+          "$ref": "#/$defs/hardFilters"
+        },
         "axis_overrides": {
           "type": "object",
           "additionalProperties": false,
           "description": "티어가 실질적으로 다른 경험을 줄 때만 축 점수·신호를 덮어쓴다. 반드시 사유(note)를 적는다.",
           "properties": {
-            "user_rating": { "$ref": "#/$defs/axisOverride" },
-            "objective": { "$ref": "#/$defs/axisOverride" },
-            "ai_review": { "$ref": "#/$defs/axisOverride" },
-            "personal_fit": { "$ref": "#/$defs/axisOverride" }
+            "user_rating": {
+              "$ref": "#/$defs/axisOverride"
+            },
+            "objective": {
+              "$ref": "#/$defs/axisOverride"
+            },
+            "ai_review": {
+              "$ref": "#/$defs/axisOverride"
+            },
+            "personal_fit": {
+              "$ref": "#/$defs/axisOverride"
+            }
           }
         },
-        "verdict": { "$ref": "#/$defs/verdictValue" },
-        "one_liner": { "type": "string" },
+        "verdict": {
+          "$ref": "#/$defs/verdictValue"
+        },
+        "one_liner": {
+          "type": "string"
+        },
         "recommended_path": {
           "type": "boolean",
           "description": "이 티어가 '최소 비용 추천 경로'인지. 티어당 1개만 true."
         },
-        "notes": { "type": "string" }
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "axisOverride": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["score", "signal", "note"],
+      "required": [
+        "score",
+        "signal",
+        "note"
+      ],
       "properties": {
-        "score": { "type": "number", "minimum": 0, "maximum": 100 },
-        "signal": { "$ref": "#/$defs/signal" },
-        "note": { "type": "string" }
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "signal": {
+          "$ref": "#/$defs/signal"
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
     "axis": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["score", "signal", "evidence_grade", "confidence", "summary"],
+      "required": [
+        "score",
+        "signal",
+        "evidence_grade",
+        "confidence",
+        "summary"
+      ],
       "properties": {
         "score": {
-          "type": ["number", "null"],
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0,
           "maximum": 100,
           "description": "0~100 정규화 점수. 근거가 없으면 null(가중치 계산에서 제외)."
         },
-        "signal": { "$ref": "#/$defs/signal" },
+        "signal": {
+          "$ref": "#/$defs/signal"
+        },
         "signal_basis": {
           "type": "string",
-          "enum": ["score", "review_override"],
+          "enum": [
+            "score",
+            "review_override"
+          ],
           "description": "score=임계값 자동 산출, review_override=사람 검토로 덮어씀(사유 필수)."
         },
-        "evidence_grade": { "$ref": "#/$defs/grade" },
-        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
-        "summary": { "type": "string" },
-        "source_ids": { "$ref": "#/$defs/sourceIdList" },
+        "evidence_grade": {
+          "$ref": "#/$defs/grade"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIdList"
+        },
         "profile_id": {
           "type": "string",
           "description": "personal_fit 축이 특정 프로필 기준일 때(예: P1). 프로필 전용 축임을 표시."
@@ -410,17 +764,76 @@
           "type": "object",
           "description": "v0.6.0 표본 규모 보정 기록 — user_rating 축에만 쓴다. base_score + applied = score, final_score = score 를 만족해야 한다.",
           "additionalProperties": false,
-          "required": ["rule", "sample_count", "base_score", "log_delta", "gate", "applied", "final_score"],
+          "required": [
+            "rule",
+            "sample_count",
+            "base_score",
+            "log_delta",
+            "gate",
+            "applied",
+            "final_score"
+          ],
           "properties": {
-            "rule": { "type": "string", "description": "적용한 규칙 버전(예: v0.6.0)." },
-            "sample_count": { "type": ["integer", "null"], "minimum": 0, "description": "누적 표본 수(리뷰 수 또는 GitHub stars)." },
-            "sample_source": { "type": ["string", "null"], "enum": ["reviews", "github_stars", null], "description": "표본 수의 출처." },
-            "base_score": { "type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "보정 전 사용자 점수." },
-            "log_delta": { "type": "number", "description": "누적 표본 수의 로그 보정치(게이트 적용 전)." },
-            "gate": { "type": "number", "minimum": 0, "maximum": 1, "description": "평점 게이트 배율(0~1)." },
-            "applied": { "type": "number", "description": "실제 적용된 보정치(클램프 반영)." },
-            "final_score": { "type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "보정 후 사용자 점수 = axes.user_rating.score." },
-            "applied_flag": { "type": "boolean", "description": "보정이 점수를 실제로 움직였는가." }
+            "rule": {
+              "type": "string",
+              "description": "적용한 규칙 버전(예: v0.6.0)."
+            },
+            "sample_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "누적 표본 수(리뷰 수 또는 GitHub stars)."
+            },
+            "sample_source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "reviews",
+                "github_stars",
+                null
+              ],
+              "description": "표본 수의 출처."
+            },
+            "base_score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100,
+              "description": "보정 전 사용자 점수."
+            },
+            "log_delta": {
+              "type": "number",
+              "description": "누적 표본 수의 로그 보정치(게이트 적용 전)."
+            },
+            "gate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "평점 게이트 배율(0~1)."
+            },
+            "applied": {
+              "type": "number",
+              "description": "실제 적용된 보정치(클램프 반영)."
+            },
+            "final_score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100,
+              "description": "보정 후 사용자 점수 = axes.user_rating.score."
+            },
+            "applied_flag": {
+              "type": "boolean",
+              "description": "보정이 점수를 실제로 움직였는가."
+            }
           }
         }
       }
@@ -428,7 +841,11 @@
     "axes": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["user_rating", "objective", "ai_review"],
+      "required": [
+        "user_rating",
+        "objective",
+        "ai_review"
+      ],
       "properties": {
         "user_rating": {
           "$ref": "#/$defs/axis",
@@ -451,9 +868,18 @@
     "verdict": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["overall", "tier_of_record", "signals", "one_liner", "reasons", "hard_filter_blocked"],
+      "required": [
+        "overall",
+        "tier_of_record",
+        "signals",
+        "one_liner",
+        "reasons",
+        "hard_filter_blocked"
+      ],
       "properties": {
-        "overall": { "$ref": "#/$defs/verdictValue" },
+        "overall": {
+          "$ref": "#/$defs/verdictValue"
+        },
         "tier_of_record": {
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9_-]*$",
@@ -462,19 +888,35 @@
         "signals": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["user_rating", "objective", "ai_review"],
+          "required": [
+            "user_rating",
+            "objective",
+            "ai_review"
+          ],
           "properties": {
-            "user_rating": { "$ref": "#/$defs/signal" },
-            "objective": { "$ref": "#/$defs/signal" },
-            "ai_review": { "$ref": "#/$defs/signal" },
-            "personal_fit": { "$ref": "#/$defs/signal" }
+            "user_rating": {
+              "$ref": "#/$defs/signal"
+            },
+            "objective": {
+              "$ref": "#/$defs/signal"
+            },
+            "ai_review": {
+              "$ref": "#/$defs/signal"
+            },
+            "personal_fit": {
+              "$ref": "#/$defs/signal"
+            }
           }
         },
-        "one_liner": { "type": "string" },
+        "one_liner": {
+          "type": "string"
+        },
         "reasons": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "hard_filter_blocked": {
           "type": "boolean",
@@ -482,30 +924,70 @@
         },
         "condition_notes": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
     "reviewMetric": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["metric", "value", "scale", "count", "evidence_grade"],
+      "required": [
+        "metric",
+        "value",
+        "scale",
+        "count",
+        "evidence_grade"
+      ],
       "properties": {
         "metric": {
           "type": "string",
-          "enum": ["positive_rate", "stars", "score"]
+          "enum": [
+            "positive_rate",
+            "stars",
+            "score"
+          ]
         },
-        "value": { "type": "number", "minimum": 0 },
-        "scale": { "type": "string", "enum": ["percent", "stars5", "out_of_10", "out_of_100"] },
-        "count": { "type": ["integer", "null"], "minimum": 0 },
-        "window": { "type": "string", "description": "집계 기간(예: 최근 30일, 2026-06-08~2026-11-01)." },
-        "evidence_grade": { "$ref": "#/$defs/grade" }
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "percent",
+            "stars5",
+            "out_of_10",
+            "out_of_100"
+          ]
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "window": {
+          "type": "string",
+          "description": "집계 기간(예: 최근 30일, 2026-06-08~2026-11-01)."
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/grade"
+        }
       }
     },
     "reviewSnapshot": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["min_sample", "platforms", "sample_sufficient", "downgrade_applied", "summary"],
+      "required": [
+        "min_sample",
+        "platforms",
+        "sample_sufficient",
+        "downgrade_applied",
+        "summary"
+      ],
       "properties": {
         "min_sample": {
           "type": "integer",
@@ -518,97 +1000,221 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["platform", "cumulative"],
+            "required": [
+              "platform",
+              "cumulative"
+            ],
             "properties": {
-              "platform": { "$ref": "#/$defs/platform" },
-              "cumulative": { "$ref": "#/$defs/reviewMetric" },
-              "recent": { "$ref": "#/$defs/reviewMetric" },
-              "note": { "type": "string" }
+              "platform": {
+                "$ref": "#/$defs/platform"
+              },
+              "cumulative": {
+                "$ref": "#/$defs/reviewMetric"
+              },
+              "recent": {
+                "$ref": "#/$defs/reviewMetric"
+              },
+              "note": {
+                "type": "string"
+              }
             }
           }
         },
-        "sample_sufficient": { "type": "boolean" },
-        "downgrade_applied": { "type": "boolean" },
-        "summary": { "type": "string" }
+        "sample_sufficient": {
+          "type": "boolean"
+        },
+        "downgrade_applied": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
       }
     },
     "updateProfile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["latest_update", "cadence", "entries", "maintenance_quality", "assessment"],
+      "required": [
+        "latest_update",
+        "cadence",
+        "entries",
+        "maintenance_quality",
+        "assessment"
+      ],
       "properties": {
-        "latest_update": { "type": ["string", "null"], "format": "date" },
-        "latest_update_platform": { "$ref": "#/$defs/platform" },
-        "cadence": { "type": "string", "enum": ["active", "irregular", "dormant", "unknown"] },
+        "latest_update": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "latest_update_platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "cadence": {
+          "type": "string",
+          "enum": [
+            "active",
+            "irregular",
+            "dormant",
+            "unknown"
+          ]
+        },
         "entries": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["type", "evidence_grade", "note"],
+            "required": [
+              "type",
+              "evidence_grade",
+              "note"
+            ],
             "properties": {
-              "date": { "type": ["string", "null"], "format": "date" },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
               "type": {
                 "type": "string",
-                "enum": ["bugfix", "performance", "content", "monetization_terms", "policy_terms", "other", "unknown"]
+                "enum": [
+                  "bugfix",
+                  "performance",
+                  "content",
+                  "monetization_terms",
+                  "policy_terms",
+                  "other",
+                  "unknown"
+                ]
               },
-              "platform": { "$ref": "#/$defs/platform" },
+              "platform": {
+                "$ref": "#/$defs/platform"
+              },
               "promise_status": {
                 "type": "string",
-                "enum": ["not_applicable", "on_time", "delayed", "delivered_late", "unfulfilled"]
+                "enum": [
+                  "not_applicable",
+                  "on_time",
+                  "delayed",
+                  "delivered_late",
+                  "unfulfilled"
+                ]
               },
-              "evidence_grade": { "$ref": "#/$defs/grade" },
-              "source_ids": { "$ref": "#/$defs/sourceIdList" },
-              "note": { "type": "string" }
+              "evidence_grade": {
+                "$ref": "#/$defs/grade"
+              },
+              "source_ids": {
+                "$ref": "#/$defs/sourceIdList"
+              },
+              "note": {
+                "type": "string"
+              }
             }
           }
         },
         "maintenance_quality": {
           "type": "string",
-          "enum": ["healthy", "risky_terms", "stalled_but_trusted", "abandoned", "unknown"],
+          "enum": [
+            "healthy",
+            "risky_terms",
+            "stalled_but_trusted",
+            "abandoned",
+            "unknown"
+          ],
           "description": "healthy / risky_terms(과금·약관 변경이 평가 급락과 겹침) / stalled_but_trusted(과금 압박 없는 지연) / abandoned / unknown."
         },
-        "assessment": { "type": "string" }
+        "assessment": {
+          "type": "string"
+        }
       }
     },
     "monetization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ads", "iap", "summary"],
+      "required": [
+        "ads",
+        "iap",
+        "summary"
+      ],
       "properties": {
         "ads": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["in_app_exposure", "ad_types", "store_declares_ads", "inflow_ad"],
+          "required": [
+            "in_app_exposure",
+            "ad_types",
+            "store_declares_ads",
+            "inflow_ad"
+          ],
           "properties": {
             "in_app_exposure": {
               "type": "string",
-              "enum": ["none", "low", "medium", "high", "unknown"]
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "unknown"
+              ]
             },
             "ad_types": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["none", "rewarded", "interstitial", "banner", "native", "forced_interstitial", "unknown"]
+                "enum": [
+                  "none",
+                  "rewarded",
+                  "interstitial",
+                  "banner",
+                  "native",
+                  "forced_interstitial",
+                  "unknown"
+                ]
               }
             },
             "store_declares_ads": {
-              "type": ["boolean", "null"],
+              "type": [
+                "boolean",
+                "null"
+              ],
               "description": "스토어 'Contains ads' 표기 여부. null=미확인."
             },
             "inflow_ad": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["present", "honesty", "evidence_grade", "note"],
+              "required": [
+                "present",
+                "honesty",
+                "evidence_grade",
+                "note"
+              ],
               "properties": {
-                "present": { "$ref": "#/$defs/tri" },
+                "present": {
+                  "$ref": "#/$defs/tri"
+                },
                 "honesty": {
                   "type": "string",
-                  "enum": ["honest", "partly_misleading", "misleading", "unknown", "not_assessed"]
+                  "enum": [
+                    "honest",
+                    "partly_misleading",
+                    "misleading",
+                    "unknown",
+                    "not_assessed"
+                  ]
                 },
-                "evidence_grade": { "$ref": "#/$defs/grade" },
-                "source_ids": { "$ref": "#/$defs/sourceIdList" },
-                "note": { "type": "string" }
+                "evidence_grade": {
+                  "$ref": "#/$defs/grade"
+                },
+                "source_ids": {
+                  "$ref": "#/$defs/sourceIdList"
+                },
+                "note": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -616,97 +1222,225 @@
         "iap": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["present", "random_items", "first_purchase_prompt", "p2w", "required_to_progress", "evidence_grade"],
+          "required": [
+            "present",
+            "random_items",
+            "first_purchase_prompt",
+            "p2w",
+            "required_to_progress",
+            "evidence_grade"
+          ],
           "properties": {
-            "present": { "$ref": "#/$defs/tri" },
-            "random_items": { "$ref": "#/$defs/tri" },
+            "present": {
+              "$ref": "#/$defs/tri"
+            },
+            "random_items": {
+              "$ref": "#/$defs/tri"
+            },
             "price_range": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["min", "max", "evidence_grade", "note"],
+              "required": [
+                "min",
+                "max",
+                "evidence_grade",
+                "note"
+              ],
               "properties": {
-                "min": { "anyOf": [{ "$ref": "#/$defs/money" }, { "type": "null" }] },
-                "max": { "anyOf": [{ "$ref": "#/$defs/money" }, { "type": "null" }] },
-                "evidence_grade": { "$ref": "#/$defs/grade" },
-                "note": { "type": "string" }
+                "min": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/money"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/money"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence_grade": {
+                  "$ref": "#/$defs/grade"
+                },
+                "note": {
+                  "type": "string"
+                }
               }
             },
             "first_purchase_prompt": {
               "type": "string",
-              "enum": ["immediate", "early", "mid", "late", "none", "unknown"]
+              "enum": [
+                "immediate",
+                "early",
+                "mid",
+                "late",
+                "none",
+                "unknown"
+              ]
             },
-            "p2w": { "$ref": "#/$defs/tri" },
-            "required_to_progress": { "$ref": "#/$defs/tri" },
-            "evidence_grade": { "$ref": "#/$defs/grade" },
-            "source_ids": { "$ref": "#/$defs/sourceIdList" }
+            "p2w": {
+              "$ref": "#/$defs/tri"
+            },
+            "required_to_progress": {
+              "$ref": "#/$defs/tri"
+            },
+            "evidence_grade": {
+              "$ref": "#/$defs/grade"
+            },
+            "source_ids": {
+              "$ref": "#/$defs/sourceIdList"
+            }
           }
         },
         "subscription": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["present", "display"],
+          "required": [
+            "present",
+            "display"
+          ],
           "properties": {
-            "present": { "$ref": "#/$defs/tri" },
-            "display": { "type": "string" }
+            "present": {
+              "$ref": "#/$defs/tri"
+            },
+            "display": {
+              "type": "string"
+            }
           }
         },
         "free_play": {
           "type": "object",
           "additionalProperties": false,
           "description": "무과금으로 본편·핵심 콘텐츠를 어디까지 즐길 수 있는가(v0.4). 확률형·P2W 의 impact 판정 근거다. impact 'optional' 이면 'sufficient' 여야 하고, impact 'core' 면 'constrained'·'blocked' 중 하나여야 한다(validate.py 검사).",
-          "required": ["value", "evidence_grade", "note"],
+          "required": [
+            "value",
+            "evidence_grade",
+            "note"
+          ],
           "properties": {
             "value": {
               "type": "string",
-              "enum": ["sufficient", "constrained", "blocked", "unknown"],
+              "enum": [
+                "sufficient",
+                "constrained",
+                "blocked",
+                "unknown"
+              ],
               "description": "sufficient=무과금으로 본편·핵심 콘텐츠를 충분히 즐길 수 있음, constrained=즐길 수는 있으나 성장·수집·경쟁이 과금 쪽으로 기울어 제한적, blocked=과금·뽑기 없이는 진행이 막힘, unknown=미확인."
             },
-            "evidence_grade": { "$ref": "#/$defs/grade" },
-            "source_ids": { "$ref": "#/$defs/sourceIdList" },
-            "note": { "type": "string" }
+            "evidence_grade": {
+              "$ref": "#/$defs/grade"
+            },
+            "source_ids": {
+              "$ref": "#/$defs/sourceIdList"
+            },
+            "note": {
+              "type": "string"
+            }
           }
         },
-        "summary": { "type": "string" }
+        "summary": {
+          "type": "string"
+        }
       }
     },
     "encyclopediaFact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "value"],
+      "required": [
+        "key",
+        "value"
+      ],
       "properties": {
-        "key": { "type": "string", "minLength": 1, "maxLength": 40, "description": "제원 이름(플레이타임·한국어 지원·지원 OS·분량 등). 도메인 규칙은 x-pharos.client.encyclopedia.key_facts 를 따른다." },
-        "value": { "type": "string", "minLength": 1, "maxLength": 200, "description": "사람이 읽는 값. 수치·표기는 확인한 출처와 같은 단위로 적는다." },
-        "note": { "type": "string", "maxLength": 200, "description": "값의 근거·조건 한 줄(선택)." }
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "제원 이름(플레이타임·한국어 지원·지원 OS·분량 등). 도메인 규칙은 x-pharos.client.encyclopedia.key_facts 를 따른다."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "사람이 읽는 값. 수치·표기는 확인한 출처와 같은 단위로 적는다."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "값의 근거·조건 한 줄(선택)."
+        }
       }
     },
     "encyclopediaRelated": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "relation"],
+      "required": [
+        "id",
+        "relation"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "파로스 카탈로그에 실제 존재하는 항목 id 만 참조한다(validate.py 가 무결성 검사)." },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "파로스 카탈로그에 실제 존재하는 항목 id 만 참조한다(validate.py 가 무결성 검사)."
+        },
         "relation": {
           "type": "string",
-          "enum": ["sequel", "prequel", "adaptation", "series", "alternative"],
+          "enum": [
+            "sequel",
+            "prequel",
+            "adaptation",
+            "series",
+            "alternative"
+          ],
           "description": "sequel=이 작품의 후속작, prequel=전편, adaptation=원작·매체화 관계(애니↔만화, 영화↔원작), series=같은 시리즈·세계관의 다른 작품, alternative=같은 자리의 대안."
         },
-        "note": { "type": "string", "maxLength": 200, "description": "관계를 한 줄로 설명(선택)." }
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "관계를 한 줄로 설명(선택)."
+        }
       }
     },
     "encyclopediaLink": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "url"],
+      "required": [
+        "label",
+        "url"
+      ],
       "properties": {
-        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "url": { "type": "string", "format": "uri" },
-        "note": { "type": "string", "maxLength": 160 }
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        }
       }
     },
     "encyclopedia": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["summary", "key_facts", "highlights"],
+      "required": [
+        "summary",
+        "key_facts",
+        "highlights"
+      ],
       "properties": {
         "summary": {
           "type": "string",
@@ -717,26 +1451,36 @@
           "type": "array",
           "minItems": 3,
           "maxItems": 12,
-          "items": { "$ref": "#/$defs/encyclopediaFact" },
+          "items": {
+            "$ref": "#/$defs/encyclopediaFact"
+          },
           "description": "도메인별 핵심 제원 — 게임=플랫폼·한국어·플레이 방식·모드·가격, 앱=지원 OS·한국어·오프라인·오픈소스·가격 모델, AI=모델·제공 방식·로컬 실행·라이선스, 미디어=제작사·감독·분량·방영/출간·원작. 확인하지 못한 값은 넣지 않는다."
         },
         "highlights": {
           "type": "array",
           "minItems": 3,
           "maxItems": 5,
-          "items": { "type": "string", "minLength": 4, "maxLength": 200 },
+          "items": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 200
+          },
           "description": "핵심 특징·볼거리·장점 3~4줄. 평가 문구(추천/거름)가 아니라 작품 자체를 설명한다."
         },
         "related": {
           "type": "array",
           "maxItems": 12,
-          "items": { "$ref": "#/$defs/encyclopediaRelated" },
+          "items": {
+            "$ref": "#/$defs/encyclopediaRelated"
+          },
           "description": "파로스 안의 관련작 연결 — 클릭하면 그 작품 상세로 이동한다. 반드시 실제 존재하는 id 만."
         },
         "official_links": {
           "type": "array",
           "maxItems": 6,
-          "items": { "$ref": "#/$defs/encyclopediaLink" },
+          "items": {
+            "$ref": "#/$defs/encyclopediaLink"
+          },
           "description": "공식 홈페이지·위키·공식 채널 등 추가 참고 링크(선택). 스토어 출처는 sources 가 이미 갖고 있다."
         }
       }
@@ -744,12 +1488,21 @@
     "dataQuality": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["overall_grade", "unverified", "conflicts", "limitations"],
+      "required": [
+        "overall_grade",
+        "unverified",
+        "conflicts",
+        "limitations"
+      ],
       "properties": {
-        "overall_grade": { "$ref": "#/$defs/grade" },
+        "overall_grade": {
+          "$ref": "#/$defs/grade"
+        },
         "unverified": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "확인하지 못한 수치·주장. 추정으로 채우지 않고 여기에 남긴다."
         },
         "conflicts": {
@@ -757,28 +1510,79 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["field", "values", "resolution"],
+            "required": [
+              "field",
+              "values",
+              "resolution"
+            ],
             "properties": {
-              "field": { "type": "string" },
-              "values": { "type": "array", "items": { "type": "string" } },
-              "resolution": { "type": "string" },
-              "source_ids": { "$ref": "#/$defs/sourceIdList" }
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "resolution": {
+                "type": "string"
+              },
+              "source_ids": {
+                "$ref": "#/$defs/sourceIdList"
+              }
             }
           }
         },
-        "limitations": { "type": "string" }
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "lighthouseReview": {
+      "type": "object",
+      "description": "등대(목표 제시) 수록작 검수 기록 — 등대 목표로 제시하는 작품을 사실·본질 경험으로 다시 검수해 review_tier=verified 로 올린 근거. 판정 재계산은 validate.compute_verdict 가 한다.",
+      "required": [
+        "reviewed_at",
+        "quests",
+        "basis",
+        "ai_score"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reviewed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "quests": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 10
+        },
+        "ai_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
       }
     }
   },
   "x-pharos": {
     "schema_version": "0.4.0",
-    "criteria_version": "v0.8.0",
+    "criteria_version": "v0.9.0",
     "criteria_doc": "projects/pharos/criteria.md",
     "client": {
       "note": "정적 웹 프론트엔드가 서버 없이 계산하는 계약. 아이템 1건 × 티어 1개 단위로 적용한다.",
       "media_independence": {
         "version": "v0.8.0",
-        "domains": ["movie", "anime", "manga"],
+        "domains": [
+          "movie",
+          "anime",
+          "manga"
+        ],
         "user_axis": "empty",
         "note": "미디어는 외부 평점 서비스(점수·인기도·URL)를 쓰지 않는다. 사용자 축은 비우고(score=null), 판정은 객관 축(완결성·접근 경로·작품 수명)과 작품성 축(수상·수상 후보·교차 검증 폭)으로 한다.",
         "fact_source": {
@@ -787,27 +1591,81 @@
           "license": "CC0",
           "url": "https://www.wikidata.org",
           "grade": "B",
-          "unmatched": {"id": "pharos-record", "label": "파로스 자체 기록", "grade": "C"}
+          "unmatched": {
+            "id": "pharos-record",
+            "label": "파로스 자체 기록",
+            "grade": "C"
+          }
         },
         "merit_axis": {
           "axis": "ai_review",
           "base": 62,
           "cap": 95,
-          "awards": [{"min": 3, "delta": 14}, {"min": 1, "delta": 9}],
-          "nominations": [{"min": 3, "delta": 6}, {"min": 1, "delta": 3}],
-          "documentation": [{"min": 80, "delta": 12}, {"min": 30, "delta": 9}, {"min": 10, "delta": 6}, {"min": 3, "delta": 3}],
+          "awards": [
+            {
+              "min": 3,
+              "delta": 14
+            },
+            {
+              "min": 1,
+              "delta": 9
+            }
+          ],
+          "nominations": [
+            {
+              "min": 3,
+              "delta": 6
+            },
+            {
+              "min": 1,
+              "delta": 3
+            }
+          ],
+          "documentation": [
+            {
+              "min": 80,
+              "delta": 12
+            },
+            {
+              "min": 30,
+              "delta": 9
+            },
+            {
+              "min": 10,
+              "delta": 6
+            },
+            {
+              "min": 3,
+              "delta": 3
+            }
+          ],
           "note": "수상·후보는 Wikidata 진술(등급 B), 문서 폭은 위키백과 언어판 수(등급 C). 작품성 심층 검수 전 자동 기록."
         },
-        "forbidden_hosts": ["anilist.co", "letterboxd.com"]
+        "forbidden_hosts": [
+          "anilist.co",
+          "letterboxd.com"
+        ]
       },
-      "domain_ids": ["app", "game", "ai", "movie", "anime", "manga"],
+      "domain_ids": [
+        "app",
+        "game",
+        "ai",
+        "movie",
+        "anime",
+        "manga"
+      ],
       "catalog": {
         "file": "data/catalog.json",
         "search_index": "data/search-index.json",
         "note": "도메인·대분류·비교군 정의와 데이터 파일 위치는 catalog.json 이 단일 소스다. 아이템은 domain·category·arenas id 만 참조하고, 각 비교군의 data_file 은 catalog.json 이 있는 폴더 기준 상대경로다(웹에서는 data/catalog.json 을 기준으로 data_file 을 지연 로딩)."
       },
       "navigation": {
-        "levels": ["domain", "category", "arena", "item"],
+        "levels": [
+          "domain",
+          "category",
+          "arena",
+          "item"
+        ],
         "home": "홈",
         "note": "홈 / 앱 / 게임 도메인 전환 → 대분류 → 비교군 → 항목·티어. 점수 평균·순위·요약은 오직 같은 비교군 안에서만 계산하며, 서로 다른 분야의 평균을 섞지 않는다."
       },
@@ -820,32 +1678,124 @@
       },
       "arena_rules": "비교군 정의(도메인·대분류·데이터 파일)는 data/catalog.json 에 있다. 비교군 선택은 대분류·검색과 AND로 적용하고, 비교군이 정해지면 요약(추천/조건부/거름 수, 평균 가중 점수)도 그 비교군 기준으로만 계산한다. 아이템의 arenas 는 비울 수 없고, arena_notes 의 키는 arenas 에 포함된 id 여야 한다.",
       "axes": [
-        { "key": "user_rating", "label": "사용자 평가", "default_weight": 0.5, "path": "axes.user_rating.score" },
-        { "key": "objective", "label": "객관·신뢰 지표", "default_weight": 0.25, "path": "axes.objective.score" },
-        { "key": "ai_review", "label": "AI 검토", "default_weight": 0.25, "path": "axes.ai_review.score" },
-        { "key": "personal_fit", "label": "내 기준 적합", "default_weight": 0.0, "path": "axes.personal_fit.score", "profile_scoped": true }
+        {
+          "key": "user_rating",
+          "label": "사용자 평가",
+          "default_weight": 0.5,
+          "path": "axes.user_rating.score"
+        },
+        {
+          "key": "objective",
+          "label": "객관·신뢰 지표",
+          "default_weight": 0.25,
+          "path": "axes.objective.score"
+        },
+        {
+          "key": "ai_review",
+          "label": "AI 검토",
+          "default_weight": 0.25,
+          "path": "axes.ai_review.score"
+        },
+        {
+          "key": "personal_fit",
+          "label": "내 기준 적합",
+          "default_weight": 0.0,
+          "path": "axes.personal_fit.score",
+          "profile_scoped": true
+        }
       ],
       "hard_filters": [
-        { "key": "forced_ads", "label": "강제 전면 광고 제외", "flag": "flags.forced_ad_before_use" },
-        { "key": "gacha_random_items", "label": "확률형 아이템 제외", "flag": "flags.gacha_random_items" },
-        { "key": "bait_ad", "label": "미끼형 광고 제외", "flag": "flags.bait_ad" },
-        { "key": "p2w", "label": "P2W 제외", "flag": "flags.p2w" },
-        { "key": "iap_required_to_progress", "label": "과금 없이 진행 불가 제외", "flag": "flags.iap_required_to_progress" },
-        { "key": "stale_over_12m", "label": "12개월 이상 방치 제외", "flag": "flags.stale_over_12m" },
-        { "key": "subscription_required", "label": "구독 필수 제외", "flag": "flags.subscription_required" },
-        { "key": "account_required", "label": "계정 필수 제외", "flag": "flags.account_required" },
-        { "key": "data_collection", "label": "과도한 데이터 수집 제외", "flag": "flags.data_collected" }
+        {
+          "key": "forced_ads",
+          "label": "강제 전면 광고 제외",
+          "flag": "flags.forced_ad_before_use"
+        },
+        {
+          "key": "gacha_random_items",
+          "label": "확률형 아이템 제외",
+          "flag": "flags.gacha_random_items"
+        },
+        {
+          "key": "bait_ad",
+          "label": "미끼형 광고 제외",
+          "flag": "flags.bait_ad"
+        },
+        {
+          "key": "p2w",
+          "label": "P2W 제외",
+          "flag": "flags.p2w"
+        },
+        {
+          "key": "iap_required_to_progress",
+          "label": "과금 없이 진행 불가 제외",
+          "flag": "flags.iap_required_to_progress"
+        },
+        {
+          "key": "stale_over_12m",
+          "label": "12개월 이상 방치 제외",
+          "flag": "flags.stale_over_12m"
+        },
+        {
+          "key": "subscription_required",
+          "label": "구독 필수 제외",
+          "flag": "flags.subscription_required"
+        },
+        {
+          "key": "account_required",
+          "label": "계정 필수 제외",
+          "flag": "flags.account_required"
+        },
+        {
+          "key": "data_collection",
+          "label": "과도한 데이터 수집 제외",
+          "flag": "flags.data_collected"
+        }
       ],
-      "default_enabled_filters": ["forced_ads", "gacha_random_items", "p2w", "stale_over_12m"],
+      "default_enabled_filters": [
+        "forced_ads",
+        "gacha_random_items",
+        "p2w",
+        "stale_over_12m"
+      ],
       "maintenance_statuses": [
-        { "key": "active", "label": "개발 중", "tone": "ok", "description": "업데이트·운영이 이어지고 있다" },
-        { "key": "feature_complete", "label": "완결작", "tone": "ok", "description": "개발사가 완결을 선언 — 업데이트 공백이 방치와 다르다" },
-        { "key": "stale_unknown", "label": "상태 미확인", "tone": "warn", "description": "오래 멈췄고 완결인지 방치인지 확인하지 못했다" },
-        { "key": "abandoned", "label": "방치", "tone": "bad", "description": "12개월 이상 중단 + 공약 미이행" }
+        {
+          "key": "active",
+          "label": "개발 중",
+          "tone": "ok",
+          "description": "업데이트·운영이 이어지고 있다"
+        },
+        {
+          "key": "feature_complete",
+          "label": "완결작",
+          "tone": "ok",
+          "description": "개발사가 완결을 선언 — 업데이트 공백이 방치와 다르다"
+        },
+        {
+          "key": "stale_unknown",
+          "label": "상태 미확인",
+          "tone": "warn",
+          "description": "오래 멈췄고 완결인지 방치인지 확인하지 못했다"
+        },
+        {
+          "key": "abandoned",
+          "label": "방치",
+          "tone": "bad",
+          "description": "12개월 이상 중단 + 공약 미이행"
+        }
       ],
       "review_tiers": [
-        { "key": "verified", "label": "검증 완료", "label_en": "Verified", "description": "사람이 약관·과금 구조·KO/EN 문장까지 검토한 항목. review_tier 필드가 없으면 기본값이다." },
-        { "key": "auto_fact", "label": "자동 수집", "label_en": "Auto-collected", "description": "공개 스토어·저장소 API 값만으로 만든 1차 판정. 카드·상세에 배지와 안내 문구를 띄우고, 세부 약관·과금 함정·본질 검토는 순차 심층 검수에서 확정한다. 확인하지 못한 항목은 지어내지 않고 unknown 으로 둔다." }
+        {
+          "key": "verified",
+          "label": "검증 완료",
+          "label_en": "Verified",
+          "description": "사람이 약관·과금 구조·KO/EN 문장까지 검토한 항목. review_tier 필드가 없으면 기본값이다."
+        },
+        {
+          "key": "auto_fact",
+          "label": "자동 수집",
+          "label_en": "Auto-collected",
+          "description": "공개 스토어·저장소 API 값만으로 만든 1차 판정. 카드·상세에 배지와 안내 문구를 띄우고, 세부 약관·과금 함정·본질 검토는 순차 심층 검수에서 확정한다. 확인하지 못한 항목은 지어내지 않고 unknown 으로 둔다."
+        }
       ],
       "default_review_tier": "verified",
       "stale_exemption": {
@@ -859,31 +1809,112 @@
         "section": "📖 기본 정보 · 사전",
         "section_en": "📖 Profile · Encyclopedia",
         "note": "평가(점수·티어·판정)와 분리된 작품·앱 사전. 상세 모달의 첫 섹션으로 항상 보여 준다. encyclopedia 가 없는 항목은 one_liner·developer·release_date·genres·platforms·sources 로 기본 제원 폴백 뷰를 그린다(fallback_fields). 이 블록은 판정 계산에 쓰이지 않는다.",
-        "fallback_fields": ["one_liner", "developer", "publisher", "release_date", "genres", "platforms", "sources"],
+        "fallback_fields": [
+          "one_liner",
+          "developer",
+          "publisher",
+          "release_date",
+          "genres",
+          "platforms",
+          "sources"
+        ],
         "relations": [
-          { "key": "sequel", "label": "후속작", "label_en": "Sequel" },
-          { "key": "prequel", "label": "전편", "label_en": "Prequel" },
-          { "key": "adaptation", "label": "원작·매체화", "label_en": "Adaptation" },
-          { "key": "series", "label": "같은 시리즈", "label_en": "Same series" },
-          { "key": "alternative", "label": "같은 자리의 대안", "label_en": "Alternative" }
+          {
+            "key": "sequel",
+            "label": "후속작",
+            "label_en": "Sequel"
+          },
+          {
+            "key": "prequel",
+            "label": "전편",
+            "label_en": "Prequel"
+          },
+          {
+            "key": "adaptation",
+            "label": "원작·매체화",
+            "label_en": "Adaptation"
+          },
+          {
+            "key": "series",
+            "label": "같은 시리즈",
+            "label_en": "Same series"
+          },
+          {
+            "key": "alternative",
+            "label": "같은 자리의 대안",
+            "label_en": "Alternative"
+          }
         ],
         "key_facts": {
-          "game": ["플랫폼", "한국어", "플레이 방식", "모드", "가격"],
-          "app": ["지원 OS", "한국어", "오프라인", "오픈소스", "가격 모델"],
-          "ai": ["모델·제공 방식", "로컬 실행", "라이선스", "가격 모델"],
-          "movie": ["제작", "분량", "방영·출간", "원작", "평점"],
-          "anime": ["제작", "분량", "방영·출간", "원작", "평점"],
-          "manga": ["제작", "분량", "방영·출간", "원작", "평점"]
+          "game": [
+            "플랫폼",
+            "한국어",
+            "플레이 방식",
+            "모드",
+            "가격"
+          ],
+          "app": [
+            "지원 OS",
+            "한국어",
+            "오프라인",
+            "오픈소스",
+            "가격 모델"
+          ],
+          "ai": [
+            "모델·제공 방식",
+            "로컬 실행",
+            "라이선스",
+            "가격 모델"
+          ],
+          "movie": [
+            "제작",
+            "분량",
+            "방영·출간",
+            "원작",
+            "평점"
+          ],
+          "anime": [
+            "제작",
+            "분량",
+            "방영·출간",
+            "원작",
+            "평점"
+          ],
+          "manga": [
+            "제작",
+            "분량",
+            "방영·출간",
+            "원작",
+            "평점"
+          ]
         },
         "integrity": "related[].id 는 파로스 카탈로그의 실제 항목 id 여야 하고(자기 참조 금지·중복 금지·최대 n개), relation 은 5개 열거형만 쓴다. 원본이 있으면 영문 번들도 같은 개수·같은 순서로 완역한다(validate.py 가 검사)."
       },
       "monetization_impact": {
-        "keys": ["gacha_random_items", "p2w"],
+        "keys": [
+          "gacha_random_items",
+          "p2w"
+        ],
         "field": "tiers[].hard_filters[key].impact",
         "levels": [
-          { "key": "none", "label": "상품 없음", "tone": "ok", "description": "확률형·P2W 상품 자체가 없다(status 'pass')." },
-          { "key": "optional", "label": "선택 과금 · 무과금 가능", "tone": "warn", "description": "상점에 확률형·편의 상품은 있지만 인게임 재화와 무과금으로 본편·핵심 콘텐츠를 충분히 즐길 수 있다(status 'fail' + impact 'optional')." },
-          { "key": "core", "label": "핵심 과금 · 성장 벽", "tone": "bad", "description": "과금·확률형 뽑기 없이는 성장 벽에 막히거나 진행·경쟁이 실질적으로 불가능하다(status 'fail' + impact 'core')." }
+          {
+            "key": "none",
+            "label": "상품 없음",
+            "tone": "ok",
+            "description": "확률형·P2W 상품 자체가 없다(status 'pass')."
+          },
+          {
+            "key": "optional",
+            "label": "선택 과금 · 무과금 가능",
+            "tone": "warn",
+            "description": "상점에 확률형·편의 상품은 있지만 인게임 재화와 무과금으로 본편·핵심 콘텐츠를 충분히 즐길 수 있다(status 'fail' + impact 'optional')."
+          },
+          {
+            "key": "core",
+            "label": "핵심 과금 · 성장 벽",
+            "tone": "bad",
+            "description": "과금·확률형 뽑기 없이는 성장 벽에 막히거나 진행·경쟁이 실질적으로 불가능하다(status 'fail' + impact 'core')."
+          }
         ],
         "inference": "impact 가 없으면 상태에서 추론한다 — status 'pass' → none, status 'fail' → core(보수적 기본값). impact 'optional' 은 데이터에 명시해야 하며, 그 근거로 item.monetization.free_play.value == 'sufficient' 를 요구한다.",
         "optional_rule": "활성 필터의 status 가 'fail' 이어도 impact 가 'optional' 이고 strict_monetization 이 꺼져 있으면 거름(blocking)으로 잡지 않는다. 대신 '선택 과금 · 무과금 가능' 배지를 붙이고, 점수·신호 규칙(②~⑥)으로 추천·조건부를 정한다. 필터 상태는 'fail' 로 남겨 상품이 있다는 사실을 숨기지 않는다.",
@@ -895,7 +1926,10 @@
           "description": "켜면 impact 'optional' 까지 상품 존재만으로 거른다(v0.3.1 과 같은 동작). 기본값 OFF.",
           "default": false
         },
-        "badge": { "optional": "선택 과금 · 무과금 가능", "core": "핵심 과금" },
+        "badge": {
+          "optional": "선택 과금 · 무과금 가능",
+          "core": "핵심 과금"
+        },
         "consistency": "impact 'optional' ⟺ monetization.free_play.value 'sufficient'(근거 필수). impact 'core' 면 free_play 는 'constrained'·'blocked'. impact 는 gacha_random_items·p2w 에만 쓴다."
       },
       "score_formula": "score = Σ(w_k × s_k) / Σ(w_k); s_k는 0~100, s_k가 null인 축은 분자·분모에서 제외. 입력 가중치는 합계로 정규화한다. 가중치가 0인 축(프로필 전용 personal_fit 등)의 신호는 판정 개수(red·yellow)에 세지 않는다 — 기본 화면에는 프로필이 없으므로 그 축은 판정에 참여하지 않는다.",
@@ -904,12 +1938,36 @@
         "axis": "user_rating",
         "note": "v0.5.0 — 같은 4.4~4.6★이라도 표본 규모가 다르면 검증의 무게가 다르다. 표본 등급은 누적 리뷰 수로 나눈다. v0.6.0 부터는 이 등급 위에 scale_adjustment(연속 로그 보정)가 실제 사용자 점수를 움직인다.",
         "grades": [
-          { "key": "massive", "label": "대규모 활성 유저", "min_count": 1000000 },
-          { "key": "large", "label": "대형", "min_count": 100000 },
-          { "key": "medium", "label": "중형", "min_count": 10000 },
-          { "key": "small", "label": "소형", "min_count": 1000 },
-          { "key": "tiny", "label": "미세 표본", "min_count": 100 },
-          { "key": "none", "label": "표본 없음", "min_count": 0 }
+          {
+            "key": "massive",
+            "label": "대규모 활성 유저",
+            "min_count": 1000000
+          },
+          {
+            "key": "large",
+            "label": "대형",
+            "min_count": 100000
+          },
+          {
+            "key": "medium",
+            "label": "중형",
+            "min_count": 10000
+          },
+          {
+            "key": "small",
+            "label": "소형",
+            "min_count": 1000
+          },
+          {
+            "key": "tiny",
+            "label": "미세 표본",
+            "min_count": 100
+          },
+          {
+            "key": "none",
+            "label": "표본 없음",
+            "min_count": 0
+          }
         ],
         "thin_recent_rule": "최근 구간이 3자 집계(등급 C)이고 표본이 1,000건 미만인데, 같은 플랫폼의 스토어 누적이 등급 A/B·1만 건 이상이고 최근 표본의 100배 이상이며 4.4★(88) 이상이면 최근 구간은 '하락 방향 신호'로만 쓰고 그 플랫폼의 사용자 점수는 (누적+최근)/2 로 둔다. 수십만~수백만 명이 검증한 누적 평점을 수백 건짜리 3자 표본이 통째로 덮지 않게 하기 위해서다.",
         "risky_terms_exception": "최근 급락이 과금·약관 변경(update_profile.maintenance_quality=risky_terms)과 겹치면 이 완화를 적용하지 않는다 — 돈·조건이 바뀌어 생긴 하락은 표본이 얇아도 실제 신호다(에버노트).",
@@ -922,23 +1980,54 @@
         "axis": "user_rating",
         "note": "v0.6.0 — 누적 표본 수(표본 규모)를 사용자 축 점수에 연속 보정한다. 하드 필터가 먼저 거르므로 거름 조건은 규모와 무관하고, 평점 게이트가 낮은 평점의 가산을 막는다.",
         "anchors": [
-          { "count": 100, "delta": -5.0 },
-          { "count": 1000, "delta": -2.0 },
-          { "count": 10000, "delta": 0.0 },
-          { "count": 100000, "delta": 3.0 },
-          { "count": 1000000, "delta": 5.5 },
-          { "count": 10000000, "delta": 7.5 }
+          {
+            "count": 100,
+            "delta": -5.0
+          },
+          {
+            "count": 1000,
+            "delta": -2.0
+          },
+          {
+            "count": 10000,
+            "delta": 0.0
+          },
+          {
+            "count": 100000,
+            "delta": 3.0
+          },
+          {
+            "count": 1000000,
+            "delta": 5.5
+          },
+          {
+            "count": 10000000,
+            "delta": 7.5
+          }
         ],
-        "tiny": { "below_count": 100, "delta": -6.0 },
+        "tiny": {
+          "below_count": 100,
+          "delta": -6.0
+        },
         "interpolation": "log10(누적 표본 수)에 대해 anchors 사이를 선형 보간한다. 1천만 건 이상은 +7.5 고정, 100건 미만은 -6.0 고정.",
-        "gate": { "full_at": 70.0, "zero_below": 60.0, "rule": "기본 평점이 70 이상이면 1.0, 60~70이면 (평점-60)/10, 60 미만이면 0. 이 배율을 로그 보정치에 곱한다(가산·감산 모두)." },
-        "clamp": { "min": 0.0, "max": 100.0 },
+        "gate": {
+          "full_at": 70.0,
+          "zero_below": 60.0,
+          "rule": "기본 평점이 70 이상이면 1.0, 60~70이면 (평점-60)/10, 60 미만이면 0. 이 배율을 로그 보정치에 곱한다(가산·감산 모두)."
+        },
+        "clamp": {
+          "min": 0.0,
+          "max": 100.0
+        },
         "sample_count_rule": "review_snapshot.platforms[].cumulative.count 의 최댓값. 평점 표본이 없고 GitHub stars 만 있으면 stars 를 대리 표본으로 쓰고 sample_source='github_stars' 로 남긴다.",
         "field": "axes.user_rating.scale_adjustment",
         "note_field": "score_notes.user_rating",
         "hard_filter_priority": "판정 1단계(하드 필터)는 이 보정과 무관하게 먼저 적용된다 — 강제 광고·핵심 P2W·서비스 종료는 표본이 커도 거름이다."
       },
-      "signal_thresholds": { "green_min": 75, "yellow_min": 50 },
+      "signal_thresholds": {
+        "green_min": 75,
+        "yellow_min": 50
+      },
       "verdict_rules": [
         "1. 활성 필터 중 tier.hard_filters[key].status == 'fail' 이고 (impact != 'optional' 또는 strict_monetization == true) → avoid (strict_evidence=false 이고 evidence_grade=='C'면 2단계로 진행하며 '근거 약함' 배지). impact 'optional' 은 거름이 아니라 '선택 과금 · 무과금 가능' 배지로만 쓰고 2~6단계로 판정한다. status 'exempt'(완결작 면제)는 fail 이 아니다.",
         "2. 유효 신호에서 red 개수 >= 2 → avoid",
