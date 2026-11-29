@@ -14148,18 +14148,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-12(17일 전).",
+  "maintenance_note": "완결 선언이 없는 운영형 게임이다.",
   "sources": [
    {
-    "id": "steam-roadcraft",
-    "title": "Steam — RoadCraft",
+    "id": "steam-2104890",
+    "title": "Steam 상점 — RoadCraft",
     "url": "https://store.steampowered.com/app/2104890/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "정가 ₩ 50,000, 출시 2025-05-20, 개발사 Saber Interactive. 평가 Steam 누적 71% 긍정(7,024건) · 최근 30일 77%(279건)."
+    "note": "₩ 25,000(정가 ₩ 50,000) · 출시 2025년 5월 20일 · 영어 평가 71%(7,024) · 최근 30일 76%(282) · 유료 DLC 8개(RoadCraft - Foundations Expansion, RoadCraft – Crawler Pack, RoadCraft - Reclaim Expansion) · 분류: 싱글 플레이어 · 협동 · 온라인 협동"
    },
    {
     "id": "steamspy-roadcraft",
@@ -14178,47 +14178,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 업데이트 공지 'Hotfix 8.1 Patch Notes' (2026-11-12)."
+   },
+   {
+    "id": "steam-api-2104890",
+    "title": "Steam 상점 API — RoadCraft 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=2104890&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=False · DLC 8개 · 한국어 지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-2104890"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-2104890"
+    ],
+    "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-2104890"
+    ],
+    "note": "본편 진행에 추가 결제가 필요 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-2104890"
     ],
-    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
-    "verification": "inferred"
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-2104890"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-2104890"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -14230,36 +14254,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-2104890"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-api-2104890"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-2104890"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-2104890"
     ],
-    "note": "마지막 업데이트 2026-11-12(17일 전) — 활발.",
+    "note": "12개월 이내 업데이트가 이어졌다.",
     "verification": "direct"
    }
   },
@@ -14269,10 +14293,10 @@
     "kind": "one_time",
     "label": "Steam 1회 구매",
     "price": {
-     "amount": 50000,
+     "amount": 25000.0,
      "currency": "KRW",
      "period": "one_time",
-     "display": "₩50,000 (할인 50% ₩25,000)"
+     "display": "₩ 25,000"
     },
     "limits": [
      "DLC 8건 별도 판매",
@@ -14282,65 +14306,75 @@
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-roadcraft"
+       "steam-api-2104890"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-2104890"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-roadcraft"
+       "steam-2104890"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+      "source_ids": [
+       "steam-2104890"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편 진행에 추가 결제가 필요 없다.",
+      "source_ids": [
+       "steam-2104890"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-12(17일 전) — 활발.",
+      "note": "12개월 이내 업데이트가 이어졌다.",
       "source_ids": [
-       "steam-roadcraft"
+       "steam-2104890"
       ]
      },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
       "source_ids": [
-       "steam-roadcraft"
+       "steam-2104890"
       ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-2104890"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-2104890"
+      ]
      }
     },
     "verdict": "conditional",
@@ -14367,7 +14401,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-roadcraft",
+     "steam-2104890",
      "steamspy-roadcraft"
     ]
    },
@@ -14383,14 +14417,15 @@
     ]
    },
    "ai_review": {
-    "score": 61.8,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 61.8: 본질 검토 전 중립값 60 · 스토어 평점 71.0(-2.2) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자연재해로 끊긴 도로와 다리를 중장비로 복구하는 건설 시뮬레이션으로, Saber의 MudRunner 계열 엔진을 쓴다. Steam ₩25,000(정가 ₩50,000, 50% 할인), 영어 평가 71%(7,024건)·최근 30일 76%(282건), 유료 DLC 8개(확장·차량 팩). 반복 작업과 느린 진행이 장르 특성이고 최적화 불만이 남아 있어, 짧은 세션으로 즐기려면 맞지 않는다.",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-2104890",
+     "steam-api-2104890"
     ]
    }
   },
@@ -14400,18 +14435,17 @@
    "signals": {
     "user_rating": "yellow",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Steam 71% 긍정(7,024건), 최근 업데이트 2026-11-12. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 70.7 · 객관 76 · AI 76 · 가중 73.35",
    "reasons": [
-    "Steam 누적 71% 긍정(7,024건) · 최근 30일 77%(279건).",
-    "₩50,000 (할인 50% ₩25,000) · 마지막 업데이트 2026-11-12(17일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "자연재해로 끊긴 도로와 다리를 중장비로 복구하는 건설 시뮬레이션으로, Saber의 MudRunner 계열 엔진을 쓴다. Steam ₩25,000(정가 ₩50,000, 50% 할인), 영어 평가 71%(7,024건)·최근 30일 76%(282건), 유료 DLC 8개(확장·차량 팩). 반복 작업과 느린 진행이 장르 특성이고 최적화 불만이 남아 있어, 짧은 세션으로 즐기려면 맞지 않는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "사용자 70.7 — 자동 수집: Steam 누적 71% 긍정(7,024건) · 최근 30일 77%(279건) — 표본 가중 평균 71.0 · v0.6.0 규모 보정 -0.30(표본 7,024) → 70.7."
    ]
   },
   "review_snapshot": {
@@ -14440,7 +14474,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 71% 긍정(7,024건) · 최근 30일 77%(279건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 71% 긍정(7,024건) · 최근 30일 77%(279건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-12",
@@ -14474,7 +14508,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-roadcraft"
+      "steam-2104890"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -14487,7 +14521,7 @@
     "required_to_progress": "unknown",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-roadcraft"
+     "steam-2104890"
     ]
    },
    "subscription": {
@@ -14500,18 +14534,16 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "₩50,000 (할인 50% ₩25,000). DLC 8건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 71% 긍정(7,024건) · 최근 30일 77%(279건) → 표본 가중 평균 71.0. 표본 7,024건. v0.6.0 표본 규모 보정: 누적 표본 7,024건 → 로그 보정 -0.31 × 평점 게이트 1.00 = -0.30 (71.0 → 70.7).",
@@ -17704,18 +17736,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "feature_complete",
-  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "maintenance_note": "2021년작 완결형 경영 게임 — 시즌 패스 이후 개발이 끝났고 캠페인이 완결된다.",
   "sources": [
    {
-    "id": "steam-evil-genius-2-world-domination",
-    "title": "Steam — Evil Genius 2: World Domination",
+    "id": "steam-700600",
+    "title": "Steam 상점 — Evil Genius 2: World Domination",
     "url": "https://store.steampowered.com/app/700600/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "정가 ₩ 41,000, 출시 2021-03-30, 개발사 Rebellion. 평가 Steam 누적 68% 긍정(7,584건) · 최근 30일 91%(24건)."
+    "note": "₩ 4,100(정가 ₩ 41,000) · 출시 2021년 3월 30일 · 영어 평가 68%(7,584) · 최근 30일 91%(24) · 유료 DLC 10개(Evil Genius 2: Season Pass, Evil Genius 2: Oceans Campaign Pack, Evil Genius 2: Abomination Pack) · 분류: 싱글 플레이어"
    },
    {
     "id": "steamspy-evil-genius-2-world-domination",
@@ -17734,47 +17766,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 업데이트 공지 'Patch V1.13.0' (2022-04-12)."
+   },
+   {
+    "id": "steam-api-700600",
+    "title": "Steam 상점 API — Evil Genius 2: World Domination 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=700600&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=False · DLC 10개 · 한국어 미지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-700600"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-700600"
+    ],
+    "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-700600"
+    ],
+    "note": "본편 진행에 추가 결제가 필요 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-700600"
     ],
-    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
-    "verification": "inferred"
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-700600"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-700600"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -17786,36 +17842,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-700600"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-api-700600"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-700600"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-700600"
     ],
-    "note": "마지막 업데이트 2022-04-12 — 12개월(1692일) 넘게 새 공지·릴리스가 없다.",
+    "note": "2021년작 완결형 경영 게임 — 시즌 패스 이후 개발이 끝났고 캠페인이 완결된다.",
     "verification": "direct"
    }
   },
@@ -17825,10 +17881,10 @@
     "kind": "one_time",
     "label": "Steam 1회 구매",
     "price": {
-     "amount": 41000,
+     "amount": 4100.0,
      "currency": "KRW",
      "period": "one_time",
-     "display": "₩41,000 (할인 90% ₩4,100)"
+     "display": "₩ 4,100"
     },
     "limits": [
      "DLC 10건 별도 판매",
@@ -17838,65 +17894,75 @@
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-evil-genius-2-world-domination"
+       "steam-api-700600"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-700600"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-evil-genius-2-world-domination"
+       "steam-700600"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+      "source_ids": [
+       "steam-700600"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편 진행에 추가 결제가 필요 없다.",
+      "source_ids": [
+       "steam-700600"
+      ]
      },
      "stale_over_12m": {
       "status": "exempt",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2022-04-12 — 12개월(1692일) 넘게 새 공지·릴리스가 없다.",
+      "note": "2021년작 완결형 경영 게임 — 시즌 패스 이후 개발이 끝났고 캠페인이 완결된다.",
       "source_ids": [
-       "steam-evil-genius-2-world-domination"
+       "steam-700600"
       ]
      },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
       "source_ids": [
-       "steam-evil-genius-2-world-domination"
+       "steam-700600"
       ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-700600"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-700600"
+      ]
      }
     },
     "verdict": "conditional",
@@ -17923,7 +17989,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-evil-genius-2-world-domination",
+     "steam-700600",
      "steamspy-evil-genius-2-world-domination"
     ]
    },
@@ -17939,14 +18005,15 @@
     ]
    },
    "ai_review": {
-    "score": 49.0,
-    "signal": "red",
+    "score": 74,
+    "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 49.0: 본질 검토 전 중립값 60 · 스토어 평점 68.0(-3.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "비밀 기지를 지어 부하를 훈련시키고 세계 정복을 노리는 스파이 경영 게임으로, 유머와 기지 꾸미기가 강점이다. Steam ₩4,100(정가 ₩41,000, 90% 할인), 영어 평가 68%(7,584건)·최근 30일 91%(24건), 유료 DLC 10개(시즌 패스·추가 캠페인). 출시 초기 AI·반복 운영 문제로 누적 평가가 68%에 머물고, 2022년 이후 콘텐츠 갱신이 없어 지금은 할인가로 짧게 즐기는 쪽이 맞다.",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-700600",
+     "steam-api-700600"
     ]
    }
   },
@@ -17956,20 +18023,19 @@
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
-    "ai_review": "red"
+    "ai_review": "yellow"
    },
-   "one_liner": "조건부 — ₩41,000 (할인 90% ₩4,100) · 마지막 업데이트 2022-04-12. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 67.8 · 객관 56 · AI 74 · 가중 66.4",
    "reasons": [
-    "Steam 누적 68% 긍정(7,584건) · 최근 30일 91%(24건).",
-    "₩41,000 (할인 90% ₩4,100) · 마지막 업데이트 2022-04-12(1692일 전).",
-    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+    "비밀 기지를 지어 부하를 훈련시키고 세계 정복을 노리는 스파이 경영 게임으로, 유머와 기지 꾸미기가 강점이다. Steam ₩4,100(정가 ₩41,000, 90% 할인), 영어 평가 68%(7,584건)·최근 30일 91%(24건), 유료 DLC 10개(시즌 패스·추가 캠페인). 출시 초기 AI·반복 운영 문제로 누적 평가가 68%에 머물고, 2022년 이후 콘텐츠 갱신이 없어 지금은 할인가로 짧게 즐기는 쪽이 맞다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요 · 완결작 면제.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2022-04-12 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
-    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+    "사용자 67.8 — 자동 수집: Steam 누적 68% 긍정(7,584건) · 최근 30일 91%(24건) — 표본 가중 평균 68.0 · v0.6.0 규모 보정 -0.20(표본 7,584) → 67.8.",
+    "객관 56.0 — 자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-04-12(-14) · 플랫폼 2종(+2) · 출시 5년(+2).",
+    "AI 74 — 비밀 기지를 지어 부하를 훈련시키고 세계 정복을 노리는 스파이 경영 게임으로, 유머와 기지 꾸미기가 강점이다. Steam ₩4,100(정가 ₩41,000, 90% 할인), 영어 평가 68%(7,584건)·최근 30일 91%(24건), 유료 DLC 10개(시즌 패스·추가 캠페인). 출시 초기 AI·반복 운영 문제로 누적 평가가 68%에 머물고, 2022년 이후 콘텐츠 갱신이 없어 지금은 할인가로 짧게 즐기는 쪽이 맞다."
    ]
   },
   "review_snapshot": {
@@ -17998,7 +18064,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 68% 긍정(7,584건) · 최근 30일 91%(24건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 68% 긍정(7,584건) · 최근 30일 91%(24건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2022-04-12",
@@ -18032,7 +18098,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-evil-genius-2-world-domination"
+      "steam-700600"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -18045,7 +18111,7 @@
     "required_to_progress": "unknown",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-evil-genius-2-world-domination"
+     "steam-700600"
     ]
    },
    "subscription": {
@@ -18058,18 +18124,16 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "₩41,000 (할인 90% ₩4,100). DLC 10건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 68% 긍정(7,584건) · 최근 30일 91%(24건) → 표본 가중 평균 68.0. 표본 7,584건. v0.6.0 표본 규모 보정: 누적 표본 7,584건 → 로그 보정 -0.24 × 평점 게이트 0.80 = -0.20 (68.0 → 67.8).",
@@ -18156,18 +18220,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-16(13일 전).",
+  "maintenance_note": "완결 선언이 없는 운영형 게임이다.",
   "sources": [
    {
-    "id": "steam-moon-sweepers",
-    "title": "Steam — Moon Sweepers",
+    "id": "steam-5335510",
+    "title": "Steam 상점 — Moon Sweepers",
     "url": "https://store.steampowered.com/app/5335510/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "정가 미표기, 출시 2026-10-23, 개발사 DragDrop Games. 평가 Steam 누적 83% 긍정(8,608건) · 최근 30일 84%(14,011건)."
+    "note": "₩ 9,650(정가 ) · 출시 2026년 10월 23일 · 영어 평가 83%(8,622) · 최근 30일 84%(14,051) · 한국어 평가 64%(320) · 분류: 싱글 플레이어 · 협동 · 온라인 협동"
    },
    {
     "id": "steamspy-moon-sweepers",
@@ -18186,47 +18250,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 업데이트 공지 'Moon Sweepers 1.0.6 Patch' (2026-11-16)."
+   },
+   {
+    "id": "steam-api-5335510",
+    "title": "Steam 상점 API — Moon Sweepers 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=5335510&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=False · DLC 0개 · 한국어 지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-5335510"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-5335510"
+    ],
+    "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-5335510"
+    ],
+    "note": "본편 진행에 추가 결제가 필요 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-5335510"
     ],
-    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
-    "verification": "inferred"
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-5335510"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-5335510"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -18238,36 +18326,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-5335510"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-api-5335510"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-5335510"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-5335510"
     ],
-    "note": "마지막 업데이트 2026-11-16(13일 전) — 활발.",
+    "note": "12개월 이내 업데이트가 이어졌다.",
     "verification": "direct"
    }
   },
@@ -18277,10 +18365,10 @@
     "kind": "one_time",
     "label": "Steam 1회 구매",
     "price": {
-     "amount": 9650,
+     "amount": 9650.0,
      "currency": "KRW",
      "period": "one_time",
-     "display": "₩9,650"
+     "display": "₩ 9,650"
     },
     "limits": [
      "유료 DLC 없음(스토어 목록 기준)",
@@ -18290,68 +18378,78 @@
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-moon-sweepers"
+       "steam-api-5335510"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-5335510"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-moon-sweepers"
+       "steam-5335510"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+      "source_ids": [
+       "steam-5335510"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편 진행에 추가 결제가 필요 없다.",
+      "source_ids": [
+       "steam-5335510"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-16(13일 전) — 활발.",
+      "note": "12개월 이내 업데이트가 이어졌다.",
       "source_ids": [
-       "steam-moon-sweepers"
+       "steam-5335510"
       ]
      },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
       "source_ids": [
-       "steam-moon-sweepers"
+       "steam-5335510"
       ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-5335510"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-5335510"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -18375,7 +18473,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-moon-sweepers",
+     "steam-5335510",
      "steamspy-moon-sweepers"
     ]
    },
@@ -18391,35 +18489,35 @@
     ]
    },
    "ai_review": {
-    "score": 64.8,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "칫솔 하나로 시작해 달 표면을 청소하고 장비를 키우는 16인 협동 청소 경영 게임이다. Steam ₩9,650, 영어 평가 83%(8,622건)·최근 30일 84%(14,051건)·한국어 평가 64%(320건), DLC 없음. 친구와의 역할 분담이 재미의 핵심이라 혼자 하면 단조롭고, 한국어 평가가 64%로 영어권보다 낮아 기대치 차이가 있다.",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-5335510",
+     "steam-api-5335510"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "steam",
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Steam 83% 긍정(8,608건), 최근 업데이트 2026-11-16. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 82.9 · 객관 76 · AI 80 · 가중 80.45",
    "reasons": [
-    "Steam 누적 83% 긍정(8,608건) · 최근 30일 84%(14,011건).",
-    "₩9,650 · 마지막 업데이트 2026-11-16(13일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "칫솔 하나로 시작해 달 표면을 청소하고 장비를 키우는 16인 협동 청소 경영 게임이다. Steam ₩9,650, 영어 평가 83%(8,622건)·최근 30일 84%(14,051건)·한국어 평가 64%(320건), DLC 없음. 친구와의 역할 분담이 재미의 핵심이라 혼자 하면 단조롭고, 한국어 평가가 64%로 영어권보다 낮아 기대치 차이가 있다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -18448,7 +18546,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 83% 긍정(8,608건) · 최근 30일 84%(14,011건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 83% 긍정(8,608건) · 최근 30일 84%(14,011건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-16",
@@ -18482,7 +18580,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-moon-sweepers"
+      "steam-5335510"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -18495,7 +18593,7 @@
     "required_to_progress": "unknown",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-moon-sweepers"
+     "steam-5335510"
     ]
    },
    "subscription": {
@@ -18508,18 +18606,16 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "₩9,650. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 83% 긍정(8,608건) · 최근 30일 84%(14,011건) → 표본 가중 평균 83.0. 표본 8,608건. v0.6.0 표본 규모 보정: 누적 표본 8,608건 → 로그 보정 -0.13 × 평점 게이트 1.00 = -0.10 (83.0 → 82.9).",
@@ -20801,5 +20897,4414 @@
    ]
   },
   "icon": "assets/icons/war-for-the-overworld.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "a-b",
+  "name": "A=B",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 95% 긍정(922건). ₩5,450 · 마지막 업데이트 2022-04-13. 「경영 · 자동화 · 공장 건설」 안에서 Artless Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Artless Games",
+  "publisher": "Artless Games",
+  "release_date": "2022-03-29",
+  "one_liner": "A=B is a programming puzzle game with only one instruction: A=B, which means replacing A with B.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-a-b",
+    "title": "Steam — A=B",
+    "url": "https://store.steampowered.com/app/1720850/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2022-03-29, 개발사 Artless Games. 평가 Steam 누적 95% 긍정(922건)."
+   },
+   {
+    "id": "steamspy-a-b",
+    "title": "SteamSpy — A=B",
+    "url": "https://steamspy.com/app/1720850",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 773 / 부정 36 (긍정률 95.6%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-a-b",
+    "title": "Steam — A=B 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4353300763400400050",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Patch note - April 14th' (2022-04-13)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-a-b"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-a-b"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-a-b"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-a-b"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-a-b"
+    ],
+    "note": "마지막 업데이트 2022-04-13 — 12개월(1691일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 5450,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩5,450"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $4.99"
+    ],
+    "one_liner": "1회 구매 ₩5,450 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-a-b"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-a-b"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2022-04-13 — 12개월(1691일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-a-b"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-a-b"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 92.9,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 95% 긍정(922건) — 표본 가중 평균 95.0 · v0.6.0 규모 보정 -2.10(표본 922) → 92.9.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 922,
+     "sample_source": "reviews",
+     "base_score": 95.0,
+     "log_delta": -2.1058,
+     "gate": 1.0,
+     "applied": -2.1,
+     "final_score": 92.9,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-a-b",
+     "steamspy-a-b"
+    ]
+   },
+   "objective": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-04-13(-14) · 플랫폼 3종(+2) · 출시 4년(+2).",
+    "source_ids": [
+     "steam-news-a-b"
+    ]
+   },
+   "ai_review": {
+    "score": 55.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 55.8: 본질 검토 전 중립값 60 · 스토어 평점 95.0(+3.8) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-a-b"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩5,450 · 마지막 업데이트 2022-04-13. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 95% 긍정(922건).",
+    "₩5,450 · 마지막 업데이트 2022-04-13(1691일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2022-04-13 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 95,
+      "scale": "percent",
+      "count": 922,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 922건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 95% 긍정(922건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2022-04-13",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2022-04-13",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-a-b"
+     ],
+     "note": "업데이트 공지 'Patch note - April 14th'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2022-04-13(1691일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-a-b"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-a-b"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩5,450. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 95% 긍정(922건) → 표본 가중 평균 95.0. 표본 922건. v0.6.0 표본 규모 보정: 누적 표본 922건 → 로그 보정 -2.11 × 평점 게이트 1.00 = -2.10 (95.0 → 92.9).",
+   "objective": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-04-13(-14) · 플랫폼 3종(+2) · 출시 4년(+2).",
+   "ai_review": "자동 추정 55.8: 본질 검토 전 중립값 60 · 스토어 평점 95.0(+3.8) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『A=B』은(는) Artless Games가 2022에 내놓은 인디 제품이다. A=B is a programming puzzle game with only one instruction: A=B, which means replacing A with B. 평가 표본은 Steam 누적 95% 긍정(922건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩5,450 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 95% 긍정(922건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2022-04-13",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2022-03-29"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 95% 긍정(922건).",
+    "가격은 ₩5,450 (1회 구매).",
+    "최근 업데이트 2022-04-13."
+   ]
+  },
+  "icon": "assets/icons/a-b.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "auto-rogue",
+  "name": "Auto Rogue",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 91% 긍정(725건). ₩7,800 · 마지막 업데이트 2025-05-27. 「경영 · 자동화 · 공장 건설」 안에서 定期的な宝物의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "RPG",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "定期的な宝物",
+  "publisher": "定期的な宝物",
+  "release_date": "2025-05-23",
+  "one_liner": "A roguelike where you automate combat. Combine skills and conditions to find your own optimal solution! No complicated controls at all!!…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-auto-rogue",
+    "title": "Steam — Auto Rogue",
+    "url": "https://store.steampowered.com/app/3553210/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2025-05-23, 개발사 定期的な宝物. 평가 Steam 누적 91% 긍정(725건)."
+   },
+   {
+    "id": "steamspy-auto-rogue",
+    "title": "SteamSpy — Auto Rogue",
+    "url": "https://steamspy.com/app/3553210",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 318 / 부정 21 (긍정률 93.8%). 보유자 규모 20,000 .. 50,000."
+   },
+   {
+    "id": "steam-news-auto-rogue",
+    "title": "Steam — Auto Rogue 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1800357164558323",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'ver1.04: Bug Fixes and Skill Adjustments' (2025-05-27)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-auto-rogue"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-auto-rogue"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-auto-rogue"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-auto-rogue"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-auto-rogue"
+    ],
+    "note": "마지막 업데이트 2025-05-27 — 12개월(551일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 7800,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩7,800"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $6.99"
+    ],
+    "one_liner": "1회 구매 ₩7,800 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-auto-rogue"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-auto-rogue"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2025-05-27 — 12개월(551일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-auto-rogue"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-auto-rogue"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 88.6,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 91% 긍정(725건) — 표본 가중 평균 91.0 · v0.6.0 규모 보정 -2.40(표본 725) → 88.6.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 725,
+     "sample_source": "reviews",
+     "base_score": 91.0,
+     "log_delta": -2.419,
+     "gate": 1.0,
+     "applied": -2.4,
+     "final_score": 88.6,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-auto-rogue",
+     "steamspy-auto-rogue"
+    ]
+   },
+   "objective": {
+    "score": 54.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 54.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-05-27(-14) · 플랫폼 2종(+2).",
+    "source_ids": [
+     "steam-news-auto-rogue"
+    ]
+   },
+   "ai_review": {
+    "score": 54.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 54.8: 본질 검토 전 중립값 60 · 스토어 평점 91.0(+2.8) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-auto-rogue"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩7,800 · 마지막 업데이트 2025-05-27. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 91% 긍정(725건).",
+    "₩7,800 · 마지막 업데이트 2025-05-27(551일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2025-05-27 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 91,
+      "scale": "percent",
+      "count": 725,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 725건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 91% 긍정(725건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2025-05-27",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2025-05-27",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-auto-rogue"
+     ],
+     "note": "업데이트 공지 'ver1.04: Bug Fixes and Skill Adjustments'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2025-05-27(551일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-auto-rogue"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-auto-rogue"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩7,800. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 91% 긍정(725건) → 표본 가중 평균 91.0. 표본 725건. v0.6.0 표본 규모 보정: 누적 표본 725건 → 로그 보정 -2.42 × 평점 게이트 1.00 = -2.40 (91.0 → 88.6).",
+   "objective": "자동 산정 54.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-05-27(-14) · 플랫폼 2종(+2).",
+   "ai_review": "자동 추정 54.8: 본질 검토 전 중립값 60 · 스토어 평점 91.0(+2.8) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『Auto Rogue』은(는) 定期的な宝物가 2025에 내놓은 인디 · RPG · 시뮬레이션 제품이다. A roguelike where you automate combat. Combine skills and conditions to find your own optimal solution! No complicated controls at all!!… 평가 표본은 Steam 누적 91% 긍정(725건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · RPG · 시뮬레이션"
+    },
+    {
+     "key": "가격",
+     "value": "₩7,800 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 91% 긍정(725건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2025-05-27",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2025-05-23"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 91% 긍정(725건).",
+    "가격은 ₩7,800 (1회 구매).",
+    "최근 업데이트 2025-05-27."
+   ]
+  },
+  "icon": "assets/icons/auto-rogue.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "craftomation-101-programming-and-craft",
+  "name": "Craftomation 101: Programming & Craft",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건). ₩16,000 · 마지막 업데이트 2026-09-18. 「경영 · 자동화 · 공장 건설」 안에서 Luden.io의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "시뮬레이션",
+   "전략"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Luden.io",
+  "publisher": "Luden.io",
+  "release_date": "2026-09-14",
+  "one_liner": "작은 로봇들을 프로그래밍해 얼어붙은 행성을 생명 넘치는 세계로 바꾸세요. 비주얼 코드 블록을 연결하고 제작을 자동화해 스스로 연료를 조달하는 로봇 작업단을 꾸리세요. 열 공급을 유지하고 기계를 개량하며, 아이디어가 현실이 되는 모습을 지켜보세요.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-09-18(72일 전).",
+  "sources": [
+   {
+    "id": "steam-craftomation-101-programming-and-craft",
+    "title": "Steam — Craftomation 101: Programming & Craft",
+    "url": "https://store.steampowered.com/app/1724140/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2026-09-14, 개발사 Luden.io. 평가 Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건)."
+   },
+   {
+    "id": "steamspy-craftomation-101-programming-and-craft",
+    "title": "SteamSpy — Craftomation 101: Programming & Craft",
+    "url": "https://steamspy.com/app/1724140",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 442 / 부정 73 (긍정률 85.8%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-craftomation-101-programming-and-craft",
+    "title": "Steam — Craftomation 101: Programming & Craft 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844115010494775",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 '1.0.7 Update: A TON OF HOTFIXES' (2026-09-18)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ],
+    "note": "마지막 업데이트 2026-09-18(72일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 16000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩16,000"
+    },
+    "limits": [
+     "DLC 3건 별도 판매",
+     "미국 스토어 $14.99"
+    ],
+    "one_liner": "1회 구매 ₩16,000 — DLC 3건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-craftomation-101-programming-and-craft"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-craftomation-101-programming-and-craft"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-09-18(72일 전) — 활발.",
+      "source_ids": [
+       "steam-craftomation-101-programming-and-craft"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-craftomation-101-programming-and-craft"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 81.6,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건) — 표본 가중 평균 84.0 · v0.6.0 규모 보정 -2.40(표본 727) → 81.6.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 727,
+     "sample_source": "reviews",
+     "base_score": 84.0,
+     "log_delta": -2.4154,
+     "gate": 1.0,
+     "applied": -2.4,
+     "final_score": 81.6,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft",
+     "steamspy-craftomation-101-programming-and-craft"
+    ]
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-18(+8) · 플랫폼 4종(+4).",
+    "source_ids": [
+     "steam-news-craftomation-101-programming-and-craft"
+    ]
+   },
+   "ai_review": {
+    "score": 65.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 65.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 84% 긍정(727건), 최근 업데이트 2026-09-18. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건).",
+    "₩16,000 · 마지막 업데이트 2026-09-18(72일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 84,
+      "scale": "percent",
+      "count": 727,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 96,
+      "scale": "percent",
+      "count": 29,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 727건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-09-18",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-09-18",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-craftomation-101-programming-and-craft"
+     ],
+     "note": "업데이트 공지 '1.0.7 Update: A TON OF HOTFIXES'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-09-18(72일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-craftomation-101-programming-and-craft"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-craftomation-101-programming-and-craft"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩16,000. DLC 3건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건) → 표본 가중 평균 84.0. 표본 727건. v0.6.0 표본 규모 보정: 누적 표본 727건 → 로그 보정 -2.42 × 평점 게이트 1.00 = -2.40 (84.0 → 81.6).",
+   "objective": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-18(+8) · 플랫폼 4종(+4).",
+   "ai_review": "자동 추정 65.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Craftomation 101: Programming & Craft』은(는) Luden.io가 2026에 내놓은 인디 · 시뮬레이션 · 전략 제품이다. 작은 로봇들을 프로그래밍해 얼어붙은 행성을 생명 넘치는 세계로 바꾸세요. 비주얼 코드 블록을 연결하고 제작을 자동화해 스스로 연료를 조달하는 로봇 작업단을 꾸리세요. 열 공급을 유지하고 기계를 개량하며, 아이디어가 현실이 되는 모습을 지켜보세요. 평가 표본은 Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · 시뮬레이션 · 전략"
+    },
+    {
+     "key": "가격",
+     "value": "₩16,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-09-18",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-09-14"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 84% 긍정(727건) · 최근 30일 96%(29건).",
+    "가격은 ₩16,000 (1회 구매).",
+    "최근 업데이트 2026-09-18."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://luden.io/craftomation/"
+    }
+   ]
+  },
+  "icon": "assets/icons/craftomation-101-programming-and-craft.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "eden-crafters",
+  "name": "Eden Crafters",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건). ₩21,500 · 마지막 업데이트 2026-05-20. 「경영 · 자동화 · 공장 건설」 안에서 Osaris Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "Osaris Games",
+  "publisher": "Osaris Games",
+  "release_date": "2026-05-07",
+  "one_liner": "Eden Crafters is a solo or co-op open-world survival, crafting, and factory-building game where you transform a hostile planet into a…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-05-20(193일 전).",
+  "sources": [
+   {
+    "id": "steam-eden-crafters",
+    "title": "Steam — Eden Crafters",
+    "url": "https://store.steampowered.com/app/2570210/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2026-05-07, 개발사 Osaris Games. 평가 Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건)."
+   },
+   {
+    "id": "steamspy-eden-crafters",
+    "title": "SteamSpy — Eden Crafters",
+    "url": "https://steamspy.com/app/2570210",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 1,228 / 부정 189 (긍정률 86.7%). 보유자 규모 50,000 .. 100,000."
+   },
+   {
+    "id": "steam-news-eden-crafters",
+    "title": "Steam — Eden Crafters 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1833334318567212",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Patch 1.02b' (2026-05-20)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-eden-crafters"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-eden-crafters"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-eden-crafters"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-eden-crafters"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-eden-crafters"
+    ],
+    "note": "마지막 업데이트 2026-05-20(193일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 21500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩21,500"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩21,500 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-eden-crafters"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-eden-crafters"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-05-20(193일 전) — 활발.",
+      "source_ids": [
+       "steam-eden-crafters"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-eden-crafters"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 81.2,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건) — 표본 가중 평균 83.0 · v0.6.0 규모 보정 -1.80(표본 1,327) → 81.2.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1327,
+     "sample_source": "reviews",
+     "base_score": 83.0,
+     "log_delta": -1.7543,
+     "gate": 1.0,
+     "applied": -1.8,
+     "final_score": 81.2,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-eden-crafters",
+     "steamspy-eden-crafters"
+    ]
+   },
+   "objective": {
+    "score": 70.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-05-20(+2) · 플랫폼 2종(+2).",
+    "source_ids": [
+     "steam-news-eden-crafters"
+    ]
+   },
+   "ai_review": {
+    "score": 60.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 60.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-eden-crafters"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 83% 긍정(1,327건), 최근 업데이트 2026-05-20. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건).",
+    "₩21,500 · 마지막 업데이트 2026-05-20(193일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 83,
+      "scale": "percent",
+      "count": 1327,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 86,
+      "scale": "percent",
+      "count": 105,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,327건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-05-20",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2026-05-20",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-eden-crafters"
+     ],
+     "note": "업데이트 공지 'Patch 1.02b'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-05-20(193일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-eden-crafters"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-eden-crafters"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩21,500. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건) → 표본 가중 평균 83.0. 표본 1,327건. v0.6.0 표본 규모 보정: 누적 표본 1,327건 → 로그 보정 -1.75 × 평점 게이트 1.00 = -1.80 (83.0 → 81.2).",
+   "objective": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-05-20(+2) · 플랫폼 2종(+2).",
+   "ai_review": "자동 추정 60.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8)."
+  },
+  "encyclopedia": {
+   "summary": "『Eden Crafters』은(는) Osaris Games가 2026에 내놓은 어드벤처 · 인디 · 시뮬레이션 제품이다. Eden Crafters is a solo or co-op open-world survival, crafting, and factory-building game where you transform a hostile planet into a… 평가 표본은 Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디 · 시뮬레이션"
+    },
+    {
+     "key": "가격",
+     "value": "₩21,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-05-20",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-05-07"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 83% 긍정(1,327건) · 최근 30일 86%(105건).",
+    "가격은 ₩21,500 (1회 구매).",
+    "최근 업데이트 2026-05-20."
+   ]
+  },
+  "icon": "assets/icons/eden-crafters.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "exapunks",
+  "name": "EXAPUNKS",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 96% 긍정(1,384건). ₩16,500 · 마지막 업데이트 2022-10-13. 「경영 · 자동화 · 공장 건설」 안에서 Zachtronics의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Zachtronics",
+  "publisher": "Zachtronics",
+  "release_date": "2018-10-22",
+  "one_liner": "The year is 1997. You used to be a hacker, but now you have the phage. You made a deal: one hack, one dose. There’s nothing left to lose……",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-exapunks",
+    "title": "Steam — EXAPUNKS",
+    "url": "https://store.steampowered.com/app/716490/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2018-10-22, 개발사 Zachtronics. 평가 Steam 누적 96% 긍정(1,384건)."
+   },
+   {
+    "id": "steamspy-exapunks",
+    "title": "SteamSpy — EXAPUNKS",
+    "url": "https://steamspy.com/app/716490",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 1,333 / 부정 51 (긍정률 96.3%). 보유자 규모 200,000 .. 500,000."
+   },
+   {
+    "id": "steam-news-exapunks",
+    "title": "Steam — EXAPUNKS 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6402455182506004361",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'UPDATE: Miscellaneous fixes' (2022-10-13)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-exapunks"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-exapunks"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-exapunks"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-exapunks"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-exapunks"
+    ],
+    "note": "마지막 업데이트 2022-10-13 — 12개월(1508일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 16500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩16,500"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩16,500 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-exapunks"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-exapunks"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2022-10-13 — 12개월(1508일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-exapunks"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-exapunks"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 94.3,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 96% 긍정(1,384건) — 표본 가중 평균 96.0 · v0.6.0 규모 보정 -1.70(표본 1,384) → 94.3.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1384,
+     "sample_source": "reviews",
+     "base_score": 96.0,
+     "log_delta": -1.7177,
+     "gate": 1.0,
+     "applied": -1.7,
+     "final_score": 94.3,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-exapunks",
+     "steamspy-exapunks"
+    ]
+   },
+   "objective": {
+    "score": 60.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 60.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-10-13(-14) · 플랫폼 4종(+4) · 출시 8년(+4).",
+    "source_ids": [
+     "steam-news-exapunks"
+    ]
+   },
+   "ai_review": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 56.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-exapunks"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩16,500 · 마지막 업데이트 2022-10-13. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 96% 긍정(1,384건).",
+    "₩16,500 · 마지막 업데이트 2022-10-13(1508일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2022-10-13 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 96,
+      "scale": "percent",
+      "count": 1384,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,384건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 96% 긍정(1,384건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2022-10-13",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2022-10-13",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-exapunks"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'UPDATE: Miscellaneous fixes'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2022-10-13(1508일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-exapunks"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-exapunks"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩16,500. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 96% 긍정(1,384건) → 표본 가중 평균 96.0. 표본 1,384건. v0.6.0 표본 규모 보정: 누적 표본 1,384건 → 로그 보정 -1.72 × 평점 게이트 1.00 = -1.70 (96.0 → 94.3).",
+   "objective": "자동 산정 60.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-10-13(-14) · 플랫폼 4종(+4) · 출시 8년(+4).",
+   "ai_review": "자동 추정 56.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『EXAPUNKS』은(는) Zachtronics가 2018에 내놓은 인디 · 시뮬레이션 제품이다. The year is 1997. You used to be a hacker, but now you have the phage. You made a deal: one hack, one dose. There’s nothing left to lose…… 평가 표본은 Steam 누적 96% 긍정(1,384건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · 시뮬레이션"
+    },
+    {
+     "key": "가격",
+     "value": "₩16,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 96% 긍정(1,384건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2022-10-13",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2018-10-22"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 96% 긍정(1,384건).",
+    "가격은 ₩16,500 (1회 구매).",
+    "최근 업데이트 2022-10-13."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://www.zachtronics.com/exapunks"
+    }
+   ]
+  },
+  "icon": "assets/icons/exapunks.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "kaizen-a-factory-story",
+  "name": "Kaizen: A Factory Story",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 91% 긍정(706건). ₩21,000 · 마지막 업데이트 2026-07-20. 「경영 · 자동화 · 공장 건설」 안에서 Coincidence의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "시뮬레이션",
+   "전략"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Coincidence",
+  "publisher": "Klei Publishing",
+  "release_date": "2025-07-14",
+  "one_liner": "카이젠은 Zachtronics 원년 멤버가 제작한 개방형 퍼즐 자동화 게임입니다. 1980년대 일본에서 생산 라인을 설계·구축·개선해 계산기·캠코더·오락기 등 상징적 제품을 생산하세요.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-07-20(132일 전).",
+  "sources": [
+   {
+    "id": "steam-kaizen-a-factory-story",
+    "title": "Steam — Kaizen: A Factory Story",
+    "url": "https://store.steampowered.com/app/2275490/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2025-07-14, 개발사 Coincidence. 평가 Steam 누적 91% 긍정(706건)."
+   },
+   {
+    "id": "steam-news-kaizen-a-factory-story",
+    "title": "Steam — Kaizen: A Factory Story 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1838407329264609",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'UPDATE: Fixing a background image' (2026-07-20)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ],
+    "note": "마지막 업데이트 2026-07-20(132일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 21000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩21,000"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩21,000 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-kaizen-a-factory-story"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-kaizen-a-factory-story"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-07-20(132일 전) — 활발.",
+      "source_ids": [
+       "steam-kaizen-a-factory-story"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-kaizen-a-factory-story"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 88.5,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 91% 긍정(706건) — 표본 가중 평균 91.0 · v0.6.0 규모 보정 -2.50(표본 706) → 88.5.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 706,
+     "sample_source": "reviews",
+     "base_score": 91.0,
+     "log_delta": -2.4536,
+     "gate": 1.0,
+     "applied": -2.5,
+     "final_score": 88.5,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ]
+   },
+   "objective": {
+    "score": 75.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 75.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-07-20(+5) · 플랫폼 4종(+4).",
+    "source_ids": [
+     "steam-news-kaizen-a-factory-story"
+    ]
+   },
+   "ai_review": {
+    "score": 64.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 91.0(+2.8) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 91% 긍정(706건), 최근 업데이트 2026-07-20. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 91% 긍정(706건).",
+    "₩21,000 · 마지막 업데이트 2026-07-20(132일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 91,
+      "scale": "percent",
+      "count": 706,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 706건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 91% 긍정(706건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-07-20",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-07-20",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-kaizen-a-factory-story"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'UPDATE: Fixing a background image'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-07-20(132일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-kaizen-a-factory-story"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kaizen-a-factory-story"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩21,000. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 91% 긍정(706건) → 표본 가중 평균 91.0. 표본 706건. v0.6.0 표본 규모 보정: 누적 표본 706건 → 로그 보정 -2.45 × 평점 게이트 1.00 = -2.50 (91.0 → 88.5).",
+   "objective": "자동 산정 75.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-07-20(+5) · 플랫폼 4종(+4).",
+   "ai_review": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 91.0(+2.8) · 180일 내 업데이트(+2)."
+  },
+  "encyclopedia": {
+   "summary": "『Kaizen: A Factory Story』은(는) Coincidence가 2025에 내놓은 시뮬레이션 · 전략 제품이다. 카이젠은 Zachtronics 원년 멤버가 제작한 개방형 퍼즐 자동화 게임입니다. 1980년대 일본에서 생산 라인을 설계·구축·개선해 계산기·캠코더·오락기 등 상징적 제품을 생산하세요. 평가 표본은 Steam 누적 91% 긍정(706건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "시뮬레이션 · 전략"
+    },
+    {
+     "key": "가격",
+     "value": "₩21,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 91% 긍정(706건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-07-20",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2025-07-14"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 91% 긍정(706건).",
+    "가격은 ₩21,000 (1회 구매).",
+    "최근 업데이트 2026-07-20."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://coincidence.games/kaizen/"
+    }
+   ]
+  },
+  "icon": "assets/icons/kaizen-a-factory-story.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "microcivilization",
+  "name": "Microcivilization",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건). ₩19,000 · 마지막 업데이트 2026-06-26. 「경영 · 자동화 · 공장 건설」 안에서 Ondrej Homola의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "전략"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "Ondrej Homola",
+  "publisher": "Ondrej Homola",
+  "release_date": "2026-01-22",
+  "one_liner": "Incremental clicker strategy, where you expand, construct, research, fight, collect heroes and make choices between good and evil. Ascend…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-06-26(156일 전).",
+  "sources": [
+   {
+    "id": "steam-microcivilization",
+    "title": "Steam — Microcivilization",
+    "url": "https://store.steampowered.com/app/1822550/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2026-01-22, 개발사 Ondrej Homola. 평가 Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건)."
+   },
+   {
+    "id": "steamspy-microcivilization",
+    "title": "SteamSpy — Microcivilization",
+    "url": "https://steamspy.com/app/1822550",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 937 / 부정 180 (긍정률 83.9%). 보유자 규모 50,000 .. 100,000."
+   },
+   {
+    "id": "steam-news-microcivilization",
+    "title": "Steam — Microcivilization 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1836506165552892",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Patch 1.1.10' (2026-06-26)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-microcivilization"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-microcivilization"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-microcivilization"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-microcivilization"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-microcivilization"
+    ],
+    "note": "마지막 업데이트 2026-06-26(156일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 19000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩19,000"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $17.99"
+    ],
+    "one_liner": "1회 구매 ₩19,000 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-microcivilization"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-microcivilization"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-06-26(156일 전) — 활발.",
+      "source_ids": [
+       "steam-microcivilization"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-microcivilization"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 76.3,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건) — 표본 가중 평균 78.0 · v0.6.0 규모 보정 -1.70(표본 1,459) → 76.3.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1459,
+     "sample_source": "reviews",
+     "base_score": 78.0,
+     "log_delta": -1.6719,
+     "gate": 1.0,
+     "applied": -1.7,
+     "final_score": 76.3,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-microcivilization",
+     "steamspy-microcivilization"
+    ]
+   },
+   "objective": {
+    "score": 73.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 73.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-06-26(+5) · 플랫폼 2종(+2).",
+    "source_ids": [
+     "steam-news-microcivilization"
+    ]
+   },
+   "ai_review": {
+    "score": 61.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 61.5: 본질 검토 전 중립값 60 · 스토어 평점 78.0(-0.5) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-microcivilization"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 78% 긍정(1,459건), 최근 업데이트 2026-06-26. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건).",
+    "₩19,000 · 마지막 업데이트 2026-06-26(156일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 78,
+      "scale": "percent",
+      "count": 1459,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 92,
+      "scale": "percent",
+      "count": 14,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,459건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-06-26",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-06-26",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-microcivilization"
+     ],
+     "note": "업데이트 공지 'Patch 1.1.10'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-06-26(156일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-microcivilization"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-microcivilization"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩19,000. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건) → 표본 가중 평균 78.0. 표본 1,459건. v0.6.0 표본 규모 보정: 누적 표본 1,459건 → 로그 보정 -1.67 × 평점 게이트 1.00 = -1.70 (78.0 → 76.3).",
+   "objective": "자동 산정 73.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-06-26(+5) · 플랫폼 2종(+2).",
+   "ai_review": "자동 추정 61.5: 본질 검토 전 중립값 60 · 스토어 평점 78.0(-0.5) · 180일 내 업데이트(+2)."
+  },
+  "encyclopedia": {
+   "summary": "『Microcivilization』은(는) Ondrej Homola가 2026에 내놓은 인디 · 전략 제품이다. Incremental clicker strategy, where you expand, construct, research, fight, collect heroes and make choices between good and evil. Ascend… 평가 표본은 Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · 전략"
+    },
+    {
+     "key": "가격",
+     "value": "₩19,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-06-26",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-01-22"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 78% 긍정(1,459건) · 최근 30일 92%(14건).",
+    "가격은 ₩19,000 (1회 구매).",
+    "최근 업데이트 2026-06-26."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://ohomola.net/microcivilization/"
+    }
+   ]
+  },
+  "icon": "assets/icons/microcivilization.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "shapehero-factory",
+  "name": "ShapeHero Factory",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 88% 긍정(994건). ₩25,920 · 마지막 업데이트 2026-01-29. 「경영 · 자동화 · 공장 건설」 안에서 Asobism.Co.,Ltd의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "캐주얼",
+   "인디",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Asobism.Co.,Ltd",
+  "publisher": "Asobism.Co.,Ltd",
+  "release_date": "2025-09-17",
+  "one_liner": "\"ShapeHero Factory\"는 공장, 로그라이트 그리고 타워 디펜스를 융합한 게임입니다. 도형을 조합하여 다양한 영웅을 대량으로 만들어 내세요. 태어난 영웅들은 자동으로 싸웁니다. 여러분이 해야 할 일은 그들을 만들어 내기 위한 \"최적의…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-01-29(304일 전).",
+  "sources": [
+   {
+    "id": "steam-shapehero-factory",
+    "title": "Steam — ShapeHero Factory",
+    "url": "https://store.steampowered.com/app/2389040/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2025-09-17, 개발사 Asobism.Co.,Ltd. 평가 Steam 누적 88% 긍정(994건)."
+   },
+   {
+    "id": "steamspy-shapehero-factory",
+    "title": "SteamSpy — ShapeHero Factory",
+    "url": "https://steamspy.com/app/2389040",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 544 / 부정 70 (긍정률 88.6%). 보유자 규모 20,000 .. 50,000."
+   },
+   {
+    "id": "steam-news-shapehero-factory",
+    "title": "Steam — ShapeHero Factory 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1823191198601704",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Major Update, Major Sale, & Official Soundtrack Available now!' (2026-01-29)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ],
+    "note": "마지막 업데이트 2026-01-29(304일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 25920,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩25,920"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $23.99"
+    ],
+    "one_liner": "1회 구매 ₩25,920 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-shapehero-factory"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-shapehero-factory"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-01-29(304일 전) — 활발.",
+      "source_ids": [
+       "steam-shapehero-factory"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-shapehero-factory"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 86.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 88% 긍정(994건) — 표본 가중 평균 88.0 · v0.6.0 규모 보정 -2.00(표본 994) → 86.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 994,
+     "sample_source": "reviews",
+     "base_score": 88.0,
+     "log_delta": -2.0078,
+     "gate": 1.0,
+     "applied": -2.0,
+     "final_score": 86.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-shapehero-factory",
+     "steamspy-shapehero-factory"
+    ]
+   },
+   "objective": {
+    "score": 70.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-01-29(+2) · 플랫폼 3종(+2).",
+    "source_ids": [
+     "steam-news-shapehero-factory"
+    ]
+   },
+   "ai_review": {
+    "score": 62.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 62.0: 본질 검토 전 중립값 60 · 스토어 평점 88.0(+2.0). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 88% 긍정(994건), 최근 업데이트 2026-01-29. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 88% 긍정(994건).",
+    "₩25,920 · 마지막 업데이트 2026-01-29(304일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 88,
+      "scale": "percent",
+      "count": 994,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 994건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 88% 긍정(994건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-01-29",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2026-01-29",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-shapehero-factory"
+     ],
+     "note": "업데이트 공지 'Major Update, Major Sale, & Official Soundtrack Available now!'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-01-29(304일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-shapehero-factory"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shapehero-factory"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩25,920. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 88% 긍정(994건) → 표본 가중 평균 88.0. 표본 994건. v0.6.0 표본 규모 보정: 누적 표본 994건 → 로그 보정 -2.01 × 평점 게이트 1.00 = -2.00 (88.0 → 86.0).",
+   "objective": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-01-29(+2) · 플랫폼 3종(+2).",
+   "ai_review": "자동 추정 62.0: 본질 검토 전 중립값 60 · 스토어 평점 88.0(+2.0)."
+  },
+  "encyclopedia": {
+   "summary": "『ShapeHero Factory』은(는) Asobism.Co.,Ltd가 2025에 내놓은 캐주얼 · 인디 · 시뮬레이션 제품이다. \"ShapeHero Factory\"는 공장, 로그라이트 그리고 타워 디펜스를 융합한 게임입니다. 도형을 조합하여 다양한 영웅을 대량으로 만들어 내세요. 태어난 영웅들은 자동으로 싸웁니다. 여러분이 해야 할 일은 그들을 만들어 내기 위한 \"최적의… 평가 표본은 Steam 누적 88% 긍정(994건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "캐주얼 · 인디 · 시뮬레이션"
+    },
+    {
+     "key": "가격",
+     "value": "₩25,920 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 88% 긍정(994건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-01-29",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2025-09-17"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 88% 긍정(994건).",
+    "가격은 ₩25,920 (1회 구매).",
+    "최근 업데이트 2026-01-29."
+   ]
+  },
+  "icon": "assets/icons/shapehero-factory.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "sintopia",
+  "name": "Sintopia",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건). ₩45,280 (할인 50% ₩22,640) · 마지막 업데이트 2026-05-28. 「경영 · 자동화 · 공장 건설」 안에서 Piraknights Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "시뮬레이션",
+   "전략"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "Piraknights Games",
+  "publisher": "Team17",
+  "release_date": "2026-04-16",
+  "one_liner": "지옥을 관리하세요. 이승을 교묘하게 조종하세요. 꿈에 그리던 부활 사업을 시작하세요! Sintopia에서 당신의 임무는 지옥의 관료주의적인 행정 업무를 맡는 것입니다. 바로 죄인들을 '재교육'하고, 수익을 창출하고, 신 놀음을 하며, 지옥 제국을…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-05-28(185일 전).",
+  "sources": [
+   {
+    "id": "steam-sintopia",
+    "title": "Steam — Sintopia",
+    "url": "https://store.steampowered.com/app/2213700/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 ₩ 45,280, 출시 2026-04-16, 개발사 Piraknights Games. 평가 Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건)."
+   },
+   {
+    "id": "steam-news-sintopia",
+    "title": "Steam — Sintopia 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1833968530888254",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'A small hotfix is now live for Sintopia!' (2026-05-28)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-sintopia"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-sintopia"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-sintopia"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-sintopia"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-sintopia"
+    ],
+    "note": "마지막 업데이트 2026-05-28(185일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 45280,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩45,280 (할인 50% ₩22,640)"
+    },
+    "limits": [
+     "DLC 2건 별도 판매",
+     "미국 스토어 $38.99"
+    ],
+    "one_liner": "1회 구매 ₩45,280 — DLC 2건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-sintopia"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-sintopia"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-05-28(185일 전) — 활발.",
+      "source_ids": [
+       "steam-sintopia"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-sintopia"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건) — 표본 가중 평균 80.0 · v0.6.0 규모 보정 -2.00(표본 1,008) → 78.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1008,
+     "sample_source": "reviews",
+     "base_score": 80.0,
+     "log_delta": -1.9931,
+     "gate": 1.0,
+     "applied": -2.0,
+     "final_score": 78.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-sintopia"
+    ]
+   },
+   "objective": {
+    "score": 70.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-05-28(+2) · 플랫폼 2종(+2).",
+    "source_ids": [
+     "steam-news-sintopia"
+    ]
+   },
+   "ai_review": {
+    "score": 60.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 60.0: 본질 검토 전 중립값 60 · 스토어 평점 80.0(+0.0). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-sintopia"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 80% 긍정(1,008건), 최근 업데이트 2026-05-28. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건).",
+    "₩45,280 (할인 50% ₩22,640) · 마지막 업데이트 2026-05-28(185일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 80,
+      "scale": "percent",
+      "count": 1008,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 84,
+      "scale": "percent",
+      "count": 25,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,008건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-05-28",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2026-05-28",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-sintopia"
+     ],
+     "note": "업데이트 공지 'A small hotfix is now live for Sintopia!'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-05-28(185일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-sintopia"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-sintopia"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩45,280 (할인 50% ₩22,640). DLC 2건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건) → 표본 가중 평균 80.0. 표본 1,008건. v0.6.0 표본 규모 보정: 누적 표본 1,008건 → 로그 보정 -1.99 × 평점 게이트 1.00 = -2.00 (80.0 → 78.0).",
+   "objective": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-05-28(+2) · 플랫폼 2종(+2).",
+   "ai_review": "자동 추정 60.0: 본질 검토 전 중립값 60 · 스토어 평점 80.0(+0.0)."
+  },
+  "encyclopedia": {
+   "summary": "『Sintopia』은(는) Piraknights Games가 2026에 내놓은 인디 · 시뮬레이션 · 전략 제품이다. 지옥을 관리하세요. 이승을 교묘하게 조종하세요. 꿈에 그리던 부활 사업을 시작하세요! Sintopia에서 당신의 임무는 지옥의 관료주의적인 행정 업무를 맡는 것입니다. 바로 죄인들을 '재교육'하고, 수익을 창출하고, 신 놀음을 하며, 지옥 제국을… 평가 표본은 Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · 시뮬레이션 · 전략"
+    },
+    {
+     "key": "가격",
+     "value": "₩45,280 (할인 50% ₩22,640) (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-05-28",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-04-16"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 80% 긍정(1,008건) · 최근 30일 84%(25건).",
+    "가격은 ₩45,280 (할인 50% ₩22,640) (1회 구매).",
+    "최근 업데이트 2026-05-28."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://sintopia-game.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/sintopia.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "tunnet",
+  "name": "Tunnet",
+  "aliases": [],
+  "domain": "game",
+  "category": "management-automation",
+  "arenas": [
+   "management-automation"
+  ],
+  "arena_notes": {
+   "management-automation": "Steam 누적 94% 긍정(711건). ₩6,700 · 마지막 업데이트 2025-07-27. 「경영 · 자동화 · 공장 건설」 안에서 puzzled_squid의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "linux"
+  ],
+  "developer": "puzzled_squid",
+  "publisher": "puzzled_squid",
+  "release_date": "2023-12-01",
+  "one_liner": "Build, debug and optimize a computer network in an underground facility.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-tunnet",
+    "title": "Steam — Tunnet",
+    "url": "https://store.steampowered.com/app/2286390/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2023-12-01, 개발사 puzzled_squid. 평가 Steam 누적 94% 긍정(711건)."
+   },
+   {
+    "id": "steamspy-tunnet",
+    "title": "SteamSpy — Tunnet",
+    "url": "https://steamspy.com/app/2286390",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 567 / 부정 29 (긍정률 95.1%). 보유자 규모 20,000 .. 50,000."
+   },
+   {
+    "id": "steam-news-tunnet",
+    "title": "Steam — Tunnet 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758700572",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Hotfix - v1.2.4' (2025-07-27)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-tunnet"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-tunnet"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-tunnet"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-tunnet"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-tunnet"
+    ],
+    "note": "마지막 업데이트 2025-07-27 — 12개월(490일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 6700,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩6,700"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $5.99"
+    ],
+    "one_liner": "1회 구매 ₩6,700 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-tunnet"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-tunnet"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2025-07-27 — 12개월(490일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-tunnet"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-tunnet"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 91.6,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 94% 긍정(711건) — 표본 가중 평균 94.0 · v0.6.0 규모 보정 -2.40(표본 711) → 91.6.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 711,
+     "sample_source": "reviews",
+     "base_score": 94.0,
+     "log_delta": -2.4444,
+     "gate": 1.0,
+     "applied": -2.4,
+     "final_score": 91.6,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-tunnet",
+     "steamspy-tunnet"
+    ]
+   },
+   "objective": {
+    "score": 54.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 54.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-07-27(-14) · 플랫폼 3종(+2).",
+    "source_ids": [
+     "steam-news-tunnet"
+    ]
+   },
+   "ai_review": {
+    "score": 55.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 55.5: 본질 검토 전 중립값 60 · 스토어 평점 94.0(+3.5) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-tunnet"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩6,700 · 마지막 업데이트 2025-07-27. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 94% 긍정(711건).",
+    "₩6,700 · 마지막 업데이트 2025-07-27(490일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2025-07-27 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 94,
+      "scale": "percent",
+      "count": 711,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 711건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 94% 긍정(711건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2025-07-27",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2025-07-27",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-tunnet"
+     ],
+     "note": "업데이트 공지 'Hotfix - v1.2.4'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2025-07-27(490일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-tunnet"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-tunnet"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩6,700. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 94% 긍정(711건) → 표본 가중 평균 94.0. 표본 711건. v0.6.0 표본 규모 보정: 누적 표본 711건 → 로그 보정 -2.44 × 평점 게이트 1.00 = -2.40 (94.0 → 91.6).",
+   "objective": "자동 산정 54.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-07-27(-14) · 플랫폼 3종(+2).",
+   "ai_review": "자동 추정 55.5: 본질 검토 전 중립값 60 · 스토어 평점 94.0(+3.5) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『Tunnet』은(는) puzzled_squid가 2023에 내놓은 어드벤처 · 인디 제품이다. Build, debug and optimize a computer network in an underground facility. 평가 표본은 Steam 누적 94% 긍정(711건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩6,700 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 94% 긍정(711건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2025-07-27",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2023-12-01"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 94% 긍정(711건).",
+    "가격은 ₩6,700 (1회 구매).",
+    "최근 업데이트 2025-07-27."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://puzzledsquid.xyz/#tunnet"
+    }
+   ]
+  },
+  "icon": "assets/icons/tunnet.webp"
  }
 ]

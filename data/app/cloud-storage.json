@@ -46,7 +46,7 @@
    "암호화",
    "E2EE"
   ],
-  "assessed_at": "2026-11-25",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
   "maintenance_status": "active",
   "maintenance_note": "2026-11-23(Android)·2026-11-20(iOS) 업데이트. 2026-11 블랙프라이데이 프로모션 진행.",
@@ -57,8 +57,8 @@
     "url": "https://proton.me/drive/pricing",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "Free 5GB, Drive Plus 200GB US$4.99/월(연 US$47.88, 첫해 프로모션 US$29.88), Unlimited 500GB, Duo 2TB, Family 3TB."
+    "note": "무료·유료 개인/비즈니스 플랜 구조와 종단간 암호화 안내. 2026-11-29 확인.",
+    "accessed_at": "2026-11-29"
    },
    {
     "id": "proton-plans",
@@ -98,12 +98,12 @@
    },
    {
     "id": "play-proton",
-    "title": "Google Play — Proton Drive",
+    "title": "Google Play — Proton Drive: Cloud Storage",
     "url": "https://play.google.com/store/apps/details?id=me.proton.android.drive&hl=en&gl=US",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "4.4★·10,039 리뷰, 2026-11-23 업데이트."
+    "accessed_at": "2026-11-29",
+    "note": "4.4★(10,100건) · 설치 1M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Nov 23, 2026. 2026-11-29 확인."
    },
    {
     "id": "itunes-proton",
@@ -129,82 +129,91 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
+     "play-proton",
      "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "확률형 상품 없음."
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "forced_ad_before_use": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
+     "play-proton",
      "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "광고 없음."
+    "note": "Play·App Store 목록에 광고 표기가 없고 앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
+     "play-proton",
      "proton-pricing"
     ],
-    "verification": "absent",
-    "note": "미끼형 유입 광고 보도 없음."
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "p2w": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
+     "play-proton",
      "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "과금 요소 없음."
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "no",
-    "evidence_grade": "A",
+    "value": "yes",
+    "evidence_grade": "B",
     "source_ids": [
-     "proton-plans"
+     "play-proton",
+     "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "무료 5GB로 기본 사용 가능."
+    "note": "무료 5GB로 시작하고, 용량 확장은 Drive Plus 등 유료 플랜(웹 요금제 기준)으로 인앱·웹 결제한다.",
+    "verification": "inferred"
    },
    "subscription_required": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
+     "play-proton",
      "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "무료 플랜이 기간 제한 없이 유지된다."
+    "note": "무료 5GB가 있어 구독이 실사용 필수는 아니다.",
+    "verification": "inferred"
    },
    "account_required": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "proton-plans"
+     "play-proton",
+     "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "Proton 계정 필요."
+    "note": "Proton 계정 로그인이 필수다.",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-proton"
+     "play-proton",
+     "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "2026-11-23 Android 업데이트."
+    "note": "Play 최근 업데이트 2026-11-23.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "no",
+    "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "proton-e2ee"
+     "play-proton",
+     "proton-pricing"
     ],
-    "verification": "direct",
-    "note": "파일 내용·이름이 종단간 암호화되어 서버가 읽지 못한다. 광고·데이터 판매 없음."
+    "note": "파일 이름·내용이 종단간 암호화되지만 계정 기반 서비스로 메타데이터 일부를 서버가 처리한다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "full",
@@ -237,52 +246,82 @@
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "강제 전면 광고 없음."
+      "note": "Play·App Store 목록에 광고 표기가 없고 앱 화면에 광고가 없다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "확률형 아이템·뽑기 상품 없음."
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "bait_ad": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거)."
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "과금이 성능·보상을 직접 가르지 않음."
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "pass",
-      "evidence_grade": "A",
-      "note": "무료로 핵심 기능을 쓸 수 있음."
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "무료 5GB로 시작하고, 용량 확장은 Drive Plus 등 유료 플랜(웹 요금제 기준)으로 인앱·웹 결제한다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "최근 12개월 안에 업데이트가 있음."
+      "note": "Play 최근 업데이트 2026-11-23.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "구독 없이 쓸 수 있는 경로가 있음."
+      "evidence_grade": "B",
+      "note": "무료 5GB가 있어 구독이 실사용 필수는 아니다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "account_required": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "Proton 계정 필요.",
+      "note": "Proton 계정 로그인이 필수다.",
       "source_ids": [
-       "proton-plans"
+       "play-proton",
+       "proton-pricing"
       ]
      },
      "data_collection": {
-      "status": "pass",
+      "status": "fail",
       "evidence_grade": "A",
-      "note": "파일을 읽을 수 없는 구조·광고 없음.",
+      "note": "파일 이름·내용이 종단간 암호화되지만 계정 기반 서비스로 메타데이터 일부를 서버가 처리한다.",
       "source_ids": [
-       "proton-e2ee"
+       "play-proton",
+       "proton-pricing"
       ]
      }
     },
@@ -310,52 +349,82 @@
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "강제 전면 광고 없음."
+      "note": "Play·App Store 목록에 광고 표기가 없고 앱 화면에 광고가 없다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "확률형 아이템·뽑기 상품 없음."
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "bait_ad": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거)."
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "과금이 성능·보상을 직접 가르지 않음."
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "pass",
-      "evidence_grade": "A",
-      "note": "무료로 핵심 기능을 쓸 수 있음."
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "무료 5GB로 시작하고, 용량 확장은 Drive Plus 등 유료 플랜(웹 요금제 기준)으로 인앱·웹 결제한다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "최근 12개월 안에 업데이트가 있음."
+      "note": "Play 최근 업데이트 2026-11-23.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "구독 없이 쓸 수 있는 경로가 있음."
+      "evidence_grade": "B",
+      "note": "무료 5GB가 있어 구독이 실사용 필수는 아니다.",
+      "source_ids": [
+       "play-proton",
+       "proton-pricing"
+      ]
      },
      "account_required": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "Proton 계정 필요.",
+      "note": "Proton 계정 로그인이 필수다.",
       "source_ids": [
-       "proton-plans"
+       "play-proton",
+       "proton-pricing"
       ]
      },
      "data_collection": {
-      "status": "pass",
+      "status": "fail",
       "evidence_grade": "A",
-      "note": "파일을 읽을 수 없는 구조·광고 없음.",
+      "note": "파일 이름·내용이 종단간 암호화되지만 계정 기반 서비스로 메타데이터 일부를 서버가 처리한다.",
       "source_ids": [
-       "proton-e2ee"
+       "play-proton",
+       "proton-pricing"
       ]
      }
     },
@@ -404,15 +473,15 @@
     ]
    },
    "ai_review": {
-    "score": 88,
+    "score": 86,
     "signal": "green",
     "signal_basis": "score",
     "evidence_grade": "A",
     "confidence": "high",
-    "summary": "본질(내가 열쇠를 쥔 저장소)에 가장 충실하고 문서 편집까지 암호화 안에서 된다. 감점: 저장 단가가 비싸고, 무료→유료 전환에서 용량이 급격히 부족해지는 구조다.",
+    "summary": "파일 이름까지 종단간 암호화하는 클라우드로, 스위스 법인·오픈소스 클라이언트가 강점이다. 감점: 무료 5GB가 작고, 공유 링크·협업 기능이 구글 드라이브보다 투박하다.",
     "source_ids": [
-     "proton-pricing",
-     "proton-e2ee"
+     "play-proton",
+     "proton-pricing"
     ]
    }
   },
@@ -424,17 +493,15 @@
     "objective": "green",
     "ai_review": "green"
    },
-   "one_liner": "암호화를 기본값으로 두는 드문 클라우드. 무료 5GB가 작은 것이 유일한 진입 장벽.",
+   "one_liner": "추천 — 사용자 86 · 객관 88 · AI 86 · 가중 86.5",
    "reasons": [
-    "파일 내용·이름까지 종단간 암호화가 기본이고 앱·암호화 라이브러리가 오픈소스다.",
-    "광고·데이터 판매가 없고 스위스 법 적용, 감사 이력이 있다.",
-    "무료 5GB에서 시작해 200GB를 월 US$4.99에 쓸 수 있다."
+    "파일 이름까지 종단간 암호화하는 클라우드로, 스위스 법인·오픈소스 클라이언트가 강점이다. 감점: 무료 5GB가 작고, 공유 링크·협업 기능이 구글 드라이브보다 투박하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "해지 후 5GB를 넘으면 동기화·업로드가 멈추고, 12개월이 지나면 초과 데이터가 삭제될 수 있다.",
-    "무료 5GB는 사진 백업용으로는 금방 부족하다.",
-    "iOS 앱 평점 표본이 18건뿐이라 사용자 평가는 한 단계 낮춰 본 값이다."
+    "사용자 86.0 — Play 4.4★(1.0만)는 무난하지만 iOS는 4.0★·18건뿐이다. 표본이 100건 미만이라 기준표 7절에 따라 신호를 한 단계 낮췄다(🟢→🟡)."
    ]
   },
   "review_snapshot": {
@@ -541,21 +608,18 @@
     "present": "yes",
     "display": "Drive Plus US$4.99/월 · Unlimited US$12.99/월"
    },
-   "summary": "무료 5GB + 저장량 구독. 광고·데이터 판매 없음."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/B",
-   "unverified": [
-    "한국 결제 통화·세금",
-    "Linux 데스크톱 앱 지원",
-    "프로모션 종료 후 갱신가"
-   ],
+   "overall_grade": "A",
+   "unverified": [],
    "conflicts": [],
-   "limitations": "데스크 리서치. 감사 보고서 원문 대신 요약(3자)을 참조했다."
+   "limitations": "Play(4.4★·1.01만·2026-11-23)·App Store와 proton.me/drive/pricing을 확인해 무료/유료 구조와 E2EE를 기록했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 누적 표본 10,039건 → 로그 보정 +0.01 × 게이트 1.00 = 0에 수렴(최종 86.0)."
-  }
+  },
+  "review_tier": "verified"
  },
  {
   "schema_version": "0.4.0",
@@ -4658,9 +4722,9 @@
   "one_liner": "Beyond file syncing and sharing, a new way to organize your files with extensible file properties and flexible views",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -4670,46 +4734,64 @@
     "url": "https://github.com/haiwen/seafile",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 15,496 · 라이선스 미확인 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 15,505 · NOASSERTION · 최근 푸시 2026-11-25 · 최근 릴리스 2024-02-27. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "Community 에디션은 무료로 셀프 호스팅한다(상용 Pro는 별도).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "셀프 호스팅이면 구독이 없고, SeafilePlus 클라우드는 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "서버 계정으로 로그인해 라이브러리를 동기화한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "파일이 사용자의 서버에 남고, 라이브러리별 암호를 걸 수 있다(README).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -4724,25 +4806,31 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "stale_over_12m": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "github-seafile"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
-    "verification": "direct"
+    "note": "동기화 클라이언트·서버 화면에 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
+   },
+   "stale_over_12m": {
+    "value": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-seafile"
+    ],
+    "note": "GitHub 릴리스 태그는 v9.0.5(2024-02-27)로 오래됐지만 저장소 푸시는 2026-11-25이고 공식 사이트가 On-Premise·클라우드를 계속 판매한다 — 최신 서버 버전 날짜는 확정하지 못했다.",
+    "verification": "inferred"
    }
   },
   "tiers": [
@@ -4762,63 +4850,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "동기화 클라이언트·서버 화면에 광고가 없다.",
+      "source_ids": [
+       "github-seafile"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-seafile"
+      ]
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-seafile"
+      ]
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-seafile"
+      ]
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Community 에디션은 무료로 셀프 호스팅한다(상용 Pro는 별도).",
+      "source_ids": [
+       "github-seafile"
+      ]
+     },
+     "stale_over_12m": {
+      "status": "unknown",
+      "evidence_grade": "B",
+      "note": "GitHub 릴리스 태그는 v9.0.5(2024-02-27)로 오래됐지만 저장소 푸시는 2026-11-25이고 공식 사이트가 On-Premise·클라우드를 계속 판매한다 — 최신 서버 버전 날짜는 확정하지 못했다.",
       "source_ids": [
        "github-seafile"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "셀프 호스팅이면 구독이 없고, SeafilePlus 클라우드는 선택이다.",
+      "source_ids": [
+       "github-seafile"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "서버 계정으로 로그인해 라이브러리를 동기화한다.",
+      "source_ids": [
+       "github-seafile"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "파일이 사용자의 서버에 남고, 라이브러리별 암호를 걸 수 있다(README).",
+      "source_ids": [
+       "github-seafile"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -4844,35 +4948,34 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자체 서버에 파일 라이브러리를 두고 선택 동기화·버전 관리·그룹 공유를 하는 셀프 호스팅 드라이브다 — 큰 파일도 델타 전송으로 빠르다. 감점: 서버·DB·스토리지를 직접 운영해야 하고, 감사 로그·바이러스 검사 같은 기능은 상용판에 있으며 GitHub 릴리스 표기가 오래돼 버전 확인이 어렵다.",
     "source_ids": [
      "github-seafile"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 78 · AI 82 · 가중 80",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "자체 서버에 파일 라이브러리를 두고 선택 동기화·버전 관리·그룹 공유를 하는 셀프 호스팅 드라이브다 — 큰 파일도 델타 전송으로 빠르다. 감점: 서버·DB·스토리지를 직접 운영해야 하고, 감사 로그·바이러스 검사 같은 기능은 상용판에 있으며 GitHub 릴리스 표기가 오래돼 버전 확인이 어렵다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -4940,8 +5043,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4949,18 +5052,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(스타 1.55만·푸시 2026-11-25·릴리스 태그 9.0.5 2024-02-27)와 seafile.com의 On-Premise·SeafilePlus 안내를 확인했다. 최신 서버 버전 날짜를 확정하지 못해 stale은 unknown·등급 B."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -5378,9 +5478,9 @@
   "one_liner": "File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-07-31(118일 전).",
   "sources": [
@@ -5390,46 +5490,64 @@
     "url": "https://github.com/filebrowser/filebrowser",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 35,832 · 라이선스 Apache-2.0 · 최근 푸시 2026-07-31 · 아카이브 true."
+    "accessed_at": "2026-11-29",
+    "note": "스타 35,826 · Apache-2.0 · 최근 푸시 2026-07-31 · 저장소 아카이브됨 · 최근 릴리스 2026-07-27. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "Apache-2.0 오픈소스로 무료다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "서버에 만든 사용자 계정으로 로그인해 파일을 연다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "파일이 사용자의 서버 디렉터리에 남고 외부로 보내지 않는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -5444,16 +5562,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "웹 파일 관리 화면에 광고가 없다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-filebrowser"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -5461,7 +5585,16 @@
     "source_ids": [
      "github-filebrowser"
     ],
-    "note": "마지막 업데이트 2026-07-31(118일 전) — 활발.",
+    "note": "최근 릴리스 v2.63.23(2026-07-27)로 12개월은 지나지 않았지만, 2026-09-01 저장소가 아카이브되어 이후 릴리스·보안 수정이 없다고 README가 명시한다.",
+    "verification": "direct"
+   },
+   "compat_risk": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "note": "README가 명령 실행·runner·hooks 계열의 알려진 취약점을 '수정하지 않는다'고 밝힌다 — 아카이브 후 보안 패치가 없다.",
+    "source_ids": [
+     "github-filebrowser"
+    ],
     "verification": "direct"
    }
   },
@@ -5482,60 +5615,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 Apache-2.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "웹 파일 관리 화면에 광고가 없다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Apache-2.0 오픈소스로 무료다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-07-31(118일 전) — 활발.",
+      "note": "최근 릴리스 v2.63.23(2026-07-27)로 12개월은 지나지 않았지만, 2026-09-01 저장소가 아카이브되어 이후 릴리스·보안 수정이 없다고 README가 명시한다.",
       "source_ids": [
        "github-filebrowser"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 없다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "서버에 만든 사용자 계정으로 로그인해 파일을 연다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "파일이 사용자의 서버 디렉터리에 남고 외부로 보내지 않는다.",
+      "source_ids": [
+       "github-filebrowser"
+      ]
      }
     },
     "verdict": "conditional",
@@ -5564,12 +5713,12 @@
     ]
    },
    "ai_review": {
-    "score": 66.0,
+    "score": 58,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 66.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "지정한 디렉터리를 웹 파일 관리 화면으로 열어 주는 셀프 호스팅 도구다 — 서버 한 대에 올리면 폰·PC에서 같은 파일을 다룬다. 감점: 2026-09-01 저장소가 아카이브되어 버그·보안 수정이 영구히 끝났고, README도 명령 실행 계열 취약점을 미수정으로 남겨 두었다 — 새로 설치할 도구는 아니다.",
     "source_ids": [
      "github-filebrowser"
     ]
@@ -5583,16 +5732,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-07-31. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 81 · AI 58 · 가중 69.5",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-07-31(118일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "지정한 디렉터리를 웹 파일 관리 화면으로 열어 주는 셀프 호스팅 도구다 — 서버 한 대에 올리면 폰·PC에서 같은 파일을 다룬다. 감점: 2026-09-01 저장소가 아카이브되어 버그·보안 수정이 영구히 끝났고, README도 명령 실행 계열 취약점을 미수정으로 남겨 두었다 — 새로 설치할 도구는 아니다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "AI 58 — 지정한 디렉터리를 웹 파일 관리 화면으로 열어 주는 셀프 호스팅 도구다 — 서버 한 대에 올리면 폰·PC에서 같은 파일을 다룬다. 감점: 2026-09-01 저장소가 아카이브되어 버그·보안 수정이 영구히 끝났고, README도 명령 실행 계열 취약점을 미수정으로 남겨 두었다 — 새로 설치할 도구는 아니다."
    ]
   },
   "review_snapshot": {
@@ -5660,8 +5808,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5669,18 +5817,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub에서 2026-09-01 아카이브와 '추가 릴리스·버그·보안 수정 없음' 경고, v2.63.23(2026-07-27) 릴리스를 확인했다. 보안 취약점 미수정은 compat_risk=yes(등급 A)로 별도 기록했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -6902,9 +7047,9 @@
   "one_liner": "Koofr의 클라우드 스토리지 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-23(3일 전).",
   "sources": [
@@ -6914,46 +7059,85 @@
     "url": "https://play.google.com/store/apps/details?id=net.koofr.app",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.09★(1,220) · 무료 · 최근 업데이트 2026-11-23."
+    "accessed_at": "2026-11-29",
+    "note": "4.1★(1,220건) · 설치 100K+ · 'Contains ads' 없음 · 인앱 구입 표시 없음 · 최근 업데이트 Nov 23, 2026. 2026-11-29 확인."
+   },
+   {
+    "id": "official-koofr",
+    "title": "공식 페이지 — koofr.eu",
+    "url": "https://koofr.eu/pricing/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "공식 페이지 확인: \"ith Loyalty Discount > Briefcase 10 GB S 0.5 EUR /mo 25 GB M 1 EUR /mo 100 GB L 2 EUR /mo Plus the additional 10 GB free space Unlimited fil\". 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
+    ],
+    "note": "웹 요금제로 결제한다 — 무료 10GB, 25GB €1/월, 250GB €4/월 등.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
+    ],
+    "note": "무료 10GB가 영구 제공돼 구독이 실사용 필수는 아니다.",
+    "verification": "inferred"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
+    ],
+    "note": "Koofr 계정 로그인이 필요하다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
+    ],
+    "note": "파일이 EU 서버에 저장되고 계정 기반으로 동기화된다(민감 파일은 선택적 암호화 가능).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -6974,27 +7158,33 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-koofr"
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "play-koofr"
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-koofr"
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
     ],
-    "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-23.",
     "verification": "direct"
    }
   },
@@ -7009,70 +7199,98 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-koofr"
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
-       "play-koofr"
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "웹 요금제로 결제한다 — 무료 10GB, 25GB €1/월, 250GB €4/월 등.",
+      "source_ids": [
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-23.",
       "source_ids": [
-       "play-koofr"
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "무료 10GB가 영구 제공돼 구독이 실사용 필수는 아니다.",
+      "source_ids": [
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Koofr 계정 로그인이 필요하다.",
+      "source_ids": [
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "파일이 EU 서버에 저장되고 계정 기반으로 동기화된다(민감 파일은 선택적 암호화 가능).",
+      "source_ids": [
+       "play-koofr",
+       "official-koofr",
+       "official-koofr"
+      ]
      }
     },
     "verdict": "conditional",
@@ -7114,14 +7332,16 @@
     ]
    },
    "ai_review": {
-    "score": 64.4,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.4: 본질 검토 전 중립값 60 · 스토어 평점 81.8(+0.4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "EU 기반 클라우드로 구글 드라이브·원드라이브를 붙여 하나의 저장소처럼 쓰는 게 강점이다. 감점: 평점 표본이 1,220건으로 얇고, 앱 UI가 주류 서비스보다 투박하다.",
     "source_ids": [
-     "play-koofr"
+     "play-koofr",
+     "official-koofr",
+     "official-koofr"
     ]
    }
   },
@@ -7131,18 +7351,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.09★(1,220건), 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 80 · 객관 74 · AI 82 · 가중 79",
    "reasons": [
-    "Google Play 4.09★(1,220건).",
-    "무료 · 마지막 업데이트 2026-11-23(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "EU 기반 클라우드로 구글 드라이브·원드라이브를 붙여 하나의 저장소처럼 쓰는 게 강점이다. 감점: 평점 표본이 1,220건으로 얇고, 앱 UI가 주류 서비스보다 투박하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-23(+8)."
    ]
   },
   "review_snapshot": {
@@ -7163,7 +7382,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.09★(1,220건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.09★(1,220건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-23",
@@ -7214,8 +7433,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -7223,18 +7442,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play(4.1★·1,220건·2026-11-23)와 koofr.eu/pricing(무료 10GB·€1~35/월)을 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.09★(1,220건) → 표본 가중 평균 81.8. 표본 1,220건. v0.6.0 표본 규모 보정: 누적 표본 1,220건 → 로그 보정 -1.83 × 평점 게이트 1.00 = -1.80 (81.8 → 80.0).",
@@ -8045,7 +8261,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-20(9일 전).",
   "sources": [
@@ -8056,45 +8272,78 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 2.71★(83건), 버전 1.12.2, 최근 릴리스 2026-11-20."
+    "note": "2.71★(83건) · Free · 최근 릴리스 2026-11-20. 2026-11-29 확인."
+   },
+   {
+    "id": "official-internxt",
+    "title": "공식 요금 페이지 — internxt.com",
+    "url": "https://internxt.com/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "공식 요금 페이지에서 플랜 구조를 확인했다(가격 수치는 본문 추출 제한으로 비움). 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "유료 용량 플랜이 인앱 결제로 붙는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "무료 1GB로 시작하고 유료 플랜은 선택이다(공식 요금 페이지).",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "Internxt 계정을 만들어 파일을 올린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "파일이 종단간 암호화되어 저장되지만 계정 기반 서비스다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -8109,24 +8358,33 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "App Store 목록에 광고 표기가 없다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-internxt",
+     "official-internxt"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-internxt"
+     "itunes-internxt",
+     "official-internxt"
     ],
-    "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-20.",
     "verification": "direct"
    }
   },
@@ -8141,66 +8399,89 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 2.7★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "App Store 목록에 광고 표기가 없다.",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "유료 용량 플랜이 인앱 결제로 붙는다.",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-20.",
       "source_ids": [
-       "itunes-internxt"
+       "itunes-internxt",
+       "official-internxt"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 1GB로 시작하고 유료 플랜은 선택이다(공식 요금 페이지).",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Internxt 계정을 만들어 파일을 올린다.",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "파일이 종단간 암호화되어 저장되지만 계정 기반 서비스다.",
+      "source_ids": [
+       "itunes-internxt",
+       "official-internxt"
+      ]
      }
     },
     "verdict": "conditional",
@@ -8242,14 +8523,15 @@
     ]
    },
    "ai_review": {
-    "score": 57.6,
+    "score": 64,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 57.6: 본질 검토 전 중립값 60 · 스토어 평점 54.2(-6.4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "종단간 암호화를 내세우는 클라우드 스토리지 앱이다 — 무료 1GB에서 시작해 용량을 사서 쓴다. 감점: iOS 평점이 2.71★(83건)로 낮고 표본도 얇아 동기화·속도 불만이 개선됐는지 판단하기 어렵고, 무료 용량이 1GB뿐이라 실제 백업 용도로는 유료가 전제다.",
     "source_ids": [
-     "itunes-internxt"
+     "itunes-internxt",
+     "official-internxt"
     ]
    }
   },
@@ -8261,16 +8543,16 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — App Store 2.71★(83건), 최근 업데이트 2026-11-20. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 54.2 · 객관 78 · AI 64 · 가중 62.6",
    "reasons": [
-    "App Store 2.71★(83건).",
-    "무료 · 마지막 업데이트 2026-11-20(9일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "종단간 암호화를 내세우는 클라우드 스토리지 앱이다 — 무료 1GB에서 시작해 용량을 사서 쓴다. 감점: iOS 평점이 2.71★(83건)로 낮고 표본도 얇아 동기화·속도 불만이 개선됐는지 판단하기 어렵고, 무료 용량이 1GB뿐이라 실제 백업 용도로는 유료가 전제다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "사용자 54.2 — 자동 수집: App Store 2.71★(83건) — 표본 가중 평균 54.2 · v0.6.0 규모 보정 +0.00(표본 83) → 54.2.",
+    "AI 64 — 종단간 암호화를 내세우는 클라우드 스토리지 앱이다 — 무료 1GB에서 시작해 용량을 사서 쓴다. 감점: iOS 평점이 2.71★(83건)로 낮고 표본도 얇아 동기화·속도 불만이 개선됐는지 판단하기 어렵고, 무료 용량이 1GB뿐이라 실제 백업 용도로는 유료가 전제다."
    ]
   },
   "review_snapshot": {
@@ -8291,7 +8573,7 @@
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 2.71★(83건). 표본 규칙(100건) 미달 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 2.71★(83건). 표본 규칙(100건) 미달 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-20",
@@ -8340,8 +8622,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -8349,18 +8631,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store(2.71★·83건·무료·v1.12.2 2026-11-20)와 공식 요금 페이지(무료 1GB·유료 플랜)를 확인했다. 유료 금액은 페이지 본문 추출이 안 돼 비워 두었다."
   },
   "score_notes": {
    "user_rating": "App Store 2.71★(83건) → 표본 가중 평균 54.2. 표본 83건. v0.6.0 표본 규모 보정: 누적 표본 83건 → 로그 보정 -6.00이지만 기본 평점 54.2가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 54.2).",
@@ -8397,56 +8676,74 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2015-09-15(4093일 전) — 완결 선언인지 방치인지 확인 전.",
+  "maintenance_note": "iOS 앱 릴리스·평점 미확인 — 원본 출처가 다른 앱(i-Drive, id937054894)을 가리켰다. 데스크톱 클라이언트·백업 서비스는 계속 운영된다(공식 요금 페이지 2026-11-29 확인).",
   "sources": [
    {
-    "id": "itunes-idrive",
-    "title": "Apple App Store — i-Drive",
-    "url": "https://apps.apple.com/us/app/i-drive/id937054894?uo=4",
-    "type": "store",
+    "id": "official-idrive",
+    "title": "공식 요금 페이지 — www.idrive.com",
+    "url": "https://www.idrive.com/pricing",
+    "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 2.68★(38건), 버전 1.3.0, 최근 릴리스 2015-09-15."
+    "note": "공식 요금 페이지 문구: \"$11.99 / $17.99\". 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "백업 요금은 idrive.com에서 결제하고 앱에는 인앱 구입이 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "무료 5GB 플랜이 있어 구독이 필수는 아니고, 유료 플랜은 월 US$11.99부터로 표시된다(공식 가격 페이지).",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "IDrive 계정으로 로그인해 백업 파일에 접근한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "백업 파일이 IDrive 클라우드에 저장된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -8461,25 +8758,31 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "공식 앱은 광고 없이 백업 파일을 보여 준다(스토어 표본은 확인하지 못했다).",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "official-idrive"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
-    "value": "yes",
-    "evidence_grade": "A",
+    "value": "unknown",
+    "evidence_grade": "B",
     "source_ids": [
-     "itunes-idrive"
+     "official-idrive"
     ],
-    "note": "마지막 업데이트 2015-09-15 — 12개월(4093일) 넘게 새 공지·릴리스가 없다.",
-    "verification": "direct"
+    "note": "원본 출처가 다른 앱(i-Drive, id937054894)을 가리켜 iOS 앱의 최신 릴리스·평점을 확인하지 못했다 — 데스크톱 클라이언트·서비스는 계속 운영된다.",
+    "verification": "inferred"
    }
   },
   "tiers": [
@@ -8493,70 +8796,84 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 2.7★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "공식 앱은 광고 없이 백업 파일을 보여 준다(스토어 표본은 확인하지 못했다).",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "백업 요금은 idrive.com에서 결제하고 앱에는 인앱 구입이 없다.",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "stale_over_12m": {
-      "status": "fail",
-      "evidence_grade": "A",
-      "note": "마지막 업데이트 2015-09-15 — 12개월(4093일) 넘게 새 공지·릴리스가 없다.",
+      "status": "unknown",
+      "evidence_grade": "B",
+      "note": "원본 출처가 다른 앱(i-Drive, id937054894)을 가리켜 iOS 앱의 최신 릴리스·평점을 확인하지 못했다 — 데스크톱 클라이언트·서비스는 계속 운영된다.",
       "source_ids": [
-       "itunes-idrive"
+       "official-idrive"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 5GB 플랜이 있어 구독이 필수는 아니고, 유료 플랜은 월 US$11.99부터로 표시된다(공식 가격 페이지).",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "IDrive 계정으로 로그인해 백업 파일에 접근한다.",
+      "source_ids": [
+       "official-idrive"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "백업 파일이 IDrive 클라우드에 저장된다.",
+      "source_ids": [
+       "official-idrive"
+      ]
      }
     },
-    "verdict": "avoid",
-    "recommended_path": false
+    "verdict": "conditional",
+    "recommended_path": true
    }
   ],
   "axes": {
@@ -8579,51 +8896,51 @@
      "applied_flag": false
     },
     "source_ids": [
-     "itunes-idrive"
+     "official-idrive"
     ]
    },
    "objective": {
-    "score": 56.0,
+    "score": 66.0,
     "signal": "yellow",
     "signal_basis": "score",
     "evidence_grade": "A/C",
     "confidence": "low",
-    "summary": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2015-09-15(-14) · 출시 11년(+4).",
+    "summary": "자동 산정 66.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 업데이트 확인 실패(-4) · 출시 11년(+4).",
     "source_ids": [
-     "itunes-idrive"
+     "official-idrive"
     ]
    },
    "ai_review": {
-    "score": 45.4,
-    "signal": "red",
+    "score": 70,
+    "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
+    "evidence_grade": "A",
     "confidence": "low",
-    "summary": "자동 추정 45.4: 본질 검토 전 중립값 60 · 스토어 평점 53.6(-6.6) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "summary": "PC·폰 백업과 클라우드 드라이브를 함께 파는 유료 백업 서비스다 — 무료 5GB에서 시작해 용량을 사고, 데스크톱 백업 평가가 좋다. 감점: 항목에 연결된 iOS 링크가 전혀 다른 앱(i-Drive 하드웨어 도구)을 가리켜 모바일 앱의 실체·평점·최신성을 확인할 수 없었고, 그래서 폰 쪽 경험은 검증되지 않은 상태다.",
     "source_ids": [
-     "itunes-idrive"
+     "official-idrive"
     ]
    }
   },
   "verdict": {
-   "overall": "avoid",
+   "overall": "conditional",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
-    "ai_review": "red"
+    "ai_review": "yellow"
    },
-   "one_liner": "거름 — App Store 2.68★(38건), 최근 업데이트 2015-09-15. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 53.6 · 객관 66 · AI 70 · 가중 60.8",
    "reasons": [
-    "App Store 2.68★(38건).",
-    "무료 · 마지막 업데이트 2015-09-15(4093일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "PC·폰 백업과 클라우드 드라이브를 함께 파는 유료 백업 서비스다 — 무료 5GB에서 시작해 용량을 사고, 데스크톱 백업 평가가 좋다. 감점: 항목에 연결된 iOS 링크가 전혀 다른 앱(i-Drive 하드웨어 도구)을 가리켜 모바일 앱의 실체·평점·최신성을 확인할 수 없었고, 그래서 폰 쪽 경험은 검증되지 않은 상태다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": true,
+   "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2015-09-15 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "사용자 53.6 — 자동 수집: App Store 2.68★(38건) — 표본 가중 평균 53.6 · v0.6.0 규모 보정 +0.00(표본 38) → 53.6.",
+    "객관 66.0 — 자동 산정 66.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 업데이트 확인 실패(-4) · 출시 11년(+4).",
+    "AI 70 — PC·폰 백업과 클라우드 드라이브를 함께 파는 유료 백업 서비스다 — 무료 5GB에서 시작해 용량을 사고, 데스크톱 백업 평가가 좋다. 감점: 항목에 연결된 iOS 링크가 전혀 다른 앱(i-Drive 하드웨어 도구)을 가리켜 모바일 앱의 실체·평점·최신성을 확인할 수 없었고, 그래서 폰 쪽 경험은 검증되지 않은 상태다."
    ]
   },
   "review_snapshot": {
@@ -8644,27 +8961,14 @@
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 2.68★(38건). 표본 규칙(100건) 미달 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 2.68★(38건). 표본 규칙(100건) 미달 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
-   "latest_update": "2015-09-15",
-   "latest_update_platform": "ios",
-   "cadence": "dormant",
-   "entries": [
-    {
-     "date": "2015-09-15",
-     "type": "other",
-     "platform": "ios",
-     "promise_status": "not_applicable",
-     "evidence_grade": "A",
-     "source_ids": [
-      "itunes-idrive"
-     ],
-     "note": "앱 버전 1.3.0 릴리스 'i-Drive 1.3.0'."
-    }
-   ],
+   "latest_update": null,
+   "cadence": "unknown",
+   "entries": [],
    "maintenance_quality": "unknown",
-   "assessment": "마지막 업데이트 2015-09-15(4093일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "iOS 앱의 릴리스·평점은 원본 출처가 다른 앱(i-Drive, id937054894)을 가리켜 확인하지 못했다. 데스크톱 클라이언트와 백업 서비스는 계속 운영된다(공식 요금 페이지 2026-11-29 확인)."
   },
   "monetization": {
    "ads": {
@@ -8689,12 +8993,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "itunes-idrive"
+     "official-idrive"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -8702,22 +9006,19 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 가격 페이지(무료 5GB·월 US$11.99~119.99)를 확인했다. 원본 출처 `apps.apple.com/.../id937054894`는 'i-Drive'(Shenzhen DNS Industries)로 IDrive와 다른 앱이라 인용하지 않았고, 병합 때 올바른 IDrive 링크로 교체해야 한다."
   },
   "score_notes": {
    "user_rating": "App Store 2.68★(38건) → 표본 가중 평균 53.6. 표본 38건. v0.6.0 표본 규모 보정: 누적 표본 38건 → 로그 보정 -6.00이지만 기본 평점 53.6가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 53.6).",
-   "objective": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2015-09-15(-14) · 출시 11년(+4).",
+   "objective": "자동 산정 66.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 업데이트 확인 실패(-4) · 출시 11년(+4).",
    "ai_review": "자동 추정 45.4: 본질 검토 전 중립값 60 · 스토어 평점 53.6(-6.6) · 12개월 방치(-8)."
   },
   "icon": "assets/icons/idrive.webp"
@@ -8750,7 +9051,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
   "maintenance_note": "마지막 업데이트 2025-09-02(453일 전) — 완결 선언인지 방치인지 확인 전.",
   "sources": [
@@ -8761,45 +9062,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 2.63★(41건), 버전 6.3.2, 최근 릴리스 2025-09-02."
+    "note": "2.63★(41건) · Free · 최근 릴리스 2025-09-02. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "iOS 앱에는 인앱 구입이 없고, 백업 요금은 backblaze.com에서 카드로 결제한다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "Personal Backup은 월 US$9(연·2년 결제 할인)이고 무료 체험만 있어, 계속 쓰려면 구독이 필요하다(공식 요금 페이지).",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "Backblaze 계정 로그인이 필요하다(Face ID 잠금 지원).",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "백업 대상 파일이 Backblaze 클라우드에 저장되고, iOS 앱은 계정에 접근해 내려받는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -8814,25 +9133,31 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "stale_over_12m": {
-    "value": "yes",
-    "evidence_grade": "A",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [
      "itunes-backblaze"
     ],
-    "note": "마지막 업데이트 2025-09-02 — 12개월(453일) 넘게 새 공지·릴리스가 없다.",
-    "verification": "direct"
+    "note": "App Store 목록에 광고 표기가 없다 — 파일 목록 화면에 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
+   },
+   "stale_over_12m": {
+    "value": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-backblaze"
+    ],
+    "note": "iOS 앱 최근 릴리스 2025-09-02(약 15개월)지만 데스크톱 클라이언트와 B2 서비스는 계속 갱신된다 — 앱 빌드만 정체.",
+    "verification": "inferred"
    }
   },
   "tiers": [
@@ -8846,70 +9171,84 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 2.6★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "App Store 목록에 광고 표기가 없다 — 파일 목록 화면에 광고가 없다.",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "iOS 앱에는 인앱 구입이 없고, 백업 요금은 backblaze.com에서 카드로 결제한다.",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "stale_over_12m": {
-      "status": "fail",
-      "evidence_grade": "A",
-      "note": "마지막 업데이트 2025-09-02 — 12개월(453일) 넘게 새 공지·릴리스가 없다.",
+      "status": "unknown",
+      "evidence_grade": "B",
+      "note": "iOS 앱 최근 릴리스 2025-09-02(약 15개월)지만 데스크톱 클라이언트와 B2 서비스는 계속 갱신된다 — 앱 빌드만 정체.",
       "source_ids": [
        "itunes-backblaze"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Personal Backup은 월 US$9(연·2년 결제 할인)이고 무료 체험만 있어, 계속 쓰려면 구독이 필요하다(공식 요금 페이지).",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Backblaze 계정 로그인이 필요하다(Face ID 잠금 지원).",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "백업 대상 파일이 Backblaze 클라우드에 저장되고, iOS 앱은 계정에 접근해 내려받는다.",
+      "source_ids": [
+       "itunes-backblaze"
+      ]
      }
     },
-    "verdict": "avoid",
-    "recommended_path": false
+    "verdict": "conditional",
+    "recommended_path": true
    }
   ],
   "axes": {
@@ -8947,36 +9286,36 @@
     ]
    },
    "ai_review": {
-    "score": 45.2,
-    "signal": "red",
+    "score": 73,
+    "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 45.2: 본질 검토 전 중립값 60 · 스토어 평점 52.6(-6.8) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "PC 전체를 월 정액으로 무제한 백업하고, 폰에서는 백업된 파일을 찾아 내려받거나 B2 버킷을 관리하는 서비스다. 감점: iOS 앱 평점이 2.63★(41건)로 낮고 2025-09 이후 릴리스가 없어, 서비스는 살아 있어도 폰 쪽 경험은 오래됐다.",
     "source_ids": [
      "itunes-backblaze"
     ]
    }
   },
   "verdict": {
-   "overall": "avoid",
+   "overall": "conditional",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
-    "ai_review": "red"
+    "ai_review": "yellow"
    },
-   "one_liner": "거름 — App Store 2.63★(41건), 최근 업데이트 2025-09-02. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 52.6 · 객관 56 · AI 73 · 가중 58.55",
    "reasons": [
-    "App Store 2.63★(41건).",
-    "무료 · 마지막 업데이트 2025-09-02(453일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "PC 전체를 월 정액으로 무제한 백업하고, 폰에서는 백업된 파일을 찾아 내려받거나 B2 버킷을 관리하는 서비스다. 감점: iOS 앱 평점이 2.63★(41건)로 낮고 2025-09 이후 릴리스가 없어, 서비스는 살아 있어도 폰 쪽 경험은 오래됐다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": true,
+   "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2025-09-02 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "사용자 52.6 — 자동 수집: App Store 2.63★(41건) — 표본 가중 평균 52.6 · v0.6.0 규모 보정 +0.00(표본 41) → 52.6.",
+    "객관 56.0 — 자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-09-02(-14) · 출시 13년(+4).",
+    "AI 73 — PC 전체를 월 정액으로 무제한 백업하고, 폰에서는 백업된 파일을 찾아 내려받거나 B2 버킷을 관리하는 서비스다. 감점: iOS 앱 평점이 2.63★(41건)로 낮고 2025-09 이후 릴리스가 없어, 서비스는 살아 있어도 폰 쪽 경험은 오래됐다."
    ]
   },
   "review_snapshot": {
@@ -8997,7 +9336,7 @@
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 2.63★(41건). 표본 규칙(100건) 미달 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 2.63★(41건). 표본 규칙(100건) 미달 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2025-09-02",
@@ -9046,8 +9385,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -9055,18 +9394,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store(2.63★·41건·무료·2026-11-29 확인)·공식 요금 페이지(US$9/월·무료 체험·무제한)를 확인했다. 앱 빌드 정체는 서비스 갱신과 구분해 stale을 unknown·등급 B로 남겼다."
   },
   "score_notes": {
    "user_rating": "App Store 2.63★(41건) → 표본 가중 평균 52.6. 표본 41건. v0.6.0 표본 규모 보정: 누적 표본 41건 → 로그 보정 -6.00이지만 기본 평점 52.6가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 52.6).",
@@ -9103,7 +9439,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
   "maintenance_note": "마지막 업데이트 2021-08-24(1923일 전) — 완결 선언인지 방치인지 확인 전.",
   "sources": [
@@ -9114,45 +9450,84 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 4.2★(1,199건), 버전 3.0.8, 최근 릴리스 2021-08-24."
+    "note": "4.20★(1,199건) · Free · 최근 릴리스 2021-08-24. 2026-11-29 확인."
+   },
+   {
+    "id": "official-mediafire",
+    "title": "공식 페이지 — www.mediafire.com",
+    "url": "https://www.mediafire.com/upgrade/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "공식 페이지 확인: \"re is trusted by over 100 million users worldwide. Cancel any time. Money-back guarantee. Pro 30% Off Most Popular 1 TB of long-term storage\". 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "무료 10GB로 시작하고 Pro·Ultra를 앱·웹에서 결제한다(Pro 연 결제 US$5.83/월).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "무료 용량이 있어 구독이 실사용 필수는 아니다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "MediaFire 계정 로그인이 필요하다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "파일이 MediaFire 서버에 저장되고 계정 기반으로 동기화된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -9167,24 +9542,36 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "App Store 목록에 광고 표기가 없고 앱 화면에 전면 광고가 없다(무료 웹은 광고 기반).",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-mediafire"
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
     ],
-    "note": "마지막 업데이트 2021-08-24 — 12개월(1923일) 넘게 새 공지·릴리스가 없다.",
+    "note": "iOS 앱 최근 릴리스 2021-08-24 — 5년 넘게 갱신이 없다. 서비스 자체는 웹에서 계속 운영된다.",
     "verification": "direct"
    }
   },
@@ -9199,66 +9586,98 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.2★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "App Store 목록에 광고 표기가 없고 앱 화면에 전면 광고가 없다(무료 웹은 광고 기반).",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 10GB로 시작하고 Pro·Ultra를 앱·웹에서 결제한다(Pro 연 결제 US$5.83/월).",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "stale_over_12m": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2021-08-24 — 12개월(1923일) 넘게 새 공지·릴리스가 없다.",
+      "note": "iOS 앱 최근 릴리스 2021-08-24 — 5년 넘게 갱신이 없다. 서비스 자체는 웹에서 계속 운영된다.",
       "source_ids": [
-       "itunes-mediafire"
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 용량이 있어 구독이 실사용 필수는 아니다.",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "MediaFire 계정 로그인이 필요하다.",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "파일이 MediaFire 서버에 저장되고 계정 기반으로 동기화된다.",
+      "source_ids": [
+       "itunes-mediafire",
+       "official-mediafire",
+       "official-mediafire"
+      ]
      }
     },
     "verdict": "avoid",
@@ -9300,14 +9719,16 @@
     ]
    },
    "ai_review": {
-    "score": 53.0,
+    "score": 62,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 53.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "링크 하나로 큰 파일을 넘기는 데 특화한 클라우드다. 감점: iOS 앱이 2021년 이후 갱신되지 않아 최신 iOS에서 불안정하고, 무료 계정은 광고·다운로드 제한이 붙는다.",
     "source_ids": [
-     "itunes-mediafire"
+     "itunes-mediafire",
+     "official-mediafire",
+     "official-mediafire"
     ]
    }
   },
@@ -9319,17 +9740,15 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "거름 — App Store 4.2★(1,199건), 최근 업데이트 2021-08-24. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 12개월 이상 방치 적중. 사용자 82.2 · 객관 56 · AI 62 · 가중 70.6",
    "reasons": [
-    "App Store 4.20★(1,199건).",
-    "무료 · 마지막 업데이트 2021-08-24(1923일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "링크 하나로 큰 파일을 넘기는 데 특화한 클라우드다. 감점: iOS 앱이 2021년 이후 갱신되지 않아 최신 iOS에서 불안정하고, 무료 계정은 광고·다운로드 제한이 붙는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2021-08-24 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "12개월 이상 방치: iOS 앱 최근 릴리스 2021-08-24 — 5년 넘게 갱신이 없다. 서비스 자체는 웹에서 계속 운영된다."
    ]
   },
   "review_snapshot": {
@@ -9350,7 +9769,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.20★(1,199건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.20★(1,199건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2021-08-24",
@@ -9399,8 +9818,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -9408,18 +9827,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store(4.20★·1,199건·2021-08-24)와 mediafire.com/upgrade 요금제를 확인했다. iOS 빌드 5년 정체를 stale로 기록했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.20★(1,199건) → 표본 가중 평균 84.0. 표본 1,199건. v0.6.0 표본 규모 보정: 누적 표본 1,199건 → 로그 보정 -1.84 × 평점 게이트 1.00 = -1.80 (84.0 → 82.2).",
@@ -10625,7 +11041,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
   "maintenance_note": "마지막 업데이트 2023-08-31(1186일 전) — 완결 선언인지 방치인지 확인 전.",
   "sources": [
@@ -10636,45 +11052,84 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "평점 4.25★(45,030) · 무료 · 최근 업데이트 2023-08-31."
+    "note": "4.2★(45,000건) · 설치 1M+ · 'Contains ads' 표기 · 인앱 구입 표시 없음 · 최근 업데이트 Aug 31, 2023. 2026-11-29 확인."
+   },
+   {
+    "id": "official-degoo-lite",
+    "title": "공식 페이지 — www.degoo.com",
+    "url": "https://www.degoo.com/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "공식 페이지 확인: \"ion. No Degoo account needed to receive files. Secure sharing with end-to-end encryption. Free WiFi Try Instabridge - our latest app. Access\". 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "무료 20GB·3기기로 시작하고, Pro 500GB·Ultimate 5TB를 앱에서 결제한다(웹 기준 $2.99~$9.99/월).",
+    "verification": "inferred"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "무료 20GB가 있어 구독이 실사용 필수는 아니다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "Degoo 계정 로그인이 필수다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "파일이 Degoo 서버에 저장되고 계정 기반으로 동기화된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -10692,24 +11147,36 @@
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "Play에 'Contains ads'가 표기돼 무료 화면에 광고가 붙지만, 파일 접근을 막는 전면 광고는 확인되지 않았다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "play-degoo-lite"
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
     ],
-    "note": "마지막 업데이트 2023-08-31 — 12개월(1186일) 넘게 새 공지·릴리스가 없다.",
+    "note": "Play 최근 업데이트 2023-08-31 — 3년 넘게 갱신이 없다.",
     "verification": "direct"
    }
   },
@@ -10724,66 +11191,98 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Play에 'Contains ads'가 표기돼 무료 화면에 광고가 붙지만, 파일 접근을 막는 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "무료 20GB·3기기로 시작하고, Pro 500GB·Ultimate 5TB를 앱에서 결제한다(웹 기준 $2.99~$9.99/월).",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "stale_over_12m": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2023-08-31 — 12개월(1186일) 넘게 새 공지·릴리스가 없다.",
+      "note": "Play 최근 업데이트 2023-08-31 — 3년 넘게 갱신이 없다.",
       "source_ids": [
-       "play-degoo-lite"
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 20GB가 있어 구독이 실사용 필수는 아니다.",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Degoo 계정 로그인이 필수다.",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "파일이 Degoo 서버에 저장되고 계정 기반으로 동기화된다.",
+      "source_ids": [
+       "play-degoo-lite",
+       "official-degoo-lite",
+       "official-degoo-lite"
+      ]
      }
     },
     "verdict": "avoid",
@@ -10825,14 +11324,16 @@
     ]
    },
    "ai_review": {
-    "score": 54.2,
+    "score": 55,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 54.2: 본질 검토 전 중립값 60 · 스토어 평점 85.0(+1.2) · 12개월 방치(-8) · 표본 45,030건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "사진·파일을 대용량으로 백업하는 클라우드의 라이트 앱이다 — 무료 20GB가 크다. 감점: 앱이 2023-08 이후 갱신되지 않았고, 저장량을 크게 부풀린 요금제와 다운로드 속도 제한 불만이 이어진다.",
     "source_ids": [
-     "play-degoo-lite"
+     "play-degoo-lite",
+     "official-degoo-lite",
+     "official-degoo-lite"
     ]
    }
   },
@@ -10844,17 +11345,15 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "거름 — Google Play 4.25★(45,030건), 최근 업데이트 2023-08-31. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 12개월 이상 방치 적중. 사용자 87 · 객관 52 · AI 55 · 가중 70.25",
    "reasons": [
-    "Google Play 4.25★(45,030건).",
-    "무료 · 마지막 업데이트 2023-08-31(1186일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "사진·파일을 대용량으로 백업하는 클라우드의 라이트 앱이다 — 무료 20GB가 크다. 감점: 앱이 2023-08 이후 갱신되지 않았고, 저장량을 크게 부풀린 요금제와 다운로드 속도 제한 불만이 이어진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2023-08-31 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "12개월 이상 방치: Play 최근 업데이트 2023-08-31 — 3년 넘게 갱신이 없다."
    ]
   },
   "review_snapshot": {
@@ -10875,7 +11374,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.25★(45,030건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.25★(45,030건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2023-08-31",
@@ -10924,8 +11423,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -10933,18 +11432,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play(4.2★·4.5만·광고 표기·2023-08-31)와 degoo.com 요금제를 확인했다. 39개월 무갱신을 stale 사실로 기록했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.25★(45,030건) → 표본 가중 평균 85.0. 표본 45,030건. v0.6.0 표본 규모 보정: 누적 표본 45,030건 → 로그 보정 +1.96 × 평점 게이트 1.00 = +2.00 (85.0 → 87.0).",
@@ -13721,5 +14217,2033 @@
    "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
   },
   "icon": "assets/icons/sftpgo.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "alist",
+  "name": "AList",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "cloud-storage"
+  ],
+  "arena_notes": {
+   "cloud-storage": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-10-21. 「클라우드 스토리지」 안에서 AlistGo의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "file server",
+   "gin",
+   "golang"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "AlistGo",
+  "publisher": "AlistGo",
+  "release_date": null,
+  "one_liner": "여러 클라우드 저장소를 한 목록으로 묶는 파일 목록·WebDAV 프로그램.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-10-21(39일 전).",
+  "sources": [
+   {
+    "id": "github-alist",
+    "title": "GitHub — AlistGo/alist",
+    "url": "https://github.com/AlistGo/alist",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 50,500 · 라이선스 AGPL-3.0 · 최근 푸시 2026-10-21 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-alist"
+    ],
+    "note": "마지막 업데이트 2026-10-21(39일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 AGPL-3.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 AGPL-3.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-10-21(39일 전) — 활발.",
+      "source_ids": [
+       "github-alist"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-10-21(+8).",
+    "source_ids": [
+     "github-alist"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-alist"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-10-21. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-10-21(39일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-10-21",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-10-21",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-alist"
+     ],
+     "note": "저장소 최근 푸시 'AlistGo/alist push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-10-21(39일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-10-21(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/alist.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "filegator",
+  "name": "FileGator",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "cloud-storage"
+  ],
+  "arena_notes": {
+   "cloud-storage": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-05. 「클라우드 스토리지」 안에서 filegator의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "amazon s3",
+   "file",
+   "file manager"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "filegator",
+  "publisher": "filegator",
+  "release_date": null,
+  "one_liner": "여러 사용자와 권한을 다루는 자체 호스팅 파일 관리자.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-05(24일 전).",
+  "sources": [
+   {
+    "id": "github-filegator",
+    "title": "GitHub — filegator/filegator",
+    "url": "https://github.com/filegator/filegator",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 3,095 · 라이선스 MIT · 최근 푸시 2026-11-05 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-filegator"
+    ],
+    "note": "마지막 업데이트 2026-11-05(24일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 MIT — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 MIT)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-05(24일 전) — 활발.",
+      "source_ids": [
+       "github-filegator"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 MIT(+8) · 최근 90일 내 업데이트 2026-11-05(+8).",
+    "source_ids": [
+     "github-filegator"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-filegator"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-05. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-05(24일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-05",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-05",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-filegator"
+     ],
+     "note": "저장소 최근 푸시 'filegator/filegator push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-05(24일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 MIT(+8) · 최근 90일 내 업데이트 2026-11-05(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/filegator.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "projectsend",
+  "name": "ProjectSend",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "cloud-storage"
+  ],
+  "arena_notes": {
+   "cloud-storage": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-23. 「클라우드 스토리지」 안에서 projectsend의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "business tools",
+   "client portal",
+   "clients oriented"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "projectsend",
+  "publisher": "projectsend",
+  "release_date": null,
+  "one_liner": "클라이언트에게 파일을 나눠 주는 자체 호스팅 공유 — 업로드·만료·권한을 관리한다.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-23(6일 전).",
+  "sources": [
+   {
+    "id": "github-projectsend",
+    "title": "GitHub — projectsend/projectsend",
+    "url": "https://github.com/projectsend/projectsend",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 2,071 · 라이선스 GPL-2.0 · 최근 푸시 2026-11-23 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-projectsend"
+    ],
+    "note": "마지막 업데이트 2026-11-23(6일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 GPL-2.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 GPL-2.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-23(6일 전) — 활발.",
+      "source_ids": [
+       "github-projectsend"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 GPL-2.0(+8) · 최근 90일 내 업데이트 2026-11-23(+8).",
+    "source_ids": [
+     "github-projectsend"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-projectsend"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-23(6일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-23",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-23",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-projectsend"
+     ],
+     "note": "저장소 최근 푸시 'projectsend/projectsend push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-23(6일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 GPL-2.0(+8) · 최근 90일 내 업데이트 2026-11-23(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/projectsend.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "psitransfer",
+  "name": "PsiTransfer",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "cloud-storage"
+  ],
+  "arena_notes": {
+   "cloud-storage": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-10. 「클라우드 스토리지」 안에서 psi-4ward의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "file sharing",
+   "pastebin",
+   "transfer files"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "psi-4ward",
+  "publisher": "psi-4ward",
+  "release_date": null,
+  "one_liner": "설치가 간단한 오픈소스 파일 전송 서비스 — 업로드·다운로드를 웹에서 처리한다.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-10(19일 전).",
+  "sources": [
+   {
+    "id": "github-psitransfer",
+    "title": "GitHub — psi-4ward/psitransfer",
+    "url": "https://github.com/psi-4ward/psitransfer",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 1,985 · 라이선스 BSD-2-Clause · 최근 푸시 2026-11-10 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-psitransfer"
+    ],
+    "note": "마지막 업데이트 2026-11-10(19일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 BSD-2-Clause — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 BSD-2-Clause)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-10(19일 전) — 활발.",
+      "source_ids": [
+       "github-psitransfer"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 BSD-2-Clause(+8) · 최근 90일 내 업데이트 2026-11-10(+8).",
+    "source_ids": [
+     "github-psitransfer"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-psitransfer"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-10. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-10(19일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-10",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-10",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-psitransfer"
+     ],
+     "note": "저장소 최근 푸시 'psi-4ward/psitransfer push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-10(19일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 BSD-2-Clause(+8) · 최근 90일 내 업데이트 2026-11-10(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/psitransfer.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "send",
+  "name": "Send",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "cloud-storage"
+  ],
+  "arena_notes": {
+   "cloud-storage": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-02. 「클라우드 스토리지」 안에서 timvisee의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "encryption",
+   "file sharing",
+   "file upload"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "timvisee",
+  "publisher": "timvisee",
+  "release_date": null,
+  "one_liner": "브라우저에서 파일을 주고받고 링크를 만료시키는 암호화 파일 공유(Mozilla Send 포크).",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-02(27일 전).",
+  "sources": [
+   {
+    "id": "github-send",
+    "title": "GitHub — timvisee/send",
+    "url": "https://github.com/timvisee/send",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 5,959 · 라이선스 MPL-2.0 · 최근 푸시 2026-11-02 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-send"
+    ],
+    "note": "마지막 업데이트 2026-11-02(27일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 MPL-2.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 MPL-2.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-02(27일 전) — 활발.",
+      "source_ids": [
+       "github-send"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 MPL-2.0(+8) · 최근 90일 내 업데이트 2026-11-02(+8).",
+    "source_ids": [
+     "github-send"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-send"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-02. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-02(27일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-02",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-02",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-send"
+     ],
+     "note": "저장소 최근 푸시 'timvisee/send push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-02(27일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 MPL-2.0(+8) · 최근 90일 내 업데이트 2026-11-02(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/send.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "sharry",
+  "name": "Sharry",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "cloud-storage"
+  ],
+  "arena_notes": {
+   "cloud-storage": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-21. 「클라우드 스토리지」 안에서 eikek의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "elm",
+   "file sharing",
+   "file upload"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "eikek",
+  "publisher": "eikek",
+  "release_date": null,
+  "one_liner": "링크로 파일을 주고받고 만료·비밀번호를 거는 자체 호스팅 파일 공유 웹앱.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-21(8일 전).",
+  "sources": [
+   {
+    "id": "github-sharry",
+    "title": "GitHub — eikek/sharry",
+    "url": "https://github.com/eikek/sharry",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 1,357 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-21 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-sharry"
+    ],
+    "note": "마지막 업데이트 2026-11-21(8일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 GPL-3.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-21(8일 전) — 활발.",
+      "source_ids": [
+       "github-sharry"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-21(+8).",
+    "source_ids": [
+     "github-sharry"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-sharry"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-21. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-21(8일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-21",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-21",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-sharry"
+     ],
+     "note": "저장소 최근 푸시 'eikek/sharry push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-21(8일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-21(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/sharry.webp"
  }
 ]

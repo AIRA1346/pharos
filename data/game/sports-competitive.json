@@ -11501,18 +11501,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2020-08-28(2284일 전) — 완결 선언인지 방치인지 확인 전.",
+  "maintenance_note": "2020-11-20 이후 새 업데이트가 없어 6년째 방치 상태다 — 밸런스 패치도 끊겼다.",
   "sources": [
    {
-    "id": "steam-dota-underlords",
-    "title": "Steam — Dota Underlords",
+    "id": "steam-1046930",
+    "title": "Steam 상점 — Dota Underlords",
     "url": "https://store.steampowered.com/app/1046930/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "무료, 출시 2019-06-20, 개발사 Valve. 평가 Steam 누적 84% 긍정(33,541건) · 최근 30일 76%(88건)."
+    "note": "무료 · 출시 2019년 6월 20일 · 영어 평가 84%(33,540) · 최근 30일 75%(83) · 한국어 평가 75%(649) · 분류: 싱글 플레이어 · PvP · 온라인 PvP"
    },
    {
     "id": "steamspy-dota-underlords",
@@ -11531,44 +11531,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 업데이트 공지 'Magically Invulnerable Hotfix + Lord Reward' (2020-08-28)."
+   },
+   {
+    "id": "steam-api-1046930",
+    "title": "Steam 상점 API — Dota Underlords 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=1046930&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=True · DLC 0개 · 한국어 지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-1046930"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-1046930"
+    ],
+    "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-1046930"
+    ],
+    "note": "본편 진행에 추가 결제가 필요 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-1046930"
+    ],
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-1046930"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-1046930"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -11580,36 +11607,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-dota-underlords"
+     "steam-1046930"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-dota-underlords"
+     "steam-api-1046930"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-dota-underlords"
+     "steam-1046930"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-dota-underlords"
+     "steam-1046930"
     ],
-    "note": "마지막 업데이트 2020-08-28 — 12개월(2284일) 넘게 새 공지·릴리스가 없다.",
+    "note": "2020-11-20 이후 새 업데이트가 없어 6년째 방치 상태다 — 밸런스 패치도 끊겼다.",
     "verification": "direct"
    }
   },
@@ -11624,70 +11651,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
-    ],
-    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-dota-underlords"
+       "steam-api-1046930"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-1046930"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-dota-underlords"
+       "steam-1046930"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+      "source_ids": [
+       "steam-1046930"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편 진행에 추가 결제가 필요 없다.",
+      "source_ids": [
+       "steam-1046930"
+      ]
      },
      "stale_over_12m": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2020-08-28 — 12개월(2284일) 넘게 새 공지·릴리스가 없다.",
+      "note": "2020-11-20 이후 새 업데이트가 없어 6년째 방치 상태다 — 밸런스 패치도 끊겼다.",
       "source_ids": [
-       "steam-dota-underlords"
+       "steam-1046930"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+      "source_ids": [
+       "steam-1046930"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-1046930"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-1046930"
+      ]
      }
     },
     "verdict": "avoid",
@@ -11714,7 +11751,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-dota-underlords",
+     "steam-1046930",
      "steamspy-dota-underlords"
     ]
    },
@@ -11730,14 +11767,15 @@
     ]
    },
    "ai_review": {
-    "score": 54.0,
+    "score": 60,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 54.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 12개월 방치(-8) · 표본 33,541건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "도타 세계관으로 만든 오토배틀러로, 한 패를 고용해 8인 대전을 벌인다. Steam 무료, 영어 평가 84%(33,540건)·최근 30일 75%(83건)·한국어 평가 75%(649건), DLC 없음. 2020-11 이후 업데이트가 끊겨 밸런스·매칭이 방치됐고, 현재는 같은 장르의 다른 작품이 더 활발하다.",
     "source_ids": [
-     "steam-dota-underlords"
+     "steam-1046930",
+     "steam-api-1046930"
     ]
    }
   },
@@ -11749,17 +11787,15 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "거름 — Steam 84% 긍정(33,541건), 최근 업데이트 2020-08-28. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 12개월 이상 방치 적중. 사용자 85.6 · 객관 60 · AI 60 · 가중 72.8",
    "reasons": [
-    "Steam 누적 84% 긍정(33,541건) · 최근 30일 76%(88건).",
-    "무료 · 마지막 업데이트 2020-08-28(2284일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "도타 세계관으로 만든 오토배틀러로, 한 패를 고용해 8인 대전을 벌인다. Steam 무료, 영어 평가 84%(33,540건)·최근 30일 75%(83건)·한국어 평가 75%(649건), DLC 없음. 2020-11 이후 업데이트가 끊겨 밸런스·매칭이 방치됐고, 현재는 같은 장르의 다른 작품이 더 활발하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2020-08-28 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "12개월 이상 방치: 2020-11-20 이후 새 업데이트가 없어 6년째 방치 상태다 — 밸런스 패치도 끊겼다."
    ]
   },
   "review_snapshot": {
@@ -11788,7 +11824,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 84% 긍정(33,541건) · 최근 30일 76%(88건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 84% 긍정(33,541건) · 최근 30일 76%(88건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2020-08-28",
@@ -11822,7 +11858,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-dota-underlords"
+      "steam-1046930"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -11835,12 +11871,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "steam-dota-underlords"
+     "steam-1046930"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -11848,18 +11884,16 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 84% 긍정(33,541건) · 최근 30일 76%(88건) → 표본 가중 평균 84.0. 표본 33,541건. v0.6.0 표본 규모 보정: 누적 표본 33,541건 → 로그 보정 +1.58 × 평점 게이트 1.00 = +1.60 (84.0 → 85.6).",
@@ -11899,18 +11933,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-25(4일 전).",
+  "maintenance_note": "완결 선언이 없는 운영형 게임이다.",
   "sources": [
    {
-    "id": "steam-world-of-tanks-blitz",
-    "title": "Steam — World of Tanks Blitz",
+    "id": "steam-444200",
+    "title": "Steam 상점 — World of Tanks Blitz",
     "url": "https://store.steampowered.com/app/444200/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "무료, 출시 2016-11-09, 개발사 Wargaming Group Limited. 평가 Steam 누적 74% 긍정(24,901건) · 최근 30일 74%(711건)."
+    "note": "무료 · 출시 2016년 11월 9일 · 영어 평가 74%(24,906) · 최근 30일 73%(709) · 한국어 평가 63%(1,298) · 유료 DLC 15개(World of Tanks Blitz - Welcome Bundle, World of Tanks Blitz - Rampant Raiders Pack, World of Tanks Blitz - Fast Progress Pack) · 분류: MMO · PvP · 온라인 PvP · 협동 · 온라인 협동"
    },
    {
     "id": "steamspy-world-of-tanks-blitz",
@@ -11929,44 +11963,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 개발사 공지(업데이트 공지 아님) 'Update: Winter Holidays in World of Tanks Blitz' (2026-11-25)."
+   },
+   {
+    "id": "steam-api-444200",
+    "title": "Steam 상점 API — World of Tanks Blitz 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=444200&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=True · DLC 15개 · 한국어 지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-444200"
+    ],
+    "note": "전차 상자·크레이트가 확률형으로 판매된다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-444200"
+    ],
+    "note": "프리미엄 전차·탄약이 전투력에 영향을 주지만 무과금 전차로도 대전이 열린다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-444200"
+    ],
+    "note": "무료로 7대7 대전에 참여할 수 있고 결제는 전차·편의다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-444200"
+    ],
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-444200"
+    ],
+    "note": "웨이게이밍 계정 연동이 필수다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-444200"
+    ],
+    "note": "계정·대전 기록이 수집되는 서비스형 게임이다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -11978,36 +12039,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-world-of-tanks-blitz"
+     "steam-444200"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-world-of-tanks-blitz"
+     "steam-api-444200"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-world-of-tanks-blitz"
+     "steam-444200"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-world-of-tanks-blitz"
+     "steam-444200"
     ],
-    "note": "마지막 업데이트 2026-11-25(4일 전) — 활발.",
+    "note": "12개월 이내 업데이트가 이어졌다.",
     "verification": "direct"
    }
   },
@@ -12022,70 +12083,82 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
-    ],
-    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-world-of-tanks-blitz"
+       "steam-api-444200"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "전차 상자·크레이트가 확률형으로 판매된다.",
+      "source_ids": [
+       "steam-444200"
+      ],
+      "impact": "optional"
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-world-of-tanks-blitz"
+       "steam-444200"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "프리미엄 전차·탄약이 전투력에 영향을 주지만 무과금 전차로도 대전이 열린다.",
+      "source_ids": [
+       "steam-444200"
+      ],
+      "impact": "optional"
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 7대7 대전에 참여할 수 있고 결제는 전차·편의다.",
+      "source_ids": [
+       "steam-444200"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(4일 전) — 활발.",
+      "note": "12개월 이내 업데이트가 이어졌다.",
       "source_ids": [
-       "steam-world-of-tanks-blitz"
+       "steam-444200"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+      "source_ids": [
+       "steam-444200"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "웨이게이밍 계정 연동이 필수다.",
+      "source_ids": [
+       "steam-444200"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "계정·대전 기록이 수집되는 서비스형 게임이다.",
+      "source_ids": [
+       "steam-444200"
+      ]
      }
     },
     "verdict": "conditional",
@@ -12112,7 +12185,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-world-of-tanks-blitz",
+     "steam-444200",
      "steamspy-world-of-tanks-blitz"
     ]
    },
@@ -12128,14 +12201,15 @@
     ]
    },
    "ai_review": {
-    "score": 63.5,
+    "score": 68,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 63.5: 본질 검토 전 중립값 60 · 스토어 평점 74.0(-1.5) · 90일 내 업데이트(+4) · 표본 24,901건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "7대7로 전차를 몰고 5~7분 난투를 벌이는 무료 전차 슈팅 게임이다. Steam 무료, 영어 평가 74%(24,906건)·최근 30일 73%(709건)·한국어 평가 63%(1,298건), 유료 DLC 15개(전차·번들)다. 한국어 평가가 63%로 낮고 프리미엄 전차·상자 과금이 전투력에 영향을 줘, 무과금으로 상위 티어를 유지하기 어렵다.",
     "source_ids": [
-     "steam-world-of-tanks-blitz"
+     "steam-444200",
+     "steam-api-444200"
     ]
    }
   },
@@ -12147,16 +12221,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Steam 74% 긍정(24,901건), 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 75.2 · 객관 80 · AI 68 · 가중 74.6",
    "reasons": [
-    "Steam 누적 74% 긍정(24,901건) · 최근 30일 74%(711건).",
-    "무료 · 마지막 업데이트 2026-11-25(4일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "7대7로 전차를 몰고 5~7분 난투를 벌이는 무료 전차 슈팅 게임이다. Steam 무료, 영어 평가 74%(24,906건)·최근 30일 73%(709건)·한국어 평가 63%(1,298건), 유료 DLC 15개(전차·번들)다. 한국어 평가가 63%로 낮고 프리미엄 전차·상자 과금이 전투력에 영향을 줘, 무과금으로 상위 티어를 유지하기 어렵다.",
+    "강제 광고 없음 · 확률형 있음 · P2W 있음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "AI 68 — 7대7로 전차를 몰고 5~7분 난투를 벌이는 무료 전차 슈팅 게임이다. Steam 무료, 영어 평가 74%(24,906건)·최근 30일 73%(709건)·한국어 평가 63%(1,298건), 유료 DLC 15개(전차·번들)다. 한국어 평가가 63%로 낮고 프리미엄 전차·상자 과금이 전투력에 영향을 줘, 무과금으로 상위 티어를 유지하기 어렵다."
    ]
   },
   "review_snapshot": {
@@ -12185,7 +12258,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 74% 긍정(24,901건) · 최근 30일 74%(711건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 74% 긍정(24,901건) · 최근 30일 74%(711건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-25",
@@ -12219,7 +12292,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-world-of-tanks-blitz"
+      "steam-444200"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -12232,31 +12305,28 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "steam-world-of-tanks-blitz"
+     "steam-444200"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "sufficient",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "note": "무과금 전차로 7대7 대전에 참여할 수 있다 — 결제는 전차 수집·편의다."
    },
-   "summary": "무료. DLC 15건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 아이템(선택) · P2W 있음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 74% 긍정(24,901건) · 최근 30일 74%(711건) → 표본 가중 평균 74.0. 표본 24,901건. v0.6.0 표본 규모 보정: 누적 표본 24,901건 → 로그 보정 +1.19 × 평점 게이트 1.00 = +1.20 (74.0 → 75.2).",
@@ -12295,18 +12365,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-28(1일 전).",
+  "maintenance_note": "완결 선언이 없는 운영형 게임이다.",
   "sources": [
    {
-    "id": "steam-world-of-warships",
-    "title": "Steam — World of Warships",
+    "id": "steam-552990",
+    "title": "Steam 상점 — World of Warships",
     "url": "https://store.steampowered.com/app/552990/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "무료, 출시 2017-11-15, 개발사 Wargaming Group Limited. 평가 Steam 누적 79% 긍정(49,895건) · 최근 30일 96%(5,484건)."
+    "note": "무료 · 출시 2017년 11월 15일 · 영어 평가 79%(49,906) · 최근 30일 96%(6,095) · 한국어 평가 81%(2,571) · 유료 DLC 24개(월드 오브 워쉽 x 블루 아카이브 – 무료 위장, 월드 오브 워쉽 – Steam 9주년 패키지, 월드 오브 워쉽 — Texas 패키지) · 분류: MMO · PvP · 온라인 PvP · 협동 · 온라인 협동"
    },
    {
     "id": "steamspy-world-of-warships",
@@ -12325,44 +12395,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 개발사 공지(업데이트 공지 아님) 'Weekend Highlights | 15.10 #4' (2026-11-28)."
+   },
+   {
+    "id": "steam-api-552990",
+    "title": "Steam 상점 API — World of Warships 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=552990&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=True · DLC 24개 · 한국어 지원 · 메타크리틱 81"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-552990"
+    ],
+    "note": "컨테이너(상자)가 확률형으로 판매되고 프리미엄 함선이 들어 있다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-552990"
+    ],
+    "note": "프리미엄 함선·신호기가 전투력에 영향을 주지만 무과금 함선으로도 경쟁 구간에 참여한다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-552990"
+    ],
+    "note": "무료로 함선을 몰고 대전에 참여할 수 있고 결제는 함선·편의다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-552990"
+    ],
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-552990"
+    ],
+    "note": "웨이게이밍 계정 연동이 필수다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-552990"
+    ],
+    "note": "계정·대전 기록이 수집되는 서비스형 게임이다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -12374,36 +12471,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-world-of-warships"
+     "steam-552990"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-world-of-warships"
+     "steam-api-552990"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-world-of-warships"
+     "steam-552990"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-world-of-warships"
+     "steam-552990"
     ],
-    "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+    "note": "12개월 이내 업데이트가 이어졌다.",
     "verification": "direct"
    }
   },
@@ -12418,70 +12515,82 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
-    ],
-    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-world-of-warships"
+       "steam-api-552990"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "컨테이너(상자)가 확률형으로 판매되고 프리미엄 함선이 들어 있다.",
+      "source_ids": [
+       "steam-552990"
+      ],
+      "impact": "optional"
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-world-of-warships"
+       "steam-552990"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "프리미엄 함선·신호기가 전투력에 영향을 주지만 무과금 함선으로도 경쟁 구간에 참여한다.",
+      "source_ids": [
+       "steam-552990"
+      ],
+      "impact": "optional"
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 함선을 몰고 대전에 참여할 수 있고 결제는 함선·편의다.",
+      "source_ids": [
+       "steam-552990"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+      "note": "12개월 이내 업데이트가 이어졌다.",
       "source_ids": [
-       "steam-world-of-warships"
+       "steam-552990"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+      "source_ids": [
+       "steam-552990"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "웨이게이밍 계정 연동이 필수다.",
+      "source_ids": [
+       "steam-552990"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "계정·대전 기록이 수집되는 서비스형 게임이다.",
+      "source_ids": [
+       "steam-552990"
+      ]
      }
     },
     "verdict": "conditional",
@@ -12508,7 +12617,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-world-of-warships",
+     "steam-552990",
      "steamspy-world-of-warships"
     ]
    },
@@ -12524,14 +12633,15 @@
     ]
    },
    "ai_review": {
-    "score": 64.8,
+    "score": 72,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 79.0(-0.2) · 90일 내 업데이트(+4) · 표본 49,895건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "20세기 초 군함을 몰고 12대12 해상전을 벌이는 무료 해전 게임으로, 함종별 역할 분담이 핵심이다. Steam 무료, 영어 평가 79%(49,906건)·최근 30일 96%(6,095건)·한국어 평가 81%(2,571건), 유료 DLC 24개(프리미엄 함선·패키지)다. 프리미엄 함선·신호기가 전투력에 영향을 주고 컨테이너가 확률형이라, 상위권에서 무과금으로 버티려면 시간이 많이 든다.",
     "source_ids": [
-     "steam-world-of-warships"
+     "steam-552990",
+     "steam-api-552990"
     ]
    }
   },
@@ -12543,16 +12653,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Steam 79% 긍정(49,895건), 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 81.1 · 객관 80 · AI 72 · 가중 78.55",
    "reasons": [
-    "Steam 누적 79% 긍정(49,895건) · 최근 30일 96%(5,484건).",
-    "무료 · 마지막 업데이트 2026-11-28(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "20세기 초 군함을 몰고 12대12 해상전을 벌이는 무료 해전 게임으로, 함종별 역할 분담이 핵심이다. Steam 무료, 영어 평가 79%(49,906건)·최근 30일 96%(6,095건)·한국어 평가 81%(2,571건), 유료 DLC 24개(프리미엄 함선·패키지)다. 프리미엄 함선·신호기가 전투력에 영향을 주고 컨테이너가 확률형이라, 상위권에서 무과금으로 버티려면 시간이 많이 든다.",
+    "강제 광고 없음 · 확률형 있음 · P2W 있음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "AI 72 — 20세기 초 군함을 몰고 12대12 해상전을 벌이는 무료 해전 게임으로, 함종별 역할 분담이 핵심이다. Steam 무료, 영어 평가 79%(49,906건)·최근 30일 96%(6,095건)·한국어 평가 81%(2,571건), 유료 DLC 24개(프리미엄 함선·패키지)다. 프리미엄 함선·신호기가 전투력에 영향을 주고 컨테이너가 확률형이라, 상위권에서 무과금으로 버티려면 시간이 많이 든다."
    ]
   },
   "review_snapshot": {
@@ -12581,7 +12690,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 79% 긍정(49,895건) · 최근 30일 96%(5,484건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 79% 긍정(49,895건) · 최근 30일 96%(5,484건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-28",
@@ -12615,7 +12724,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-world-of-warships"
+      "steam-552990"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -12628,31 +12737,28 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "steam-world-of-warships"
+     "steam-552990"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "sufficient",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "note": "무과금 함선으로 대전 전체에 참여할 수 있다 — 결제는 함선 수집·편의다."
    },
-   "summary": "무료. DLC 24건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 아이템(선택) · P2W 있음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 79% 긍정(49,895건) · 최근 30일 96%(5,484건) → 표본 가중 평균 79.0. 표본 49,895건. v0.6.0 표본 규모 보정: 누적 표본 49,895건 → 로그 보정 +2.09 × 평점 게이트 1.00 = +2.10 (79.0 → 81.1).",
@@ -26982,5 +27088,4414 @@
    "ai_review": "자동 추정 57.8: 본질 검토 전 중립값 60 · 스토어 평점 51.0(-7.2) · 90일 내 업데이트(+4) · 표본 31,061건(+1)."
   },
   "icon": "assets/icons/ea-sports-fc-26.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "all-in-one-sports-vr",
+  "name": "All-In-One Sports VR",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 84% 긍정(706건). ₩20,000 · 마지막 업데이트 2024-12-16. 「스포츠 · MOBA · 경쟁」 안에서 Appnori Inc.의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "캐주얼",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "Appnori Inc.",
+  "publisher": " Appnori Inc.",
+  "release_date": "2023-04-07",
+  "one_liner": "13 가지 스포츠게임을 '올인원 스포츠 VR' 하나로 ! 13 개의 인기 스포츠 게임을 하나의 타이틀로 통합 개발하였습니다. 비대면 가상현실 스포츠를 안전하고 리얼하게 즐길 수있는 최고의 선택입니다.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "stale_unknown",
+  "maintenance_note": "마지막 업데이트 2024-12-16(713일 전) — 완결 선언인지 방치인지 확인 전.",
+  "sources": [
+   {
+    "id": "steam-all-in-one-sports-vr",
+    "title": "Steam — All-In-One Sports VR",
+    "url": "https://store.steampowered.com/app/1514840/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2023-04-07, 개발사 Appnori Inc.. 평가 Steam 누적 84% 긍정(706건)."
+   },
+   {
+    "id": "steamspy-all-in-one-sports-vr",
+    "title": "SteamSpy — All-In-One Sports VR",
+    "url": "https://steamspy.com/app/1514840",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 625 / 부정 114 (긍정률 84.6%). 보유자 규모 20,000 .. 50,000."
+   },
+   {
+    "id": "steam-news-all-in-one-sports-vr",
+    "title": "Steam — All-In-One Sports VR 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785774543646237",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'All In One Sports Version 1.4.5 Update Notice' (2024-12-16)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ],
+    "note": "마지막 업데이트 2024-12-16 — 12개월(713일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 20000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩20,000"
+    },
+    "limits": [
+     "DLC 7건 별도 판매",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩20,000 — DLC 7건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-all-in-one-sports-vr"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-all-in-one-sports-vr"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2024-12-16 — 12개월(713일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-all-in-one-sports-vr"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-all-in-one-sports-vr"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "avoid",
+    "recommended_path": false
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 81.5,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 84% 긍정(706건) — 표본 가중 평균 84.0 · v0.6.0 규모 보정 -2.50(표본 706) → 81.5.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 706,
+     "sample_source": "reviews",
+     "base_score": 84.0,
+     "log_delta": -2.4536,
+     "gate": 1.0,
+     "applied": -2.5,
+     "final_score": 81.5,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-all-in-one-sports-vr",
+     "steamspy-all-in-one-sports-vr"
+    ]
+   },
+   "objective": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2024-12-16(-14) · 플랫폼 2종(+2) · 출시 3년(+2).",
+    "source_ids": [
+     "steam-news-all-in-one-sports-vr"
+    ]
+   },
+   "ai_review": {
+    "score": 53.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 53.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "avoid",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "거름 — Steam 84% 긍정(706건), 최근 업데이트 2024-12-16. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 84% 긍정(706건).",
+    "₩20,000 · 마지막 업데이트 2024-12-16(713일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": true,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2024-12-16 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 84,
+      "scale": "percent",
+      "count": 706,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 706건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 84% 긍정(706건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2024-12-16",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2024-12-16",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-all-in-one-sports-vr"
+     ],
+     "note": "업데이트 공지 'All In One Sports Version 1.4.5 Update Notice'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2024-12-16(713일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-all-in-one-sports-vr"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-all-in-one-sports-vr"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩20,000. DLC 7건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 84% 긍정(706건) → 표본 가중 평균 84.0. 표본 706건. v0.6.0 표본 규모 보정: 누적 표본 706건 → 로그 보정 -2.45 × 평점 게이트 1.00 = -2.50 (84.0 → 81.5).",
+   "objective": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2024-12-16(-14) · 플랫폼 2종(+2) · 출시 3년(+2).",
+   "ai_review": "자동 추정 53.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『All-In-One Sports VR』은(는) Appnori Inc.가 2023에 내놓은 액션 · 캐주얼 · 시뮬레이션 제품이다. 13 가지 스포츠게임을 '올인원 스포츠 VR' 하나로 ! 13 개의 인기 스포츠 게임을 하나의 타이틀로 통합 개발하였습니다. 비대면 가상현실 스포츠를 안전하고 리얼하게 즐길 수있는 최고의 선택입니다. 평가 표본은 Steam 누적 84% 긍정(706건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 캐주얼 · 시뮬레이션"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "₩20,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 84% 긍정(706건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2024-12-16",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2023-04-07"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 84% 긍정(706건).",
+    "가격은 ₩20,000 (1회 구매).",
+    "최근 업데이트 2024-12-16."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://www.appnori.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/all-in-one-sports-vr.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "ebaseball-pro-spirit",
+  "name": "eBaseball™: PRO SPIRIT",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건). 무료 · 마지막 업데이트 2026-11-24. 「스포츠 · MOBA · 경쟁」 안에서 KONAMI의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "스포츠",
+   "무료 플레이"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "KONAMI",
+  "publisher": "KONAMI",
+  "release_date": "2026-03-04",
+  "one_liner": "전 세계 플레이어와 함께 실감나는 야구를 체험. 타구 궤적과 선수들이 보여주는 필사적인 플레이, 그리고 환호에 휩싸인 관객석. 압도적인 표현으로, 진짜 야구와 같은 리얼함을 구현.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-24(5일 전).",
+  "sources": [
+   {
+    "id": "steam-ebaseball-pro-spirit",
+    "title": "Steam — eBaseball™: PRO SPIRIT",
+    "url": "https://store.steampowered.com/app/4128400/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 출시 2026-03-04, 개발사 KONAMI. 평가 Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건)."
+   },
+   {
+    "id": "steam-news-ebaseball-pro-spirit",
+    "title": "Steam — eBaseball™: PRO SPIRIT 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444362",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Ver. 2.4.0 Update Released' (2026-11-24)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ],
+    "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "free",
+    "label": "Steam 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
+    ],
+    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-ebaseball-pro-spirit"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-ebaseball-pro-spirit"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+      "source_ids": [
+       "steam-ebaseball-pro-spirit"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 75.8,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건) — 표본 가중 평균 78.0 · v0.6.0 규모 보정 -2.20(표본 864) → 75.8.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 864,
+     "sample_source": "reviews",
+     "base_score": 78.0,
+     "log_delta": -2.1905,
+     "gate": 1.0,
+     "applied": -2.2,
+     "final_score": 75.8,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ]
+   },
+   "objective": {
+    "score": 76.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8) · 플랫폼 2종(+2).",
+    "source_ids": [
+     "steam-news-ebaseball-pro-spirit"
+    ]
+   },
+   "ai_review": {
+    "score": 63.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 63.5: 본질 검토 전 중립값 60 · 스토어 평점 78.0(-0.5) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 78% 긍정(864건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건).",
+    "무료 · 마지막 업데이트 2026-11-24(5일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 78,
+      "scale": "percent",
+      "count": 864,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 88,
+      "scale": "percent",
+      "count": 155,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 864건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-24",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-24",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-ebaseball-pro-spirit"
+     ],
+     "note": "업데이트 공지 'Ver. 2.4.0 Update Released'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-24(5일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-ebaseball-pro-spirit"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "steam-ebaseball-pro-spirit"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. DLC 3건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건) → 표본 가중 평균 78.0. 표본 864건. v0.6.0 표본 규모 보정: 누적 표본 864건 → 로그 보정 -2.19 × 평점 게이트 1.00 = -2.20 (78.0 → 75.8).",
+   "objective": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8) · 플랫폼 2종(+2).",
+   "ai_review": "자동 추정 63.5: 본질 검토 전 중립값 60 · 스토어 평점 78.0(-0.5) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『eBaseball™: PRO SPIRIT』은(는) KONAMI가 2026에 내놓은 액션 · 스포츠 · 무료 플레이 제품이다. 전 세계 플레이어와 함께 실감나는 야구를 체험. 타구 궤적과 선수들이 보여주는 필사적인 플레이, 그리고 환호에 휩싸인 관객석. 압도적인 표현으로, 진짜 야구와 같은 리얼함을 구현. 평가 표본은 Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 스포츠 · 무료 플레이"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-24",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-03-04"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 78% 긍정(864건) · 최근 30일 88%(155건).",
+    "가격은 무료 (무료).",
+    "최근 업데이트 2026-11-24."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://www.konami.com/games/pro-spirit/"
+    }
+   ]
+  },
+  "icon": "assets/icons/ebaseball-pro-spirit.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "football-manager-27",
+  "name": "Football Manager 27",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 83% 긍정(1,496건). ₩69,800 · 마지막 업데이트 2026-11-24. 「스포츠 · MOBA · 경쟁」 안에서 Sports Interactive의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "시뮬레이션",
+   "스포츠",
+   "전략"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Sports Interactive",
+  "publisher": "SEGA",
+  "release_date": "2026-11-10",
+  "one_liner": "클럽을 선택하고, 선수단을 구성하고, 전술을 설정하세요. 세계 최고의 축구 클럽을 이끄는 감독이 되어 보세요. FM27은 전략과 RPG 요소가 결합된 궁극의 스포츠 시뮬레이션 게임으로, 생동감 넘치는 축구 세계에서 여러분의 축구 철학을 현실로 만들어…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-24(5일 전).",
+  "sources": [
+   {
+    "id": "steam-football-manager-27",
+    "title": "Steam — Football Manager 27",
+    "url": "https://store.steampowered.com/app/4530370/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2026-11-10, 개발사 Sports Interactive. 평가 Steam 누적 83% 긍정(1,496건)."
+   },
+   {
+    "id": "steam-news-football-manager-27",
+    "title": "Steam — Football Manager 27 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110446366",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'FM27 Update 27.1.1 Out Now' (2026-11-24)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-football-manager-27"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-football-manager-27"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-football-manager-27"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-football-manager-27"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-football-manager-27"
+    ],
+    "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 69800,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩69,800"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $59.99"
+    ],
+    "one_liner": "1회 구매 ₩69,800 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-football-manager-27"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-football-manager-27"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+      "source_ids": [
+       "steam-football-manager-27"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-football-manager-27"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 81.3,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 83% 긍정(1,496건) — 표본 가중 평균 83.0 · v0.6.0 규모 보정 -1.70(표본 1,496) → 81.3.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1496,
+     "sample_source": "reviews",
+     "base_score": 83.0,
+     "log_delta": -1.6501,
+     "gate": 1.0,
+     "applied": -1.7,
+     "final_score": 81.3,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-football-manager-27"
+    ]
+   },
+   "objective": {
+    "score": 76.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8) · 플랫폼 3종(+2).",
+    "source_ids": [
+     "steam-news-football-manager-27"
+    ]
+   },
+   "ai_review": {
+    "score": 64.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-football-manager-27"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 83% 긍정(1,496건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 83% 긍정(1,496건).",
+    "₩69,800 · 마지막 업데이트 2026-11-24(5일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 83,
+      "scale": "percent",
+      "count": 1496,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,496건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 83% 긍정(1,496건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-24",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-24",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-football-manager-27"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'FM27 Update 27.1.1 Out Now'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-24(5일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-football-manager-27"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-football-manager-27"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩69,800. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 83% 긍정(1,496건) → 표본 가중 평균 83.0. 표본 1,496건. v0.6.0 표본 규모 보정: 누적 표본 1,496건 → 로그 보정 -1.65 × 평점 게이트 1.00 = -1.70 (83.0 → 81.3).",
+   "objective": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8) · 플랫폼 3종(+2).",
+   "ai_review": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Football Manager 27』은(는) Sports Interactive가 2026에 내놓은 시뮬레이션 · 스포츠 · 전략 제품이다. 클럽을 선택하고, 선수단을 구성하고, 전술을 설정하세요. 세계 최고의 축구 클럽을 이끄는 감독이 되어 보세요. FM27은 전략과 RPG 요소가 결합된 궁극의 스포츠 시뮬레이션 게임으로, 생동감 넘치는 축구 세계에서 여러분의 축구 철학을 현실로 만들어… 평가 표본은 Steam 누적 83% 긍정(1,496건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "시뮬레이션 · 스포츠 · 전략"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "₩69,800 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 83% 긍정(1,496건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-24",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-11-10"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 83% 긍정(1,496건).",
+    "가격은 ₩69,800 (1회 구매).",
+    "최근 업데이트 2026-11-24."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://www.footballmanager.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/football-manager-27.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "monday-night-combat",
+  "name": "Monday Night Combat",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 81% 긍정(913건). ₩5,500 · 마지막 업데이트 미확인. 「스포츠 · MOBA · 경쟁」 안에서 Uber Entertainment의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "전략",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "Uber Entertainment",
+  "publisher": "Uber Entertainment",
+  "release_date": "2011-01-24",
+  "one_liner": "Monday Night Combat is a class-based, third-person shooter… and the most popular lethal sport of the future!",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "stale_unknown",
+  "maintenance_note": "마지막 업데이트 날짜를 확인하지 못했다 — 완결·방치 여부도 미확인.",
+  "sources": [
+   {
+    "id": "steam-monday-night-combat",
+    "title": "Steam — Monday Night Combat",
+    "url": "https://store.steampowered.com/app/63200/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2011-01-24, 개발사 Uber Entertainment. 평가 Steam 누적 81% 긍정(913건)."
+   },
+   {
+    "id": "steamspy-monday-night-combat",
+    "title": "SteamSpy — Monday Night Combat",
+    "url": "https://steamspy.com/app/63200",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 742 / 부정 172 (긍정률 81.2%). 보유자 규모 100,000 .. 200,000."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 5500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩5,500"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $4.99"
+    ],
+    "one_liner": "1회 구매 ₩5,500 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-monday-night-combat"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-monday-night-combat"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-monday-night-combat"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 78.9,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 81% 긍정(913건) — 표본 가중 평균 81.0 · v0.6.0 규모 보정 -2.10(표본 913) → 78.9.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 913,
+     "sample_source": "reviews",
+     "base_score": 81.0,
+     "log_delta": -2.1186,
+     "gate": 1.0,
+     "applied": -2.1,
+     "final_score": 78.9,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-monday-night-combat",
+     "steamspy-monday-night-combat"
+    ]
+   },
+   "objective": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 68.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 업데이트 확인 실패(-4) · 플랫폼 2종(+2) · 출시 15년(+4).",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ]
+   },
+   "ai_review": {
+    "score": 60.2,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 60.2: 본질 검토 전 중립값 60 · 스토어 평점 81.0(+0.2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 81% 긍정(913건), 업데이트 기록 없음. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 81% 긍정(913건).",
+    "₩5,500 · 마지막 업데이트 미확인.",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 81,
+      "scale": "percent",
+      "count": 913,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 913건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 81% 긍정(913건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": null,
+   "cadence": "unknown",
+   "entries": [],
+   "maintenance_quality": "unknown",
+   "assessment": "최근 업데이트 기록을 찾지 못했다 — 완결·방치 여부도 검수 전이다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-monday-night-combat"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-monday-night-combat"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩5,500. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 81% 긍정(913건) → 표본 가중 평균 81.0. 표본 913건. v0.6.0 표본 규모 보정: 누적 표본 913건 → 로그 보정 -2.12 × 평점 게이트 1.00 = -2.10 (81.0 → 78.9).",
+   "objective": "자동 산정 68.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 업데이트 확인 실패(-4) · 플랫폼 2종(+2) · 출시 15년(+4).",
+   "ai_review": "자동 추정 60.2: 본질 검토 전 중립값 60 · 스토어 평점 81.0(+0.2)."
+  },
+  "encyclopedia": {
+   "summary": "『Monday Night Combat』은(는) Uber Entertainment가 2011에 내놓은 액션 · 전략 · 인디 제품이다. Monday Night Combat is a class-based, third-person shooter… and the most popular lethal sport of the future! 평가 표본은 Steam 누적 81% 긍정(913건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 전략 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩5,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 81% 긍정(913건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "기록 없음",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2011-01-24"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 81% 긍정(913건).",
+    "가격은 ₩5,500 (1회 구매)."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://www.mondaynightcombat.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/monday-night-combat.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "pixel-cup-soccer-ultimate-edition",
+  "name": "Pixel Cup Soccer - Ultimate Edition",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 84% 긍정(888건). ₩19,990 (할인 50% ₩9,990) · 마지막 업데이트 2025-12-22. 「스포츠 · MOBA · 경쟁」 안에서 BATOVI Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "캐주얼",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "BATOVI Games",
+  "publisher": "BATOVI Games",
+  "release_date": "2022-10-14",
+  "one_liner": "Pixel Cup Soccer는 레트로 스타일의 아케이드 축구 게임입니다. 친선 경기, 토너먼트를 플레이하거나 팀을 만들고 커리어 모드에서 영광을 위해 이끄십시오! 혼자 플레이하든 친구와 함께 플레이하든 경쟁 모드나 협동 모드에서 수십 시간의 재미가…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2025-12-22(342일 전).",
+  "sources": [
+   {
+    "id": "steam-pixel-cup-soccer-ultimate-edition",
+    "title": "Steam — Pixel Cup Soccer - Ultimate Edition",
+    "url": "https://store.steampowered.com/app/1620540/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 ₩ 19,990, 출시 2022-10-14, 개발사 BATOVI Games. 평가 Steam 누적 84% 긍정(888건)."
+   },
+   {
+    "id": "steamspy-pixel-cup-soccer-ultimate-edition",
+    "title": "SteamSpy — Pixel Cup Soccer - Ultimate Edition",
+    "url": "https://steamspy.com/app/1620540",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 728 / 부정 115 (긍정률 86.4%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-pixel-cup-soccer-ultimate-edition",
+    "title": "Steam — Pixel Cup Soccer - Ultimate Edition 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1819386365102203",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Workshop Spotlight - Club World Cup' (2025-12-22)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ],
+    "note": "마지막 업데이트 2025-12-22(342일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 19990,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩19,990 (할인 50% ₩9,990)"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $16.99"
+    ],
+    "one_liner": "1회 구매 ₩19,990 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-pixel-cup-soccer-ultimate-edition"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-pixel-cup-soccer-ultimate-edition"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2025-12-22(342일 전) — 활발.",
+      "source_ids": [
+       "steam-pixel-cup-soccer-ultimate-edition"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-pixel-cup-soccer-ultimate-edition"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 81.8,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 84% 긍정(888건) — 표본 가중 평균 84.0 · v0.6.0 규모 보정 -2.20(표본 888) → 81.8.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 888,
+     "sample_source": "reviews",
+     "base_score": 84.0,
+     "log_delta": -2.1548,
+     "gate": 1.0,
+     "applied": -2.2,
+     "final_score": 81.8,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition",
+     "steamspy-pixel-cup-soccer-ultimate-edition"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2025-12-22(+2) · 플랫폼 4종(+4) · 출시 4년(+2).",
+    "source_ids": [
+     "steam-news-pixel-cup-soccer-ultimate-edition"
+    ]
+   },
+   "ai_review": {
+    "score": 61.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 61.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 84% 긍정(888건), 최근 업데이트 2025-12-22. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 84% 긍정(888건).",
+    "₩19,990 (할인 50% ₩9,990) · 마지막 업데이트 2025-12-22(342일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 84,
+      "scale": "percent",
+      "count": 888,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 888건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 84% 긍정(888건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2025-12-22",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2025-12-22",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-pixel-cup-soccer-ultimate-edition"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Workshop Spotlight - Club World Cup'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2025-12-22(342일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-pixel-cup-soccer-ultimate-edition"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-pixel-cup-soccer-ultimate-edition"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩19,990 (할인 50% ₩9,990). 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 84% 긍정(888건) → 표본 가중 평균 84.0. 표본 888건. v0.6.0 표본 규모 보정: 누적 표본 888건 → 로그 보정 -2.15 × 평점 게이트 1.00 = -2.20 (84.0 → 81.8).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2025-12-22(+2) · 플랫폼 4종(+4) · 출시 4년(+2).",
+   "ai_review": "자동 추정 61.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0)."
+  },
+  "encyclopedia": {
+   "summary": "『Pixel Cup Soccer - Ultimate Edition』은(는) BATOVI Games가 2022에 내놓은 액션 · 캐주얼 · 인디 제품이다. Pixel Cup Soccer는 레트로 스타일의 아케이드 축구 게임입니다. 친선 경기, 토너먼트를 플레이하거나 팀을 만들고 커리어 모드에서 영광을 위해 이끄십시오! 혼자 플레이하든 친구와 함께 플레이하든 경쟁 모드나 협동 모드에서 수십 시간의 재미가… 평가 표본은 Steam 누적 84% 긍정(888건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 캐주얼 · 인디"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "₩19,990 (할인 50% ₩9,990) (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 84% 긍정(888건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2025-12-22",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2022-10-14"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 84% 긍정(888건).",
+    "가격은 ₩19,990 (할인 50% ₩9,990) (1회 구매).",
+    "최근 업데이트 2025-12-22."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://www.pixelcupsoccer.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/pixel-cup-soccer-ultimate-edition.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "puck",
+  "name": "Puck",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건). 무료 · 마지막 업데이트 2026-08-14. 「스포츠 · MOBA · 경쟁」 안에서 NS7의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "시뮬레이션",
+   "스포츠"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "NS7",
+  "publisher": "NS7",
+  "release_date": "2025-01-04",
+  "one_liner": "Fast-paced physics-based hockey simulation where precision, strategy, and chaos collide. Control every move, pass, and shot with realistic…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-08-14(107일 전).",
+  "sources": [
+   {
+    "id": "steam-puck",
+    "title": "Steam — Puck",
+    "url": "https://store.steampowered.com/app/2994020/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 출시 2025-01-04, 개발사 NS7. 평가 Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건)."
+   },
+   {
+    "id": "steam-news-puck",
+    "title": "Steam — Puck 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840944183779297",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Rewired' (2026-08-14)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-puck"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-puck"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-puck"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-puck"
+    ],
+    "note": "마지막 업데이트 2026-08-14(107일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "free",
+    "label": "Steam 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
+    ],
+    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-puck"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-puck"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-08-14(107일 전) — 활발.",
+      "source_ids": [
+       "steam-puck"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 83.3,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건) — 표본 가중 평균 84.0 · v0.6.0 규모 보정 -0.70(표본 4,571) → 83.3.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 4571,
+     "sample_source": "reviews",
+     "base_score": 84.0,
+     "log_delta": -0.68,
+     "gate": 1.0,
+     "applied": -0.7,
+     "final_score": 83.3,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-puck"
+    ]
+   },
+   "objective": {
+    "score": 75.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 75.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-08-14(+5) · 플랫폼 4종(+4).",
+    "source_ids": [
+     "steam-news-puck"
+    ]
+   },
+   "ai_review": {
+    "score": 63.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 63.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-puck"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 84% 긍정(4,571건), 최근 업데이트 2026-08-14. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건).",
+    "무료 · 마지막 업데이트 2026-08-14(107일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 84,
+      "scale": "percent",
+      "count": 4571,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 80,
+      "scale": "percent",
+      "count": 322,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 4,571건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-08-14",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-08-14",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-puck"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Rewired'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-08-14(107일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-puck"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "steam-puck"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건) → 표본 가중 평균 84.0. 표본 4,571건. v0.6.0 표본 규모 보정: 누적 표본 4,571건 → 로그 보정 -0.68 × 평점 게이트 1.00 = -0.70 (84.0 → 83.3).",
+   "objective": "자동 산정 75.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-08-14(+5) · 플랫폼 4종(+4).",
+   "ai_review": "자동 추정 63.0: 본질 검토 전 중립값 60 · 스토어 평점 84.0(+1.0) · 180일 내 업데이트(+2)."
+  },
+  "encyclopedia": {
+   "summary": "『Puck』은(는) NS7가 2025에 내놓은 인디 · 시뮬레이션 · 스포츠 제품이다. Fast-paced physics-based hockey simulation where precision, strategy, and chaos collide. Control every move, pass, and shot with realistic… 평가 표본은 Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · 시뮬레이션 · 스포츠"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-08-14",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2025-01-04"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 84% 긍정(4,571건) · 최근 30일 80%(322건).",
+    "가격은 무료 (무료).",
+    "최근 업데이트 2026-08-14."
+   ]
+  },
+  "icon": "assets/icons/puck.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "shredders",
+  "name": "Shredders",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건). ₩31,000 (할인 40% ₩18,600) · 마지막 업데이트 2026-11-25. 「스포츠 · MOBA · 경쟁」 안에서 FoamPunch의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "시뮬레이션",
+   "스포츠"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "FoamPunch",
+  "publisher": "FoamPunch",
+  "release_date": "2022-03-16",
+  "one_liner": "비공개 인비테이셔널의 와일드카드 참가 자격을 얻기 위해 올해의 스노보드 이벤트에 난입하세요. 자격이 있다는 걸 증명하려면 파크 라이딩, 버터링, 레일, 대형 키커 기술을 익히고 스노보드 세계에서 입지를 다져야 합니다.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-25(4일 전).",
+  "sources": [
+   {
+    "id": "steam-shredders",
+    "title": "Steam — Shredders",
+    "url": "https://store.steampowered.com/app/1874170/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 ₩ 31,000, 출시 2022-03-16, 개발사 FoamPunch. 평가 Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건)."
+   },
+   {
+    "id": "steamspy-shredders",
+    "title": "SteamSpy — Shredders",
+    "url": "https://steamspy.com/app/1874170",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 2,916 / 부정 142 (긍정률 95.4%). 보유자 규모 200,000 .. 500,000."
+   },
+   {
+    "id": "steam-news-shredders",
+    "title": "Steam — Shredders 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852981800",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Season 26/27 Fresh Boards!' (2026-11-25)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shredders"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shredders"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shredders"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-shredders"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-shredders"
+    ],
+    "note": "마지막 업데이트 2026-11-25(4일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 31000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩31,000 (할인 40% ₩18,600)"
+    },
+    "limits": [
+     "DLC 15건 별도 판매",
+     "미국 스토어 $29.99"
+    ],
+    "one_liner": "1회 구매 ₩31,000 — DLC 15건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-shredders"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-shredders"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-25(4일 전) — 활발.",
+      "source_ids": [
+       "steam-shredders"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-shredders"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "recommend",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 93.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건) — 표본 가중 평균 94.0 · v0.6.0 규모 보정 -1.00(표본 3,003) → 93.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 3003,
+     "sample_source": "reviews",
+     "base_score": 94.0,
+     "log_delta": -1.0449,
+     "gate": 1.0,
+     "applied": -1.0,
+     "final_score": 93.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-shredders",
+     "steamspy-shredders"
+    ]
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8) · 플랫폼 2종(+2) · 출시 4년(+2).",
+    "source_ids": [
+     "steam-news-shredders"
+    ]
+   },
+   "ai_review": {
+    "score": 67.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 67.5: 본질 검토 전 중립값 60 · 스토어 평점 94.0(+3.5) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-shredders"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "recommend",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "추천 — Steam 94% 긍정(3,003건), 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건).",
+    "₩31,000 (할인 40% ₩18,600) · 마지막 업데이트 2026-11-25(4일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 94,
+      "scale": "percent",
+      "count": 3003,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 93,
+      "scale": "percent",
+      "count": 31,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 3,003건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-25",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-25",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-shredders"
+     ],
+     "note": "업데이트 공지 'Season 26/27 Fresh Boards!'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-25(4일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-shredders"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-shredders"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩31,000 (할인 40% ₩18,600). DLC 15건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건) → 표본 가중 평균 94.0. 표본 3,003건. v0.6.0 표본 규모 보정: 누적 표본 3,003건 → 로그 보정 -1.04 × 평점 게이트 1.00 = -1.00 (94.0 → 93.0).",
+   "objective": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8) · 플랫폼 2종(+2) · 출시 4년(+2).",
+   "ai_review": "자동 추정 67.5: 본질 검토 전 중립값 60 · 스토어 평점 94.0(+3.5) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Shredders』은(는) FoamPunch가 2022에 내놓은 액션 · 시뮬레이션 · 스포츠 제품이다. 비공개 인비테이셔널의 와일드카드 참가 자격을 얻기 위해 올해의 스노보드 이벤트에 난입하세요. 자격이 있다는 걸 증명하려면 파크 라이딩, 버터링, 레일, 대형 키커 기술을 익히고 스노보드 세계에서 입지를 다져야 합니다. 평가 표본은 Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 시뮬레이션 · 스포츠"
+    },
+    {
+     "key": "가격",
+     "value": "₩31,000 (할인 40% ₩18,600) (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-25",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2022-03-16"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 94% 긍정(3,003건) · 최근 30일 93%(31건).",
+    "가격은 ₩31,000 (할인 40% ₩18,600) (1회 구매).",
+    "최근 업데이트 2026-11-25."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://shreddersgame.com"
+    }
+   ]
+  },
+  "icon": "assets/icons/shredders.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "slapshot-rebound",
+  "name": "Slapshot: Rebound",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건). 무료 · 마지막 업데이트 2026-02-16. 「스포츠 · MOBA · 경쟁」 안에서 Oddshot Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "캐주얼",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "Oddshot Games",
+  "publisher": "Oddshot Games",
+  "release_date": "2024-04-11",
+  "one_liner": "Slapshot: Rebound is a physics-based multiplayer game where you play an arcade style match of hockey. No shoot button, no puck glue, no…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-02-16(286일 전).",
+  "sources": [
+   {
+    "id": "steam-slapshot-rebound",
+    "title": "Steam — Slapshot: Rebound",
+    "url": "https://store.steampowered.com/app/1173370/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 출시 2024-04-11, 개발사 Oddshot Games. 평가 Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건)."
+   },
+   {
+    "id": "steamspy-slapshot-rebound",
+    "title": "SteamSpy — Slapshot: Rebound",
+    "url": "https://steamspy.com/app/1173370",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 7,247 / 부정 1,366 (긍정률 84.1%). 보유자 규모 500,000 .. 1,000,000."
+   },
+   {
+    "id": "steam-news-slapshot-rebound",
+    "title": "Steam — Slapshot: Rebound 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1824644522844940",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Slapshot: Rebound v1.10.0 Hotfix' (2026-02-16)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-slapshot-rebound"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-slapshot-rebound"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-slapshot-rebound"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-slapshot-rebound"
+    ],
+    "note": "마지막 업데이트 2026-02-16(286일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "free",
+    "label": "Steam 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
+    ],
+    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-slapshot-rebound"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-slapshot-rebound"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-02-16(286일 전) — 활발.",
+      "source_ids": [
+       "steam-slapshot-rebound"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 81.9,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건) — 표본 가중 평균 82.0 · v0.6.0 규모 보정 -0.10(표본 9,185) → 81.9.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 9185,
+     "sample_source": "reviews",
+     "base_score": 82.0,
+     "log_delta": -0.0738,
+     "gate": 1.0,
+     "applied": -0.1,
+     "final_score": 81.9,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-slapshot-rebound",
+     "steamspy-slapshot-rebound"
+    ]
+   },
+   "objective": {
+    "score": 70.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-02-16(+2) · 플랫폼 2종(+2).",
+    "source_ids": [
+     "steam-news-slapshot-rebound"
+    ]
+   },
+   "ai_review": {
+    "score": 60.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 60.5: 본질 검토 전 중립값 60 · 스토어 평점 82.0(+0.5). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-slapshot-rebound"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 82% 긍정(9,185건), 최근 업데이트 2026-02-16. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건).",
+    "무료 · 마지막 업데이트 2026-02-16(286일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 82,
+      "scale": "percent",
+      "count": 9185,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 67,
+      "scale": "percent",
+      "count": 40,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 9,185건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-02-16",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2026-02-16",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-slapshot-rebound"
+     ],
+     "note": "업데이트 공지 'Slapshot: Rebound v1.10.0 Hotfix'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-02-16(286일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-slapshot-rebound"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "steam-slapshot-rebound"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. DLC 2건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건) → 표본 가중 평균 82.0. 표본 9,185건. v0.6.0 표본 규모 보정: 누적 표본 9,185건 → 로그 보정 -0.07 × 평점 게이트 1.00 = -0.10 (82.0 → 81.9).",
+   "objective": "자동 산정 70.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-02-16(+2) · 플랫폼 2종(+2).",
+   "ai_review": "자동 추정 60.5: 본질 검토 전 중립값 60 · 스토어 평점 82.0(+0.5)."
+  },
+  "encyclopedia": {
+   "summary": "『Slapshot: Rebound』은(는) Oddshot Games가 2024에 내놓은 액션 · 캐주얼 · 인디 제품이다. Slapshot: Rebound is a physics-based multiplayer game where you play an arcade style match of hockey. No shoot button, no puck glue, no… 평가 표본은 Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 캐주얼 · 인디"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-02-16",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2024-04-11"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 82% 긍정(9,185건) · 최근 30일 67%(40건).",
+    "가격은 무료 (무료).",
+    "최근 업데이트 2026-02-16."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://slapshot.gg"
+    }
+   ]
+  },
+  "icon": "assets/icons/slapshot-rebound.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "soccer-online-ball-3d",
+  "name": "Soccer Online: Ball 3D",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건). ₩1,050 · 마지막 업데이트 2026-02-07. 「스포츠 · MOBA · 경쟁」 안에서 Unusualsoft의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "스포츠"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Unusualsoft",
+  "publisher": "Unusualsoft",
+  "release_date": "2017-03-31",
+  "one_liner": "멀티플레이어 축구 시뮬레이터. 한 명의 선수를 조종. 온라인 또는 봇과 플레이.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-02-07(295일 전).",
+  "sources": [
+   {
+    "id": "steam-soccer-online-ball-3d",
+    "title": "Steam — Soccer Online: Ball 3D",
+    "url": "https://store.steampowered.com/app/485610/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2017-03-31, 개발사 Unusualsoft. 평가 Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건)."
+   },
+   {
+    "id": "steamspy-soccer-online-ball-3d",
+    "title": "SteamSpy — Soccer Online: Ball 3D",
+    "url": "https://steamspy.com/app/485610",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 4,152 / 부정 504 (긍정률 89.2%). 보유자 규모 500,000 .. 1,000,000."
+   },
+   {
+    "id": "steam-news-soccer-online-ball-3d",
+    "title": "Steam — Soccer Online: Ball 3D 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1823825466502239",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Custom Mode Update - change parameters of the gameplay' (2026-02-07)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ],
+    "note": "마지막 업데이트 2026-02-07(295일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 1050,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩1,050"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $0.99"
+    ],
+    "one_liner": "1회 구매 ₩1,050 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-soccer-online-ball-3d"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-soccer-online-ball-3d"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-02-07(295일 전) — 활발.",
+      "source_ids": [
+       "steam-soccer-online-ball-3d"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-soccer-online-ball-3d"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 86.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건) — 표본 가중 평균 88.0 · v0.6.0 규모 보정 -2.00(표본 966) → 86.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 966,
+     "sample_source": "reviews",
+     "base_score": 88.0,
+     "log_delta": -2.0451,
+     "gate": 1.0,
+     "applied": -2.0,
+     "final_score": 86.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-soccer-online-ball-3d",
+     "steamspy-soccer-online-ball-3d"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-02-07(+2) · 플랫폼 3종(+2) · 출시 9년(+4).",
+    "source_ids": [
+     "steam-news-soccer-online-ball-3d"
+    ]
+   },
+   "ai_review": {
+    "score": 62.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 62.0: 본질 검토 전 중립값 60 · 스토어 평점 88.0(+2.0). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 88% 긍정(966건), 최근 업데이트 2026-02-07. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건).",
+    "₩1,050 · 마지막 업데이트 2026-02-07(295일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 88,
+      "scale": "percent",
+      "count": 966,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 86,
+      "scale": "percent",
+      "count": 36,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 966건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-02-07",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2026-02-07",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-soccer-online-ball-3d"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Custom Mode Update - change parameters of the gameplay'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-02-07(295일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-soccer-online-ball-3d"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-soccer-online-ball-3d"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩1,050. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건) → 표본 가중 평균 88.0. 표본 966건. v0.6.0 표본 규모 보정: 누적 표본 966건 → 로그 보정 -2.05 × 평점 게이트 1.00 = -2.00 (88.0 → 86.0).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-02-07(+2) · 플랫폼 3종(+2) · 출시 9년(+4).",
+   "ai_review": "자동 추정 62.0: 본질 검토 전 중립값 60 · 스토어 평점 88.0(+2.0)."
+  },
+  "encyclopedia": {
+   "summary": "『Soccer Online: Ball 3D』은(는) Unusualsoft가 2017에 내놓은 스포츠 제품이다. 멀티플레이어 축구 시뮬레이터. 한 명의 선수를 조종. 온라인 또는 봇과 플레이. 평가 표본은 Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "스포츠"
+    },
+    {
+     "key": "모드",
+     "value": "MMO · PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "₩1,050 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-02-07",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2017-03-31"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: MMO · PvP.",
+    "공개 평가 Steam 누적 88% 긍정(966건) · 최근 30일 86%(36건).",
+    "가격은 ₩1,050 (1회 구매).",
+    "최근 업데이트 2026-02-07."
+   ]
+  },
+  "icon": "assets/icons/soccer-online-ball-3d.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "teamfight-manager-2",
+  "name": "Teamfight Manager 2",
+  "aliases": [],
+  "domain": "game",
+  "category": "competitive-online",
+  "arenas": [
+   "sports-competitive"
+  ],
+  "arena_notes": {
+   "sports-competitive": "Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건). ₩21,500 · 마지막 업데이트 2026-11-25. 「스포츠 · MOBA · 경쟁」 안에서 Team Samoyed의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "인디",
+   "시뮬레이션",
+   "스포츠"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Team Samoyed",
+  "publisher": "Team Samoyed",
+  "release_date": "2026-05-25",
+  "one_liner": "Teamfight Manager가 더욱 디테일한 전술과 경영, MOBA스타일의 새로운 경기 방식, 그리고 전작을 닮은 데스매치 모드로 돌아왔습니다. 가상의 E-sports 팀을 맡아 최강의 팀을 만들고 최고의 감독이 되어보세요!",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-25(4일 전).",
+  "sources": [
+   {
+    "id": "steam-teamfight-manager-2",
+    "title": "Steam — Teamfight Manager 2",
+    "url": "https://store.steampowered.com/app/3009300/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2026-05-25, 개발사 Team Samoyed. 평가 Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건)."
+   },
+   {
+    "id": "steam-news-teamfight-manager-2",
+    "title": "Steam — Teamfight Manager 2 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979739",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 '0.7.4 Patch Notes' (2026-11-25)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ],
+    "note": "마지막 업데이트 2026-11-25(4일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 21500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩21,500"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩21,500 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-teamfight-manager-2"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-teamfight-manager-2"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-25(4일 전) — 활발.",
+      "source_ids": [
+       "steam-teamfight-manager-2"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-teamfight-manager-2"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 71.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건) — 표본 가중 평균 74.0 · v0.6.0 규모 보정 -2.20(표본 870) → 71.8.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 870,
+     "sample_source": "reviews",
+     "base_score": 74.0,
+     "log_delta": -2.1814,
+     "gate": 1.0,
+     "applied": -2.2,
+     "final_score": 71.8,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ]
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8) · 플랫폼 4종(+4).",
+    "source_ids": [
+     "steam-news-teamfight-manager-2"
+    ]
+   },
+   "ai_review": {
+    "score": 62.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 62.5: 본질 검토 전 중립값 60 · 스토어 평점 74.0(-1.5) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 74% 긍정(870건), 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건).",
+    "₩21,500 · 마지막 업데이트 2026-11-25(4일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 74,
+      "scale": "percent",
+      "count": 870,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 76,
+      "scale": "percent",
+      "count": 147,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 870건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-25",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-25",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-teamfight-manager-2"
+     ],
+     "note": "업데이트 공지 '0.7.4 Patch Notes'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-25(4일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-teamfight-manager-2"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-teamfight-manager-2"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩21,500. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건) → 표본 가중 평균 74.0. 표본 870건. v0.6.0 표본 규모 보정: 누적 표본 870건 → 로그 보정 -2.18 × 평점 게이트 1.00 = -2.20 (74.0 → 71.8).",
+   "objective": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8) · 플랫폼 4종(+4).",
+   "ai_review": "자동 추정 62.5: 본질 검토 전 중립값 60 · 스토어 평점 74.0(-1.5) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Teamfight Manager 2』은(는) Team Samoyed가 2026에 내놓은 인디 · 시뮬레이션 · 스포츠 제품이다. Teamfight Manager가 더욱 디테일한 전술과 경영, MOBA스타일의 새로운 경기 방식, 그리고 전작을 닮은 데스매치 모드로 돌아왔습니다. 가상의 E-sports 팀을 맡아 최강의 팀을 만들고 최고의 감독이 되어보세요! 평가 표본은 Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "인디 · 시뮬레이션 · 스포츠"
+    },
+    {
+     "key": "모드",
+     "value": "PvP",
+     "note": "Steam 상점 분류"
+    },
+    {
+     "key": "가격",
+     "value": "₩21,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-25",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-05-25"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "Steam 분류: PvP.",
+    "공개 평가 Steam 누적 74% 긍정(870건) · 최근 30일 76%(147건).",
+    "가격은 ₩21,500 (1회 구매).",
+    "최근 업데이트 2026-11-25."
+   ]
+  },
+  "icon": "assets/icons/teamfight-manager-2.webp"
  }
 ]

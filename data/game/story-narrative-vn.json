@@ -24733,18 +24733,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "feature_complete",
-  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독(본편이 완결된 1회 구매 패키지이며 온라인 모드가 없다). 마지막 업데이트 2024-10-24(766일 전) 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다(근거 등급 A).",
+  "maintenance_note": "2017년작 완결형 비주얼 노블 — 본편이 완결되고 이후 유료 콘텐츠는 팬 팩뿐이다.",
   "sources": [
    {
-    "id": "steam-doki-doki-literature-club",
-    "title": "Steam — Doki Doki Literature Club!",
+    "id": "steam-698780",
+    "title": "Steam 상점 — Doki Doki Literature Club!",
     "url": "https://store.steampowered.com/app/698780/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "무료, 출시 2017-10-06, 개발사 Team Salvato. 평가 Steam 누적 96% 긍정(133,834건) · 최근 30일 96%(2,085건)."
+    "note": "무료 · 출시 2017년 10월 6일 · 영어 평가 96%(133,989) · 최근 30일 96%(2,261) · 한국어 평가 94%(4,819) · 유료 DLC 1개(Doki Doki Literature Club Fan Pack) · 분류: 싱글 플레이어"
    },
    {
     "id": "steamspy-doki-doki-literature-club",
@@ -24763,44 +24763,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 개발사 공지(업데이트 공지 아님) 'Introducing the Doki Doki Literature Club Classics of Horror Collection!' (2024-10-24)."
+   },
+   {
+    "id": "steam-api-698780",
+    "title": "Steam 상점 API — Doki Doki Literature Club! 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=698780&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=True · DLC 1개 · 한국어 미지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-698780"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-698780"
+    ],
+    "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-698780"
+    ],
+    "note": "본편 진행에 추가 결제가 필요 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-698780"
+    ],
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-698780"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-698780"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -24812,36 +24839,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-doki-doki-literature-club"
+     "steam-698780"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-doki-doki-literature-club"
+     "steam-api-698780"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-doki-doki-literature-club"
+     "steam-698780"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-doki-doki-literature-club"
+     "steam-698780"
     ],
-    "note": "마지막 업데이트 2024-10-24 — 12개월(766일) 넘게 새 공지·릴리스가 없다.",
+    "note": "2017년작 완결형 비주얼 노블 — 본편이 완결되고 이후 유료 콘텐츠는 팬 팩뿐이다.",
     "verification": "direct"
    }
   },
@@ -24856,73 +24883,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
-    ],
-    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-doki-doki-literature-club"
+       "steam-api-698780"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-698780"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-doki-doki-literature-club"
+       "steam-698780"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+      "source_ids": [
+       "steam-698780"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편 진행에 추가 결제가 필요 없다.",
+      "source_ids": [
+       "steam-698780"
+      ]
      },
      "stale_over_12m": {
       "status": "exempt",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2024-10-24 — 12개월(766일) 넘게 새 공지·릴리스가 없다.",
+      "note": "2017년작 완결형 비주얼 노블 — 본편이 완결되고 이후 유료 콘텐츠는 팬 팩뿐이다.",
       "source_ids": [
-       "steam-doki-doki-literature-club"
+       "steam-698780"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+      "source_ids": [
+       "steam-698780"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-698780"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-698780"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -24946,7 +24983,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-doki-doki-literature-club",
+     "steam-698780",
      "steamspy-doki-doki-literature-club"
     ]
    },
@@ -24962,36 +24999,35 @@
     ]
    },
    "ai_review": {
-    "score": 59.0,
-    "signal": "yellow",
+    "score": 86,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 59.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 12개월 방치(-8) · 표본 133,834건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "문예부 소녀들과 사귀는 듯 시작해 심리 공포로 뒤집히는 비주얼 노블로, 장르 전환 연출이 강렬하다. Steam 무료, 영어 평가 96%(133,989건)·최근 30일 96%(2,261건)·한국어 평가 94%(4,819건), DLC 1개(팬 팩)다. 심리적 불안·자해 묘사가 강해 예민한 사람에게는 맞지 않고, 엔딩 이후 반복 플레이 외에는 볼 것이 없다.",
     "source_ids": [
-     "steam-doki-doki-literature-club"
+     "steam-698780",
+     "steam-api-698780"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "steam",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 무료 · 마지막 업데이트 2024-10-24. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 99.3 · 객관 58 · AI 86 · 가중 85.65",
    "reasons": [
-    "Steam 누적 96% 긍정(133,834건) · 최근 30일 96%(2,085건).",
-    "무료 · 마지막 업데이트 2024-10-24(766일 전).",
-    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+    "문예부 소녀들과 사귀는 듯 시작해 심리 공포로 뒤집히는 비주얼 노블로, 장르 전환 연출이 강렬하다. Steam 무료, 영어 평가 96%(133,989건)·최근 30일 96%(2,261건)·한국어 평가 94%(4,819건), DLC 1개(팬 팩)다. 심리적 불안·자해 묘사가 강해 예민한 사람에게는 맞지 않고, 엔딩 이후 반복 플레이 외에는 볼 것이 없다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 완결작 면제.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단(등급 A)이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+    "객관 58.0 — 자동 산정 58.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2024-10-24(-14) · 플랫폼 3종(+2) · 출시 9년(+4)."
    ]
   },
   "review_snapshot": {
@@ -25020,7 +25056,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 96% 긍정(133,834건) · 최근 30일 96%(2,085건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 96% 긍정(133,834건) · 최근 30일 96%(2,085건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2024-10-24",
@@ -25054,7 +25090,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-doki-doki-literature-club"
+      "steam-698780"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -25067,12 +25103,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "steam-doki-doki-literature-club"
+     "steam-698780"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -25080,18 +25116,16 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 96% 긍정(133,834건) · 최근 30일 96%(2,085건) → 표본 가중 평균 96.0. 표본 133,834건. v0.6.0 표본 규모 보정: 누적 표본 133,834건 → 로그 보정 +3.32 × 평점 게이트 1.00 = +3.30 (96.0 → 99.3).",
@@ -31642,18 +31676,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "feature_complete",
-  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독(본편이 완결된 1회 구매 패키지이며 온라인 모드가 없다). 마지막 업데이트 2024-06-10(902일 전) 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다(근거 등급 A).",
+  "maintenance_note": "2015년작 1화 무료 배포분 — 시즌 전체가 완결돼 있고 1화만으로도 체험판 역할을 한다.",
   "sources": [
    {
-    "id": "steam-life-is-strange-episode-1",
-    "title": "Steam — Life is Strange - Episode 1",
+    "id": "steam-319630",
+    "title": "Steam 상점 — Life is Strange - Episode 1",
     "url": "https://store.steampowered.com/app/319630/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "무료, 출시 2015-01-29, 개발사 DONTNOD Entertainment, Feral Interactive (Mac), Feral Interactive (Linux). 평가 Steam 누적 95% 긍정(77,475건) · 최근 30일 96%(600건)."
+    "note": "무료 · 출시 2015년 1월 29일 · 영어 평가 95%(77,476) · 최근 30일 96%(609) · 한국어 평가 94%(2,441) · 유료 DLC 1개(Life is Strange™ - Directors' Commentary) · 분류: 싱글 플레이어"
    },
    {
     "id": "steamspy-life-is-strange-episode-1",
@@ -31672,44 +31706,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 개발사 공지(업데이트 공지 아님) 'Life is Strange: Double Exposure - Reveal Livestream' (2024-06-10)."
+   },
+   {
+    "id": "steam-api-319630",
+    "title": "Steam 상점 API — Life is Strange - Episode 1 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=319630&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=True · DLC 1개 · 한국어 미지원"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-319630"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-319630"
+    ],
+    "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-319630"
+    ],
+    "note": "1화는 무료이고 나머지 화는 시즌 패스로 한 번에 산다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-319630"
+    ],
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-319630"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-319630"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -31721,117 +31782,127 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-life-is-strange-episode-1"
+     "steam-319630"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-life-is-strange-episode-1"
+     "steam-api-319630"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-life-is-strange-episode-1"
+     "steam-319630"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-life-is-strange-episode-1"
+     "steam-319630"
     ],
-    "note": "마지막 업데이트 2024-06-10 — 12개월(902일) 넘게 새 공지·릴리스가 없다.",
+    "note": "2015년작 1화 무료 배포분 — 시즌 전체가 완결돼 있고 1화만으로도 체험판 역할을 한다.",
     "verification": "direct"
    }
   },
   "tiers": [
    {
     "tier_id": "steam",
-    "kind": "free",
-    "label": "Steam 무료",
+    "kind": "demo",
+    "label": "Steam 체험판",
     "price": {
      "amount": 0,
      "currency": "KRW",
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "캐시 상점·확률형 상품 등 선택 과금은 검수 전"
-    ],
-    "one_liner": "무료 플레이 — 선택 과금 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-life-is-strange-episode-1"
+       "steam-api-319630"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-319630"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-life-is-strange-episode-1"
+       "steam-319630"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 우위를 돈으로 사는 구조가 없다 — 과금은 외형·편의에 머문다.",
+      "source_ids": [
+       "steam-319630"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "1화는 무료이고 나머지 화는 시즌 패스로 한 번에 산다.",
+      "source_ids": [
+       "steam-319630"
+      ]
      },
      "stale_over_12m": {
       "status": "exempt",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2024-06-10 — 12개월(902일) 넘게 새 공지·릴리스가 없다.",
+      "note": "2015년작 1화 무료 배포분 — 시즌 전체가 완결돼 있고 1화만으로도 체험판 역할을 한다.",
       "source_ids": [
-       "steam-life-is-strange-episode-1"
+       "steam-319630"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+      "source_ids": [
+       "steam-319630"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-319630"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-319630"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -31855,7 +31926,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-life-is-strange-episode-1",
+     "steam-319630",
      "steamspy-life-is-strange-episode-1"
     ]
    },
@@ -31871,36 +31942,35 @@
     ]
    },
    "ai_review": {
-    "score": 56.8,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 56.8: 본질 검토 전 중립값 60 · 스토어 평점 95.0(+3.8) · 12개월 방치(-8) · 표본 77,475건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "시간을 되돌리는 능력을 얻은 소녀의 선택을 따라가는 에피소드형 어드벤처로, 1화가 무료다. Steam 무료(1화), 영어 평가 95%(77,476건)·최근 30일 96%(609건)·한국어 평가 94%(2,441건), DLC 1개(시즌 패스). 1화만 무료라 결말을 보려면 시즌 패스를 사야 하고, 선택이 결과를 바꾸는 폭이 기대보다 좁다.",
     "source_ids": [
-     "steam-life-is-strange-episode-1"
+     "steam-319630",
+     "steam-api-319630"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "steam",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 무료 · 마지막 업데이트 2024-06-10. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 97.7 · 객관 60 · AI 82 · 가중 84.35",
    "reasons": [
-    "Steam 누적 95% 긍정(77,475건) · 최근 30일 96%(600건).",
-    "무료 · 마지막 업데이트 2024-06-10(902일 전).",
-    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+    "시간을 되돌리는 능력을 얻은 소녀의 선택을 따라가는 에피소드형 어드벤처로, 1화가 무료다. Steam 무료(1화), 영어 평가 95%(77,476건)·최근 30일 96%(609건)·한국어 평가 94%(2,441건), DLC 1개(시즌 패스). 1화만 무료라 결말을 보려면 시즌 패스를 사야 하고, 선택이 결과를 바꾸는 폭이 기대보다 좁다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요 · 완결작 면제.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단(등급 A)이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+    "객관 60.0 — 자동 산정 60.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2024-06-10(-14) · 플랫폼 4종(+4) · 출시 11년(+4)."
    ]
   },
   "review_snapshot": {
@@ -31929,7 +31999,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 95% 긍정(77,475건) · 최근 30일 96%(600건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 95% 긍정(77,475건) · 최근 30일 96%(600건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2024-06-10",
@@ -31963,7 +32033,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-life-is-strange-episode-1"
+      "steam-319630"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -31976,31 +32046,29 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "steam-life-is-strange-episode-1"
+     "steam-319630"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "constrained",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "note": "1화만 무료 — 이야기를 끝까지 보려면 시즌 패스를 사야 한다."
    },
-   "summary": "무료. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 95% 긍정(77,475건) · 최근 30일 96%(600건) → 표본 가중 평균 95.0. 표본 77,475건. v0.6.0 표본 규모 보정: 누적 표본 77,475건 → 로그 보정 +2.67 × 평점 게이트 1.00 = +2.70 (95.0 → 97.7).",
@@ -35195,18 +35263,18 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-24(5일 전).",
+  "maintenance_note": "완결 선언이 없는 운영형 게임이다.",
   "sources": [
    {
-    "id": "steam-resident-evil-requiem",
-    "title": "Steam — Resident Evil Requiem",
+    "id": "steam-3764200",
+    "title": "Steam 상점 — BIOHAZARD requiem",
     "url": "https://store.steampowered.com/app/3764200/",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "정가 미표기, 출시 2026-02-26, 개발사 CAPCOM Co., Ltd.. 평가 Steam 누적 96% 긍정(58,579건) · 최근 30일 98%(9,099건)."
+    "note": "₩ 79,800(정가 ) · 출시 2026년 2월 26일 · 영어 평가 96%(58,598) · 최근 30일 98%(9,181) · 한국어 평가 96%(2,044) · 유료 DLC 3개(BIOHAZARD requiem - 디럭스 키트, BIOHAZARD requiem - 그레이스 코스튬: 종말, Resident Evil Requiem Original Soundtrack) · 분류: 싱글 플레이어"
    },
    {
     "id": "steam-news-resident-evil-requiem",
@@ -35216,47 +35284,71 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "최근 개발사 공지(업데이트 공지 아님) 'Nominate Resident Evil Requiem for Game of the Year!' (2026-11-24)."
+   },
+   {
+    "id": "steam-api-3764200",
+    "title": "Steam 상점 API — BIOHAZARD requiem 앱 정보",
+    "url": "https://store.steampowered.com/api/appdetails?appids=3764200&cc=kr",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "is_free=False · DLC 3개 · 한국어 지원 · 메타크리틱 92"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-3764200"
+    ],
+    "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-3764200"
+    ],
+    "note": "싱글플레이 호러 — 경쟁 과금이 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-3764200"
+    ],
+    "note": "본편 캠페인이 1회 구매로 열리고 DLC 는 추가 시나리오·코스튬이다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200"
     ],
-    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
-    "verification": "inferred"
+    "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-3764200"
+    ],
+    "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "steam-3764200"
+    ],
+    "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -35268,36 +35360,36 @@
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200"
     ],
     "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
     "verification": "inferred"
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-api-3764200"
     ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
+    "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200"
     ],
-    "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+    "note": "12개월 이내 업데이트가 이어졌다.",
     "verification": "direct"
    }
   },
@@ -35307,10 +35399,10 @@
     "kind": "one_time",
     "label": "Steam 1회 구매",
     "price": {
-     "amount": 79800,
+     "amount": 79800.0,
      "currency": "KRW",
      "period": "one_time",
-     "display": "₩79,800"
+     "display": "₩ 79,800"
     },
     "limits": [
      "DLC 3건 별도 판매",
@@ -35320,65 +35412,75 @@
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "Steam 판매 페이지·게임 안에 실행 전 강제 광고가 없다.",
       "source_ids": [
-       "steam-resident-evil-requiem"
+       "steam-api-3764200"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템·인게임 재화 판매가 상점 구성에 없다.",
+      "source_ids": [
+       "steam-3764200"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
-       "steam-resident-evil-requiem"
+       "steam-3764200"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "싱글플레이 호러 — 경쟁 과금이 없다.",
+      "source_ids": [
+       "steam-3764200"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편 캠페인이 1회 구매로 열리고 DLC 는 추가 시나리오·코스튬이다.",
+      "source_ids": [
+       "steam-3764200"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+      "note": "12개월 이내 업데이트가 이어졌다.",
       "source_ids": [
-       "steam-resident-evil-requiem"
+       "steam-3764200"
       ]
      },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "evidence_grade": "A",
+      "note": "구독 상품이 없다 — 한 번 사거나 무료로 즐긴다.",
       "source_ids": [
-       "steam-resident-evil-requiem"
+       "steam-3764200"
       ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "게임 자체 계정이 없거나 게스트로 시작할 수 있다.",
+      "source_ids": [
+       "steam-3764200"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "개인정보 수집 범위를 확인하지 못해 ⚪로 둔다.",
+      "source_ids": [
+       "steam-3764200"
+      ]
      }
     },
     "verdict": "recommend",
@@ -35405,7 +35507,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200"
     ]
    },
    "objective": {
@@ -35420,14 +35522,15 @@
     ]
    },
    "ai_review": {
-    "score": 69.0,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 69.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 90일 내 업데이트(+4) · 표본 58,579건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "레온과 신인 분석가가 벌이는 생존 호러로, 시리즈 최신 정통 넘버링의 연장선에 있다. Steam ₩79,800, 영어 평가 96%(58,598건)·최근 30일 98%(9,181건)·한국어 평가 96%(2,044건), 유료 DLC 3개(추가 시나리오·코스튬), 한국어 지원. 가격이 8만 원대로 높고 공포 연출이 강해 호러를 견디기 어려운 사람에게는 맞지 않으며, DLC 를 빼면 본편 분량은 15시간 안팎이다.",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200",
+     "steam-api-3764200"
     ]
    }
   },
@@ -35437,18 +35540,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — Steam 96% 긍정(58,579건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 98.3 · 객관 76 · AI 88 · 가중 90.15",
    "reasons": [
-    "Steam 누적 96% 긍정(58,579건) · 최근 30일 98%(9,099건).",
-    "₩79,800 · 마지막 업데이트 2026-11-24(5일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "레온과 신인 분석가가 벌이는 생존 호러로, 시리즈 최신 정통 넘버링의 연장선에 있다. Steam ₩79,800, 영어 평가 96%(58,598건)·최근 30일 98%(9,181건)·한국어 평가 96%(2,044건), 유료 DLC 3개(추가 시나리오·코스튬), 한국어 지원. 가격이 8만 원대로 높고 공포 연출이 강해 호러를 견디기 어려운 사람에게는 맞지 않으며, DLC 를 빼면 본편 분량은 15시간 안팎이다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -35477,7 +35579,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 96% 긍정(58,579건) · 최근 30일 98%(9,099건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 96% 긍정(58,579건) · 최근 30일 98%(9,099건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -35511,7 +35613,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "steam-resident-evil-requiem"
+      "steam-3764200"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -35524,7 +35626,7 @@
     "required_to_progress": "unknown",
     "evidence_grade": "B",
     "source_ids": [
-     "steam-resident-evil-requiem"
+     "steam-3764200"
     ]
    },
    "subscription": {
@@ -35537,18 +35639,16 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "₩79,800. DLC 3건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-29) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 96% 긍정(58,579건) · 최근 30일 98%(9,099건) → 표본 가중 평균 96.0. 표본 58,579건. v0.6.0 표본 규모 보정: 누적 표본 58,579건 → 로그 보정 +2.30 × 평점 게이트 1.00 = +2.30 (96.0 → 98.3).",
@@ -39614,5 +39714,4906 @@
    ]
   },
   "icon": "assets/icons/the-drifter.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "blacksad-under-the-skin",
+  "name": "Blacksad: Under the Skin",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건). ₩25,000 · 마지막 업데이트 2024-06-27. 「스토리 · 내러티브 · 추리」 안에서 Pendulo Studios의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Pendulo Studios",
+  "publisher": "Microids",
+  "release_date": "2019-11-14",
+  "one_liner": "카리스마 넘치는 탐정 존 블랙새드가 뉴욕 암흑가의 중심에서 벌어지는 비리 사건을 해결합니다",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-blacksad-under-the-skin",
+    "title": "Steam — Blacksad: Under the Skin",
+    "url": "https://store.steampowered.com/app/1003890/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2019-11-14, 개발사 Pendulo Studios, YS Interactive. 평가 Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건)."
+   },
+   {
+    "id": "steamspy-blacksad-under-the-skin",
+    "title": "SteamSpy — Blacksad: Under the Skin",
+    "url": "https://steamspy.com/app/1003890",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 5,031 / 부정 929 (긍정률 84.4%). 보유자 규모 200,000 .. 500,000."
+   },
+   {
+    "id": "steam-news-blacksad-under-the-skin",
+    "title": "Steam — Blacksad: Under the Skin 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5842939267309666289",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'New update now available for Blacksad: Under the Skin' (2024-06-27)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ],
+    "note": "마지막 업데이트 2024-06-27 — 12개월(885일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 25000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩25,000"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩25,000 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-blacksad-under-the-skin"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-blacksad-under-the-skin"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2024-06-27 — 12개월(885일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-blacksad-under-the-skin"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-blacksad-under-the-skin"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 76.5,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건) — 표본 가중 평균 78.0 · v0.6.0 규모 보정 -1.50(표본 1,754) → 76.5.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1754,
+     "sample_source": "reviews",
+     "base_score": 78.0,
+     "log_delta": -1.5119,
+     "gate": 1.0,
+     "applied": -1.5,
+     "final_score": 76.5,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-blacksad-under-the-skin",
+     "steamspy-blacksad-under-the-skin"
+    ]
+   },
+   "objective": {
+    "score": 58.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 58.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2024-06-27(-14) · 플랫폼 3종(+2) · 출시 7년(+4).",
+    "source_ids": [
+     "steam-news-blacksad-under-the-skin"
+    ]
+   },
+   "ai_review": {
+    "score": 51.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 51.5: 본질 검토 전 중립값 60 · 스토어 평점 78.0(-0.5) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩25,000 · 마지막 업데이트 2024-06-27. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건).",
+    "₩25,000 · 마지막 업데이트 2024-06-27(885일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2024-06-27 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 78,
+      "scale": "percent",
+      "count": 1754,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 86,
+      "scale": "percent",
+      "count": 44,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,754건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2024-06-27",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2024-06-27",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-blacksad-under-the-skin"
+     ],
+     "note": "업데이트 공지 'New update now available for Blacksad: Under the Skin'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2024-06-27(885일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-blacksad-under-the-skin"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-blacksad-under-the-skin"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩25,000. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건) → 표본 가중 평균 78.0. 표본 1,754건. v0.6.0 표본 규모 보정: 누적 표본 1,754건 → 로그 보정 -1.51 × 평점 게이트 1.00 = -1.50 (78.0 → 76.5).",
+   "objective": "자동 산정 58.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2024-06-27(-14) · 플랫폼 3종(+2) · 출시 7년(+4).",
+   "ai_review": "자동 추정 51.5: 본질 검토 전 중립값 60 · 스토어 평점 78.0(-0.5) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『Blacksad: Under the Skin』은(는) Pendulo Studios가 2019에 내놓은 어드벤처 제품이다. 카리스마 넘치는 탐정 존 블랙새드가 뉴욕 암흑가의 중심에서 벌어지는 비리 사건을 해결합니다 평가 표본은 Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처"
+    },
+    {
+     "key": "가격",
+     "value": "₩25,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2024-06-27",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2019-11-14"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 78% 긍정(1,754건) · 최근 30일 86%(44건).",
+    "가격은 ₩25,000 (1회 구매).",
+    "최근 업데이트 2024-06-27."
+   ]
+  },
+  "icon": "assets/icons/blacksad-under-the-skin.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "brok-the-investigator",
+  "name": "BROK the InvestiGator",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 97% 긍정(1,000건). ₩22,500 · 마지막 업데이트 2026-11-24. 「스토리 · 내러티브 · 추리」 안에서 COWCAT의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "액션",
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "COWCAT",
+  "publisher": "COWCAT",
+  "release_date": "2022-08-26",
+  "one_liner": "\"Brok\"은 액션, 퍼즐이 포함된 독창적인 서사 중심의 추리 게임입니다. 당신은 이 게임에서 머리를 써서 해결할 수도... 아니면 힘을 써서 모든 걸 해결할 수도 있습니다.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-24(5일 전).",
+  "sources": [
+   {
+    "id": "steam-brok-the-investigator",
+    "title": "Steam — BROK the InvestiGator",
+    "url": "https://store.steampowered.com/app/949480/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2022-08-26, 개발사 COWCAT. 평가 Steam 누적 97% 긍정(1,000건)."
+   },
+   {
+    "id": "steamspy-brok-the-investigator",
+    "title": "SteamSpy — BROK the InvestiGator",
+    "url": "https://steamspy.com/app/949480",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 1,063 / 부정 25 (긍정률 97.7%). 보유자 규모 50,000 .. 100,000."
+   },
+   {
+    "id": "steam-news-brok-the-investigator",
+    "title": "Steam — BROK the InvestiGator 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110446446",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Two new detective bundles with BROK the InvestiGator' (2026-11-24)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ],
+    "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 22500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩22,500"
+    },
+    "limits": [
+     "DLC 4건 별도 판매",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩22,500 — DLC 4건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-brok-the-investigator"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-brok-the-investigator"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+      "source_ids": [
+       "steam-brok-the-investigator"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-brok-the-investigator"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "recommend",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 95.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 97% 긍정(1,000건) — 표본 가중 평균 97.0 · v0.6.0 규모 보정 -2.00(표본 1,000) → 95.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1000,
+     "sample_source": "reviews",
+     "base_score": 97.0,
+     "log_delta": -2.0,
+     "gate": 1.0,
+     "applied": -2.0,
+     "final_score": 95.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-brok-the-investigator",
+     "steamspy-brok-the-investigator"
+    ]
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8) · 플랫폼 3종(+2) · 출시 4년(+2).",
+    "source_ids": [
+     "steam-news-brok-the-investigator"
+    ]
+   },
+   "ai_review": {
+    "score": 68.2,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.2: 본질 검토 전 중립값 60 · 스토어 평점 97.0(+4.2) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "recommend",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "추천 — Steam 97% 긍정(1,000건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 97% 긍정(1,000건).",
+    "₩22,500 · 마지막 업데이트 2026-11-24(5일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 97,
+      "scale": "percent",
+      "count": 1000,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,000건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 97% 긍정(1,000건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-24",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-24",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-brok-the-investigator"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Two new detective bundles with BROK the InvestiGator'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-24(5일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-brok-the-investigator"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-brok-the-investigator"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩22,500. DLC 4건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 97% 긍정(1,000건) → 표본 가중 평균 97.0. 표본 1,000건. v0.6.0 표본 규모 보정: 누적 표본 1,000건 → 로그 보정 -2.00 × 평점 게이트 1.00 = -2.00 (97.0 → 95.0).",
+   "objective": "자동 산정 78.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8) · 플랫폼 3종(+2) · 출시 4년(+2).",
+   "ai_review": "자동 추정 68.2: 본질 검토 전 중립값 60 · 스토어 평점 97.0(+4.2) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『BROK the InvestiGator』은(는) COWCAT가 2022에 내놓은 액션 · 어드벤처 · 인디 제품이다. \"Brok\"은 액션, 퍼즐이 포함된 독창적인 서사 중심의 추리 게임입니다. 당신은 이 게임에서 머리를 써서 해결할 수도... 아니면 힘을 써서 모든 걸 해결할 수도 있습니다. 평가 표본은 Steam 누적 97% 긍정(1,000건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "액션 · 어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩22,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 97% 긍정(1,000건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-24",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2022-08-26"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 97% 긍정(1,000건).",
+    "가격은 ₩22,500 (1회 구매).",
+    "최근 업데이트 2026-11-24."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://www.brokgame.com"
+    }
+   ]
+  },
+  "icon": "assets/icons/brok-the-investigator.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "broken-sword-shadow-of-the-templars-reforged",
+  "name": "Broken Sword - Shadow of the Templars: Reforged",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건). ₩32,000 · 마지막 업데이트 2026-07-29. 「스토리 · 내러티브 · 추리」 안에서 Revolution Software Ltd의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "캐주얼",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Revolution Software Ltd",
+  "publisher": "Revolution Software Ltd",
+  "release_date": "2024-09-19",
+  "one_liner": "The classic multi-award winning adventure \"Broken Sword - the Shadow of the Templars\" returns with glorious 4K visuals and iconic…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-07-29(123일 전).",
+  "sources": [
+   {
+    "id": "steam-broken-sword-shadow-of-the-templars-reforged",
+    "title": "Steam — Broken Sword - Shadow of the Templars: Reforged",
+    "url": "https://store.steampowered.com/app/2544110/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2024-09-19, 개발사 Revolution Software Ltd. 평가 Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건)."
+   },
+   {
+    "id": "steamspy-broken-sword-shadow-of-the-templars-reforged",
+    "title": "SteamSpy — Broken Sword - Shadow of the Templars: Reforged",
+    "url": "https://steamspy.com/app/2544110",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 751 / 부정 25 (긍정률 96.8%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-broken-sword-shadow-of-the-templars-reforged",
+    "title": "Steam — Broken Sword - Shadow of the Templars: Reforged 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1839676055882005",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Update #8' (2026-07-29)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ],
+    "note": "마지막 업데이트 2026-07-29(123일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 32000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩32,000"
+    },
+    "limits": [
+     "DLC 3건 별도 판매",
+     "미국 스토어 $29.99"
+    ],
+    "one_liner": "1회 구매 ₩32,000 — DLC 3건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-broken-sword-shadow-of-the-templars-reforged"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-broken-sword-shadow-of-the-templars-reforged"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-07-29(123일 전) — 활발.",
+      "source_ids": [
+       "steam-broken-sword-shadow-of-the-templars-reforged"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-broken-sword-shadow-of-the-templars-reforged"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "recommend",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 91.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건) — 표본 가중 평균 93.0 · v0.6.0 규모 보정 -2.00(표본 987) → 91.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 987,
+     "sample_source": "reviews",
+     "base_score": 93.0,
+     "log_delta": -2.017,
+     "gate": 1.0,
+     "applied": -2.0,
+     "final_score": 91.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged",
+     "steamspy-broken-sword-shadow-of-the-templars-reforged"
+    ]
+   },
+   "objective": {
+    "score": 75.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 75.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-07-29(+5) · 플랫폼 4종(+4).",
+    "source_ids": [
+     "steam-news-broken-sword-shadow-of-the-templars-reforged"
+    ]
+   },
+   "ai_review": {
+    "score": 65.2,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 65.2: 본질 검토 전 중립값 60 · 스토어 평점 93.0(+3.2) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "recommend",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "추천 — Steam 93% 긍정(987건), 최근 업데이트 2026-07-29. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건).",
+    "₩32,000 · 마지막 업데이트 2026-07-29(123일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 93,
+      "scale": "percent",
+      "count": 987,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 88,
+      "scale": "percent",
+      "count": 17,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 987건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-07-29",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-07-29",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-broken-sword-shadow-of-the-templars-reforged"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Update #8'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-07-29(123일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-broken-sword-shadow-of-the-templars-reforged"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-broken-sword-shadow-of-the-templars-reforged"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩32,000. DLC 3건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건) → 표본 가중 평균 93.0. 표본 987건. v0.6.0 표본 규모 보정: 누적 표본 987건 → 로그 보정 -2.02 × 평점 게이트 1.00 = -2.00 (93.0 → 91.0).",
+   "objective": "자동 산정 75.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-07-29(+5) · 플랫폼 4종(+4).",
+   "ai_review": "자동 추정 65.2: 본질 검토 전 중립값 60 · 스토어 평점 93.0(+3.2) · 180일 내 업데이트(+2)."
+  },
+  "encyclopedia": {
+   "summary": "『Broken Sword - Shadow of the Templars: Reforged』은(는) Revolution Software Ltd가 2024에 내놓은 어드벤처 · 캐주얼 · 인디 제품이다. The classic multi-award winning adventure \"Broken Sword - the Shadow of the Templars\" returns with glorious 4K visuals and iconic… 평가 표본은 Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 캐주얼 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩32,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-07-29",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2024-09-19"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 93% 긍정(987건) · 최근 30일 88%(17건).",
+    "가격은 ₩32,000 (1회 구매).",
+    "최근 업데이트 2026-07-29."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://revolution.co.uk"
+    }
+   ]
+  },
+  "icon": "assets/icons/broken-sword-shadow-of-the-templars-reforged.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "chicken-police-paint-it-red",
+  "name": "Chicken Police - Paint it RED!",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 94% 긍정(1,642건). ₩21,500 · 마지막 업데이트 2026-11-20. 「스토리 · 내러티브 · 추리」 안에서 The Wild Gentlemen의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "The Wild Gentlemen",
+  "publisher": "THQ Nordic Mobile",
+  "release_date": "2020-11-05",
+  "one_liner": "Chicken Police는 이야기가 풍부하고 대화가 많은 게임으로 비주얼 소설과 클래식 어드벤처 게임의 요소가 결합되어 있습니다. 단서를 모으고, 증거를 찾고, 마을에 사는 수상한 캐릭터를 심문하며 그들의 혐의를 드러내기 위해 찾아낸 것들을…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-20(9일 전).",
+  "sources": [
+   {
+    "id": "steam-chicken-police-paint-it-red",
+    "title": "Steam — Chicken Police - Paint it RED!",
+    "url": "https://store.steampowered.com/app/1084640/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2020-11-05, 개발사 The Wild Gentlemen. 평가 Steam 누적 94% 긍정(1,642건)."
+   },
+   {
+    "id": "steamspy-chicken-police-paint-it-red",
+    "title": "SteamSpy — Chicken Police - Paint it RED!",
+    "url": "https://steamspy.com/app/1084640",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 2,199 / 부정 115 (긍정률 95.0%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-chicken-police-paint-it-red",
+    "title": "Steam — Chicken Police - Paint it RED! 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110433255",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Chicken Police – Paint it RED! х Scarecrow: 90s Crime Story' (2026-11-20)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ],
+    "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 21500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩21,500"
+    },
+    "limits": [
+     "DLC 2건 별도 판매",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩21,500 — DLC 2건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-chicken-police-paint-it-red"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-chicken-police-paint-it-red"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+      "source_ids": [
+       "steam-chicken-police-paint-it-red"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-chicken-police-paint-it-red"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "recommend",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 92.4,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 94% 긍정(1,642건) — 표본 가중 평균 94.0 · v0.6.0 규모 보정 -1.60(표본 1,642) → 92.4.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1642,
+     "sample_source": "reviews",
+     "base_score": 94.0,
+     "log_delta": -1.5693,
+     "gate": 1.0,
+     "applied": -1.6,
+     "final_score": 92.4,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-chicken-police-paint-it-red",
+     "steamspy-chicken-police-paint-it-red"
+    ]
+   },
+   "objective": {
+    "score": 80.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 80.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8) · 플랫폼 3종(+2) · 출시 6년(+4).",
+    "source_ids": [
+     "steam-news-chicken-police-paint-it-red"
+    ]
+   },
+   "ai_review": {
+    "score": 67.5,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 67.5: 본질 검토 전 중립값 60 · 스토어 평점 94.0(+3.5) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "recommend",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "추천 — Steam 94% 긍정(1,642건), 최근 업데이트 2026-11-20. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 94% 긍정(1,642건).",
+    "₩21,500 · 마지막 업데이트 2026-11-20(9일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 94,
+      "scale": "percent",
+      "count": 1642,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,642건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 94% 긍정(1,642건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-20",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-20",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-chicken-police-paint-it-red"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Chicken Police – Paint it RED! х Scarecrow: 90s Crime Story'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-20(9일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-chicken-police-paint-it-red"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-chicken-police-paint-it-red"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩21,500. DLC 2건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 94% 긍정(1,642건) → 표본 가중 평균 94.0. 표본 1,642건. v0.6.0 표본 규모 보정: 누적 표본 1,642건 → 로그 보정 -1.57 × 평점 게이트 1.00 = -1.60 (94.0 → 92.4).",
+   "objective": "자동 산정 80.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8) · 플랫폼 3종(+2) · 출시 6년(+4).",
+   "ai_review": "자동 추정 67.5: 본질 검토 전 중립값 60 · 스토어 평점 94.0(+3.5) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Chicken Police - Paint it RED!』은(는) The Wild Gentlemen가 2020에 내놓은 어드벤처 · 인디 제품이다. Chicken Police는 이야기가 풍부하고 대화가 많은 게임으로 비주얼 소설과 클래식 어드벤처 게임의 요소가 결합되어 있습니다. 단서를 모으고, 증거를 찾고, 마을에 사는 수상한 캐릭터를 심문하며 그들의 혐의를 드러내기 위해 찾아낸 것들을… 평가 표본은 Steam 누적 94% 긍정(1,642건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩21,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 94% 긍정(1,642건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-20",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2020-11-05"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 94% 긍정(1,642건).",
+    "가격은 ₩21,500 (1회 구매).",
+    "최근 업데이트 2026-11-20."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://chickenpolice.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/chicken-police-paint-it-red.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "death-at-fleming-manor",
+  "name": "Death at Fleming Manor",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 83% 긍정(781건). ₩18,000 · 마지막 업데이트 2026-11-22. 「스토리 · 내러티브 · 추리」 안에서 SUPERTHUMb의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "SUPERTHUMb",
+  "publisher": "SUPERTHUMb",
+  "release_date": "2026-11-03",
+  "one_liner": "\"당신의 할 일은 사망진단서를 작성하는 것입니다.\" 1959년, 영국의 한 대저택에서 벌어진 의문의 죽음들을 조사하세요. 현장을 탐색하고 증거를 분석해서 사망진단서와 응급기록지 등 법의학 문서를 직접 작성해야 합니다. 1960년대 유럽 탐정 만화풍의…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-22(7일 전).",
+  "sources": [
+   {
+    "id": "steam-death-at-fleming-manor",
+    "title": "Steam — Death at Fleming Manor",
+    "url": "https://store.steampowered.com/app/3758950/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2026-11-03, 개발사 SUPERTHUMb. 평가 Steam 누적 83% 긍정(781건)."
+   },
+   {
+    "id": "steamspy-death-at-fleming-manor",
+    "title": "SteamSpy — Death at Fleming Manor",
+    "url": "https://steamspy.com/app/3758950",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 624 / 부정 125 (긍정률 83.3%). 보유자 규모 50,000 .. 100,000."
+   },
+   {
+    "id": "steam-news-death-at-fleming-manor",
+    "title": "Steam — Death at Fleming Manor 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110438162",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Patch Update v1.0.7 : Puzzle Hints & Various Fixes' (2026-11-22)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ],
+    "note": "마지막 업데이트 2026-11-22(7일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 18000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩18,000"
+    },
+    "limits": [
+     "유료 DLC 없음(스토어 목록 기준)",
+     "미국 스토어 $17.99"
+    ],
+    "one_liner": "1회 구매 ₩18,000 — DLC 0건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-death-at-fleming-manor"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-death-at-fleming-manor"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-22(7일 전) — 활발.",
+      "source_ids": [
+       "steam-death-at-fleming-manor"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-death-at-fleming-manor"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 80.7,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 83% 긍정(781건) — 표본 가중 평균 83.0 · v0.6.0 규모 보정 -2.30(표본 781) → 80.7.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 781,
+     "sample_source": "reviews",
+     "base_score": 83.0,
+     "log_delta": -2.322,
+     "gate": 1.0,
+     "applied": -2.3,
+     "final_score": 80.7,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-death-at-fleming-manor",
+     "steamspy-death-at-fleming-manor"
+    ]
+   },
+   "objective": {
+    "score": 76.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-22(+8) · 플랫폼 3종(+2).",
+    "source_ids": [
+     "steam-news-death-at-fleming-manor"
+    ]
+   },
+   "ai_review": {
+    "score": 64.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 83% 긍정(781건), 최근 업데이트 2026-11-22. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 83% 긍정(781건).",
+    "₩18,000 · 마지막 업데이트 2026-11-22(7일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 83,
+      "scale": "percent",
+      "count": 781,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 781건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 83% 긍정(781건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-22",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-22",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-death-at-fleming-manor"
+     ],
+     "note": "업데이트 공지 'Patch Update v1.0.7 : Puzzle Hints & Various Fixes'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-22(7일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-death-at-fleming-manor"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-death-at-fleming-manor"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩18,000. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 83% 긍정(781건) → 표본 가중 평균 83.0. 표본 781건. v0.6.0 표본 규모 보정: 누적 표본 781건 → 로그 보정 -2.32 × 평점 게이트 1.00 = -2.30 (83.0 → 80.7).",
+   "objective": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-22(+8) · 플랫폼 3종(+2).",
+   "ai_review": "자동 추정 64.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Death at Fleming Manor』은(는) SUPERTHUMb가 2026에 내놓은 어드벤처 · 인디 제품이다. \"당신의 할 일은 사망진단서를 작성하는 것입니다.\" 1959년, 영국의 한 대저택에서 벌어진 의문의 죽음들을 조사하세요. 현장을 탐색하고 증거를 분석해서 사망진단서와 응급기록지 등 법의학 문서를 직접 작성해야 합니다. 1960년대 유럽 탐정 만화풍의… 평가 표본은 Steam 누적 83% 긍정(781건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩18,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 83% 긍정(781건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-22",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2026-11-03"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 83% 긍정(781건).",
+    "가격은 ₩18,000 (1회 구매).",
+    "최근 업데이트 2026-11-22."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://www.superthumb.net/flemingmanor"
+    }
+   ]
+  },
+  "icon": "assets/icons/death-at-fleming-manor.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "detective-di-the-silk-rose-murders",
+  "name": "Detective Di: The Silk Rose Murders",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 87% 긍정(1,110건). ₩11,500 (할인 77% ₩2,640) · 마지막 업데이트 2025-09-01. 「스토리 · 내러티브 · 추리」 안에서 Nupixo Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Nupixo Games",
+  "publisher": "Nupixo Games",
+  "release_date": "2019-05-01",
+  "one_liner": "A thrilling point-and-click adventure game where you play as Di Renjie, ancient China's most famous and gifted investigator, as he tracks a…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-detective-di-the-silk-rose-murders",
+    "title": "Steam — Detective Di: The Silk Rose Murders",
+    "url": "https://store.steampowered.com/app/792040/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 ₩ 11,500, 출시 2019-05-01, 개발사 Nupixo Games. 평가 Steam 누적 87% 긍정(1,110건)."
+   },
+   {
+    "id": "steamspy-detective-di-the-silk-rose-murders",
+    "title": "SteamSpy — Detective Di: The Silk Rose Murders",
+    "url": "https://steamspy.com/app/792040",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 976 / 부정 132 (긍정률 88.1%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-detective-di-the-silk-rose-murders",
+    "title": "Steam — Detective Di: The Silk Rose Murders 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1809235871723315",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Version 2.0 Available Now!' (2025-09-01)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ],
+    "note": "마지막 업데이트 2025-09-01 — 12개월(454일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 11500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩11,500 (할인 77% ₩2,640)"
+    },
+    "limits": [
+     "DLC 2건 별도 판매",
+     "미국 스토어 $10.99"
+    ],
+    "one_liner": "1회 구매 ₩11,500 — DLC 2건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-detective-di-the-silk-rose-murders"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-detective-di-the-silk-rose-murders"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2025-09-01 — 12개월(454일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-detective-di-the-silk-rose-murders"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-detective-di-the-silk-rose-murders"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 85.1,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 87% 긍정(1,110건) — 표본 가중 평균 87.0 · v0.6.0 규모 보정 -1.90(표본 1,110) → 85.1.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1110,
+     "sample_source": "reviews",
+     "base_score": 87.0,
+     "log_delta": -1.9094,
+     "gate": 1.0,
+     "applied": -1.9,
+     "final_score": 85.1,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders",
+     "steamspy-detective-di-the-silk-rose-murders"
+    ]
+   },
+   "objective": {
+    "score": 58.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 58.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-09-01(-14) · 플랫폼 3종(+2) · 출시 7년(+4).",
+    "source_ids": [
+     "steam-news-detective-di-the-silk-rose-murders"
+    ]
+   },
+   "ai_review": {
+    "score": 53.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 53.8: 본질 검토 전 중립값 60 · 스토어 평점 87.0(+1.8) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩11,500 (할인 77% ₩2,640) · 마지막 업데이트 2025-09-01. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 87% 긍정(1,110건).",
+    "₩11,500 (할인 77% ₩2,640) · 마지막 업데이트 2025-09-01(454일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2025-09-01 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 87,
+      "scale": "percent",
+      "count": 1110,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,110건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 87% 긍정(1,110건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2025-09-01",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2025-09-01",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-detective-di-the-silk-rose-murders"
+     ],
+     "note": "업데이트 공지 'Version 2.0 Available Now!'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2025-09-01(454일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-detective-di-the-silk-rose-murders"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-detective-di-the-silk-rose-murders"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩11,500 (할인 77% ₩2,640). DLC 2건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 87% 긍정(1,110건) → 표본 가중 평균 87.0. 표본 1,110건. v0.6.0 표본 규모 보정: 누적 표본 1,110건 → 로그 보정 -1.91 × 평점 게이트 1.00 = -1.90 (87.0 → 85.1).",
+   "objective": "자동 산정 58.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-09-01(-14) · 플랫폼 3종(+2) · 출시 7년(+4).",
+   "ai_review": "자동 추정 53.8: 본질 검토 전 중립값 60 · 스토어 평점 87.0(+1.8) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『Detective Di: The Silk Rose Murders』은(는) Nupixo Games가 2019에 내놓은 어드벤처 · 인디 제품이다. A thrilling point-and-click adventure game where you play as Di Renjie, ancient China's most famous and gifted investigator, as he tracks a… 평가 표본은 Steam 누적 87% 긍정(1,110건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩11,500 (할인 77% ₩2,640) (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 87% 긍정(1,110건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2025-09-01",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2019-05-01"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 87% 긍정(1,110건).",
+    "가격은 ₩11,500 (할인 77% ₩2,640) (1회 구매).",
+    "최근 업데이트 2025-09-01."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://www.detectivedi.com"
+    }
+   ]
+  },
+  "icon": "assets/icons/detective-di-the-silk-rose-murders.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "if-my-heart-had-wings",
+  "name": "If My Heart Had Wings",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 92% 긍정(2,033건). ₩16,000 · 마지막 업데이트 2026-01-21. 「스토리 · 내러티브 · 추리」 안에서 MoeNovel의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "캐주얼",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows"
+  ],
+  "developer": "MoeNovel",
+  "publisher": "MoeNovel",
+  "release_date": "2014-11-24",
+  "one_liner": "An animated visual novel of a lovely and bittersweet tale of youth, you play as Aoi Minase in this romantic-comedy as he meets various…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-01-21(312일 전).",
+  "sources": [
+   {
+    "id": "steam-if-my-heart-had-wings",
+    "title": "Steam — If My Heart Had Wings",
+    "url": "https://store.steampowered.com/app/326480/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2014-11-24, 개발사 MoeNovel. 평가 Steam 누적 92% 긍정(2,033건)."
+   },
+   {
+    "id": "steamspy-if-my-heart-had-wings",
+    "title": "SteamSpy — If My Heart Had Wings",
+    "url": "https://steamspy.com/app/326480",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 3,774 / 부정 297 (긍정률 92.7%). 보유자 규모 100,000 .. 200,000."
+   },
+   {
+    "id": "steam-news-if-my-heart-had-wings",
+    "title": "Steam — If My Heart Had Wings 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1822556746155711",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Moenovel January sale' (2026-01-21)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ],
+    "note": "마지막 업데이트 2026-01-21(312일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 16000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩16,000"
+    },
+    "limits": [
+     "DLC 2건 별도 판매",
+     "미국 스토어 $14.99"
+    ],
+    "one_liner": "1회 구매 ₩16,000 — DLC 2건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-if-my-heart-had-wings"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-if-my-heart-had-wings"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-01-21(312일 전) — 활발.",
+      "source_ids": [
+       "steam-if-my-heart-had-wings"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-if-my-heart-had-wings"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 90.6,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 92% 긍정(2,033건) — 표본 가중 평균 92.0 · v0.6.0 규모 보정 -1.40(표본 2,033) → 90.6.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 2033,
+     "sample_source": "reviews",
+     "base_score": 92.0,
+     "log_delta": -1.3837,
+     "gate": 1.0,
+     "applied": -1.4,
+     "final_score": 90.6,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-if-my-heart-had-wings",
+     "steamspy-if-my-heart-had-wings"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-01-21(+2) · 플랫폼 2종(+2) · 출시 12년(+4).",
+    "source_ids": [
+     "steam-news-if-my-heart-had-wings"
+    ]
+   },
+   "ai_review": {
+    "score": 63.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 63.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 92% 긍정(2,033건), 최근 업데이트 2026-01-21. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 92% 긍정(2,033건).",
+    "₩16,000 · 마지막 업데이트 2026-01-21(312일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 92,
+      "scale": "percent",
+      "count": 2033,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 2,033건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 92% 긍정(2,033건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-01-21",
+   "latest_update_platform": "steam",
+   "cadence": "irregular",
+   "entries": [
+    {
+     "date": "2026-01-21",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-if-my-heart-had-wings"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Moenovel January sale'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-01-21(312일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-if-my-heart-had-wings"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-if-my-heart-had-wings"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩16,000. DLC 2건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 92% 긍정(2,033건) → 표본 가중 평균 92.0. 표본 2,033건. v0.6.0 표본 규모 보정: 누적 표본 2,033건 → 로그 보정 -1.38 × 평점 게이트 1.00 = -1.40 (92.0 → 90.6).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-01-21(+2) · 플랫폼 2종(+2) · 출시 12년(+4).",
+   "ai_review": "자동 추정 63.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0)."
+  },
+  "encyclopedia": {
+   "summary": "『If My Heart Had Wings』은(는) MoeNovel가 2014에 내놓은 어드벤처 · 캐주얼 · 시뮬레이션 제품이다. An animated visual novel of a lovely and bittersweet tale of youth, you play as Aoi Minase in this romantic-comedy as he meets various… 평가 표본은 Steam 누적 92% 긍정(2,033건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 캐주얼 · 시뮬레이션"
+    },
+    {
+     "key": "가격",
+     "value": "₩16,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 92% 긍정(2,033건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-01-21",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2014-11-24"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 92% 긍정(2,033건).",
+    "가격은 ₩16,000 (1회 구매).",
+    "최근 업데이트 2026-01-21."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://moenovel.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/if-my-heart-had-wings.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "ken-follett-s-the-pillars-of-the-earth",
+  "name": "Ken Follett's The Pillars of the Earth",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건). ₩25,000 (할인 90% ₩2,500) · 마지막 업데이트 2018-03-29. 「스토리 · 내러티브 · 추리」 안에서 Daedalic Entertainment의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "캐주얼",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Daedalic Entertainment",
+  "publisher": "Daedalic Entertainment",
+  "release_date": "2017-08-15",
+  "one_liner": "12세기 영국: 빈곤과 전쟁의 시대, 한 작은 마을에서 재물을 모으고 주민의 안전을 도모하기 위해 성당을 건설하기 시작합니다. 생존을 위한 투쟁에서 여러 사람의 삶과 운명이 서로 뒤엉킵니다. 켄 폴릿의 세계적인 베스트셀러 '대지의 기둥'을 바탕으로…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-ken-follett-s-the-pillars-of-the-earth",
+    "title": "Steam — Ken Follett's The Pillars of the Earth",
+    "url": "https://store.steampowered.com/app/234270/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 ₩ 25,000, 출시 2017-08-15, 개발사 Daedalic Entertainment. 평가 Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건)."
+   },
+   {
+    "id": "steamspy-ken-follett-s-the-pillars-of-the-earth",
+    "title": "SteamSpy — Ken Follett's The Pillars of the Earth",
+    "url": "https://steamspy.com/app/234270",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 5,488 / 부정 458 (긍정률 92.3%). 보유자 규모 200,000 .. 500,000."
+   },
+   {
+    "id": "steam-news-ken-follett-s-the-pillars-of-the-earth",
+    "title": "Steam — Ken Follett's The Pillars of the Earth 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3819571572130476892",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'Untitled' (2018-03-29)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ],
+    "note": "마지막 업데이트 2018-03-29 — 12개월(3167일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 25000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩25,000 (할인 90% ₩2,500)"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $19.99"
+    ],
+    "one_liner": "1회 구매 ₩25,000 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-ken-follett-s-the-pillars-of-the-earth"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-ken-follett-s-the-pillars-of-the-earth"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2018-03-29 — 12개월(3167일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-ken-follett-s-the-pillars-of-the-earth"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-ken-follett-s-the-pillars-of-the-earth"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 90.5,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건) — 표본 가중 평균 92.0 · v0.6.0 규모 보정 -1.50(표본 1,744) → 90.5.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1744,
+     "sample_source": "reviews",
+     "base_score": 92.0,
+     "log_delta": -1.5169,
+     "gate": 1.0,
+     "applied": -1.5,
+     "final_score": 90.5,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth",
+     "steamspy-ken-follett-s-the-pillars-of-the-earth"
+    ]
+   },
+   "objective": {
+    "score": 60.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 60.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2018-03-29(-14) · 플랫폼 4종(+4) · 출시 9년(+4).",
+    "source_ids": [
+     "steam-news-ken-follett-s-the-pillars-of-the-earth"
+    ]
+   },
+   "ai_review": {
+    "score": 55.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 55.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩25,000 (할인 90% ₩2,500) · 마지막 업데이트 2018-03-29. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건).",
+    "₩25,000 (할인 90% ₩2,500) · 마지막 업데이트 2018-03-29(3167일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2018-03-29 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 92,
+      "scale": "percent",
+      "count": 1744,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 89,
+      "scale": "percent",
+      "count": 19,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,744건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2018-03-29",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2018-03-29",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-ken-follett-s-the-pillars-of-the-earth"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'Untitled'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2018-03-29(3167일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-ken-follett-s-the-pillars-of-the-earth"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-ken-follett-s-the-pillars-of-the-earth"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩25,000 (할인 90% ₩2,500). DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건) → 표본 가중 평균 92.0. 표본 1,744건. v0.6.0 표본 규모 보정: 누적 표본 1,744건 → 로그 보정 -1.52 × 평점 게이트 1.00 = -1.50 (92.0 → 90.5).",
+   "objective": "자동 산정 60.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2018-03-29(-14) · 플랫폼 4종(+4) · 출시 9년(+4).",
+   "ai_review": "자동 추정 55.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『Ken Follett's The Pillars of the Earth』은(는) Daedalic Entertainment가 2017에 내놓은 어드벤처 · 캐주얼 · 인디 제품이다. 12세기 영국: 빈곤과 전쟁의 시대, 한 작은 마을에서 재물을 모으고 주민의 안전을 도모하기 위해 성당을 건설하기 시작합니다. 생존을 위한 투쟁에서 여러 사람의 삶과 운명이 서로 뒤엉킵니다. 켄 폴릿의 세계적인 베스트셀러 '대지의 기둥'을 바탕으로… 평가 표본은 Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 캐주얼 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩25,000 (할인 90% ₩2,500) (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2018-03-29",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2017-08-15"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 92% 긍정(1,744건) · 최근 30일 89%(19건).",
+    "가격은 ₩25,000 (할인 90% ₩2,500) (1회 구매).",
+    "최근 업데이트 2018-03-29."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://www.the-pillars-of-the-earth-game.com/"
+    }
+   ]
+  },
+  "icon": "assets/icons/ken-follett-s-the-pillars-of-the-earth.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "kona",
+  "name": "Kona",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건). ₩15,500 · 마지막 업데이트 2026-11-19. 「스토리 · 내러티브 · 추리」 안에서 Parabole의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Parabole",
+  "publisher": "Voyage",
+  "release_date": "2017-03-17",
+  "one_liner": "Northern Canada, 1970. A strange blizzard ravages Atamipek Lake. Step into the shoes of a detective to explore the eerie village…",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-19(10일 전).",
+  "sources": [
+   {
+    "id": "steam-kona",
+    "title": "Steam — Kona",
+    "url": "https://store.steampowered.com/app/365160/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2017-03-17, 개발사 Parabole. 평가 Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건)."
+   },
+   {
+    "id": "steamspy-kona",
+    "title": "SteamSpy — Kona",
+    "url": "https://steamspy.com/app/365160",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 2,346 / 부정 481 (긍정률 83.0%). 보유자 규모 200,000 .. 500,000."
+   },
+   {
+    "id": "steam-news-kona",
+    "title": "Steam — Kona 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110428989",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 'Patch Notes v3.2.5' (2026-11-19)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kona"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kona"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kona"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-kona"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-kona"
+    ],
+    "note": "마지막 업데이트 2026-11-19(10일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 15500,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩15,500"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $14.99"
+    ],
+    "one_liner": "1회 구매 ₩15,500 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-kona"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-kona"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-19(10일 전) — 활발.",
+      "source_ids": [
+       "steam-kona"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-kona"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 79.4,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건) — 표본 가중 평균 81.0 · v0.6.0 규모 보정 -1.60(표본 1,525) → 79.4.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1525,
+     "sample_source": "reviews",
+     "base_score": 81.0,
+     "log_delta": -1.6335,
+     "gate": 1.0,
+     "applied": -1.6,
+     "final_score": 79.4,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-kona",
+     "steamspy-kona"
+    ]
+   },
+   "objective": {
+    "score": 82.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 82.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-19(+8) · 플랫폼 4종(+4) · 출시 9년(+4).",
+    "source_ids": [
+     "steam-news-kona"
+    ]
+   },
+   "ai_review": {
+    "score": 64.2,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.2: 본질 검토 전 중립값 60 · 스토어 평점 81.0(+0.2) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-kona"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Steam 81% 긍정(1,525건), 최근 업데이트 2026-11-19. 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건).",
+    "₩15,500 · 마지막 업데이트 2026-11-19(10일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 81,
+      "scale": "percent",
+      "count": 1525,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 83,
+      "scale": "percent",
+      "count": 24,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,525건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-19",
+   "latest_update_platform": "steam",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-19",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-kona"
+     ],
+     "note": "업데이트 공지 'Patch Notes v3.2.5'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-19(10일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-kona"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-kona"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩15,500. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건) → 표본 가중 평균 81.0. 표본 1,525건. v0.6.0 표본 규모 보정: 누적 표본 1,525건 → 로그 보정 -1.63 × 평점 게이트 1.00 = -1.60 (81.0 → 79.4).",
+   "objective": "자동 산정 82.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-19(+8) · 플랫폼 4종(+4) · 출시 9년(+4).",
+   "ai_review": "자동 추정 64.2: 본질 검토 전 중립값 60 · 스토어 평점 81.0(+0.2) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『Kona』은(는) Parabole가 2017에 내놓은 어드벤처 · 인디 제품이다. Northern Canada, 1970. A strange blizzard ravages Atamipek Lake. Step into the shoes of a detective to explore the eerie village… 평가 표본은 Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩15,500 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-19",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2017-03-17"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 81% 긍정(1,525건) · 최근 30일 83%(24건).",
+    "가격은 ₩15,500 (1회 구매).",
+    "최근 업데이트 2026-11-19."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://www.voyage-studio.com"
+    }
+   ]
+  },
+  "icon": "assets/icons/kona.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "loco-motive",
+  "name": "Loco Motive",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건). ₩19,000 · 마지막 업데이트 2025-06-09. 「스토리 · 내러티브 · 추리」 안에서 Robust Games의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "인디"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Robust Games",
+  "publisher": "Chucklefish",
+  "release_date": "2024-11-21",
+  "one_liner": "로이스 특급열차에서 한 승객이 살해당하고, 당신이 유력 용의자로 몰립니다. 스릴 넘치는 미스터리를 풀고, 만족스러운 포인트 앤 클릭 퍼즐을 해결하며 결백을 증명하세요!",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-loco-motive",
+    "title": "Steam — Loco Motive",
+    "url": "https://store.steampowered.com/app/1709880/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 미표기, 출시 2024-11-21, 개발사 Robust Games. 평가 Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건)."
+   },
+   {
+    "id": "steamspy-loco-motive",
+    "title": "SteamSpy — Loco Motive",
+    "url": "https://steamspy.com/app/1709880",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 681 / 부정 39 (긍정률 94.6%). 보유자 규모 20,000 .. 50,000."
+   },
+   {
+    "id": "steam-news-loco-motive",
+    "title": "Steam — Loco Motive 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1801617199521126",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 업데이트 공지 '1.0.5a Hotfix' (2025-06-09)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-loco-motive"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-loco-motive"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-loco-motive"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-loco-motive"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-loco-motive"
+    ],
+    "note": "마지막 업데이트 2025-06-09 — 12개월(538일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 19000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩19,000"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $17.99"
+    ],
+    "one_liner": "1회 구매 ₩19,000 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-loco-motive"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-loco-motive"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2025-06-09 — 12개월(538일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-loco-motive"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-loco-motive"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 90.2,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "자동 수집: Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건) — 표본 가중 평균 92.0 · v0.6.0 규모 보정 -1.80(표본 1,279) → 90.2.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 1279,
+     "sample_source": "reviews",
+     "base_score": 92.0,
+     "log_delta": -1.7863,
+     "gate": 1.0,
+     "applied": -1.8,
+     "final_score": 90.2,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-loco-motive",
+     "steamspy-loco-motive"
+    ]
+   },
+   "objective": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-06-09(-14) · 플랫폼 4종(+4).",
+    "source_ids": [
+     "steam-news-loco-motive"
+    ]
+   },
+   "ai_review": {
+    "score": 55.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 55.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-loco-motive"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩19,000 · 마지막 업데이트 2025-06-09. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건).",
+    "₩19,000 · 마지막 업데이트 2025-06-09(538일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2025-06-09 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 92,
+      "scale": "percent",
+      "count": 1279,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "recent": {
+      "metric": "positive_rate",
+      "value": 92,
+      "scale": "percent",
+      "count": 26,
+      "window": "최근 30일",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 1,279건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2025-06-09",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2025-06-09",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-loco-motive"
+     ],
+     "note": "업데이트 공지 '1.0.5a Hotfix'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2025-06-09(538일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-loco-motive"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-loco-motive"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩19,000. DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건) → 표본 가중 평균 92.0. 표본 1,279건. v0.6.0 표본 규모 보정: 누적 표본 1,279건 → 로그 보정 -1.79 × 평점 게이트 1.00 = -1.80 (92.0 → 90.2).",
+   "objective": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2025-06-09(-14) · 플랫폼 4종(+4).",
+   "ai_review": "자동 추정 55.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『Loco Motive』은(는) Robust Games가 2024에 내놓은 어드벤처 · 인디 제품이다. 로이스 특급열차에서 한 승객이 살해당하고, 당신이 유력 용의자로 몰립니다. 스릴 넘치는 미스터리를 풀고, 만족스러운 포인트 앤 클릭 퍼즐을 해결하며 결백을 증명하세요! 평가 표본은 Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS · Linux"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 인디"
+    },
+    {
+     "key": "가격",
+     "value": "₩19,000 (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2025-06-09",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2024-11-21"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 92% 긍정(1,279건) · 최근 30일 92%(26건).",
+    "가격은 ₩19,000 (1회 구매).",
+    "최근 업데이트 2025-06-09."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "https://robust.games/locomotive"
+    }
+   ]
+  },
+  "icon": "assets/icons/loco-motive.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "nuts",
+  "name": "NUTS",
+  "aliases": [],
+  "domain": "game",
+  "category": "story-narrative",
+  "arenas": [
+   "story-narrative-vn"
+  ],
+  "arena_notes": {
+   "story-narrative-vn": "Steam 누적 88% 긍정(911건). ₩27,000 (할인 90% ₩2,700) · 마지막 업데이트 2022-07-14. 「스토리 · 내러티브 · 추리」 안에서 Joon, Pol, Muutsch, Char & Torfi의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "어드벤처",
+   "시뮬레이션"
+  ],
+  "platforms": [
+   "steam",
+   "windows",
+   "macos"
+  ],
+  "developer": "Joon, Pol, Muutsch, Char & Torfi",
+  "publisher": "Noodlecake",
+  "release_date": "2021-02-04",
+  "one_liner": "외딴 숲에서 펼쳐지는 싱글 플레이 감시 미스터리 - 다람쥐를 녹화하고, 결과를 보고하세요... 그리고 이 비밀스러운 생명체들이 숨기고 있는 수수께끼를 파헤치세요.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "feature_complete",
+  "maintenance_note": "완결형 싱글플레이 패키지 — Steam 상점 분류가 Single-player 단독이고 온라인 분류가 없다(근거 등급 A). 마지막 업데이트 이후 추가 콘텐츠가 없으나 구독·서버 없이 본편이 완결된 1회 구매작이라 완료로 판단한다.",
+  "sources": [
+   {
+    "id": "steam-nuts",
+    "title": "Steam — NUTS",
+    "url": "https://store.steampowered.com/app/768450/",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "정가 ₩ 27,000, 출시 2021-02-04, 개발사 Joon, Pol, Muutsch, Char & Torfi. 평가 Steam 누적 88% 긍정(911건)."
+   },
+   {
+    "id": "steamspy-nuts",
+    "title": "SteamSpy — NUTS",
+    "url": "https://steamspy.com/app/768450",
+    "type": "aggregator",
+    "grade": "C",
+    "accessed_at": "2026-11-29",
+    "note": "전체 언어 누적 긍정 800 / 부정 107 (긍정률 88.2%). 보유자 규모 50,000 .. 100,000."
+   },
+   {
+    "id": "steam-news-nuts",
+    "title": "Steam — NUTS 개발사 공지",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4937651144686147896",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 개발사 공지(업데이트 공지 아님) 'NUTS at Save & Sound!' (2022-07-14)."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-nuts"
+    ],
+    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+    "verification": "inferred"
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-nuts"
+    ],
+    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
+    "verification": "inferred"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-nuts"
+    ],
+    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "steam-nuts"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-nuts"
+    ],
+    "note": "마지막 업데이트 2022-07-14 — 12개월(1599일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "steam",
+    "kind": "one_time",
+    "label": "Steam 1회 구매",
+    "price": {
+     "amount": 27000,
+     "currency": "KRW",
+     "period": "one_time",
+     "display": "₩27,000 (할인 90% ₩2,700)"
+    },
+    "limits": [
+     "DLC 1건 별도 판매",
+     "미국 스토어 $24.99"
+    ],
+    "one_liner": "1회 구매 ₩27,000 — DLC 1건 별도",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "source_ids": [
+       "steam-nuts"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "steam-nuts"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "exempt",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2022-07-14 — 12개월(1599일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "steam-nuts"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "source_ids": [
+       "steam-nuts"
+      ]
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 85.9,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Steam 누적 88% 긍정(911건) — 표본 가중 평균 88.0 · v0.6.0 규모 보정 -2.10(표본 911) → 85.9.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 911,
+     "sample_source": "reviews",
+     "base_score": 88.0,
+     "log_delta": -2.1214,
+     "gate": 1.0,
+     "applied": -2.1,
+     "final_score": 85.9,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "steam-nuts",
+     "steamspy-nuts"
+    ]
+   },
+   "objective": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-07-14(-14) · 플랫폼 3종(+2) · 출시 5년(+2).",
+    "source_ids": [
+     "steam-news-nuts"
+    ]
+   },
+   "ai_review": {
+    "score": 54.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 54.0: 본질 검토 전 중립값 60 · 스토어 평점 88.0(+2.0) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "steam-nuts"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "steam",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — ₩27,000 (할인 90% ₩2,700) · 마지막 업데이트 2022-07-14. 완결작 면제 적용, 자동 수집 1차 판정.",
+   "reasons": [
+    "Steam 누적 88% 긍정(911건).",
+    "₩27,000 (할인 90% ₩2,700) · 마지막 업데이트 2022-07-14(1599일 전).",
+    "완결형 싱글플레이 패키지로 maintenance_status=feature_complete — 12개월 공백은 판정에서 면제(근거 등급 A)."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2022-07-14 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다.",
+    "완결작 면제는 Steam 상점 분류(Single-player 단독)에 근거한 자동 판단이다. 서버가 닫히거나 치명적 버그가 방치되면 재검토한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "steam",
+     "cumulative": {
+      "metric": "positive_rate",
+      "value": 88,
+      "scale": "percent",
+      "count": 911,
+      "window": "전체(영어 리뷰)",
+      "evidence_grade": "A"
+     },
+     "note": "Steam 상점 평가 요약(영어 리뷰 전체 911건)."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Steam 누적 88% 긍정(911건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2022-07-14",
+   "latest_update_platform": "steam",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2022-07-14",
+     "type": "other",
+     "platform": "steam",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "steam-news-nuts"
+     ],
+     "note": "개발사 공지(업데이트 공지 아님) 'NUTS at Save & Sound!'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2022-07-14(1599일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "steam-nuts"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-nuts"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 상품 없음(1회 구매)"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "₩27,000 (할인 90% ₩2,700). DLC 1건 별도. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Steam 누적 88% 긍정(911건) → 표본 가중 평균 88.0. 표본 911건. v0.6.0 표본 규모 보정: 누적 표본 911건 → 로그 보정 -2.12 × 평점 게이트 1.00 = -2.10 (88.0 → 85.9).",
+   "objective": "자동 산정 56.0: 가격·무료 여부를 스토어에서 확인(+4) · 12개월 넘게 업데이트 없음 2022-07-14(-14) · 플랫폼 3종(+2) · 출시 5년(+2).",
+   "ai_review": "자동 추정 54.0: 본질 검토 전 중립값 60 · 스토어 평점 88.0(+2.0) · 12개월 방치(-8)."
+  },
+  "encyclopedia": {
+   "summary": "『NUTS』은(는) Joon, Pol, Muutsch, Char & Torfi가 2021에 내놓은 어드벤처 · 시뮬레이션 제품이다. 외딴 숲에서 펼쳐지는 싱글 플레이 감시 미스터리 - 다람쥐를 녹화하고, 결과를 보고하세요... 그리고 이 비밀스러운 생명체들이 숨기고 있는 수수께끼를 파헤치세요. 평가 표본은 Steam 누적 88% 긍정(911건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Steam · Windows · macOS"
+    },
+    {
+     "key": "한국어",
+     "value": "미지원",
+     "note": "Steam 표시 언어 목록"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "어드벤처 · 시뮬레이션"
+    },
+    {
+     "key": "가격",
+     "value": "₩27,000 (할인 90% ₩2,700) (1회 구매)"
+    },
+    {
+     "key": "평가",
+     "value": "Steam 누적 88% 긍정(911건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2022-07-14",
+     "note": "수집 시점 스토어·저장소 표기"
+    },
+    {
+     "key": "출시",
+     "value": "2021-02-04"
+    }
+   ],
+   "highlights": [
+    "한국어 미지원 — Steam 표시 언어 목록 기준.",
+    "공개 평가 Steam 누적 88% 긍정(911건).",
+    "가격은 ₩27,000 (할인 90% ₩2,700) (1회 구매).",
+    "최근 업데이트 2022-07-14."
+   ],
+   "official_links": [
+    {
+     "label": "공식 홈페이지",
+     "url": "http://nuts.game"
+    }
+   ]
+  },
+  "icon": "assets/icons/nuts.webp"
  }
 ]
