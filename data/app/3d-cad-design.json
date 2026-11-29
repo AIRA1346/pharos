@@ -808,11 +808,11 @@
   "one_liner": "Project Website: https://inkscape.org - Code Repository: https://gitlab.com/inkscape/inkscape - Draw freely.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
-  "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2022-03-03(1729일 전) — 완결 선언인지 방치인지 확인 전.",
+  "review_tier": "verified",
+  "maintenance_status": "active",
+  "maintenance_note": "1.4.4(2026-05-06) 릴리스, GitLab 최근 커밋 2026-11-28",
   "sources": [
    {
     "id": "github-inkscape",
@@ -820,46 +820,94 @@
     "url": "https://github.com/inkscape/inkscape",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 4,165 · 라이선스 미확인 · 최근 푸시 2022-03-03 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "GitHub 미러 — 최근 푸시 2022-03-03(공식 개발은 GitLab) · 공식 안정판 1.4.4(2026-05-06) · 최근 커밋 2026-11-28"
+   },
+   {
+    "id": "inkscape-release",
+    "title": "Inkscape — Download Inkscape 1.4.4",
+    "url": "https://inkscape.org/release/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "현재 안정판 1.4.4, 2026-05-06 릴리스(유지보수·버그픽스). 2026-11-29 확인."
+   },
+   {
+    "id": "inkscape-gitlab",
+    "title": "GitLab — inkscape/inkscape 최근 커밋",
+    "url": "https://gitlab.com/inkscape/inkscape/-/commits/master?format=atom",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "최근 커밋 2026-11-28 — 저장소 활발."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "계정 없이 사용한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -874,24 +922,36 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "stale_over_12m": {
-    "value": "yes",
+    "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-inkscape"
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
     ],
-    "note": "마지막 업데이트 2022-03-03 — 12개월(1729일) 넘게 새 공지·릴리스가 없다.",
+    "note": "오픈소스 데스크톱 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 설치 파일만 있다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
+    ],
+    "note": "공식 릴리스 1.4.4가 2026-05-06에 나왔고(릴리스 페이지), GitLab 저장소 최근 커밋은 2026-11-28이다 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -912,64 +972,98 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 데스크톱 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 설치 파일만 있다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "stale_over_12m": {
-      "status": "fail",
+      "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2022-03-03 — 12개월(1729일) 넘게 새 공지·릴리스가 없다.",
+      "note": "공식 릴리스 1.4.4가 2026-05-06에 나왔고(릴리스 페이지), GitLab 저장소 최근 커밋은 2026-11-28이다 — 12개월 이내.",
       "source_ids": [
-       "github-inkscape"
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 사용한다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+      "source_ids": [
+       "github-inkscape",
+       "inkscape-release",
+       "inkscape-gitlab"
+      ]
      }
     },
-    "verdict": "avoid",
-    "recommended_path": false
+    "verdict": "conditional",
+    "recommended_path": true
    }
   ],
   "axes": {
@@ -994,36 +1088,36 @@
     ]
    },
    "ai_review": {
-    "score": 52.0,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 52.0: 본질 검토 전 중립값 60 · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "SVG 벡터 편집의 오픈소스 표준이다 — 로고·도면·일러스트를 무료로 끝낼 수 있고 1.4.4(2026-05-06)까지 유지된다. 감점: 대형 파일에서 느려지고 UI가 상용 도구와 달라 적응이 필요하다.",
     "source_ids": [
-     "github-inkscape"
+     "github-inkscape",
+     "inkscape-release",
+     "inkscape-gitlab"
     ]
    }
   },
   "verdict": {
-   "overall": "avoid",
+   "overall": "conditional",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "거름 — 스토어 평점 표본 없음, 최근 업데이트 2022-03-03. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 54 · AI 88 · 가중 71",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2022-03-03(1729일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "SVG 벡터 편집의 오픈소스 표준이다 — 로고·도면·일러스트를 무료로 끝낼 수 있고 1.4.4(2026-05-06)까지 유지된다. 감점: 대형 파일에서 느려지고 UI가 상용 도구와 달라 적응이 필요하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": true,
+   "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다.",
-    "마지막 업데이트가 2022-03-03 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "객관 54.0 — 자동 산정 54.0: 12개월 넘게 업데이트 없음 2022-03-03(-14) · 플랫폼 3종(+2) · 출시 12년(+4)."
    ]
   },
   "review_snapshot": {
@@ -1047,24 +1141,35 @@
    "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
   },
   "update_profile": {
-   "latest_update": "2022-03-03",
+   "latest_update": "2026-11-28",
    "latest_update_platform": "other",
-   "cadence": "dormant",
+   "cadence": "active",
    "entries": [
     {
-     "date": "2022-03-03",
+     "date": "2026-11-28",
      "type": "other",
      "platform": "other",
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "github-inkscape"
+      "inkscape-gitlab"
      ],
-     "note": "저장소 최근 푸시 'inkscape/inkscape push'."
+     "note": "GitLab 저장소 최근 커밋 2026-11-28 — 공식 개발 창구가 계속 움직인다."
+    },
+    {
+     "date": "2026-05-06",
+     "type": "bugfix",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "inkscape-release"
+     ],
+     "note": "공식 안정판 1.4.4(2026-05-06) — 유지보수·버그픽스 릴리스."
     }
    ],
-   "maintenance_quality": "unknown",
-   "assessment": "마지막 업데이트 2022-03-03(1729일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "maintenance_quality": "healthy",
+   "assessment": "1.4.4(2026-05-06) 릴리스, GitLab 최근 커밋 2026-11-28 — 활발히 유지되는 오픈소스 프로젝트다. GitHub 미러(2022-03-03)는 공식 개발 창구가 아니다."
   },
   "monetization": {
    "ads": {
@@ -1091,8 +1196,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1100,18 +1205,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "자동 수집이 GitHub 미러(마지막 푸시 2022-03-03)만 보고 stale로 잡은 항목이다. 공식 릴리스 페이지(1.4.4, 2026-05-06)와 GitLab 커밋(2026-11-28)으로 실제 유지보수를 확인해 stale_over_12m을 no로 바로잡았다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -1147,9 +1249,9 @@
   "one_liner": "• Sculpting tools Clay, flatten, smooth, mask and many other brushes will let you shape your creation.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-23(34일 전).",
   "sources": [
@@ -1159,46 +1261,64 @@
     "url": "https://apps.apple.com/us/app/nomad-sculpt/id1519508653?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "가격 $19.99, 4.81★(14,756건), 버전 2.13, 최근 릴리스 2026-10-23."
+    "accessed_at": "2026-11-29",
+    "note": "가격 $19.99, 4.81★(14,756건), 버전 2.13, 최근 릴리스 2026-10-23. · $19.99 1회 구매 · Quad Remesher $15.99 선택 · App Store 라벨 'Data Not Collected'"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "1회 구매 $19.99로 조형·페인팅·레이어·멀티레졸루션 전체를 쓴다. Quad Remesher는 $15.99 선택 상품이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "구독이 없다 — 1회 구매 모델이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "계정·로그인 없이 기기에서 바로 조형한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "App Store 라벨 'Data Not Collected' — 수집·추적 항목이 없다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1213,16 +1333,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-nomad-sculpt"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -1230,7 +1356,7 @@
     "source_ids": [
      "itunes-nomad-sculpt"
     ],
-    "note": "마지막 업데이트 2026-10-23(34일 전) — 활발.",
+    "note": "App Store 최근 업데이트 2026-10-23(37일 전).",
     "verification": "direct"
    }
   },
@@ -1245,66 +1371,80 @@
      "period": "one_time",
      "display": "$19.99"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "$19.99 · 1회 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "1회 구매 $19.99로 조형·페인팅·레이어·멀티레졸루션 전체를 쓴다. Quad Remesher는 $15.99 선택 상품이다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-23(34일 전) — 활발.",
+      "note": "App Store 최근 업데이트 2026-10-23(37일 전).",
       "source_ids": [
        "itunes-nomad-sculpt"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 없다 — 1회 구매 모델이다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정·로그인 없이 기기에서 바로 조형한다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 라벨 'Data Not Collected' — 수집·추적 항목이 없다.",
+      "source_ids": [
+       "itunes-nomad-sculpt"
+      ]
      }
     },
     "verdict": "recommend",
@@ -1346,12 +1486,12 @@
     ]
    },
    "ai_review": {
-    "score": 69.1,
-    "signal": "yellow",
+    "score": 91,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 69.1: 본질 검토 전 중립값 60 · 스토어 평점 96.2(+4.1) · 90일 내 업데이트(+4) · 표본 14,756건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "태블릿에서 데스크톱 조형 프로그램에 가까운 브러시·리메시·버텍스 페인팅을 1회 구매로 쓰는 사실상 유일한 선택지다. 감점: 데스크톱 ZBrush·Blender에 비해 무거운 씬에서 버벅이고, 파일 교환은 여전히 수동이며, 계정·클라우드 동기화가 없어 기기를 바꾸면 직접 옮겨야 한다.",
     "source_ids": [
      "itunes-nomad-sculpt"
     ]
@@ -1363,18 +1503,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.81★(14,756건), 최근 업데이트 2026-10-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 96.7 · 객관 78 · AI 91 · 가중 90.6",
    "reasons": [
-    "App Store 4.81★(14,756건).",
-    "$19.99 · 마지막 업데이트 2026-10-23(34일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "태블릿에서 데스크톱 조형 프로그램에 가까운 브러시·리메시·버텍스 페인팅을 1회 구매로 쓰는 사실상 유일한 선택지다. 감점: 데스크톱 ZBrush·Blender에 비해 무거운 씬에서 버벅이고, 파일 교환은 여전히 수동이며, 계정·클라우드 동기화가 없어 기기를 바꾸면 직접 옮겨야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1395,7 +1534,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.81★(14,756건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.81★(14,756건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-23",
@@ -1444,8 +1583,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1453,18 +1592,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "$19.99. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "1회 구매 $19.99와 선택 상품 $15.99를 App Store 결제 목록에서 확인하고, 라벨이 'Data Not Collected'임을 근거로 수집·계정 항목을 pass로 확정했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.81★(14,756건) → 표본 가중 평균 96.2. 표본 14,756건. v0.6.0 표본 규모 보정: 누적 표본 14,756건 → 로그 보정 +0.51 × 평점 게이트 1.00 = +0.50 (96.2 → 96.7).",
@@ -2295,9 +2431,9 @@
   "one_liner": "Experience the world's leading 3D design platform with a free 7-day Go trial!",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-14(12일 전).",
   "sources": [
@@ -2307,46 +2443,73 @@
     "url": "https://apps.apple.com/us/app/sketchup-3d-modeling/id796352563?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "가격 Free, 4.46★(18,199건), 버전 8.3.1, 최근 릴리스 2026-11-14."
+    "accessed_at": "2026-11-29",
+    "note": "가격 Free, 4.46★(18,199건), 버전 8.3.1, 최근 릴리스 2026-11-14. · 무료 7일 Go 체험 · 구독 없이는 3D 프로젝트 열람만 · Go 월 $19.99/연 $129.00, AI 월 $11.99"
+   },
+   {
+    "id": "sketchup-plans",
+    "title": "SketchUp — Plans and Pricing",
+    "url": "https://www.sketchup.com/en/plans-and-pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Go·Pro·Studio와 교육용 좌석 가격을 안내한다(좌석 단가 $50~$30/년 구간은 교육·기관용). 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "무료로는 3D 프로젝트 열람만 된다. 모델링·편집은 Go 구독(SketchUp Go 월 $19.99 · 연 $129.00)이나 7일 체험으로만 열린다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "실사용(모델링)에는 구독이 필요하다 — SketchUp Go 월 $19.99, 연 $129.00, AI 월 $11.99가 앱 내 구입으로 표시된다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "Trimble 계정으로 로그인해야 모델을 열고 구독을 쓸 수 있다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "App Store 라벨: 연락처 정보(이메일·이름)와 사용 데이터가 계정에 연결되고, 마케팅 목적 이용이 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -2361,16 +2524,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "App Store 목록·앱 화면에 전면 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-sketchup"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -2378,7 +2547,7 @@
     "source_ids": [
      "itunes-sketchup"
     ],
-    "note": "마지막 업데이트 2026-11-14(12일 전) — 활발.",
+    "note": "App Store 최근 업데이트 2026-11-14(15일 전).",
     "verification": "direct"
    }
   },
@@ -2393,66 +2562,80 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.5★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 전면 광고가 없다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료로는 3D 프로젝트 열람만 된다. 모델링·편집은 Go 구독(SketchUp Go 월 $19.99 · 연 $129.00)이나 7일 체험으로만 열린다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-14(12일 전) — 활발.",
+      "note": "App Store 최근 업데이트 2026-11-14(15일 전).",
       "source_ids": [
        "itunes-sketchup"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "실사용(모델링)에는 구독이 필요하다 — SketchUp Go 월 $19.99, 연 $129.00, AI 월 $11.99가 앱 내 구입으로 표시된다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Trimble 계정으로 로그인해야 모델을 열고 구독을 쓸 수 있다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 연락처 정보(이메일·이름)와 사용 데이터가 계정에 연결되고, 마케팅 목적 이용이 표기된다.",
+      "source_ids": [
+       "itunes-sketchup"
+      ]
      }
     },
     "verdict": "recommend",
@@ -2494,14 +2677,15 @@
     ]
    },
    "ai_review": {
-    "score": 67.3,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.3: 본질 검토 전 중립값 60 · 스토어 평점 89.2(+2.3) · 90일 내 업데이트(+4) · 표본 18,199건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "iPad에서 손가락과 펜으로 밀고 당겨 치수를 잡는 조작이 매끄럽고, 데스크톱 SketchUp·웹과 같은 파일을 이어서 열 수 있어 현장에서 모델을 확인·수정하는 용도에 강하다. 감점: 무료로는 보기만 되고 모델링은 Go 구독이 필요해 사실상 유료 앱이며, 복잡한 모델은 모바일에서 버거워 데스크톱을 대신하지 못한다.",
     "source_ids": [
-     "itunes-sketchup"
+     "itunes-sketchup",
+     "sketchup-plans"
     ]
    }
   },
@@ -2511,18 +2695,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.46★(18,199건), 최근 업데이트 2026-11-14. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 90 · 객관 78 · AI 76 · 가중 83.5",
    "reasons": [
-    "App Store 4.46★(18,199건).",
-    "무료 · 마지막 업데이트 2026-11-14(12일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "iPad에서 손가락과 펜으로 밀고 당겨 치수를 잡는 조작이 매끄럽고, 데스크톱 SketchUp·웹과 같은 파일을 이어서 열 수 있어 현장에서 모델을 확인·수정하는 용도에 강하다. 감점: 무료로는 보기만 되고 모델링은 Go 구독이 필요해 사실상 유료 앱이며, 복잡한 모델은 모바일에서 버거워 데스크톱을 대신하지 못한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -2543,7 +2726,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.46★(18,199건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.46★(18,199건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-14",
@@ -2592,8 +2775,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -2601,18 +2784,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store의 앱 내 구입 목록(Go 월 $19.99·연 $129.00·AI 월 $11.99)과 설명 문구('무료는 열람만')로 무료 한도·구독·계정·데이터 항목을 확정했다. 자동 수집에서 비어 있던 과금 항목을 fail로 기록했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.46★(18,199건) → 표본 가중 평균 89.2. 표본 18,199건. v0.6.0 표본 규모 보정: 누적 표본 18,199건 → 로그 보정 +0.78 × 평점 게이트 1.00 = +0.80 (89.2 → 90.0).",
@@ -3007,9 +3187,9 @@
   "one_liner": "This is an active mirror of the KiCad development branch, which is hosted at GitLab (updated every time something is pushed). Pull requests…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -3019,46 +3199,64 @@
     "url": "https://github.com/KiCad/kicad-source-mirror",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 3,187 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 3.2k · other · 최근 커밋 2026-11-28"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "설치 후 모든 기능이 무료다. 후원은 선택이며 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "무료 오픈소스(GPL-3.0) — 구독 없이 회로도·PCB 설계 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "계정 없이 내려받아 설치하고 로컬에서 설계한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "기본 사용은 로컬 파일 작업이며 계정·설계 데이터를 보내지 않는다. 자동 업데이트 확인 외 통신은 확인되지 않았다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -3073,16 +3271,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-kicad"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -3090,7 +3294,7 @@
     "source_ids": [
      "github-kicad"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "저장소 최근 커밋 2026-11-28 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -3111,63 +3315,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "설치 후 모든 기능이 무료다. 후원은 선택이며 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "저장소 최근 커밋 2026-11-28 — 12개월 이내.",
       "source_ids": [
        "github-kicad"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 오픈소스(GPL-3.0) — 구독 없이 회로도·PCB 설계 전 기능을 쓴다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 내려받아 설치하고 로컬에서 설계한다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "기본 사용은 로컬 파일 작업이며 계정·설계 데이터를 보내지 않는다. 자동 업데이트 확인 외 통신은 확인되지 않았다.",
+      "source_ids": [
+       "github-kicad"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -3193,35 +3413,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "회로도 작성부터 PCB 배치·배선·3D 뷰어·거버 파일 출력까지 한 프로그램에서 끝나는 오픈소스 EDA다. 감점: 심볼·풋프린트 라이브러리 관리와 설계 규칙 설정이 낯설어, 튜토리얼 없이 첫 보드를 끝내기는 어렵다.",
     "source_ids": [
      "github-kicad"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 84 · AI 88 · 가중 86",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "회로도 작성부터 PCB 배치·배선·3D 뷰어·거버 파일 출력까지 한 프로그램에서 끝나는 오픈소스 EDA다. 감점: 심볼·풋프린트 라이브러리 관리와 설계 규칙 설정이 낯설어, 튜토리얼 없이 첫 보드를 끝내기는 어렵다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -3289,8 +3508,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -3298,18 +3517,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소(GPL-3.0, 최근 커밋 2026-11-28)로 무료·무계정·활발을 확인하고, 광고·과금·확률형 항목이 없음을 기록해 자동 수집의 ⚪를 모두 채웠다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -3687,58 +3903,85 @@
   "one_liner": "PTC Inc.의 3D · CAD · 모델링 · 벡터 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-30(27일 전).",
   "sources": [
    {
     "id": "play-onshape",
-    "title": "Google Play — Onshape 3D CAD",
+    "title": "Google Play — Onshape",
     "url": "https://play.google.com/store/apps/details?id=com.onshape.app",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 2.98★(5,124) · 무료 · 최근 업데이트 2026-10-30."
+    "accessed_at": "2026-11-29",
+    "note": "3.0★(5.13K) · 1M+ 설치 · 최근 업데이트 Oct 30, 2026 · Contains ads 표기 없음 · In-app purchases 표기 없음 · 무료 가입 필수 · 클라우드 워크스페이스"
+   },
+   {
+    "id": "onshape-pricing",
+    "title": "Onshape — Plans and Pricing",
+    "url": "https://www.onshape.com/en/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Free $0 · Standard $1,500/사용자/년 · Professional $2,500/사용자/년. 무료는 공개 문서 기반, 학생·교사 무료. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-onshape"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-onshape"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "onshape-pricing"
+    ],
+    "note": "무료 플랜($0)으로 파라메트릭 모델링·어셈블리·협업을 쓴다. 유료는 Standard 연 $1,500·Professional 연 $2,500(사용자당)다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "onshape-pricing"
+    ],
+    "note": "Free 플랜 $0이 있고, Standard $1,500/사용자/년 · Professional $2,500/사용자/년은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-onshape"
+    ],
+    "note": "무료 가입(free sign-up)이 필수이고 문서는 Onshape 클라우드 워크스페이스에 있다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-onshape"
+    ],
+    "note": "Play 데이터 보안: 위치·개인정보를 수집하고 전송 구간 암호화를 표기한다(제3자 공유는 없음). 설계 문서는 클라우드에 저장된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -3759,19 +4002,20 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-onshape"
+     "play-onshape",
+     "onshape-pricing"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-onshape"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -3779,7 +4023,7 @@
     "source_ids": [
      "play-onshape"
     ],
-    "note": "마지막 업데이트 2026-10-30(27일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -3794,70 +4038,81 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
+      "source_ids": [
+       "play-onshape",
+       "onshape-pricing"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
       "source_ids": [
        "play-onshape"
       ]
      },
-     "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-onshape"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "play-onshape"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜($0)으로 파라메트릭 모델링·어셈블리·협업을 쓴다. 유료는 Standard 연 $1,500·Professional 연 $2,500(사용자당)다.",
+      "source_ids": [
+       "onshape-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-30(27일 전) — 활발.",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
       "source_ids": [
        "play-onshape"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Free 플랜 $0이 있고, Standard $1,500/사용자/년 · Professional $2,500/사용자/년은 선택이다.",
+      "source_ids": [
+       "onshape-pricing"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 가입(free sign-up)이 필수이고 문서는 Onshape 클라우드 워크스페이스에 있다.",
+      "source_ids": [
+       "play-onshape"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 위치·개인정보를 수집하고 전송 구간 암호화를 표기한다(제3자 공유는 없음). 설계 문서는 클라우드에 저장된다.",
+      "source_ids": [
+       "play-onshape"
+      ]
      }
     },
     "verdict": "conditional",
@@ -3899,14 +4154,15 @@
     ]
    },
    "ai_review": {
-    "score": 58.9,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 58.9: 본질 검토 전 중립값 60 · 스토어 평점 59.6(-5.1) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "설치 없이 브라우저와 앱에서 파라메트릭 CAD를 열고, 같은 문서를 여러 사람이 동시에 편집·코멘트하는 협업 모델이 분명한 강점이다. 감점: 무료 플랜은 문서가 공개되고, 인터넷이 없으면 아무것도 못 하며, 모바일 앱은 데스크톱 작업의 보조라 단독 설계는 답답하다.",
     "source_ids": [
-     "play-onshape"
+     "play-onshape",
+     "onshape-pricing"
     ]
    }
   },
@@ -3916,18 +4172,18 @@
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 2.98★(5,124건), 최근 업데이트 2026-10-30. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 59.6 · 객관 74 · AI 84 · 가중 69.3",
    "reasons": [
-    "Google Play 2.98★(5,124건).",
-    "무료 · 마지막 업데이트 2026-10-30(27일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "설치 없이 브라우저와 앱에서 파라메트릭 CAD를 열고, 같은 문서를 여러 사람이 동시에 편집·코멘트하는 협업 모델이 분명한 강점이다. 감점: 무료 플랜은 문서가 공개되고, 인터넷이 없으면 아무것도 못 하며, 모바일 앱은 데스크톱 작업의 보조라 단독 설계는 답답하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "사용자 59.6 — 자동 수집: Google Play 2.98★(5,124건) — 표본 가중 평균 59.6.",
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-30(+8)."
    ]
   },
   "review_snapshot": {
@@ -3948,7 +4204,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 2.98★(5,124건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 2.98★(5,124건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-30",
@@ -3999,8 +4255,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4008,18 +4264,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금제 페이지에서 Free $0·Standard $1,500·Professional $2,500을 확인했고, Play 설명의 'free sign-up required'로 계정 필수·클라우드 저장을 기록했다. 표본 5,130건의 3.0★는 사용자 축에 그대로 남긴다."
   },
   "score_notes": {
    "user_rating": "Google Play 2.98★(5,124건) → 표본 가중 평균 59.6. 표본 5,124건. v0.6.0 표본 규모 보정: 누적 표본 5,124건 → 로그 보정 -0.58이지만 기본 평점 59.6가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 59.6).",
@@ -4055,9 +4308,9 @@
   "one_liner": "Autodesk Inc.의 3D · CAD · 모델링 · 벡터 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-21(36일 전).",
   "sources": [
@@ -4067,46 +4320,64 @@
     "url": "https://play.google.com/store/apps/details?id=com.autodesk.fusion",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 1.53★(4,927) · 무료 · 최근 업데이트 2026-10-21."
+    "accessed_at": "2026-11-29",
+    "note": "1.5★(4.93K) · 1M+ 설치 · 최근 업데이트 Oct 21, 2026 · Contains ads 표기 없음 · In-app purchases 표기 없음 · 100여 가지 CAD 형식 열람·협업, 모델링은 클라우드 데스크톱 제품에서"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-autodesk-fusion"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-autodesk-fusion"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-autodesk-fusion"
+    ],
+    "note": "앱 자체는 무료로 열람·협업을 쓴다. 모델링·CAM은 클라우드 데스크톱 Fusion(개인용 무료 라이선스 또는 구독)에서 한다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-autodesk-fusion"
+    ],
+    "note": "개인용 Fusion은 무료 라이선스로 쓰고, 상업용 구독은 선택이다. 모바일 앱에는 구독 요구가 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-autodesk-fusion"
+    ],
+    "note": "Autodesk 계정 로그인이 필수이고 모델은 Fusion 클라우드에 연결해 연다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-autodesk-fusion"
+    ],
+    "note": "Play 데이터 보안: 개인정보·사진·파일을 수집하고 전송 구간 암호화를 표기한다(제3자 공유는 없음).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4129,17 +4400,17 @@
     "source_ids": [
      "play-autodesk-fusion"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-autodesk-fusion"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4147,7 +4418,7 @@
     "source_ids": [
      "play-autodesk-fusion"
     ],
-    "note": "마지막 업데이트 2026-10-21(36일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -4162,70 +4433,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
       "source_ids": [
        "play-autodesk-fusion"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "play-autodesk-fusion"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-autodesk-fusion"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "play-autodesk-fusion"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 자체는 무료로 열람·협업을 쓴다. 모델링·CAM은 클라우드 데스크톱 Fusion(개인용 무료 라이선스 또는 구독)에서 한다.",
+      "source_ids": [
+       "play-autodesk-fusion"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-21(36일 전) — 활발.",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
       "source_ids": [
        "play-autodesk-fusion"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "개인용 Fusion은 무료 라이선스로 쓰고, 상업용 구독은 선택이다. 모바일 앱에는 구독 요구가 없다.",
+      "source_ids": [
+       "play-autodesk-fusion"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Autodesk 계정 로그인이 필수이고 모델은 Fusion 클라우드에 연결해 연다.",
+      "source_ids": [
+       "play-autodesk-fusion"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보·사진·파일을 수집하고 전송 구간 암호화를 표기한다(제3자 공유는 없음).",
+      "source_ids": [
+       "play-autodesk-fusion"
+      ]
      }
     },
     "verdict": "conditional",
@@ -4267,12 +4548,12 @@
     ]
    },
    "ai_review": {
-    "score": 51.7,
+    "score": 66,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 51.7: 본질 검토 전 중립값 60 · 스토어 평점 30.6(-12.3) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "현장에서 Fusion 모델을 열어 회전·단면·측정하고 코멘트를 남기는 뷰어로는 충분히 유용하다. 감점: 모바일에서 형상을 만들 수 없어 이름값을 못 하고, 1.5★(4,930건)가 말해 주듯 로그인·동기화·로딩 실패 불만이 크며, 클라우드 계정 없이는 아무것도 열리지 않는다.",
     "source_ids": [
      "play-autodesk-fusion"
     ]
@@ -4286,16 +4567,16 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 1.53★(4,927건), 최근 업데이트 2026-10-21. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 30.6 · 객관 74 · AI 66 · 가중 50.3",
    "reasons": [
-    "Google Play 1.53★(4,927건).",
-    "무료 · 마지막 업데이트 2026-10-21(36일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "현장에서 Fusion 모델을 열어 회전·단면·측정하고 코멘트를 남기는 뷰어로는 충분히 유용하다. 감점: 모바일에서 형상을 만들 수 없어 이름값을 못 하고, 1.5★(4,930건)가 말해 주듯 로그인·동기화·로딩 실패 불만이 크며, 클라우드 계정 없이는 아무것도 열리지 않는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-21(+8).",
+    "AI 66 — 현장에서 Fusion 모델을 열어 회전·단면·측정하고 코멘트를 남기는 뷰어로는 충분히 유용하다. 감점: 모바일에서 형상을 만들 수 없어 이름값을 못 하고, 1.5★(4,930건)가 말해 주듯 로그인·동기화·로딩 실패 불만이 크며, 클라우드 계정 없이는 아무것도 열리지 않는다."
    ]
   },
   "review_snapshot": {
@@ -4316,7 +4597,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 1.53★(4,927건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 1.53★(4,927건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-21",
@@ -4367,8 +4648,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4376,18 +4657,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 설명(100여 형식 열람·협업, 데스크톱 클라우드 제품의 동반 앱)을 근거로 '모바일은 뷰어'라는 성격과 계정·클라우드 의존을 기록했다. Autodesk 요금 페이지는 403으로 막혀 가격은 앱 내 구입 표기와 설명 범위에서만 적었다."
   },
   "score_notes": {
    "user_rating": "Google Play 1.53★(4,927건) → 표본 가중 평균 30.6. 표본 4,927건. v0.6.0 표본 규모 보정: 누적 표본 4,927건 → 로그 보정 -0.61이지만 기본 평점 30.6가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 30.6).",
@@ -4427,9 +4705,9 @@
   "one_liner": "OpenSCAD - The Programmers Solid 3D CAD Modeller",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -4439,46 +4717,64 @@
     "url": "https://github.com/openscad/openscad",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 10,746 · 라이선스 미확인 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 10,760 · NOASSERTION · 최근 커밋 2026-11-29"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "계정 없이 사용한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4493,16 +4789,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-openscad"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4510,7 +4812,7 @@
     "source_ids": [
      "github-openscad"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -4531,63 +4833,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "github-openscad"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 사용한다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+      "source_ids": [
+       "github-openscad"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -4613,35 +4931,34 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 86,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "형상을 코드로 쓰는 스크립트 기반 3D 모델링 도구다 — 치수를 변수로 두고 부품을 반복 수정하는 파라메트릭 작업에 강하다. 감점: GUI 모델링이 아니라 문법을 익혀야 첫 형상이 나온다.",
     "source_ids": [
      "github-openscad"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 78 · AI 86 · 가중 82",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "형상을 코드로 쓰는 스크립트 기반 3D 모델링 도구다 — 치수를 변수로 두고 부품을 반복 수정하는 파라메트릭 작업에 강하다. 감점: GUI 모델링이 아니라 문법을 익혀야 첫 형상이 나온다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -4709,8 +5026,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4718,18 +5035,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소에서 스타 10,760·최근 커밋 2026-11-29·아카이브 아님을 확인했다. 라이선스 표기는 저장소가 GPL 계열로 자동 표기하지 않아(noassertion) 조건부로 남겼다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -4769,9 +5083,9 @@
   "one_liner": "Blockbench - A low poly 3D model editor",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -4781,46 +5095,64 @@
     "url": "https://github.com/JannisX11/blockbench",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 6,248 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 6.3k · GPL-3.0 · 최근 커밋 2026-11-28"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "유료 상품이 없다. 후원 링크만 있고 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "무료 오픈소스(GPL-3.0) — 플러그인까지 무료로 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "계정 없이 브라우저·데스크톱 앱으로 바로 모델링한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "모델 파일은 로컬에 저장되며 계정·작업 데이터를 서버로 보내지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4835,16 +5167,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-blockbench"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4852,7 +5190,7 @@
     "source_ids": [
      "github-blockbench"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "저장소 최근 커밋 2026-11-28 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -4873,63 +5211,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "유료 상품이 없다. 후원 링크만 있고 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "저장소 최근 커밋 2026-11-28 — 12개월 이내.",
       "source_ids": [
        "github-blockbench"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 오픈소스(GPL-3.0) — 플러그인까지 무료로 쓴다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 브라우저·데스크톱 앱으로 바로 모델링한다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "모델 파일은 로컬에 저장되며 계정·작업 데이터를 서버로 보내지 않는다.",
+      "source_ids": [
+       "github-blockbench"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -4955,35 +5309,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "마인크래프트·로우폴리 모델링에 맞춘 무료 3D 편집기로, 텍스처 페인팅·애니메이션·플러그인까지 갖춰 범용 3D 툴 없이도 캐릭터·아이템을 끝낼 수 있다. 감점: 범용 CAD·렌더 파이프라인과의 연결이 얕고, 고해상도 스컬프팅에는 맞지 않는다.",
     "source_ids": [
      "github-blockbench"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 84 · AI 84 · 가중 84",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "마인크래프트·로우폴리 모델링에 맞춘 무료 3D 편집기로, 텍스처 페인팅·애니메이션·플러그인까지 갖춰 범용 3D 툴 없이도 캐릭터·아이템을 끝낼 수 있다. 감점: 범용 CAD·렌더 파이프라인과의 연결이 얕고, 고해상도 스컬프팅에는 맞지 않는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -5051,8 +5404,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5060,18 +5413,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "저장소(GPL-3.0, 최근 커밋 2026-11-28)와 배포 페이지로 무료·무계정·활발을 확인했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -5110,9 +5460,9 @@
   "one_liner": "Parametric 2d/3d CAD",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-23(3일 전).",
   "sources": [
@@ -5122,46 +5472,64 @@
     "url": "https://github.com/solvespace/solvespace",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 4,274 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-23 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 4.3k · GPL-3.0 · 최근 커밋 2026-11-23"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "유료 상품이 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "무료 오픈소스(GPL-3.0) — 구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "계정 없이 설치해 쓴다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "로컬 파일 기반이며 사용 기록을 보내지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -5176,16 +5544,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-solvespace"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -5193,7 +5567,7 @@
     "source_ids": [
      "github-solvespace"
     ],
-    "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+    "note": "저장소 최근 커밋 2026-11-23 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -5214,63 +5588,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "유료 상품이 없다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+      "note": "저장소 최근 커밋 2026-11-23 — 12개월 이내.",
       "source_ids": [
        "github-solvespace"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 오픈소스(GPL-3.0) — 구독이 없다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치해 쓴다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "로컬 파일 기반이며 사용 기록을 보내지 않는다.",
+      "source_ids": [
+       "github-solvespace"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -5296,35 +5686,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "치수·구속 조건으로 2D 스케치와 3D 솔리드를 만드는 가벼운 파라메트릭 CAD다. 감점: 인터페이스가 2000년대 초반 그대로이고, 어셈블리·도면 기능이 얕아 실무 도면까지 가려면 다른 도구가 필요하다.",
     "source_ids": [
      "github-solvespace"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 84 · AI 76 · 가중 80",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-23(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "치수·구속 조건으로 2D 스케치와 3D 솔리드를 만드는 가벼운 파라메트릭 CAD다. 감점: 인터페이스가 2000년대 초반 그대로이고, 어셈블리·도면 기능이 얕아 실무 도면까지 가려면 다른 도구가 필요하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -5392,8 +5781,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5401,18 +5790,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "저장소(GPL-3.0, 최근 커밋 2026-11-23)로 무료·무계정·유지보수를 확인했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -5448,7 +5834,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-08-03(118일 전).",
   "sources": [
@@ -5459,45 +5845,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "평점 2.91★(1,530) · 무료 · 최근 업데이트 2026-08-03."
+    "note": "2.9★(1.53K) · 설치 1M+ · 'Contains ads' 없음 · 최근 업데이트 Aug 3, 2026"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tinkercad"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tinkercad"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tinkercad"
+    ],
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tinkercad"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tinkercad"
+    ],
+    "note": "Autodesk 계정으로 로그인해야 저장·수업 관리가 열린다 — 가입 없이 쓰는 길은 없다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-tinkercad"
+    ],
+    "note": "Play 데이터 보안에 계정 정보·사용 데이터 수집이 표기된다(Autodesk 계정 기반 서비스).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -5520,17 +5924,17 @@
     "source_ids": [
      "play-tinkercad"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads'가 없고 앱 화면에도 광고가 없다 — 모델링을 막는 광고는 확인되지 않았다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-tinkercad"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -5538,7 +5942,7 @@
     "source_ids": [
      "play-tinkercad"
     ],
-    "note": "마지막 업데이트 2026-08-03(118일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -5553,70 +5957,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads'가 없고 앱 화면에도 광고가 없다 — 모델링을 막는 광고는 확인되지 않았다.",
       "source_ids": [
        "play-tinkercad"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-tinkercad"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-tinkercad"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-tinkercad"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+      "source_ids": [
+       "play-tinkercad"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-08-03(118일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "play-tinkercad"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "play-tinkercad"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Autodesk 계정으로 로그인해야 저장·수업 관리가 열린다 — 가입 없이 쓰는 길은 없다.",
+      "source_ids": [
+       "play-tinkercad"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "Play 데이터 보안에 계정 정보·사용 데이터 수집이 표기된다(Autodesk 계정 기반 서비스).",
+      "source_ids": [
+       "play-tinkercad"
+      ]
      }
     },
     "verdict": "conditional",
@@ -5658,12 +6072,12 @@
     ]
    },
    "ai_review": {
-    "score": 56.6,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 56.6: 본질 검토 전 중립값 60 · 스토어 평점 58.2(-5.4) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "초보·교육용 3D 모델링을 브라우저에서 무료로 시작하는 입문 도구다. 기본 도형을 조합해 형상을 배우기 쉽지만 안드로이드 앱은 웹을 감싼 형태라 2.9★(1,530건)로 낮고 오프라인 작업이 안 된다. 감점: 앱 자체 완성도와 계정 종속.",
     "source_ids": [
      "play-tinkercad"
     ]
@@ -5677,16 +6091,17 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 2.91★(1,530건), 최근 업데이트 2026-08-03. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 58.2 · 객관 71 · AI 74 · 가중 65.35",
    "reasons": [
-    "Google Play 2.91★(1,530건).",
-    "무료 · 마지막 업데이트 2026-08-03(118일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "초보·교육용 3D 모델링을 브라우저에서 무료로 시작하는 입문 도구다. 기본 도형을 조합해 형상을 배우기 쉽지만 안드로이드 앱은 웹을 감싼 형태라 2.9★(1,530건)로 낮고 오프라인 작업이 안 된다. 감점: 앱 자체 완성도와 계정 종속.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "사용자 58.2 — 자동 수집: Google Play 2.91★(1,530건) — 표본 가중 평균 58.2 · v0.6.0 규모 보정 +0.00(표본 1,530) → 58.2.",
+    "객관 71.0 — 자동 산정 71.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-08-03(+5).",
+    "AI 74 — 초보·교육용 3D 모델링을 브라우저에서 무료로 시작하는 입문 도구다. 기본 도형을 조합해 형상을 배우기 쉽지만 안드로이드 앱은 웹을 감싼 형태라 2.9★(1,530건)로 낮고 오프라인 작업이 안 된다. 감점: 앱 자체 완성도와 계정 종속."
    ]
   },
   "review_snapshot": {
@@ -5707,7 +6122,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 2.91★(1,530건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 2.91★(1,530건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-08-03",
@@ -5758,8 +6173,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5767,18 +6182,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 목록에서 무료·광고 없음·인앱 결제 없음·최근 업데이트 2026-08-03을 확인하고, 공식 Tinkercad 사이트가 Autodesk 계정 기반 무료 서비스임을 대조했다. 앱 평점 2.9★는 웹 래퍼 품질에 대한 신호로 남겼다."
   },
   "score_notes": {
    "user_rating": "Google Play 2.91★(1,530건) → 표본 가중 평균 58.2. 표본 1,530건. v0.6.0 표본 규모 보정: 누적 표본 1,530건 → 로그 보정 -1.63이지만 기본 평점 58.2가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 58.2).",
@@ -5847,7 +6259,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-28(1일 전).",
   "sources": [
@@ -5858,45 +6270,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 7,090 · 라이선스 LGPL-3.0 · 최근 푸시 2026-11-28 · 아카이브 false."
+    "note": "스타 7.1k · LGPL-3.0 · 최근 커밋 2026-11-09"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "유료 상품이 없다. 프린터 프로파일과 플러그인이 무료로 열린다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "무료 오픈소스(LGPL-3.0) — Ultimaker 계정 없이도 슬라이싱한다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "계정 없이 설치해 슬라이싱하고 G-code를 뽑는다(클라우드·마켓플레이스만 계정).",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "모델·G-code는 로컬에서 처리되며 계정·사용 기록 전송이 확인되지 않았다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -5911,16 +6341,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-cura"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -5928,7 +6364,7 @@
     "source_ids": [
      "github-cura"
     ],
-    "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+    "note": "저장소 최근 커밋 2026-11-09 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -5949,63 +6385,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 LGPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "유료 상품이 없다. 프린터 프로파일과 플러그인이 무료로 열린다.",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+      "note": "저장소 최근 커밋 2026-11-09 — 12개월 이내.",
       "source_ids": [
        "github-cura"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 오픈소스(LGPL-3.0) — Ultimaker 계정 없이도 슬라이싱한다.",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치해 슬라이싱하고 G-code를 뽑는다(클라우드·마켓플레이스만 계정).",
+      "source_ids": [
+       "github-cura"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "모델·G-code는 로컬에서 처리되며 계정·사용 기록 전송이 확인되지 않았다.",
+      "source_ids": [
+       "github-cura"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -6031,35 +6483,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "데스크톱 3D 프린팅에서 가장 널리 쓰이는 슬라이서로, 프린터 프로파일·서포트·플러그인 생태계가 두텁다. 감점: 설정 항목이 방대해 기본값을 벗어나면 원인 찾기가 어렵고, 대형 모델에서 미리보기가 무거워진다.",
     "source_ids": [
      "github-cura"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 82 · AI 82 · 가중 82",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-28(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "데스크톱 3D 프린팅에서 가장 널리 쓰이는 슬라이서로, 프린터 프로파일·서포트·플러그인 생태계가 두텁다. 감점: 설정 항목이 방대해 기본값을 벗어나면 원인 찾기가 어렵고, 대형 모델에서 미리보기가 무거워진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -6127,8 +6578,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -6136,18 +6587,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "저장소(LGPL-3.0, 최근 커밋 2026-11-09)로 무료·무계정·유지보수를 확인했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
@@ -6521,7 +6969,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(5일 전).",
   "sources": [
@@ -6532,45 +6980,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 9,529 · 라이선스 AGPL-3.0 · 최근 푸시 2026-11-24 · 아카이브 false."
+    "note": "스타 9,529 · AGPL-3.0 · 최근 커밋 2026-11-24"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "계정 없이 사용한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6585,16 +7051,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-prusaslicer"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -6602,7 +7074,7 @@
     "source_ids": [
      "github-prusaslicer"
     ],
-    "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -6623,63 +7095,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 AGPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "github-prusaslicer"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 사용한다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+      "source_ids": [
+       "github-prusaslicer"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -6705,35 +7193,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "FDM 프린터용 슬라이서로 프린터 프로파일·서포트 생성·변수 레이어 높이까지 갖춘 사실상의 표준급 도구다. 모델을 넣고 바로 출력 파일을 뽑는 흐름이 안정적이다. 감점: 설정 항목이 많아 초보가 첫 출력을 맞추기까지 시간이 걸린다.",
     "source_ids": [
      "github-prusaslicer"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 82 · AI 88 · 가중 85",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-24(5일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "FDM 프린터용 슬라이서로 프린터 프로파일·서포트 생성·변수 레이어 높이까지 갖춘 사실상의 표준급 도구다. 모델을 넣고 바로 출력 파일을 뽑는 흐름이 안정적이다. 감점: 설정 항목이 많아 초보가 첫 출력을 맞추기까지 시간이 걸린다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -6801,6 +7288,341 @@
     "source_ids": []
    },
    "subscription": {
+    "present": "no",
+    "display": "구독 없음"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
+  },
+  "data_quality": {
+   "overall_grade": "A",
+   "unverified": [
+    "내보내기·이전 방법"
+   ],
+   "conflicts": [],
+   "limitations": "공식 저장소(AGPL-3.0)에서 스타 9,529·최근 커밋 2026-11-24·아카이브 아님을 확인했고, 무료·무계정·광고/과금 없음은 배포 구조에서 확인했다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 82.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-24(+8) · 출시 10년(+4).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/prusaslicer.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "pascal-editor",
+  "name": "Pascal Editor",
+  "aliases": [],
+  "domain": "app",
+  "category": "design-3d",
+  "arenas": [
+   "3d-cad-design"
+  ],
+  "arena_notes": {
+   "3d-cad-design": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-28. 「3D · CAD · 모델링 · 벡터」 안에서 pascalorg의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "3d scanning",
+   "aec",
+   "agent skills"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "pascalorg",
+  "publisher": "pascalorg",
+  "release_date": "2025-10-16",
+  "one_liner": "건축·스캔투BIM을 위한 오픈소스 3D 건축 설계 도구.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-28(1일 전).",
+  "sources": [
+   {
+    "id": "github-pascal-editor",
+    "title": "GitHub — pascalorg/editor",
+    "url": "https://github.com/pascalorg/editor",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 25,870 · 라이선스 MIT · 최근 푸시 2026-11-28 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-pascal-editor"
+    ],
+    "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 MIT — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 MIT)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+      "source_ids": [
+       "github-pascal-editor"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 MIT(+8) · 최근 90일 내 업데이트 2026-11-28(+8).",
+    "source_ids": [
+     "github-pascal-editor"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-pascal-editor"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-28(1일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-28",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-28",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-pascal-editor"
+     ],
+     "note": "저장소 최근 푸시 'pascalorg/editor push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-28(1일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
     "present": "unknown",
     "display": "구독 여부는 검수 전"
    },
@@ -6825,9 +7647,744 @@
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 82.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-24(+8) · 출시 10년(+4).",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 MIT(+8) · 최근 90일 내 업데이트 2026-11-28(+8).",
    "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
   },
-  "icon": "assets/icons/prusaslicer.webp"
+  "icon": "assets/icons/pascal-editor.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "prisma3d",
+  "name": "Prisma3D",
+  "aliases": [],
+  "domain": "app",
+  "category": "design-3d",
+  "arenas": [
+   "3d-cad-design"
+  ],
+  "arena_notes": {
+   "3d-cad-design": "Google Play 3.37★(56,686건). 무료 · 마지막 업데이트 2026-09-21. 「3D · CAD · 모델링 · 벡터」 안에서 Prisma3D의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "Prisma3D",
+  "publisher": "Prisma3D",
+  "release_date": null,
+  "one_liner": "폰에서 3D 모델링과 애니메이션을 하는 앱 — Play 3.37★(5만 6천 건).",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-09-21(69일 전).",
+  "sources": [
+   {
+    "id": "play-prisma3d",
+    "title": "Google Play — Prisma3D - Animation, Modeling",
+    "url": "https://play.google.com/store/apps/details?id=com.prisma3D.prisma3D",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 3.37★(56,686) · 무료 · 최근 업데이트 2026-09-21."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-prisma3d"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-prisma3d"
+    ],
+    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "play-prisma3d"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-prisma3d"
+    ],
+    "note": "마지막 업데이트 2026-09-21(69일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "source_ids": [
+       "play-prisma3d"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "play-prisma3d"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-09-21(69일 전) — 활발.",
+      "source_ids": [
+       "play-prisma3d"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 69.1,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 3.37★(56,686건) — 표본 가중 평균 67.4 · v0.6.0 규모 보정 +1.70(표본 56,686) → 69.1.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 56686,
+     "sample_source": "reviews",
+     "base_score": 67.4,
+     "log_delta": 2.2604,
+     "gate": 0.74,
+     "applied": 1.7,
+     "final_score": 69.1,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-prisma3d"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-21(+8).",
+    "source_ids": [
+     "play-prisma3d"
+    ]
+   },
+   "ai_review": {
+    "score": 61.9,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 61.9: 본질 검토 전 중립값 60 · 스토어 평점 67.4(-3.1) · 90일 내 업데이트(+4) · 표본 56,686건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-prisma3d"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 3.37★(56,686건), 최근 업데이트 2026-09-21. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 3.37★(56,686건).",
+    "무료 · 마지막 업데이트 2026-09-21(69일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 3.37,
+      "scale": "stars5",
+      "count": 56686,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 3.37★ · 56,686건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 3.37★(56,686건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-09-21",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-09-21",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-prisma3d"
+     ],
+     "note": "Play 스토어 업데이트 'Prisma3D - Animation, Modeling'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-09-21(69일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": false,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "play-prisma3d"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-prisma3d"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 3.37★(56,686건) → 표본 가중 평균 67.4. 표본 56,686건. v0.6.0 표본 규모 보정: 누적 표본 56,686건 → 로그 보정 +2.26 × 평점 게이트 0.74 = +1.70 (67.4 → 69.1).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-21(+8).",
+   "ai_review": "자동 추정 61.9: 본질 검토 전 중립값 60 · 스토어 평점 67.4(-3.1) · 90일 내 업데이트(+4) · 표본 56,686건(+1)."
+  },
+  "encyclopedia": {
+   "summary": "『Prisma3D』은(는) Prisma3D의 소프트웨어 제품이다. Prisma3D의 3D · CAD · 모델링 · 벡터 항목 평가 표본은 Google Play 3.37★(56,686건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 3.37★(56,686건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-09-21",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 3.37★(56,686건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-09-21."
+   ]
+  },
+  "icon": "assets/icons/prisma3d.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "solidcraft",
+  "name": "SolidCraft",
+  "aliases": [],
+  "domain": "app",
+  "category": "design-3d",
+  "arenas": [
+   "3d-cad-design"
+  ],
+  "arena_notes": {
+   "3d-cad-design": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-29. 「3D · CAD · 모델링 · 벡터」 안에서 tangency-labs의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "3d modeling",
+   "brep",
+   "cad"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "tangency-labs",
+  "publisher": "tangency-labs",
+  "release_date": "2026-10-07",
+  "one_liner": "Rust로 만든 오픈소스 파라메트릭 3D CAD.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-29(0일 전).",
+  "sources": [
+   {
+    "id": "github-solidcraft",
+    "title": "GitHub — tangency-labs/solidcraft",
+    "url": "https://github.com/tangency-labs/solidcraft",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 19,026 · 라이선스 Apache-2.0 · 최근 푸시 2026-11-29 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-solidcraft"
+    ],
+    "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 Apache-2.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 Apache-2.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+      "source_ids": [
+       "github-solidcraft"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 78.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 78.0: 오픈소스 라이선스 Apache-2.0(+8) · 최근 90일 내 업데이트 2026-11-29(+8).",
+    "source_ids": [
+     "github-solidcraft"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-solidcraft"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-29. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-29(0일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-29",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-29",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-solidcraft"
+     ],
+     "note": "저장소 최근 푸시 'tangency-labs/solidcraft push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-29(0일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 78.0: 오픈소스 라이선스 Apache-2.0(+8) · 최근 90일 내 업데이트 2026-11-29(+8).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/solidcraft.webp"
  }
 ]

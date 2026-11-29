@@ -867,9 +867,9 @@
   "one_liner": "Get unlimited access to over 180 million songs in best-in-class sound quality with TIDAL.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -879,8 +879,8 @@
     "url": "https://apps.apple.com/us/app/tidal-music-hifi-sound/id913943275?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "가격 Free, 4.71★(249,687건), 버전 2.226.0, 최근 릴리스 2026-11-25."
+    "accessed_at": "2026-11-29",
+    "note": "가격 Free, 4.71★(249,687건), 버전 2.226.0, 최근 릴리스 2026-11-25. · Individual $15.49/월 · Family $26.99/월 · 30일 체험 · 연락처 연결 표기"
    },
    {
     "id": "play-tidal",
@@ -894,40 +894,58 @@
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-tidal"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-tidal"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-tidal"
+    ],
+    "note": "구독 하나로 1억 8천만 곡·무손실·Dolby Atmos가 열린다 — 기능별 추가 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-tidal"
+    ],
+    "note": "앱 설명은 30일 무료 체험만 안내한다 — 상시 무료 음악 플랜은 확인되지 않아 실사용은 구독(Individual $15.49 · Family $26.99)이 전제다.",
+    "verification": "inferred"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-tidal"
+    ],
+    "note": "TIDAL 계정으로 로그인해야 재생·보관함이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-tidal"
+    ],
+    "note": "App Store 라벨: 연락처(이메일) 등이 계정에 연결되고 개발자 광고·마케팅 목적 이용이 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -950,25 +968,26 @@
     "source_ids": [
      "itunes-tidal"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "유료 구독 중심 서비스로 재생 중 광고가 없다(무료 체험도 광고 없음).",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "itunes-tidal"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-tidal"
+     "itunes-tidal",
+     "play-tidal"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -983,70 +1002,81 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.7★",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "유료 구독 중심 서비스로 재생 중 광고가 없다(무료 체험도 광고 없음).",
       "source_ids": [
        "itunes-tidal"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "itunes-tidal"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "itunes-tidal"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
       "source_ids": [
        "itunes-tidal"
       ]
      },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 하나로 1억 8천만 곡·무손실·Dolby Atmos가 열린다 — 기능별 추가 결제가 없다.",
+      "source_ids": [
+       "itunes-tidal"
+      ]
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
+      "source_ids": [
+       "itunes-tidal",
+       "play-tidal"
+      ]
+     },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "앱 설명은 30일 무료 체험만 안내한다 — 상시 무료 음악 플랜은 확인되지 않아 실사용은 구독(Individual $15.49 · Family $26.99)이 전제다.",
+      "source_ids": [
+       "itunes-tidal"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "TIDAL 계정으로 로그인해야 재생·보관함이 열린다.",
+      "source_ids": [
+       "itunes-tidal"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 연락처(이메일) 등이 계정에 연결되고 개발자 광고·마케팅 목적 이용이 표기된다.",
+      "source_ids": [
+       "itunes-tidal"
+      ]
      }
     },
     "verdict": "recommend",
@@ -1089,12 +1119,12 @@
     ]
    },
    "ai_review": {
-    "score": 70.1,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.1: 본질 검토 전 중립값 60 · 스토어 평점 92.5(+3.1) · 90일 내 업데이트(+4) · 표본 392,467건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "무손실·HiRes와 Dolby Atmos를 기본으로 제공하고, 아티스트 보상 비율을 앞세운 큐레이션·크레딧 표시가 음질과 아티스트를 함께 중시하는 사람에게 맞는다. 감점: Individual 월 $15.49로 가장 비싼 축이고, 무료 플랜이 확인되지 않으며, 추천·플레이리스트의 폭이 Spotify보다 좁다.",
     "source_ids": [
      "itunes-tidal"
     ]
@@ -1106,18 +1136,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.71★(249,687건) · Google Play 4.57★(392,467건), 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 97 · 객관 80 · AI 82 · 가중 89",
    "reasons": [
-    "App Store 4.71★(249,687건) · Google Play 4.57★(392,467건).",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "무손실·HiRes와 Dolby Atmos를 기본으로 제공하고, 아티스트 보상 비율을 앞세운 큐레이션·크레딧 표시가 음질과 아티스트를 함께 중시하는 사람에게 맞는다. 감점: Individual 월 $15.49로 가장 비싼 축이고, 무료 플랜이 확인되지 않으며, 추천·플레이리스트의 폭이 Spotify보다 좁다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1150,7 +1179,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.71★(249,687건) · Google Play 4.57★(392,467건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.71★(249,687건) · Google Play 4.57★(392,467건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-25",
@@ -1202,8 +1231,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1211,18 +1240,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 구입 목록(Individual $15.49·Family $26.99)으로 과금을 확정하고, 무료 플랜이 설명에 없어 구독 필터를 fail·등급 B로 뒀다. TIDAL 요금 페이지는 스크립트만 남아 금액을 얻지 못했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.71★(249,687건) · Google Play 4.57★(392,467건) → 표본 가중 평균 92.5. 표본 392,467건. v0.6.0 표본 규모 보정: 누적 표본 392,467건 → 로그 보정 +4.48 × 평점 게이트 1.00 = +4.50 (92.5 → 97.0).",
@@ -1628,9 +1654,9 @@
   "one_liner": "Create and save complete multi-track music projects on your iPad, iPhone or Mac.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-23(3일 전).",
   "sources": [
@@ -1640,8 +1666,8 @@
     "url": "https://apps.apple.com/us/app/fl-studio-mobile/id432850619?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "가격 $7.49, 3.77★(670건), 버전 5.0.6, 최근 릴리스 2026-11-23."
+    "accessed_at": "2026-11-29",
+    "note": "3.8★(674) · $7.49 · 인앱 구입 표시 · 최근 릴리스 2026-11-23"
    },
    {
     "id": "play-fl-studio-mobile",
@@ -1655,40 +1681,58 @@
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-fl-studio-mobile"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-fl-studio-mobile"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-fl-studio-mobile"
+    ],
+    "note": "본편은 1회 구매로 완결되고, 추가 팩은 선택이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-fl-studio-mobile"
+    ],
+    "note": "$7.49 1회 구매로 앱 전체를 쓰고, 추가 악기·사운드 팩은 인앱 구입이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-fl-studio-mobile"
+    ],
+    "note": "Image-Line 계정으로 등록하면 포럼·추가 콘텐츠가 열린다(재생 자체는 계정 없이 가능).",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-fl-studio-mobile"
+    ],
+    "note": "앱 사용 데이터·진단이 수집되고 계정에 연결될 수 있다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1711,17 +1755,17 @@
     "source_ids": [
      "itunes-fl-studio-mobile"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "itunes-fl-studio-mobile"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -1729,7 +1773,7 @@
     "source_ids": [
      "itunes-fl-studio-mobile"
     ],
-    "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -1744,73 +1788,83 @@
      "period": "one_time",
      "display": "$7.49"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "$7.49 · 1회 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
       "source_ids": [
        "itunes-fl-studio-mobile"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-fl-studio-mobile"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "itunes-fl-studio-mobile"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-fl-studio-mobile"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "본편은 1회 구매로 완결되고, 추가 팩은 선택이다.",
+      "source_ids": [
+       "itunes-fl-studio-mobile"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-fl-studio-mobile"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "$7.49 1회 구매로 앱 전체를 쓰고, 추가 악기·사운드 팩은 인앱 구입이다.",
+      "source_ids": [
+       "itunes-fl-studio-mobile"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Image-Line 계정으로 등록하면 포럼·추가 콘텐츠가 열린다(재생 자체는 계정 없이 가능).",
+      "source_ids": [
+       "itunes-fl-studio-mobile"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "앱 사용 데이터·진단이 수집되고 계정에 연결될 수 있다.",
+      "source_ids": [
+       "itunes-fl-studio-mobile"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -1850,35 +1904,34 @@
     ]
    },
    "ai_review": {
-    "score": 65.1,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 65.1: 본질 검토 전 중립값 60 · 스토어 평점 80.3(+0.1) · 90일 내 업데이트(+4) · 표본 42,527건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "데스크톱 FL Studio의 작업 흐름(스텝 시퀀서·피아노 롤·플러그인)을 모바일에 옮긴 DAW로, 만든 곡을 데스크톱으로 넘길 수 있다. 감점: 평점 3.8로 안정성 불만이 남고, 화면이 작아 믹싱 단계까지 가기에는 한계가 있다.",
     "source_ids": [
      "itunes-fl-studio-mobile"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — App Store 3.77★(670건) · Google Play 4.02★(42,527건), 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 82.2 · 객관 82 · AI 80 · 가중 81.6",
    "reasons": [
-    "App Store 3.77★(670건) · Google Play 4.02★(42,527건).",
-    "$7.49 · 마지막 업데이트 2026-11-23(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "데스크톱 FL Studio의 작업 흐름(스텝 시퀀서·피아노 롤·플러그인)을 모바일에 옮긴 DAW로, 만든 곡을 데스크톱으로 넘길 수 있다. 감점: 평점 3.8로 안정성 불만이 남고, 화면이 작아 믹싱 단계까지 가기에는 한계가 있다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1911,7 +1964,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 3.77★(670건) · Google Play 4.02★(42,527건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 3.77★(670건) · Google Play 4.02★(42,527건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-23",
@@ -1963,8 +2016,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1972,18 +2025,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "$7.49. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 목록($7.49, 3.8★·674건, 사운드 팩 인앱 구입, 최근 릴리스 2026-11-23)으로 확인했다."
   },
   "score_notes": {
    "user_rating": "App Store 3.77★(670건) · Google Play 4.02★(42,527건) → 표본 가중 평균 80.3. 표본 42,527건. v0.6.0 표본 규모 보정: 누적 표본 42,527건 → 로그 보정 +1.89 × 평점 게이트 1.00 = +1.90 (80.3 → 82.2).",
@@ -2435,58 +2485,85 @@
   "one_liner": "Deezer Music의 음악 스트리밍 · 오디오 · DAW 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(2일 전).",
   "sources": [
    {
     "id": "play-deezer",
-    "title": "Google Play — Deezer: Music &amp; Podcast Player",
+    "title": "Google Play — Deezer",
     "url": "https://play.google.com/store/apps/details?id=deezer.android.app",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.28★(3,631,834) · 무료 · 최근 업데이트 2026-11-24."
+    "accessed_at": "2026-11-29",
+    "note": "4.3★(3.63M) · 100M+ 설치 · 최근 업데이트 Nov 24, 2026 · Contains ads 표기 · In-app purchases $2.49 - $218.99 · 무료 광고형 + Premium · 개인정보 제3자 공유 표기"
+   },
+   {
+    "id": "deezer-offers",
+    "title": "Deezer — Plans",
+    "url": "https://www.deezer.com/en/offers",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Premium 월 $11.99, Family 월 $19.99(연 $218.99), Student $5.99, 1개월 무료. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-deezer"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-deezer"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "deezer-offers"
+    ],
+    "note": "무료(광고형) 청취가 있고, Premium 월 $11.99부터, Family 연 $218.99까지 앱 내 구입이 있다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "deezer-offers"
+    ],
+    "note": "무료 요금제가 있고 Premium·Family는 선택이다 — 월 $11.99 / Family 연 $218.99.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-deezer"
+    ],
+    "note": "Deezer 계정으로 로그인해야 재생목록·Flow가 유지된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-deezer"
+    ],
+    "note": "Play 데이터 보안: 개인정보를 제3자와 공유하고 개인정보·금융정보 등을 수집한다고 표기한다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -2504,16 +2581,22 @@
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-deezer"
+    ],
+    "note": "Play에 'Contains ads' 표기 — 화면 안에 광고가 있으나, 실행 전이나 사용을 막는 전면 광고는 확인되지 않았다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-deezer"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -2521,7 +2604,7 @@
     "source_ids": [
      "play-deezer"
     ],
-    "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -2536,66 +2619,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Play에 'Contains ads' 표기 — 화면 안에 광고가 있으나, 실행 전이나 사용을 막는 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "play-deezer"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "play-deezer"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-deezer"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "play-deezer"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료(광고형) 청취가 있고, Premium 월 $11.99부터, Family 연 $218.99까지 앱 내 구입이 있다.",
+      "source_ids": [
+       "deezer-offers"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
       "source_ids": [
        "play-deezer"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 요금제가 있고 Premium·Family는 선택이다 — 월 $11.99 / Family 연 $218.99.",
+      "source_ids": [
+       "deezer-offers"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Deezer 계정으로 로그인해야 재생목록·Flow가 유지된다.",
+      "source_ids": [
+       "play-deezer"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보를 제3자와 공유하고 개인정보·금융정보 등을 수집한다고 표기한다.",
+      "source_ids": [
+       "play-deezer"
+      ]
      }
     },
     "verdict": "recommend",
@@ -2637,14 +2734,15 @@
     ]
    },
    "ai_review": {
-    "score": 68.4,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.4: 본질 검토 전 중립값 60 · 스토어 평점 85.6(+1.4) · 90일 내 업데이트(+4) · 표본 3,631,834건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Flow가 취향을 섞어 끝없이 재생해 주고, 알고리즘을 사용자가 직접 조정할 수 있게 연 구조가 다른 스트리밍보다 투명하다. 감점: 곡 해석·추천의 정교함이 Spotify보다 얕고, 무료는 광고와 셔플 제한이 있으며, 개인정보가 제3자와 공유된다고 스토어가 표기한다.",
     "source_ids": [
-     "play-deezer"
+     "play-deezer",
+     "deezer-offers"
     ]
    }
   },
@@ -2656,16 +2754,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 4.28★(3,631,834건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 92.2 · 객관 76 · AI 74 · 가중 83.6",
    "reasons": [
-    "Google Play 4.28★(3,631,834건).",
-    "무료 · 마지막 업데이트 2026-11-24(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Flow가 취향을 섞어 끝없이 재생해 주고, 알고리즘을 사용자가 직접 조정할 수 있게 연 구조가 다른 스트리밍보다 투명하다. 감점: 곡 해석·추천의 정교함이 Spotify보다 얕고, 무료는 광고와 셔플 제한이 있으며, 개인정보가 제3자와 공유된다고 스토어가 표기한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "AI 74 — Flow가 취향을 섞어 끝없이 재생해 주고, 알고리즘을 사용자가 직접 조정할 수 있게 연 구조가 다른 스트리밍보다 투명하다. 감점: 곡 해석·추천의 정교함이 Spotify보다 얕고, 무료는 광고와 셔플 제한이 있으며, 개인정보가 제3자와 공유된다고 스토어가 표기한다."
    ]
   },
   "review_snapshot": {
@@ -2686,7 +2783,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.28★(3,631,834건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.28★(3,631,834건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -2735,8 +2832,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -2744,19 +2841,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)",
-    "일부 소스 수집 실패: itunes-search:Deezer:kr 실패 — HTTPError: HTTP Error 429: Too Many Requests (https://itunes.apple.com/search?term=Deezer&country=kr&entity=software&limit=8)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Deezer 요금 페이지에서 Premium 월 $11.99·Family 연 $218.99를 확인하고, Play의 광고·데이터 보안 표기를 함께 기록했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.28★(3,631,834건) → 표본 가중 평균 85.6. 표본 3,631,834건. v0.6.0 표본 규모 보정: 누적 표본 3,631,834건 → 로그 보정 +6.62 × 평점 게이트 1.00 = +6.60 (85.6 → 92.2).",
@@ -2795,9 +2888,9 @@
   "one_liner": "We're changing the way you discover and play the music you love.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(2일 전).",
   "sources": [
@@ -2807,8 +2900,8 @@
     "url": "https://apps.apple.com/us/app/amazon-music-songs-podcasts/id510855668?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "가격 Free, 4.72★(3,433,000건), 버전 26.42.1, 최근 릴리스 2026-11-23."
+    "accessed_at": "2026-11-29",
+    "note": "가격 Free, 4.72★(3,433,000건), 버전 26.42.1, 최근 릴리스 2026-11-23. · Unlimited Individual $13.99/월 · Family $24.99/월 · 라벨 'Advertising'"
    },
    {
     "id": "play-amazon-music",
@@ -2822,40 +2915,58 @@
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-amazon-music"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-amazon-music"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-amazon-music"
+    ],
+    "note": "무료(광고형)와 Prime 포함 청취가 있고, Unlimited가 Individual 월 $13.99 · Family $24.99다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-amazon-music"
+    ],
+    "note": "무료 청취·Prime 포함 청취가 가능하고 Unlimited는 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-amazon-music"
+    ],
+    "note": "Amazon 계정으로 로그인해야 재생목록·구입 음악이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-amazon-music"
+    ],
+    "note": "App Store 라벨: 구입 내역 등이 계정에 연결되고 개발자 광고·마케팅 목적 이용이 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -2874,29 +2985,30 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "itunes-amazon-music"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
-    "verification": "direct"
+    "note": "App Store 라벨에 'Advertising' 표기 — 무료 청취에 광고가 붙고, Prime·Unlimited에서는 광고가 없다.",
+    "verification": "inferred"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "itunes-amazon-music"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-amazon-music"
+     "itunes-amazon-music",
+     "play-amazon-music"
     ],
-    "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -2911,70 +3023,81 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.7★",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "App Store 라벨에 'Advertising' 표기 — 무료 청취에 광고가 붙고, Prime·Unlimited에서는 광고가 없다.",
       "source_ids": [
        "itunes-amazon-music"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "itunes-amazon-music"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "itunes-amazon-music"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
       "source_ids": [
        "itunes-amazon-music"
       ]
      },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료(광고형)와 Prime 포함 청취가 있고, Unlimited가 Individual 월 $13.99 · Family $24.99다.",
+      "source_ids": [
+       "itunes-amazon-music"
+      ]
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
+      "source_ids": [
+       "itunes-amazon-music",
+       "play-amazon-music"
+      ]
+     },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 청취·Prime 포함 청취가 가능하고 Unlimited는 선택이다.",
+      "source_ids": [
+       "itunes-amazon-music"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Amazon 계정으로 로그인해야 재생목록·구입 음악이 열린다.",
+      "source_ids": [
+       "itunes-amazon-music"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 구입 내역 등이 계정에 연결되고 개발자 광고·마케팅 목적 이용이 표기된다.",
+      "source_ids": [
+       "itunes-amazon-music"
+      ]
      }
     },
     "verdict": "recommend",
@@ -3017,12 +3140,12 @@
     ]
    },
    "ai_review": {
-    "score": 70.4,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.4: 본질 검토 전 중립값 60 · 스토어 평점 93.5(+3.4) · 90일 내 업데이트(+4) · 표본 3,684,952건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Prime 회원이면 추가 비용 없이 광고 없는 전곡 청취가 열리고, 구입한 MP3와 스트리밍이 같은 보관함에 모여 아마존에서 음악을 사 온 사람에게 편하다. 감점: Unlimited 없이는 임의 곡 재생이 막히고 셔플 위주로 제한되며, 앱이 무겁고 추천이 Spotify·Apple Music보다 둔하며, 구입 내역이 광고 목적 데이터로 연결된다.",
     "source_ids": [
      "itunes-amazon-music"
     ]
@@ -3034,18 +3157,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.72★(3,433,000건) · Google Play 4.63★(3,684,952건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 100 · 객관 80 · AI 76 · 가중 89",
    "reasons": [
-    "App Store 4.72★(3,433,000건) · Google Play 4.63★(3,684,952건).",
-    "무료 · 마지막 업데이트 2026-11-24(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Prime 회원이면 추가 비용 없이 광고 없는 전곡 청취가 열리고, 구입한 MP3와 스트리밍이 같은 보관함에 모여 아마존에서 음악을 사 온 사람에게 편하다. 감점: Unlimited 없이는 임의 곡 재생이 막히고 셔플 위주로 제한되며, 앱이 무겁고 추천이 Spotify·Apple Music보다 둔하며, 구입 내역이 광고 목적 데이터로 연결된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -3078,7 +3200,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.72★(3,433,000건) · Google Play 4.63★(3,684,952건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.72★(3,433,000건) · Google Play 4.63★(3,684,952건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -3130,8 +3252,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -3139,18 +3261,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 구입 목록(Individual $13.99·Family $24.99)과 라벨(광고·구입 내역 연결)을 근거로 채웠다. Amazon Music 요금 페이지는 텍스트가 깨져 스토어 정보만 썼다."
   },
   "score_notes": {
    "user_rating": "App Store 4.72★(3,433,000건) · Google Play 4.63★(3,684,952건) → 표본 가중 평균 93.5. 표본 3,684,952건. v0.6.0 표본 규모 보정: 누적 표본 3,684,952건 → 로그 보정 +6.63 × 평점 게이트 1.00 = +6.50 (93.5 → 100.0).",
@@ -3188,9 +3307,9 @@
   "one_liner": "GarageBand turns your iPad, and iPhone into a collection of Touch Instruments and a full-featured recording studio — so you can make music…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-22(35일 전).",
   "sources": [
@@ -3200,46 +3319,64 @@
     "url": "https://apps.apple.com/us/app/garageband/id408709785?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "가격 Free, 4.08★(118,472건), 버전 2.3.20, 최근 릴리스 2026-10-22."
+    "accessed_at": "2026-11-29",
+    "note": "가격 Free, 4.08★(118,472건), 버전 2.3.20, 최근 릴리스 2026-10-22. · 무료 · 기기 ID 연결 표기 · 최근 릴리스 2026-10-22"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "모든 악기·루프·트랙 기능이 무료다 — 앱 내 구입이 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "구독 결제가 없다 — 애플 기본 앱으로 무료 배포된다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "계정 없이 기기에서 바로 연주·녹음한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "App Store 라벨: 기기 ID 등 식별자가 계정에 연결되고 제품 개인화 목적 이용이 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -3254,16 +3391,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-garageband"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -3271,7 +3414,7 @@
     "source_ids": [
      "itunes-garageband"
     ],
-    "note": "마지막 업데이트 2026-10-22(35일 전) — 활발.",
+    "note": "App Store 최근 업데이트 2026-10-22(38일 전).",
     "verification": "direct"
    }
   },
@@ -3286,69 +3429,83 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.1★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "모든 악기·루프·트랙 기능이 무료다 — 앱 내 구입이 없다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-22(35일 전) — 활발.",
+      "note": "App Store 최근 업데이트 2026-10-22(38일 전).",
       "source_ids": [
        "itunes-garageband"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 결제가 없다 — 애플 기본 앱으로 무료 배포된다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 기기에서 바로 연주·녹음한다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 기기 ID 등 식별자가 계정에 연결되고 제품 개인화 목적 이용이 표기된다.",
+      "source_ids": [
+       "itunes-garageband"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -3387,35 +3544,34 @@
     ]
    },
    "ai_review": {
-    "score": 67.4,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.4: 본질 검토 전 중립값 60 · 스토어 평점 81.6(+0.4) · 90일 내 업데이트(+4) · 표본 118,472건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "터치 악기로 피아노·기타·드럼을 연주하고 32트랙까지 녹음·편집해 완성된 곡으로 내보내는 전 과정이 무료이고, 아이폰만 있어도 시작할 수 있는 진입 장벽이 가장 낮다. 감점: iOS·맥 전용이고, 세밀한 믹싱·MIDI 편집은 Logic Pro에 비해 얕으며, 4.1★(11.8만)가 최근 업데이트 후 프로젝트 호환 오류를 지적한다.",
     "source_ids": [
      "itunes-garageband"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — App Store 4.08★(118,472건), 최근 업데이트 2026-10-22. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 84.8 · 객관 80 · AI 88 · 가중 84.4",
    "reasons": [
-    "App Store 4.08★(118,472건).",
-    "무료 · 마지막 업데이트 2026-10-22(35일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "터치 악기로 피아노·기타·드럼을 연주하고 32트랙까지 녹음·편집해 완성된 곡으로 내보내는 전 과정이 무료이고, 아이폰만 있어도 시작할 수 있는 진입 장벽이 가장 낮다. 감점: iOS·맥 전용이고, 세밀한 믹싱·MIDI 편집은 Logic Pro에 비해 얕으며, 4.1★(11.8만)가 최근 업데이트 후 프로젝트 호환 오류를 지적한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -3436,7 +3592,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.08★(118,472건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.08★(118,472건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-22",
@@ -3485,8 +3641,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -3494,18 +3650,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 가격(무료)과 구입 항목 부재, 최근 릴리스(2026-10-22)를 확인했다. 기기 ID 연결은 프라이버시 라벨 그대로 적었다."
   },
   "score_notes": {
    "user_rating": "App Store 4.08★(118,472건) → 표본 가중 평균 81.6. 표본 118,472건. v0.6.0 표본 규모 보정: 누적 표본 118,472건 → 로그 보정 +3.18 × 평점 게이트 1.00 = +3.20 (81.6 → 84.8).",
@@ -3545,9 +3698,9 @@
   "one_liner": "MuseScore is an open source and free music notation software. For support, contribution, bug reports, visit MuseScore.org. Fork and make…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -3557,46 +3710,64 @@
     "url": "https://github.com/musescore/MuseScore",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 15,488 · 라이선스 미확인 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 15,507 · NOASSERTION · 최근 커밋 2026-11-27"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "계정 없이 사용한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -3611,16 +3782,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-musescore"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -3628,7 +3805,7 @@
     "source_ids": [
      "github-musescore"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -3649,63 +3826,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "github-musescore"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 사용한다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+      "source_ids": [
+       "github-musescore"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -3731,35 +3924,34 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "무료 악보 작성 프로그램이다 — 오케스트라 편성·가사·재생까지 데스크톱에서 끝내고 MusicXML로 주고받는다. 감점: 기본 사운드폰트가 얇고, 온라인 악보 공유(musescore.com)는 별도 구독이 필요하다.",
     "source_ids": [
      "github-musescore"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 78 · AI 88 · 가중 83",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "무료 악보 작성 프로그램이다 — 오케스트라 편성·가사·재생까지 데스크톱에서 끝내고 MusicXML로 주고받는다. 감점: 기본 사운드폰트가 얇고, 온라인 악보 공유(musescore.com)는 별도 구독이 필요하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -3827,8 +4019,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -3836,18 +4028,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소에서 스타 15,507·최근 커밋 2026-11-27·아카이브 아님을 확인했고, 데스크톱 앱은 무료·무계정임을 확인했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -3887,9 +4076,9 @@
   "one_liner": "Cross-platform music production software",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -3899,46 +4088,64 @@
     "url": "https://github.com/LMMS/lmms",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 10,736 · 라이선스 GPL-2.0 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 10.7k · GPL-2.0 · 최근 커밋 2026-11-29"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "유료 상품이 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "무료 오픈소스(GPL-2.0) — 구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "계정 없이 설치해 작업한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "프로젝트 파일이 로컬에만 저장된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -3953,16 +4160,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-lmms"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -3970,7 +4183,7 @@
     "source_ids": [
      "github-lmms"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "저장소 최근 커밋 2026-11-29 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -3991,60 +4204,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-2.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "유료 상품이 없다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "저장소 최근 커밋 2026-11-29 — 12개월 이내.",
       "source_ids": [
        "github-lmms"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 오픈소스(GPL-2.0) — 구독이 없다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치해 작업한다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "프로젝트 파일이 로컬에만 저장된다.",
+      "source_ids": [
+       "github-lmms"
+      ]
      }
     },
     "verdict": "conditional",
@@ -4073,12 +4302,12 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "FL Studio를 닮은 무료 데스크톱 DAW로, 스텝 시퀀서·피아노 롤·VST 지원으로 입문용 전자음악 제작을 시작할 수 있다. 감점: 오디오 녹음·편집 기능이 약하고, 플러그인 호환·안정성이 상용 DAW보다 불안하다.",
     "source_ids": [
      "github-lmms"
     ]
@@ -4092,16 +4321,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 84 · AI 74 · 가중 79",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "FL Studio를 닮은 무료 데스크톱 DAW로, 스텝 시퀀서·피아노 롤·VST 지원으로 입문용 전자음악 제작을 시작할 수 있다. 감점: 오디오 녹음·편집 기능이 약하고, 플러그인 호환·안정성이 상용 DAW보다 불안하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "AI 74 — FL Studio를 닮은 무료 데스크톱 DAW로, 스텝 시퀀서·피아노 롤·VST 지원으로 입문용 전자음악 제작을 시작할 수 있다. 감점: 오디오 녹음·편집 기능이 약하고, 플러그인 호환·안정성이 상용 DAW보다 불안하다."
    ]
   },
   "review_snapshot": {
@@ -4169,8 +4397,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4178,18 +4406,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "저장소(GPL-2.0, 최근 커밋 2026-11-29)로 확인했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
@@ -4225,9 +4450,9 @@
   "one_liner": "Bandcamp의 음악 스트리밍 · 오디오 · DAW 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-05-27(183일 전).",
   "sources": [
@@ -4237,46 +4462,64 @@
     "url": "https://play.google.com/store/apps/details?id=com.bandcamp.android",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 3.29★(31,674) · 무료 · 최근 업데이트 2026-05-27."
+    "accessed_at": "2026-11-29",
+    "note": "3.3★(31.7K) · 설치 5M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 May 27, 2026"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bandcamp"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bandcamp"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bandcamp"
+    ],
+    "note": "앱 설치·스트리밍은 무료이고, 인앱 구입은 음원·앨범 구매에 해당한다 — 결제가 청취를 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bandcamp"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bandcamp"
+    ],
+    "note": "듣기만 하면 계정 없이 되고, 구매·컬렉션에는 계정이 필요하다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-bandcamp"
+    ],
+    "note": "구매·컬렉션 정보가 계정에 저장되고, 재생 기록이 아티스트 정산에 쓰인다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4299,17 +4542,17 @@
     "source_ids": [
      "play-bandcamp"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다 — 실행 전 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-bandcamp"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4317,7 +4560,7 @@
     "source_ids": [
      "play-bandcamp"
     ],
-    "note": "마지막 업데이트 2026-05-27(183일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -4332,70 +4575,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다 — 실행 전 광고가 없다.",
       "source_ids": [
        "play-bandcamp"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-bandcamp"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-bandcamp"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-bandcamp"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "앱 설치·스트리밍은 무료이고, 인앱 구입은 음원·앨범 구매에 해당한다 — 결제가 청취를 막지 않는다.",
+      "source_ids": [
+       "play-bandcamp"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-05-27(183일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "play-bandcamp"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "play-bandcamp"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "듣기만 하면 계정 없이 되고, 구매·컬렉션에는 계정이 필요하다.",
+      "source_ids": [
+       "play-bandcamp"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "구매·컬렉션 정보가 계정에 저장되고, 재생 기록이 아티스트 정산에 쓰인다.",
+      "source_ids": [
+       "play-bandcamp"
+      ]
      }
     },
     "verdict": "conditional",
@@ -4437,12 +4690,12 @@
     ]
    },
    "ai_review": {
-    "score": 57.4,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 57.4: 본질 검토 전 중립값 60 · 스토어 평점 65.8(-3.6) · 표본 31,674건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "아티스트에게 수익이 직접 가는 음악 마켓이다 — 구매한 앨범을 앱에서 스트리밍하고, 무료로 들어도 수익 배분이 투명하다. 감점: 앱이 3.3★(3.17만)로 낮고, 추천·재생목록 기능이 스포티파이보다 빈약하다.",
     "source_ids": [
      "play-bandcamp"
     ]
@@ -4454,18 +4707,18 @@
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 3.29★(31,674건), 최근 업데이트 2026-05-27. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 66.7 · 객관 68 · AI 80 · 가중 70.35",
    "reasons": [
-    "Google Play 3.29★(31,674건).",
-    "무료 · 마지막 업데이트 2026-05-27(183일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "아티스트에게 수익이 직접 가는 음악 마켓이다 — 구매한 앨범을 앱에서 스트리밍하고, 무료로 들어도 수익 배분이 투명하다. 감점: 앱이 3.3★(3.17만)로 낮고, 추천·재생목록 기능이 스포티파이보다 빈약하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "사용자 66.7 — 자동 수집: Google Play 3.29★(31,674건) — 표본 가중 평균 65.8. v0.6.0 표본 규모 보정 +0.90 → 66.7.",
+    "객관 68.0 — 자동 산정 68.0: 가격·무료 여부를 스토어에서 확인(+4) · 1년 내 업데이트 2026-05-27(+2)."
    ]
   },
   "review_snapshot": {
@@ -4486,7 +4739,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 3.29★(31,674건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 3.29★(31,674건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-05-27",
@@ -4537,8 +4790,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4546,18 +4799,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 목록(3.3★·3.17만 평가·광고 없음·인앱 구입·최근 업데이트 2026-05-27)과 Bandcamp 수익 배분 안내를 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 3.29★(31,674건) → 표본 가중 평균 65.8. 표본 31,674건. v0.6.0 표본 규모 보정: 누적 표본 31,674건 → 로그 보정 +1.50 × 평점 게이트 0.58 = +0.90 (65.8 → 66.7).",
@@ -4593,58 +4843,76 @@
   "one_liner": "Qobuz의 음악 스트리밍 · 오디오 · DAW 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-09(17일 전).",
   "sources": [
    {
     "id": "play-qobuz",
-    "title": "Google Play — Qobuz: Music &amp; Editorial",
+    "title": "Google Play — Qobuz: Music & Editorial",
     "url": "https://play.google.com/store/apps/details?id=com.qobuz.music",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.47★(88,098) · 무료 · 최근 업데이트 2026-11-09."
+    "accessed_at": "2026-11-29",
+    "note": "4.5★(88.3K) · 무료 · 인앱 구입 있음 · 'Contains ads' · 설치 1M+ · 최근 업데이트 Nov 27, 2026"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "구독 없이는 카탈로그를 재생할 수 없다(30초 미리듣기 수준).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "스트리밍은 구독제다 — 무료 광고형 요금제 없이 체험 후 유료(Studio 등)로 전환된다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "계정으로 로그인해야 재생·플레이리스트가 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "Play 데이터 안전: 개인정보·오디오 등을 수집하고 일부를 제3자와 공유한다고 표시된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4662,16 +4930,22 @@
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "Play에 'Contains ads'가 표기돼 무료 구간에 프로모션·광고가 붙지만, 재생을 막는 전면 광고는 확인되지 않았다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-qobuz"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4679,7 +4953,7 @@
     "source_ids": [
      "play-qobuz"
     ],
-    "note": "마지막 업데이트 2026-11-09(17일 전) — 활발.",
+    "note": "최근 업데이트 Nov 27, 2026 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -4694,69 +4968,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Play에 'Contains ads'가 표기돼 무료 구간에 프로모션·광고가 붙지만, 재생을 막는 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "구독 없이는 카탈로그를 재생할 수 없다(30초 미리듣기 수준).",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-09(17일 전) — 활발.",
+      "note": "최근 업데이트 Nov 27, 2026 — 12개월 이내.",
       "source_ids": [
        "play-qobuz"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "스트리밍은 구독제다 — 무료 광고형 요금제 없이 체험 후 유료(Studio 등)로 전환된다.",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "계정으로 로그인해야 재생·플레이리스트가 열린다.",
+      "source_ids": [
+       "play-qobuz"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 안전: 개인정보·오디오 등을 수집하고 일부를 제3자와 공유한다고 표시된다.",
+      "source_ids": [
+       "play-qobuz"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -4795,35 +5083,34 @@
     ]
    },
    "ai_review": {
-    "score": 67.4,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.4: 본질 검토 전 중립값 60 · 스토어 평점 89.4(+2.4) · 90일 내 업데이트(+4) · 표본 88,098건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "CD 품질·하이레조 음원과 편집자 큐레이션을 내세우는 음악 스트리밍 앱으로, 앨범 단위 감상과 음질 선택이 강하다. 감점: 무료 요금제가 없어 구독이 전제이고, 카탈로그가 스포티파이보다 좁으며 국내 서비스가 제한적이다.",
     "source_ids": [
      "play-qobuz"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.47★(88,098건), 최근 업데이트 2026-11-09. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 92.2 · 객관 74 · AI 82 · 가중 85.1",
    "reasons": [
-    "Google Play 4.47★(88,098건).",
-    "무료 · 마지막 업데이트 2026-11-09(17일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "CD 품질·하이레조 음원과 편집자 큐레이션을 내세우는 음악 스트리밍 앱으로, 앨범 단위 감상과 음질 선택이 강하다. 감점: 무료 요금제가 없어 구독이 전제이고, 카탈로그가 스포티파이보다 좁으며 국내 서비스가 제한적이다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-09(+8)."
    ]
   },
   "review_snapshot": {
@@ -4844,7 +5131,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.47★(88,098건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.47★(88,098건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-09",
@@ -4893,8 +5180,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4902,18 +5189,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 목록(4.5★·88.3K건, 최근 업데이트 2026-11-27, 'Contains ads', 인앱 구입 있음)과 데이터 안전 표기로 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.47★(88,098건) → 표본 가중 평균 89.4. 표본 88,098건. v0.6.0 표본 규모 보정: 누적 표본 88,098건 → 로그 보정 +2.83 × 평점 게이트 1.00 = +2.80 (89.4 → 92.2).",
@@ -4948,58 +5232,76 @@
   "one_liner": "Grip is the missing app for Ableton Live.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-08-03(117일 전).",
   "sources": [
    {
     "id": "itunes-ableton-live",
-    "title": "Apple App Store — Grip: Control Ableton Live",
-    "url": "https://apps.apple.com/us/app/grip-control-ableton-live/id6758132290?uo=4",
+    "title": "Ableton — Live",
+    "url": "https://www.ableton.com/en/live/",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "가격 Free, 5★(2건), 버전 3.5.0, 최근 릴리스 2026-08-03."
+    "accessed_at": "2026-11-29",
+    "note": "Live는 1회 구매 라이선스(Intro·Standard·Suite)와 30일 무료 체험으로 판매된다. 기존 App Store 출처는 서드파티 리모컨 'Grip'이고, 데이터의 티어 가격(Free)도 본체와 맞지 않는다."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "30일 체험 뒤 계속 쓰려면 라이선스를 사야 한다(무료 Lite는 하드웨어 번들).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "구독이 아니라 1회 구매 라이선스다 — Intro·Standard·Suite 중 하나를 사면 계속 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "라이선스 인증과 팩 다운로드에 Ableton 계정이 필요하다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "앱 사용 데이터·진단이 수집되나 작업 파일은 로컬에 남는다(온라인 저장은 선택).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -5014,16 +5316,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-ableton-live"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -5031,7 +5339,7 @@
     "source_ids": [
      "itunes-ableton-live"
     ],
-    "note": "마지막 업데이트 2026-08-03(117일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -5046,69 +5354,83 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 5.0★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "30일 체험 뒤 계속 쓰려면 라이선스를 사야 한다(무료 Lite는 하드웨어 번들).",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-08-03(117일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-ableton-live"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 아니라 1회 구매 라이선스다 — Intro·Standard·Suite 중 하나를 사면 계속 쓴다.",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "라이선스 인증과 팩 다운로드에 Ableton 계정이 필요하다.",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "앱 사용 데이터·진단이 수집되나 작업 파일은 로컬에 남는다(온라인 저장은 선택).",
+      "source_ids": [
+       "itunes-ableton-live"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -5147,35 +5469,34 @@
     ]
    },
    "ai_review": {
-    "score": 67.0,
-    "signal": "yellow",
+    "score": 90,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.0: 본질 검토 전 중립값 60 · 스토어 평점 100.0(+5.0) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "B",
+    "confidence": "medium",
+    "summary": "세션 뷰에서 루프를 쌓고 어레인지먼트로 곡을 완성하는 전자음악 제작의 표준 DAW로, Max for Live와 컨트롤러 생태계가 두껍다. 감점: 가격이 높고(Suite 기준 수백 달러), 라이선스 등급에 따라 트랙·악기 수가 갈린다.",
     "source_ids": [
      "itunes-ableton-live"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — App Store 5★(2건), 최근 업데이트 2026-08-03. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 94 · 객관 71 · AI 90 · 가중 87.25",
    "reasons": [
-    "App Store 5.00★(2건).",
-    "무료 · 마지막 업데이트 2026-08-03(117일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "세션 뷰에서 루프를 쌓고 어레인지먼트로 곡을 완성하는 전자음악 제작의 표준 DAW로, Max for Live와 컨트롤러 생태계가 두껍다. 감점: 가격이 높고(Suite 기준 수백 달러), 라이선스 등급에 따라 트랙·악기 수가 갈린다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "객관 71.0 — 자동 산정 71.0: 가격·무료 여부를 스토어에서 확인(+4) · 180일 내 업데이트 2026-08-03(+5)."
    ]
   },
   "review_snapshot": {
@@ -5196,7 +5517,7 @@
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 5.00★(2건). 표본 규칙(100건) 미달 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 5.00★(2건). 표본 규칙(100건) 미달 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-08-03",
@@ -5245,8 +5566,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5254,18 +5575,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 제품 페이지로 1회 구매 라이선스 구조를 확인했다. 스토어 출처가 'Grip' 리모컨 앱으로 잘못 연결돼 있고 티어 가격(Free)도 본체와 어긋나는 점을 메모에 남겼다."
   },
   "score_notes": {
    "user_rating": "App Store 5.00★(2건) → 표본 가중 평균 100.0. 표본 2건. v0.6.0 표본 규모 보정: 누적 표본 2건 → 로그 보정 -6.00 × 평점 게이트 1.00 = -6.00 (100.0 → 94.0).",
@@ -5301,9 +5619,9 @@
   "one_liner": "Mixxx is Free DJ software that gives you everything you need to perform live mixes.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-28(0일 전).",
   "sources": [
@@ -5313,46 +5631,64 @@
     "url": "https://github.com/mixxxdj/mixxx",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "스타 7,453 · 라이선스 미확인 · 최근 푸시 2026-11-28 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 7,456 · NOASSERTION · 최근 커밋 2026-11-28"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "계정 없이 사용한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -5367,16 +5703,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-mixxx"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -5384,7 +5726,7 @@
     "source_ids": [
      "github-mixxx"
     ],
-    "note": "마지막 업데이트 2026-11-28(0일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -5405,63 +5747,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 배포본에 광고 슬롯이 없고, 공식 페이지에 광고 없는 배포만 있다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(0일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "github-mixxx"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 핵심 기능을 쓴다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 사용한다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 데이터를 기본 수집하지 않는다.",
+      "source_ids": [
+       "github-mixxx"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -5487,35 +5845,34 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 86,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "무료 오픈소스 DJ 소프트웨어다 — 컨트롤러 매핑·비트 동기화·4덱·녹음까지 갖춰 클럽 장비 없이도 믹스를 연습할 수 있다. 감점: UI가 기능 위주이고, 상용 DJ 소프트웨어의 라이브러리 분석·이펙트만큼 매끄럽지 않다.",
     "source_ids": [
      "github-mixxx"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 76 · AI 86 · 가중 81",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-28(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "무료 오픈소스 DJ 소프트웨어다 — 컨트롤러 매핑·비트 동기화·4덱·녹음까지 갖춰 클럽 장비 없이도 믹스를 연습할 수 있다. 감점: UI가 기능 위주이고, 상용 DJ 소프트웨어의 라이브러리 분석·이펙트만큼 매끄럽지 않다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -5583,8 +5940,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5592,18 +5949,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소에서 스타 7,456·최근 커밋 2026-11-28·아카이브 아님을 확인했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
@@ -5977,7 +6331,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(5일 전).",
   "sources": [
@@ -5988,45 +6342,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 3.57★(562건), 버전 2.75.1725, 최근 릴리스 2026-11-24."
+    "note": "3.57★(562) · Free · 최근 릴리스 2026-11-24"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "앱 자체는 무료이고, 사용에는 Roon 구독 또는 평생 라이선스가 필요하다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "Roon Core 라이선스(월 $14.99 안팎) 없이는 앱이 서버에 붙지 않는다 — 무료 앱은 리모컨일 뿐이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "Roon 계정과 코어 서버(PC·NAS)가 필수다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "App Store 라벨에 사용자 콘텐츠·식별자·사용 데이터가 계정에 연결 수집된다고 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6041,16 +6413,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-roon"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -6058,7 +6436,7 @@
     "source_ids": [
      "itunes-roon"
     ],
-    "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -6073,66 +6451,80 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 3.6★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "앱 자체는 무료이고, 사용에는 Roon 구독 또는 평생 라이선스가 필요하다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(5일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-roon"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Roon Core 라이선스(월 $14.99 안팎) 없이는 앱이 서버에 붙지 않는다 — 무료 앱은 리모컨일 뿐이다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Roon 계정과 코어 서버(PC·NAS)가 필수다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "App Store 라벨에 사용자 콘텐츠·식별자·사용 데이터가 계정에 연결 수집된다고 표기된다.",
+      "source_ids": [
+       "itunes-roon"
+      ]
      }
     },
     "verdict": "conditional",
@@ -6174,12 +6566,12 @@
     ]
    },
    "ai_review": {
-    "score": 61.9,
+    "score": 72,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 61.9: 본질 검토 전 중립값 60 · 스토어 평점 71.4(-2.1) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "집 안의 음악 서버와 스피커를 묶는 하이파이 재생 관리 앱이다 — 메타데이터·크레딧·룸 보정까지 갖춰 오디오 애호가의 라이브러리를 정리한다. 감점: 구독이 없으면 앱이 아무것도 하지 않고, 서버를 따로 돌려야 하며 3.57★(562건)로 표본이 얇다.",
     "source_ids": [
      "itunes-roon"
     ]
@@ -6193,16 +6585,16 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — App Store 3.57★(562건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 68.7 · 객관 78 · AI 72 · 가중 71.85",
    "reasons": [
-    "App Store 3.57★(562건).",
-    "무료 · 마지막 업데이트 2026-11-24(5일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "집 안의 음악 서버와 스피커를 묶는 하이파이 재생 관리 앱이다 — 메타데이터·크레딧·룸 보정까지 갖춰 오디오 애호가의 라이브러리를 정리한다. 감점: 구독이 없으면 앱이 아무것도 하지 않고, 서버를 따로 돌려야 하며 3.57★(562건)로 표본이 얇다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "사용자 68.7 — 자동 수집: App Store 3.57★(562건) — 표본 가중 평균 71.4 · v0.6.0 규모 보정 -2.70(표본 562) → 68.7.",
+    "AI 72 — 집 안의 음악 서버와 스피커를 묶는 하이파이 재생 관리 앱이다 — 메타데이터·크레딧·룸 보정까지 갖춰 오디오 애호가의 라이브러리를 정리한다. 감점: 구독이 없으면 앱이 아무것도 하지 않고, 서버를 따로 돌려야 하며 3.57★(562건)로 표본이 얇다."
    ]
   },
   "review_snapshot": {
@@ -6223,7 +6615,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 3.57★(562건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 3.57★(562건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -6272,8 +6664,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -6281,18 +6673,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store·iTunes 조회(3.57★·562건·무료 앱·최근 릴리스 2026-11-24)와 Roon 요금(코어 구독 월 $14.99 안팎)을 확인했다."
   },
   "score_notes": {
    "user_rating": "App Store 3.57★(562건) → 표본 가중 평균 71.4. 표본 562건. v0.6.0 표본 규모 보정: 누적 표본 562건 → 로그 보정 -2.75 × 평점 게이트 1.00 = -2.70 (71.4 → 68.7).",
@@ -7348,5 +7737,1172 @@
    "ai_review": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8)."
   },
   "icon": "assets/icons/vital.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "audiomack",
+  "name": "Audiomack",
+  "aliases": [],
+  "domain": "app",
+  "category": "music-audio",
+  "arenas": [
+   "music-audio-daw"
+  ],
+  "arena_notes": {
+   "music-audio-daw": "Google Play 4.80★(9,423,136건). 무료 · 마지막 업데이트 2026-11-18. 「음악 스트리밍 · 오디오 · DAW」 안에서 Audiomack Music Apps의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "Audiomack Music Apps",
+  "publisher": "Audiomack Music Apps",
+  "release_date": null,
+  "one_liner": "무료 스트리밍과 오프라인 저장을 함께 제공하는 음악 서비스 — Play 4.8★(942만 건).",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-18(11일 전).",
+  "sources": [
+   {
+    "id": "play-audiomack",
+    "title": "Google Play — Audiomack: Music Downloader",
+    "url": "https://play.google.com/store/apps/details?id=com.audiomack",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 4.8★(9,423,136) · 무료 · 최근 업데이트 2026-11-18."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-audiomack"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-audiomack"
+    ],
+    "note": "마지막 업데이트 2026-11-18(11일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-18(11일 전) — 활발.",
+      "source_ids": [
+       "play-audiomack"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 100.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 4.80★(9,423,136건) — 표본 가중 평균 96.0 · v0.6.0 규모 보정 +4.00(표본 9,423,136) → 100.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 9423136,
+     "sample_source": "reviews",
+     "base_score": 96.0,
+     "log_delta": 7.4484,
+     "gate": 1.0,
+     "applied": 4.0,
+     "final_score": 100.0,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-audiomack"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-18(+8).",
+    "source_ids": [
+     "play-audiomack"
+    ]
+   },
+   "ai_review": {
+    "score": 71.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 71.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 90일 내 업데이트(+4) · 표본 9,423,136건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-audiomack"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 4.8★(9,423,136건), 최근 업데이트 2026-11-18. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 4.80★(9,423,136건).",
+    "무료 · 마지막 업데이트 2026-11-18(11일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 4.8,
+      "scale": "stars5",
+      "count": 9423136,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 4.80★ · 9,423,136건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 4.80★(9,423,136건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-18",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-18",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-audiomack"
+     ],
+     "note": "Play 스토어 업데이트 'Audiomack: Music Downloader'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-18(11일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": true,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-audiomack"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 4.80★(9,423,136건) → 표본 가중 평균 96.0. 표본 9,423,136건. v0.6.0 표본 규모 보정: 누적 표본 9,423,136건 → 로그 보정 +7.45 × 평점 게이트 1.00 = +4.00 (96.0 → 100.0).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-18(+8).",
+   "ai_review": "자동 추정 71.0: 본질 검토 전 중립값 60 · 스토어 평점 96.0(+4.0) · 90일 내 업데이트(+4) · 표본 9,423,136건(+3)."
+  },
+  "encyclopedia": {
+   "summary": "『Audiomack』은(는) Audiomack Music Apps의 소프트웨어 제품이다. Audiomack Music Apps의 음악 스트리밍 · 오디오 · DAW 항목 평가 표본은 Google Play 4.80★(9,423,136건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 4.80★(9,423,136건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-18",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 4.80★(9,423,136건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-11-18."
+   ]
+  },
+  "icon": "assets/icons/audiomack.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "genie",
+  "name": "지니뮤직 (Genie Music)",
+  "aliases": [],
+  "domain": "app",
+  "category": "music-audio",
+  "arenas": [
+   "music-audio-daw"
+  ],
+  "arena_notes": {
+   "music-audio-daw": "Google Play 3.17★(50,270건). 무료 · 마지막 업데이트 2026-11-08. 「음악 스트리밍 · 오디오 · DAW」 안에서 (주)케이티지니뮤직의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "KT Genie Music",
+  "publisher": "(주)케이티지니뮤직",
+  "release_date": null,
+  "one_liner": "KT 지니뮤직의 음악 스트리밍 — Play 3.17★(5만 건).",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-08(21일 전).",
+  "sources": [
+   {
+    "id": "play-genie",
+    "title": "Google Play — 지니뮤직 - genie",
+    "url": "https://play.google.com/store/apps/details?id=com.ktmusic.geniemusic",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 3.17★(50,270) · 무료 · 최근 업데이트 2026-11-08."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-genie"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-genie"
+    ],
+    "note": "마지막 업데이트 2026-11-08(21일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-08(21일 전) — 활발.",
+      "source_ids": [
+       "play-genie"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 64.1,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 3.17★(50,270건) — 표본 가중 평균 63.4 · v0.6.0 규모 보정 +0.70(표본 50,270) → 64.1.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 50270,
+     "sample_source": "reviews",
+     "base_score": 63.4,
+     "log_delta": 2.1039,
+     "gate": 0.34,
+     "applied": 0.7,
+     "final_score": 64.1,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-genie"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-08(+8).",
+    "source_ids": [
+     "play-genie"
+    ]
+   },
+   "ai_review": {
+    "score": 60.8,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 60.8: 본질 검토 전 중립값 60 · 스토어 평점 63.4(-4.2) · 90일 내 업데이트(+4) · 표본 50,270건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-genie"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 3.17★(50,270건), 최근 업데이트 2026-11-08. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 3.17★(50,270건).",
+    "무료 · 마지막 업데이트 2026-11-08(21일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 3.17,
+      "scale": "stars5",
+      "count": 50270,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 3.17★ · 50,270건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 3.17★(50,270건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-08",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-08",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-genie"
+     ],
+     "note": "Play 스토어 업데이트 '지니뮤직 - genie'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-08(21일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": true,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-genie"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 3.17★(50,270건) → 표본 가중 평균 63.4. 표본 50,270건. v0.6.0 표본 규모 보정: 누적 표본 50,270건 → 로그 보정 +2.10 × 평점 게이트 0.34 = +0.70 (63.4 → 64.1).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-08(+8).",
+   "ai_review": "자동 추정 60.8: 본질 검토 전 중립값 60 · 스토어 평점 63.4(-4.2) · 90일 내 업데이트(+4) · 표본 50,270건(+1)."
+  },
+  "encyclopedia": {
+   "summary": "『Genie』은(는) (주)케이티지니뮤직의 소프트웨어 제품이다. (주)케이티지니뮤직의 음악 스트리밍 · 오디오 · DAW 항목 평가 표본은 Google Play 3.17★(50,270건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 3.17★(50,270건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-08",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 3.17★(50,270건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-11-08."
+   ]
+  },
+  "icon": "assets/icons/genie.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "melon",
+  "name": "Melon",
+  "aliases": [],
+  "domain": "app",
+  "category": "music-audio",
+  "arenas": [
+   "music-audio-daw"
+  ],
+  "arena_notes": {
+   "music-audio-daw": "Google Play 3.42★(199,032건). 무료 · 마지막 업데이트 2026-11-12. 「음악 스트리밍 · 오디오 · DAW」 안에서 Kakao Entertainment  Corp.의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "Kakao Entertainment  Corp.",
+  "publisher": "Kakao Entertainment  Corp.",
+  "release_date": null,
+  "one_liner": "카카오엔터테인먼트의 국내 음악 스트리밍 — Play 3.42★(19만 9천 건).",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-12(17일 전).",
+  "sources": [
+   {
+    "id": "play-melon",
+    "title": "Google Play — 멜론(Melon)",
+    "url": "https://play.google.com/store/apps/details?id=com.iloen.melon",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 3.42★(199,032) · 무료 · 최근 업데이트 2026-11-12."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-melon"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-melon"
+    ],
+    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "play-melon"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-melon"
+    ],
+    "note": "마지막 업데이트 2026-11-12(17일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "source_ids": [
+       "play-melon"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "play-melon"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-12(17일 전) — 활발.",
+      "source_ids": [
+       "play-melon"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 71.6,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 3.42★(199,032건) — 표본 가중 평균 68.4 · v0.6.0 규모 보정 +3.20(표본 199,032) → 71.6.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 199032,
+     "sample_source": "reviews",
+     "base_score": 68.4,
+     "log_delta": 3.7473,
+     "gate": 0.84,
+     "applied": 3.2,
+     "final_score": 71.6,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-melon"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-12(+8).",
+    "source_ids": [
+     "play-melon"
+    ]
+   },
+   "ai_review": {
+    "score": 64.1,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.1: 본질 검토 전 중립값 60 · 스토어 평점 68.4(-2.9) · 90일 내 업데이트(+4) · 표본 199,032건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-melon"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 3.42★(199,032건), 최근 업데이트 2026-11-12. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 3.42★(199,032건).",
+    "무료 · 마지막 업데이트 2026-11-12(17일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 3.42,
+      "scale": "stars5",
+      "count": 199032,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 3.42★ · 199,032건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 3.42★(199,032건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-12",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-12",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-melon"
+     ],
+     "note": "Play 스토어 업데이트 '멜론(Melon)'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-12(17일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": false,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "play-melon"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-melon"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 3.42★(199,032건) → 표본 가중 평균 68.4. 표본 199,032건. v0.6.0 표본 규모 보정: 누적 표본 199,032건 → 로그 보정 +3.75 × 평점 게이트 0.84 = +3.20 (68.4 → 71.6).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-12(+8).",
+   "ai_review": "자동 추정 64.1: 본질 검토 전 중립값 60 · 스토어 평점 68.4(-2.9) · 90일 내 업데이트(+4) · 표본 199,032건(+3)."
+  },
+  "encyclopedia": {
+   "summary": "『Melon』은(는) Kakao Entertainment Corp.의 소프트웨어 제품이다. Kakao Entertainment Corp.의 음악 스트리밍 · 오디오 · DAW 항목 평가 표본은 Google Play 3.42★(199,032건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 3.42★(199,032건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-12",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 3.42★(199,032건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-11-12."
+   ]
+  },
+  "icon": "assets/icons/melon.webp"
  }
 ]

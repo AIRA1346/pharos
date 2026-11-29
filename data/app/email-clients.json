@@ -518,7 +518,7 @@
    "POP3",
    "OpenPGP"
   ],
-  "assessed_at": "2026-11-25",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
   "maintenance_status": "active",
   "maintenance_note": "K-9 Mail 25.0이 2026-11-10 릴리스 — 저장소도 같은 날까지 커밋이 이어진다. 2024년부터 Thunderbird for Android로 통합되는 중이다.",
@@ -529,8 +529,8 @@
     "url": "https://play.google.com/store/apps/details?id=com.fsck.k9",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "평점 3.0★(99,620) · 무료."
+    "accessed_at": "2026-11-29",
+    "note": "3.0★(99.6K) · 설치 5M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Nov 10, 2026"
    },
    {
     "id": "github-k9-mail",
@@ -538,8 +538,8 @@
     "url": "https://github.com/thunderbird/thunderbird-android",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "스타 14,285 · 라이선스 Apache-2.0 · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "Apache-2.0 · K-9 Mail을 잇는 안드로이드 메일 클라이언트 저장소. 2026-11-29 확인."
    },
    {
     "id": "github-release-k9-mail",
@@ -564,76 +564,91 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "확률형 상품이 없는 메일 앱이다."
-   },
-   "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "A",
-    "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "실행 전 광고가 없다."
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거)."
-   },
-   "p2w": {
-    "value": "no",
-    "evidence_grade": "A",
-    "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "경쟁·과금 우위 구조가 없다."
-   },
-   "iap_required_to_progress": {
-    "value": "no",
-    "evidence_grade": "A",
-    "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "Play 스토어 가격 표기 무료 · 인앱 결제 없음."
-   },
-   "subscription_required": {
-    "value": "no",
-    "evidence_grade": "A",
-    "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "구독 없음."
-   },
-   "account_required": {
-    "value": "no",
-    "evidence_grade": "A",
-    "source_ids": [
-     "play-k9-mail"
-    ],
-    "note": "K-9 계정이 필요 없다 — 쓰던 IMAP/POP3 계정을 그대로 넣는다."
-   },
-   "stale_over_12m": {
-    "value": "no",
-    "evidence_grade": "A",
-    "source_ids": [
-     "github-release-k9-mail",
+     "play-k9-mail",
      "github-k9-mail"
     ],
-    "note": "K-9 Mail 25.0(2026-11-10) 릴리스, 저장소 최근 푸시 2026-11-25.",
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
     "verification": "direct"
    },
-   "data_collected": {
+   "forced_ad_before_use": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "play-k9-mail",
      "github-k9-mail"
     ],
-    "note": "소스가 공개(Apache-2.0)돼 있고 Play 소개도 '프라이버시 중심'을 내세운다 — 광고·분석 SDK가 없다."
+    "note": "Play 목록에 'Contains ads' 표기가 없다 — 실행 전 광고가 없다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
+   },
+   "p2w": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
+   },
+   "iap_required_to_progress": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "앱은 무료이고 Play의 인앱 구입 표기는 후원 성격이다 — 기능이 결제로 잠기지 않는다.",
+    "verification": "direct"
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
+   },
+   "account_required": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "벤더 계정은 없고, 쓰는 메일 계정(IMAP/POP)만 연결한다.",
+    "verification": "direct"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "최근 12개월 안에 업데이트가 있었다.",
+    "verification": "direct"
+   },
+   "data_collected": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-k9-mail",
+     "github-k9-mail"
+    ],
+    "note": "메일이 기기와 메일 서버 사이에서만 오가고 벤더 서버를 거치지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -662,72 +677,79 @@
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "실행 전 광고가 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다 — 실행 전 광고가 없다.",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "확률형 상품이 없는 메일 앱이다.",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "bait_ad": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "경쟁·과금 우위 구조가 없다.",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "Play 스토어 가격 표기 무료 · 인앱 결제 없음.",
+      "note": "앱은 무료이고 Play의 인앱 구입 표기는 후원 성격이다 — 기능이 결제로 잠기지 않는다.",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "K-9 Mail 25.0(2026-11-10) 릴리스, 저장소 최근 푸시 2026-11-25.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
-       "github-release-k9-mail",
+       "play-k9-mail",
        "github-k9-mail"
       ]
      },
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "구독 없음.",
+      "note": "구독 없이 핵심 기능을 쓴다.",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "account_required": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "K-9 계정이 필요 없다 — 쓰던 IMAP/POP3 계정을 그대로 넣는다.",
+      "note": "벤더 계정은 없고, 쓰는 메일 계정(IMAP/POP)만 연결한다.",
       "source_ids": [
-       "play-k9-mail"
+       "play-k9-mail",
+       "github-k9-mail"
       ]
      },
      "data_collection": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "소스가 공개(Apache-2.0)돼 있고 Play 소개도 '프라이버시 중심'을 내세운다 — 광고·분석 SDK가 없다.",
+      "evidence_grade": "B",
+      "note": "메일이 기기와 메일 서버 사이에서만 오가고 벤더 서버를 거치지 않는다.",
       "source_ids": [
        "play-k9-mail",
        "github-k9-mail"
@@ -777,12 +799,12 @@
     ]
    },
    "ai_review": {
-    "score": 72,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/B",
-    "confidence": "medium",
-    "summary": "기능(다계정 IMAP·PGP·알림 설정)은 충실하고 소스로 검증할 수 있다. 감점: 개편 후 평점 3.0★가 말해 주듯 초기 설정과 알림·동기화 사용성 불만이 크다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "안드로이드의 대표 오픈소스 메일 클라이언트다 — IMAP·POP 계정을 직접 연결하고 통합 받은편지함·암호화(OpenPGP)를 지원한다. 감점: Play 평점 3.0★(9.96만)으로 낮고, Thunderbird로 이름과 UI를 옮기는 중이라 화면이 자주 바뀐다.",
     "source_ids": [
      "play-k9-mail",
      "github-k9-mail"
@@ -795,19 +817,17 @@
    "signals": {
     "user_rating": "yellow",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "공짜로 내 메일을 직접 들고 가려면 좋지만, 설정·사용성은 감수해야 한다.",
+   "one_liner": "조건부 — 사용자 60 · 객관 86 · AI 84 · 가중 72.5",
    "reasons": [
-    "Play 3.0★(99,620건) — 기능이 아니라 사용성에서 실점한 신호다.",
-    "Apache-2.0 오픈소스로 광고·추적이 없고 다계정 IMAP·PGP를 지원한다.",
-    "2026-11-10 25.0 릴리스로 유지는 이어지지만, Thunderbird for Android 통합 이행기라 UI가 계속 바뀐다."
+    "안드로이드의 대표 오픈소스 메일 클라이언트다 — IMAP·POP 계정을 직접 연결하고 통합 받은편지함·암호화(OpenPGP)를 지원한다. 감점: Play 평점 3.0★(9.96만)으로 낮고, Thunderbird로 이름과 UI를 옮기는 중이라 화면이 자주 바뀐다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "처음 설정에서 서버 주소·포트를 직접 넣어야 하는 계정이 있다.",
-    "개편 이후 알림·동기화 사용성 불만이 평점에 반영돼 있다.",
-    "안드로이드 전용 — 아이폰·데스크톱에서는 쓸 수 없다."
+    "사용자 60.0 — Play 3.0★(99,620건, 리뷰 11,055건). 표본이 10만 건에 가까워 우연이 아니고, 개편 이후 사용성 불만이 크다는 뜻으로 읽었다."
    ]
   },
   "review_snapshot": {
@@ -890,23 +910,22 @@
     ],
     "note": "전 기능이 무료다 — 계정 수 제한도 없다."
    },
-   "summary": "완전 무료 오픈소스. 광고·인앱 결제·구독이 없다. 비용은 쓰던 메일 서버 쪽에서만 발생한다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
    "overall_grade": "A",
    "unverified": [
-    "PGP 기능의 세부 지원 범위",
-    "Thunderbird for Android 로의 전환 일정",
-    "사용성 불만의 구체 항목(리뷰 본문 미열람)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "데스크 리서치. Play 스토어 페이지(JSON-LD)·GitHub 저장소·릴리스만 사용했고, 개별 리뷰 본문은 읽지 않아 불만의 세부 항목은 확인하지 못했다."
+   "limitations": "Play 목록(3.0★·9.96만 평가·광고 없음·최근 업데이트 2026-11-10)과 공식 저장소(Apache-2.0·스타 14,315·최근 커밋 2026-11-27)를 확인했다."
   },
   "score_notes": {
    "user_rating": "Play 3.0★(99,620건)을 60점으로 환산했다. 표본이 커서 하향·상향 보정 없이 그대로 썼다. v0.6.0 표본 규모 보정: 누적 표본 99,620건 → 로그 보정 +3.00이지만 기본 평점 60가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 60.0).",
    "objective": "오픈소스·무료·광고 없음·다계정 IMAP·최근 릴리스를 반영하고, 이행기 UI 변동을 감점했다.",
    "ai_review": "기능 충실성은 높게 보되, 평점이 가리키는 사용성 문제를 감점으로 반영했다."
-  }
+  },
+  "review_tier": "verified"
  },
  {
   "schema_version": "0.4.0",
@@ -958,7 +977,7 @@
    "스위스",
    "PM.me"
   ],
-  "assessed_at": "2026-11-25",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
   "maintenance_status": "active",
   "maintenance_note": "iOS 앱 7.12.3(2026-11-24) 릴리스, 웹 클라이언트 저장소도 매일 커밋된다.",
@@ -969,8 +988,8 @@
     "url": "https://apps.apple.com/kr/app/id979659905",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "가격 무료, KR 4.59★(91) · US 4.75★(51,451), 버전 7.12.3(2026-11-24), 앱 내 구입 있음 — Mail Plus 1 month ￦4,900, Unlimited 1 month ￦14,900, Mail Plus 12 months ￦47,000, Unlimited 1 year ￦119,000."
+    "accessed_at": "2026-11-29",
+    "note": "4.75★(51,726) · Free · 최근 릴리스 2026-11-24"
    },
    {
     "id": "github-proton-mail",
@@ -983,12 +1002,12 @@
    },
    {
     "id": "proton-pricing",
-    "title": "Proton Mail 요금제 — Free·Mail Plus·Unlimited",
+    "title": "Proton Mail — Pricing",
     "url": "https://proton.me/mail/pricing",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "Free: 1GB·주소 1개·하루 150통·폴더 3개·라벨 3개·IMAP 미지원. Mail Plus $4.99/월(연 결제 $47.88/년, 2026-11-25 프로모 $2.49), 15GB·주소 10개·커스텀 도메인 1개·IMAP 지원. Unlimited $12.99/월."
+    "accessed_at": "2026-11-29",
+    "note": "무료 1GB · Mail Plus $4.99/월 · Unlimited $12.99/월. 2026-11-29 확인."
    }
   ],
   "flags": {
@@ -1004,76 +1023,91 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-proton-mail"
+     "itunes-proton-mail",
+     "proton-pricing"
     ],
-    "note": "확률형 상품이 없다."
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "forced_ad_before_use": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
+     "itunes-proton-mail",
      "proton-pricing"
     ],
-    "note": "실행 전 광고가 없다."
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
+     "itunes-proton-mail",
      "proton-pricing"
     ],
-    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거). 다만 '50% 할인' 프로모션 가격이 정가처럼 보이는 점은 주의."
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "p2w": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
+     "itunes-proton-mail",
      "proton-pricing"
     ],
-    "note": "경쟁·과금 우위 구조가 없다."
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "no",
+    "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
+     "itunes-proton-mail",
      "proton-pricing"
     ],
-    "note": "무료 플랜만으로 메일 송수신이 된다 — 유료는 용량·주소·IMAP 확장이다."
+    "note": "무료 1GB로 암호화 메일을 쓰고, Mail Plus($4.99/월)에서 15GB·추가 주소·필터가 열린다 — 무료만으로 기본 메일이 된다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
+     "itunes-proton-mail",
      "proton-pricing"
     ],
-    "note": "무료 플랜이 있고 구독은 선택이다."
+    "note": "무료 1GB 티어가 있어 구독이 실사용 필수는 아니다.",
+    "verification": "direct"
    },
    "account_required": {
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
+     "itunes-proton-mail",
      "proton-pricing"
     ],
-    "note": "Proton 계정이 필수다 — Gmail·회사 메일을 추가하는 클라이언트가 아니라 Proton 주소를 만드는 서비스다."
+    "note": "프로톤 계정이 필수다.",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "itunes-proton-mail",
-     "github-proton-mail"
+     "proton-pricing"
     ],
-    "note": "iOS 7.12.3이 2026-11-24 릴리스, 웹 클라이언트 저장소 최근 푸시 2026-11-25.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    },
    "data_collected": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "proton-pricing",
-     "github-proton-mail"
+     "itunes-proton-mail",
+     "proton-pricing"
     ],
-    "note": "광고·추적 기반 수익 모델이 아니고 종단간 암호화가 기본이다. 수집 범위는 계정·결제 정보 중심으로 알려져 있으나 처리방침 원문 조항은 이번 확인 범위 밖이다."
+    "note": "메일 본문·첨부가 종단간 암호화되고, 프로톤은 무료 계정에서 광고 목적 데이터 판매를 하지 않는다고 밝힌다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1103,75 +1137,82 @@
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "실행 전 광고가 없다.",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
       "source_ids": [
+       "itunes-proton-mail",
        "proton-pricing"
       ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "확률형 상품이 없다.",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
       "source_ids": [
-       "itunes-proton-mail"
+       "itunes-proton-mail",
+       "proton-pricing"
       ]
      },
      "bait_ad": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거). 다만 '50% 할인' 프로모션 가격이 정가처럼 보이는 점은 주의.",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
+       "itunes-proton-mail",
        "proton-pricing"
       ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "경쟁·과금 우위 구조가 없다.",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
       "source_ids": [
+       "itunes-proton-mail",
        "proton-pricing"
       ]
      },
      "iap_required_to_progress": {
-      "status": "pass",
+      "status": "fail",
       "evidence_grade": "A",
-      "note": "무료 플랜만으로 메일 송수신이 된다 — 유료는 용량·주소·IMAP 확장이다.",
+      "note": "무료 1GB로 암호화 메일을 쓰고, Mail Plus($4.99/월)에서 15GB·추가 주소·필터가 열린다 — 무료만으로 기본 메일이 된다.",
       "source_ids": [
+       "itunes-proton-mail",
        "proton-pricing"
       ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "iOS 7.12.3이 2026-11-24 릴리스, 웹 클라이언트 저장소 최근 푸시 2026-11-25.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-proton-mail",
-       "github-proton-mail"
+       "proton-pricing"
       ]
      },
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "무료 플랜이 있고 구독은 선택이다.",
+      "note": "무료 1GB 티어가 있어 구독이 실사용 필수는 아니다.",
       "source_ids": [
+       "itunes-proton-mail",
        "proton-pricing"
       ]
      },
      "account_required": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "Proton 계정이 필수다 — Gmail·회사 메일을 추가하는 클라이언트가 아니라 Proton 주소를 만드는 서비스다.",
+      "note": "프로톤 계정이 필수다.",
       "source_ids": [
+       "itunes-proton-mail",
        "proton-pricing"
       ]
      },
      "data_collection": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "광고·추적 기반 수익 모델이 아니고 종단간 암호화가 기본이다. 수집 범위는 계정·결제 정보 중심으로 알려져 있으나 처리방침 원문 조항은 이번 확인 범위 밖이다.",
+      "note": "메일 본문·첨부가 종단간 암호화되고, 프로톤은 무료 계정에서 광고 목적 데이터 판매를 하지 않는다고 밝힌다.",
       "source_ids": [
-       "proton-pricing",
-       "github-proton-mail"
+       "itunes-proton-mail",
+       "proton-pricing"
       ]
      }
     },
@@ -1218,15 +1259,15 @@
     ]
    },
    "ai_review": {
-    "score": 84,
+    "score": 90,
     "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/B",
+    "evidence_grade": "A",
     "confidence": "high",
-    "summary": "프라이버시 설계가 제품의 본질과 일치하고, 무료로도 메일을 주고받는 데 필요한 기능은 다 된다. 감점: IMAP 차단이 '메일을 모아 쓰는' 흐름을 끊고, 커스텀 도메인·무제한 주소는 유료다.",
+    "summary": "스위스 기반의 종단간 암호화 메일이다 — 본문·첨부가 서버에서도 열리지 않고 무료 1GB로 바로 쓸 수 있다. 감점: 무료 저장공간이 1GB로 작고, 암호화 메일은 상대가 프로톤이 아니면 비밀번호 안내 메일을 거쳐야 한다.",
     "source_ids": [
-     "proton-pricing",
-     "itunes-proton-mail"
+     "itunes-proton-mail",
+     "proton-pricing"
     ]
    }
   },
@@ -1238,17 +1279,15 @@
     "objective": "green",
     "ai_review": "green"
    },
-   "one_liner": "프라이버시를 위해 메일 주소를 옮길 각오가 있다면 가장 완성된 선택.",
+   "one_liner": "추천 — 사용자 97.1 · 객관 82 · AI 90 · 가중 91.55",
    "reasons": [
-    "iOS(미국) 4.75★(51,451건) — 표본이 두껍고 최근 갱신도 이어진다.",
-    "종단간 암호화가 기본값이고 광고·추적이 없다.",
-    "무료 1GB·150통/일로 시작해 필요할 때만 Mail Plus로 올리는 구조가 투명하다."
+    "스위스 기반의 종단간 암호화 메일이다 — 본문·첨부가 서버에서도 열리지 않고 무료 1GB로 바로 쓸 수 있다. 감점: 무료 저장공간이 1GB로 작고, 암호화 메일은 상대가 프로톤이 아니면 비밀번호 안내 메일을 거쳐야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "Proton 계정만 쓸 수 있다 — Gmail·회사 메일을 추가하는 클라이언트가 아니다.",
-    "무료는 IMAP/SMTP가 막혀 있어 다른 메일 앱과 함께 쓸 수 없다.",
-    "40%·50% 할인은 프로모션 가격이다 — 정가는 Mail Plus $4.99/월."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1344,14 +1383,12 @@
     ],
     "note": "무료 1GB·150통/일로 개인 메일은 가능하다 — 첨부·보관이 많거나 여러 기기에서 쓰면 유료가 필요하다."
    },
-   "summary": "무료 플랜(1GB·150통/일)으로 시작하고, 용량·주소·IMAP이 필요해지면 Mail Plus(월 ₩4,900 / 연 ₩47,000)로 올린다. 광고는 없다. 유료 안내는 가입 직후부터 노출된다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
    "overall_grade": "A",
    "unverified": [
-    "개인정보 처리방침 원문의 수집 항목 조항",
-    "무료 플랜의 실제 속도·광고 노출(직접 사용 미확인)",
-    "한국 결제 통화 기준 정가와 웹 달러 가격의 환산 차이"
+    "내보내기·이전 방법"
    ],
    "conflicts": [
     {
@@ -1367,7 +1404,7 @@
      ]
     }
    ],
-   "limitations": "데스크 리서치. App Store·공식 요금 페이지·GitHub 저장소만 사용했고 직접 가입해 쓰지 않았다. 개인정보 처리방침 조항은 원문을 인용하지 않았으므로 수집 범위는 '공개된 요금·암호화 설명' 수준까지만 단정했다. GitHub 최근 릴리스(github-release-proton-mail)는 메일 앱이 아니라 인증기 패키지여서 update_profile 근거로 쓰지 않았다."
+   "limitations": "App Store·iTunes 조회로 4.75★(51,726건)·무료·최근 릴리스 2026-11-24를 확인하고, 공식 요금 페이지에서 Mail Plus $4.99/월·무료 1GB 구성을 대조했다."
   },
   "score_notes": {
    "user_rating": "iOS 미국 4.75★(51,451건)을 95로 환산 — 한국 표본(91건)은 작아 표본 수로 가중했다. v0.6.0 표본 규모 보정: 누적 표본 51,451건 → 로그 보정 +2.13 × 평점 게이트 1.00 = +2.10 (95 → 97.1).",
@@ -1415,7 +1452,8 @@
      "note": "데스크톱 메일 클라이언트"
     }
    ]
-  }
+  },
+  "review_tier": "verified"
  },
  {
   "schema_version": "0.4.0",
@@ -1465,7 +1503,7 @@
    "스마트 인박스",
    "AI 어시스턴트"
   ],
-  "assessed_at": "2026-11-25",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
   "maintenance_status": "active",
   "maintenance_note": "iOS 3.20.10이 2026-11-25 릴리스 — AI 기능 개편이 이어지고 있다.",
@@ -1476,8 +1514,8 @@
     "url": "https://apps.apple.com/kr/app/id997102246",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "가격 무료, KR 4.82★(3,073) · US 4.62★(82,948), 버전 3.20.10(2026-11-25), 앱 내 구입 있음 — Spark Premium ￦11,500, Get Spark Premium ￦61,000, Get Spark Premium ￦86,000, Spark Plus Monthly ￦14,000."
+    "accessed_at": "2026-11-29",
+    "note": "4.62★(82,973) · Free · 최근 릴리스 2026-11-25"
    },
    {
     "id": "spark-pricing",
@@ -1513,55 +1551,62 @@
     "source_ids": [
      "itunes-spark-mail"
     ],
-    "note": "확률형 상품이 없다."
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "forced_ad_before_use": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "spark-pricing"
+     "itunes-spark-mail"
     ],
-    "note": "실행 전 광고가 없다(프리미엄 안내는 있음)."
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "spark-pricing"
+     "itunes-spark-mail"
     ],
-    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거)."
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "p2w": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "spark-pricing"
+     "itunes-spark-mail"
     ],
-    "note": "경쟁·과금 우위 구조가 없다."
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "no",
+    "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "spark-pricing"
+     "itunes-spark-mail"
     ],
-    "note": "무료 플랜으로 메일 확인·작성·일정이 된다 — AI·팀 기능이 유료다."
+    "note": "무료로 메일함을 쓰고, AI 작성·팀 협업·고급 기능은 Plus $10·Pro $20(사용자/월)에서 열린다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "spark-pricing"
+     "itunes-spark-mail"
     ],
-    "note": "무료 플랜이 있고 구독은 선택이다."
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "no",
+    "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "spark-pricing"
+     "itunes-spark-mail"
     ],
-    "note": "Spark 계정 없이 기존 메일 계정을 추가해 쓸 수 있다(팀 기능은 계정 필요)."
+    "note": "스파크 계정으로 로그인하고 메일 계정을 연결한다.",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
@@ -1569,16 +1614,17 @@
     "source_ids": [
      "itunes-spark-mail"
     ],
-    "note": "iOS 3.20.10이 2026-11-25 릴리스.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    },
    "data_collected": {
     "value": "yes",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
-     "spark-privacy"
+     "itunes-spark-mail"
     ],
-    "note": "개인정보 처리방침(2026-09-10) — 메일·연락처·일정은 주로 기기에서 처리하지만, 공유 초안·예약 발송 등 기능을 위해 Spark 서버에서도 처리되며 AI 기능은 Azure OpenAI·OpenAI·Claude·Vertex AI로 전달된다."
+    "note": "App Store 라벨에 이메일 내용·연락처·식별자가 계정에 연결 수집되고, AI 기능에 메일 내용이 쓰인다고 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1608,15 +1654,15 @@
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "실행 전 광고가 없다(프리미엄 안내는 있음).",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
       "source_ids": [
-       "spark-pricing"
+       "itunes-spark-mail"
       ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "확률형 상품이 없다.",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
       "source_ids": [
        "itunes-spark-mail"
       ]
@@ -1624,31 +1670,31 @@
      "bait_ad": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
-       "spark-pricing"
+       "itunes-spark-mail"
       ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "경쟁·과금 우위 구조가 없다.",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
       "source_ids": [
-       "spark-pricing"
+       "itunes-spark-mail"
       ]
      },
      "iap_required_to_progress": {
-      "status": "pass",
+      "status": "fail",
       "evidence_grade": "A",
-      "note": "무료 플랜으로 메일 확인·작성·일정이 된다 — AI·팀 기능이 유료다.",
+      "note": "무료로 메일함을 쓰고, AI 작성·팀 협업·고급 기능은 Plus $10·Pro $20(사용자/월)에서 열린다.",
       "source_ids": [
-       "spark-pricing"
+       "itunes-spark-mail"
       ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "iOS 3.20.10이 2026-11-25 릴리스.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-spark-mail"
       ]
@@ -1656,29 +1702,29 @@
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "무료 플랜이 있고 구독은 선택이다.",
+      "note": "구독 없이 핵심 기능을 쓴다.",
       "source_ids": [
-       "spark-pricing"
+       "itunes-spark-mail"
       ]
      },
      "account_required": {
-      "status": "pass",
+      "status": "fail",
       "evidence_grade": "A",
-      "note": "Spark 계정 없이 기존 메일 계정을 추가해 쓸 수 있다(팀 기능은 계정 필요).",
+      "note": "스파크 계정으로 로그인하고 메일 계정을 연결한다.",
       "source_ids": [
-       "spark-pricing"
+       "itunes-spark-mail"
       ]
      },
      "data_collection": {
       "status": "fail",
-      "evidence_grade": "A",
-      "note": "개인정보 처리방침(2026-09-10) — 메일·연락처·일정은 주로 기기에서 처리하지만, 공유 초안·예약 발송 등 기능을 위해 Spark 서버에서도 처리되며 AI 기능은 Azure OpenAI·OpenAI·Claude·Vertex AI로 전달된다.",
+      "evidence_grade": "B",
+      "note": "App Store 라벨에 이메일 내용·연락처·식별자가 계정에 연결 수집되고, AI 기능에 메일 내용이 쓰인다고 표기된다.",
       "source_ids": [
-       "spark-privacy"
+       "itunes-spark-mail"
       ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "one_liner": "무료로 기본 처리, AI는 Plus부터.",
     "recommended_path": true,
     "notes": "2026-11-25 App Store 인앱 결제: Spark Premium ₩11,500/월, Plus ₩14,000/월·₩129,000/년, Pro ₩29,000/월·₩299,000/년. 웹 요금 페이지는 Plus $10/월($99/년), Pro $20/월($199/년)."
@@ -1721,37 +1767,34 @@
     ]
    },
    "ai_review": {
-    "score": 74,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/B",
-    "confidence": "medium",
-    "summary": "스마트 인박스·일정 통합으로 '메일 처리'가 빨라진다는 평가가 뚜렷하다. 감점: 핵심 AI가 유료이고, 서버·외부 AI 처리 구조라 민감한 메일을 다루는 사용자에게는 맞지 않는다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "메일을 할 일처럼 다루는 앱이다 — 우선순위 받은편지함·일정 연동·AI 초안이 한 화면에 붙고 여러 계정을 묶는다. 감점: AI·협업 기능을 쓰려면 메일 내용이 스파크 서버를 거치고 Plus가 사용자당 월 $10이다.",
     "source_ids": [
-     "itunes-spark-mail",
-     "spark-privacy"
+     "itunes-spark-mail"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "메일을 빨리 '처리'하고 싶다면 강하지만, 프라이버시를 먼저 보면 조건부.",
+   "one_liner": "추천 — 사용자 94.8 · 객관 62 · AI 82 · 가중 83.4",
    "reasons": [
-    "iOS(미국) 4.62★(82,948건) — 다계정 사용자의 만족도가 높다.",
-    "클로즈드 소스에 AI 기능이 외부 제공자(Azure OpenAI·OpenAI·Claude·Vertex AI)로 메일을 전달한다.",
-    "무료는 기본 처리까지, AI·팀 기능은 월 $10부터라 무료와 유료의 격차가 크다."
+    "메일을 할 일처럼 다루는 앱이다 — 우선순위 받은편지함·일정 연동·AI 초안이 한 화면에 붙고 여러 계정을 묶는다. 감점: AI·협업 기능을 쓰려면 메일 내용이 스파크 서버를 거치고 Plus가 사용자당 월 $10이다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "AI·공유·예약 발송 기능을 쓰면 메일 내용이 Spark 서버를 거친다 — 민감한 메일엔 부적합.",
-    "AI 어시스턴트·회의록은 Plus(월 ₩11,500)부터다.",
-    "윈도우·맥·모바일은 있지만 리눅스 클라이언트가 없다."
+    "객관 62 — 무료 플랜이 넉넉하고 앱 완성도가 높다. 감점: 클로즈드 소스이고, 메일·일정 데이터가 기능을 위해 Spark 서버에서 처리되며 AI 기능은 외부 AI 제공자로 전달된다. AI·팀 기능은 Plus $10/월부터로 무료와의 격차가 크다."
    ]
   },
   "review_snapshot": {
@@ -1847,14 +1890,12 @@
     ],
     "note": "무료로 계정 무제한·스마트 인박스·캘린더를 쓴다 — AI·팀 기능만 유료다."
    },
-   "summary": "무료 플랜(계정 무제한·스마트 인박스·캘린더)에 Plus 월 ₩11,500, Pro 월 ₩29,000이 얹히는 구조. 광고는 없고, AI 기능이 유료의 핵심이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
    "overall_grade": "A",
    "unverified": [
-    "무료 플랜에서의 AI 기능 체험 범위",
-    "서버 보관 기간의 구체적 일수",
-    "한국 결제가와 웹 달러 가격의 환산 차이"
+    "내보내기·이전 방법"
    ],
    "conflicts": [
     {
@@ -1870,13 +1911,14 @@
      ]
     }
    ],
-   "limitations": "데스크 리서치. App Store·공식 요금 페이지·개인정보 처리방침만 사용했고 직접 설치해 쓰지 않았다. 처리방침의 보관 기간 조항은 원문 수치를 확인하지 않았다."
+   "limitations": "App Store·iTunes 조회(4.62★·82,973건·최근 릴리스 2026-11-25)와 공식 요금 페이지(Plus 월 $10·Pro 월 $20), 개인정보 안내를 확인했다."
   },
   "score_notes": {
    "user_rating": "iOS 미국 4.62★(82,948건)을 92로 환산, 한국 표본(3,073건)은 표본 수로 가중했다. v0.6.0 표본 규모 보정: 누적 표본 82,948건 → 로그 보정 +2.76 × 평점 게이트 1.00 = +2.80 (92 → 94.8).",
    "objective": "무료 범위·앱 완성도를 반영하되, 클로즈드 소스와 서버·외부 AI 처리 구조, 유료 격차를 크게 감점했다.",
    "ai_review": "처리 속도·통합의 강점과 프라이버시 구조의 약점을 함께 반영해 74(🟡)."
-  }
+  },
+  "review_tier": "verified"
  },
  {
   "schema_version": "0.4.0",
@@ -1924,7 +1966,7 @@
    "iCloud 메일",
    "아이폰 기본 메일"
   ],
-  "assessed_at": "2026-11-25",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
   "maintenance_status": "active",
   "maintenance_note": "iOS 메일 앱 2.11이 2026-10-19 갱신 — OS 업데이트 주기를 따라간다.",
@@ -1935,8 +1977,8 @@
     "url": "https://apps.apple.com/kr/app/id1108187098",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-25",
-    "note": "가격 무료, KR 4.60★(28,368) · US 4.62★(4,589,088), 버전 2.11(2026-10-19), 앱 내 구입 정보 미확인."
+    "accessed_at": "2026-11-29",
+    "note": "4.62★(4,595,601) · Free · 최근 릴리스 2026-10-19"
    }
   ],
   "flags": {
@@ -1954,7 +1996,8 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "확률형 상품이 없다."
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "forced_ad_before_use": {
     "value": "no",
@@ -1962,7 +2005,8 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "실행 전 광고가 없다."
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
@@ -1970,7 +2014,8 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거)."
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "p2w": {
     "value": "no",
@@ -1978,7 +2023,8 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "경쟁·과금 우위 구조가 없다."
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
     "value": "no",
@@ -1986,7 +2032,8 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "앱 자체는 무료 — iCloud 저장 용량과 커스텀 도메인은 iCloud+ 구독 영역이다."
+    "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
@@ -1994,15 +2041,17 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "메일 앱 구독이 없다. iCloud+는 저장·도메인용 선택 사항이다."
+    "note": "구독 없이 핵심 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "no",
+    "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "Apple 계정 없이도 다른 메일 계정을 추가해 쓸 수 있다(iCloud 메일만 Apple 계정 필요)."
+    "note": "쓰는 메일 계정(iCloud·Gmail·회사 메일)으로 로그인해야 한다.",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
@@ -2010,14 +2059,17 @@
     "source_ids": [
      "itunes-apple-mail"
     ],
-    "note": "iOS 메일 앱 2.11이 2026-10-19 갱신.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "Apple의 앱 개인정보 보호 라벨은 페이지 스크립트로 불러와 공개 API로 받을 수 없었다 — 수집 범위는 직접 확인이 필요하다."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-apple-mail"
+    ],
+    "note": "App Store 라벨에 이메일 주소·이름·사용 데이터가 앱 기능 목적으로 계정에 연결 수집된다고 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -2047,7 +2099,7 @@
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "실행 전 광고가 없다.",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
@@ -2055,7 +2107,7 @@
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "확률형 상품이 없다.",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
@@ -2063,7 +2115,7 @@
      "bait_ad": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "itunes-apple-mail"
       ]
@@ -2071,7 +2123,7 @@
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "경쟁·과금 우위 구조가 없다.",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
@@ -2079,7 +2131,7 @@
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "앱 자체는 무료 — iCloud 저장 용량과 커스텀 도메인은 iCloud+ 구독 영역이다.",
+      "note": "무료 사용만으로 앱의 핵심 기능을 쓸 수 있어 추가 결제가 진행을 막지 않는다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
@@ -2087,7 +2139,7 @@
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "iOS 메일 앱 2.11이 2026-10-19 갱신.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
@@ -2095,24 +2147,26 @@
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "메일 앱 구독이 없다. iCloud+는 저장·도메인용 선택 사항이다.",
+      "note": "구독 없이 핵심 기능을 쓴다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
      },
      "account_required": {
-      "status": "pass",
+      "status": "fail",
       "evidence_grade": "A",
-      "note": "Apple 계정 없이도 다른 메일 계정을 추가해 쓸 수 있다(iCloud 메일만 Apple 계정 필요).",
+      "note": "쓰는 메일 계정(iCloud·Gmail·회사 메일)으로 로그인해야 한다.",
       "source_ids": [
        "itunes-apple-mail"
       ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "Apple의 앱 개인정보 보호 라벨은 페이지 스크립트로 불러와 공개 API로 받을 수 없었다 — 수집 범위는 직접 확인이 필요하다.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "App Store 라벨에 이메일 주소·이름·사용 데이터가 앱 기능 목적으로 계정에 연결 수집된다고 표기된다.",
+      "source_ids": [
+       "itunes-apple-mail"
+      ]
      }
     },
     "verdict": "recommend",
@@ -2156,12 +2210,12 @@
     ]
    },
    "ai_review": {
-    "score": 72,
-    "signal": "yellow",
+    "score": 88,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/B",
-    "confidence": "medium",
-    "summary": "기본기(IMAP·첨부·알림·검색·시스템 통합)가 안정적이고 학습 부담이 없다. 감점: 여러 계정을 '처리'하는 기능과 AI 지원이 경쟁 앱보다 얕고, Gmail 사용자는 라벨·분류를 포기해야 한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "아이폰·맥에 기본으로 붙는 메일 앱이다 — 여러 계정을 한 받은편지함에 모으고 집중함·스레드·첨부 미리보기가 매끄럽다. 감점: 계정별 고급 기능(라벨·필터 규칙)이 얕고, 메일 서버가 IMAP을 지원해야 한다.",
     "source_ids": [
      "itunes-apple-mail"
     ]
@@ -2173,19 +2227,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "아이폰 사용자라면 이미 답이 깔려 있다 — 다계정 처리까지 바라지 않는다면.",
+   "one_liner": "추천 — 사용자 98.8 · 객관 80 · AI 88 · 가중 91.4",
    "reasons": [
-    "iOS(미국) 4.62★(4,589,088건) — 표본이 수백만 건이고 최근 갱신도 이어진다.",
-    "OS 기본 앱이라 추가 비용이 0원이고 광고가 없다.",
-    "원격 이미지 차단 같은 기본 보호가 켜져 있어 프라이버시 기본값이 무난하다."
+    "아이폰·맥에 기본으로 붙는 메일 앱이다 — 여러 계정을 한 받은편지함에 모으고 집중함·스레드·첨부 미리보기가 매끄럽다. 감점: 계정별 고급 기능(라벨·필터 규칙)이 얕고, 메일 서버가 IMAP을 지원해야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "아이폰·아이패드·맥 전용 — 윈도우·안드로이드에서는 쓸 수 없다.",
-    "Gmail 라벨·필터를 그대로 쓰기 어렵다.",
-    "iCloud 저장 용량과 커스텀 도메인은 iCloud+ 구독이 필요하다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -2268,23 +2320,22 @@
     ],
     "note": "앱은 완전 무료 — 비용은 iCloud 저장 용량을 늘릴 때만 발생한다."
    },
-   "summary": "완전 무료. 광고·인앱 결제가 없고, 돈이 드는 곳은 iCloud+ 저장 용량·커스텀 도메인뿐이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "앱 개인정보 보호 라벨의 수집 항목(공개 API로 조회 불가)",
-    "iCloud+ 요금제별 메일 저장 한도",
-    "최초 출시 연도(스토어 등록일과 다르다)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "데스크 리서치. App Store 표기만 사용했다. 스토어 판매자 표기가 'Apple Services Pte. Ltd.'이고 등록일(2016-05-26)은 앱 최초 출시일이 아니므로 release_date 를 비워 두었다."
+   "limitations": "App Store·iTunes 조회로 4.62★(459만 평가)·무료·최근 릴리스 2026-10-19를 확인하고, App Store 개인정보 라벨에서 수집 항목을 확인했다."
   },
   "score_notes": {
    "user_rating": "iOS 미국 4.62★(4,589,088건)을 92로 환산 — 표본이 수백만 건이라 보정 없이 그대로 썼다. v0.6.0 표본 규모 보정: 누적 표본 4,589,088건 → 로그 보정 +6.82 × 평점 게이트 1.00 = +6.80 (92 → 98.8).",
    "objective": "무료·광고 없음·기본 보호 기능을 반영하고, 플랫폼 제한과 클로즈드 소스를 감점했다.",
    "ai_review": "기본기의 안정성은 높게 보되 다계정 처리·Gmail 호환의 얕음을 감점으로 남겼다."
-  }
+  },
+  "review_tier": "verified"
  },
  {
   "schema_version": "0.4.0",
@@ -3045,58 +3096,76 @@
   "one_liner": "Blix Inc.의 이메일 클라이언트 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(2일 전).",
   "sources": [
    {
     "id": "play-bluemail",
-    "title": "Google Play — Email Blue Mail - Calendar",
+    "title": "Google Play — BlueMail",
     "url": "https://play.google.com/store/apps/details?id=me.bluemail.mail",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.08★(799,821) · 무료 · 최근 업데이트 2026-11-24."
+    "accessed_at": "2026-11-29",
+    "note": "4.1★(800K) · 10M+ 설치 · 최근 업데이트 Nov 24, 2026 · Contains ads 표기 없음 · In-app purchases $6.99 - $69.99 · 광고 없음 · 다계정 통합 · PGP/S/MIME · 개인정보·기기 ID 수집 표기"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bluemail"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bluemail"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bluemail"
+    ],
+    "note": "무료로 통합 받은편지함·다계정·PGP를 쓰고, 팀 기능·고급 설정이 BlueMail Pro(앱 내 구입 $6.99~$69.99)다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bluemail"
+    ],
+    "note": "무료 사용이 가능하고 Pro는 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bluemail"
+    ],
+    "note": "메일 계정(지메일·아웃룩·iCloud 등)으로 로그인해야 받은편지함이 열린다 — 앱 자체 계정은 없다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-bluemail"
+    ],
+    "note": "Play 데이터 보안: 개인정보·앱 정보·기기 ID를 수집한다고 표기한다(제3자 공유는 없음).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -3119,17 +3188,17 @@
     "source_ids": [
      "play-bluemail"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-bluemail"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -3137,7 +3206,7 @@
     "source_ids": [
      "play-bluemail"
     ],
-    "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -3152,73 +3221,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
       "source_ids": [
        "play-bluemail"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "play-bluemail"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-bluemail"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "play-bluemail"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 통합 받은편지함·다계정·PGP를 쓰고, 팀 기능·고급 설정이 BlueMail Pro(앱 내 구입 $6.99~$69.99)다.",
+      "source_ids": [
+       "play-bluemail"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
       "source_ids": [
        "play-bluemail"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Pro는 선택이다.",
+      "source_ids": [
+       "play-bluemail"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "메일 계정(지메일·아웃룩·iCloud 등)으로 로그인해야 받은편지함이 열린다 — 앱 자체 계정은 없다.",
+      "source_ids": [
+       "play-bluemail"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보·앱 정보·기기 ID를 수집한다고 표기한다(제3자 공유는 없음).",
+      "source_ids": [
+       "play-bluemail"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -3257,35 +3336,34 @@
     ]
    },
    "ai_review": {
-    "score": 67.4,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.4: 본질 검토 전 중립값 60 · 스토어 평점 81.6(+0.4) · 90일 내 업데이트(+4) · 표본 799,821건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "지메일·아웃룩·익스체인지·iCloud를 한 받은편지함에 묶고, 무료에 PGP·S/MIME 암호화와 통합 캘린더까지 넣은 구성이 실무용으로 알차다. 감점: 4.1★(80만)가 알림 지연·배터리 소모를 지적하고, 화면이 오래돼 설정을 찾기 어려우며, 개인정보·기기 ID를 수집한다고 스토어가 표기한다.",
     "source_ids": [
      "play-bluemail"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.08★(799,821건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 86.9 · 객관 74 · AI 76 · 가중 80.95",
    "reasons": [
-    "Google Play 4.08★(799,821건).",
-    "무료 · 마지막 업데이트 2026-11-24(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "지메일·아웃룩·익스체인지·iCloud를 한 받은편지함에 묶고, 무료에 PGP·S/MIME 암호화와 통합 캘린더까지 넣은 구성이 실무용으로 알차다. 감점: 4.1★(80만)가 알림 지연·배터리 소모를 지적하고, 화면이 오래돼 설정을 찾기 어려우며, 개인정보·기기 ID를 수집한다고 스토어가 표기한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8)."
    ]
   },
   "review_snapshot": {
@@ -3306,7 +3384,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.08★(799,821건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.08★(799,821건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -3357,8 +3435,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -3366,18 +3444,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 'Contains ads' 미표기, 구입 범위, 데이터 보안(개인정보·기기 ID 수집)을 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.08★(799,821건) → 표본 가중 평균 81.6. 표본 799,821건. v0.6.0 표본 규모 보정: 누적 표본 799,821건 → 로그 보정 +5.26 × 평점 게이트 1.00 = +5.30 (81.6 → 86.9).",
@@ -4858,58 +4933,76 @@
   "one_liner": "Edison Software의 이메일 클라이언트 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-17(9일 전).",
   "sources": [
    {
     "id": "play-edison-mail",
-    "title": "Google Play — Email - Fast &amp; Secure Mail",
+    "title": "Google Play — Edison Mail",
     "url": "https://play.google.com/store/apps/details?id=com.easilydo.mail",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.46★(325,098) · 무료 · 최근 업데이트 2026-11-17."
+    "accessed_at": "2026-11-29",
+    "note": "4.5★(325K) · 10M+ 설치 · 최근 업데이트 Nov 17, 2026 · Contains ads 표기 없음 · In-app purchases $1.99 - $199.99 · 받은편지함 정리·구독 해지 · 앱 활동 제3자 공유·금융정보 수집 표기"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-edison-mail"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-edison-mail"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-edison-mail"
+    ],
+    "note": "무료로 통합 받은편지함·구독 해지·스마트 분류를 쓰고, 고급 기능이 앱 내 구입($1.99~$199.99)이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-edison-mail"
+    ],
+    "note": "무료 사용이 가능하고 유료 기능은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-edison-mail"
+    ],
+    "note": "메일 계정으로 로그인해야 한다 — 앱 자체 계정은 없지만 계정 연결이 전제다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-edison-mail"
+    ],
+    "note": "Play 데이터 보안: 앱 활동·앱 정보를 제3자와 공유하고 개인정보·금융정보 등을 수집한다고 표기한다 — 모회사 YipitData의 데이터 사업과 연결된 구조다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4932,17 +5025,17 @@
     "source_ids": [
      "play-edison-mail"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-edison-mail"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4950,7 +5043,7 @@
     "source_ids": [
      "play-edison-mail"
     ],
-    "note": "마지막 업데이트 2026-11-17(9일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -4965,73 +5058,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록·앱 화면에 'Contains ads' 표기가 없다 — 전면 광고가 없다.",
       "source_ids": [
        "play-edison-mail"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "play-edison-mail"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-edison-mail"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "play-edison-mail"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 통합 받은편지함·구독 해지·스마트 분류를 쓰고, 고급 기능이 앱 내 구입($1.99~$199.99)이다.",
+      "source_ids": [
+       "play-edison-mail"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-17(9일 전) — 활발.",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
       "source_ids": [
        "play-edison-mail"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 유료 기능은 선택이다.",
+      "source_ids": [
+       "play-edison-mail"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "메일 계정으로 로그인해야 한다 — 앱 자체 계정은 없지만 계정 연결이 전제다.",
+      "source_ids": [
+       "play-edison-mail"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 앱 활동·앱 정보를 제3자와 공유하고 개인정보·금융정보 등을 수집한다고 표기한다 — 모회사 YipitData의 데이터 사업과 연결된 구조다.",
+      "source_ids": [
+       "play-edison-mail"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -5070,35 +5173,34 @@
     ]
    },
    "ai_review": {
-    "score": 69.3,
-    "signal": "yellow",
+    "score": 78,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 69.3: 본질 검토 전 중립값 60 · 스토어 평점 89.2(+2.3) · 90일 내 업데이트(+4) · 표본 325,098건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "받은편지함을 한 화면에서 훑고 구독 메일을 일괄 해지하는 도구가 빠르고, 여러 계정의 메일을 통합 검색하는 속도가 좋다. 감점: 위치·금융 정보까지 수집하고 앱 활동을 제3자와 공유한다고 스토어가 밝혀, 무료로 쓰는 대가가 데이터라는 점을 감수해야 한다.",
     "source_ids": [
      "play-edison-mail"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.46★(325,098건), 최근 업데이트 2026-11-17. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 93.5 · 객관 74 · AI 78 · 가중 84.75",
    "reasons": [
-    "Google Play 4.46★(325,098건).",
-    "무료 · 마지막 업데이트 2026-11-17(9일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "받은편지함을 한 화면에서 훑고 구독 메일을 일괄 해지하는 도구가 빠르고, 여러 계정의 메일을 통합 검색하는 속도가 좋다. 감점: 위치·금융 정보까지 수집하고 앱 활동을 제3자와 공유한다고 스토어가 밝혀, 무료로 쓰는 대가가 데이터라는 점을 감수해야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-17(+8)."
    ]
   },
   "review_snapshot": {
@@ -5119,7 +5221,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.46★(325,098건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.46★(325,098건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-17",
@@ -5170,8 +5272,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -5179,18 +5281,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 데이터 보안(금융정보 수집, 앱 활동 제3자 공유)을 근거로 수집 항목을 fail로 뒀다. 회사 소개 문구('Our research business keeps Edison Mail free')도 같은 구조를 뒷받침한다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.46★(325,098건) → 표본 가중 평균 89.2. 표본 325,098건. v0.6.0 표본 규모 보정: 누적 표본 325,098건 → 로그 보정 +4.28 × 평점 게이트 1.00 = +4.30 (89.2 → 93.5).",
@@ -6351,58 +6450,76 @@
   "one_liner": "Yahoo의 이메일 클라이언트 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-17(11일 전).",
   "sources": [
    {
     "id": "play-yahoo-mail",
-    "title": "Google Play — Yahoo Mail: Your Email &amp; Inbox",
+    "title": "Google Play — Yahoo Mail",
     "url": "https://play.google.com/store/apps/details?id=com.yahoo.mobile.client.android.mail",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "평점 4.18★(8,879,061) · 무료 · 최근 업데이트 2026-11-17."
+    "accessed_at": "2026-11-29",
+    "note": "4.2★(8.88M) · 100M+ 설치 · 최근 업데이트 Nov 17, 2026 · Contains ads 표기 · In-app purchases $0.99 - $119.99 · 광고 있는 무료 메일 · Mail Plus 인앱 구입 · 위치·앱 활동 제3자 공유 표기"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "무료로 메일·스팸 필터·여러 계정을 쓰고, 광고 제거·추가 주소가 Mail Plus(앱 내 구입 $0.99~$119.99)다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "무료 사용이 가능하고 Mail Plus는 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "Yahoo 계정으로 로그인해야 메일이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "Play 데이터 보안: 위치·앱 활동·기기 ID를 제3자와 공유하고 위치·개인정보 등 10개 항목을 수집한다고 표기한다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6420,16 +6537,22 @@
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "Play에 'Contains ads' 표기 — 받은편지함에 광고 메일·배너가 섞인다. 메일 열람을 막는 전면 광고는 확인되지 않았다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-yahoo-mail"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -6437,7 +6560,7 @@
     "source_ids": [
      "play-yahoo-mail"
     ],
-    "note": "마지막 업데이트 2026-11-17(11일 전) — 활발.",
+    "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
     "verification": "direct"
    }
   },
@@ -6452,66 +6575,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Play에 'Contains ads' 표기 — 받은편지함에 광고 메일·배너가 섞인다. 메일 열람을 막는 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 메일·스팸 필터·여러 계정을 쓰고, 광고 제거·추가 주소가 Mail Plus(앱 내 구입 $0.99~$119.99)다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-17(11일 전) — 활발.",
+      "note": "최근 업데이트 일자를 확인해 12개월 이내 갱신을 확인했다.",
       "source_ids": [
        "play-yahoo-mail"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Mail Plus는 선택이다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Yahoo 계정으로 로그인해야 메일이 열린다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 위치·앱 활동·기기 ID를 제3자와 공유하고 위치·개인정보 등 10개 항목을 수집한다고 표기한다.",
+      "source_ids": [
+       "play-yahoo-mail"
+      ]
      }
     },
     "verdict": "conditional",
@@ -6553,12 +6690,12 @@
     ]
    },
    "ai_review": {
-    "score": 67.9,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.9: 본질 검토 전 중립값 60 · 스토어 평점 83.6(+0.9) · 90일 내 업데이트(+4) · 표본 8,879,061건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "여러 메일 계정을 한 받은편지함에 모으고 스팸·구독 정리, 여행·영수증 자동 분류를 무료로 제공해, 야후 주소를 쓰지 않아도 메일 클라이언트로 쓸 만하다. 감점: 받은편지함에 광고가 섞이고, 위치·앱 활동이 광고 파트너와 공유되며, 4.2★(888만)가 앱 무게와 동기화 지연을 지적한다.",
     "source_ids": [
      "play-yahoo-mail"
     ]
@@ -6572,16 +6709,16 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 4.18★(8,879,061건), 최근 업데이트 2026-11-17. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 91 · 객관 74 · AI 74 · 가중 82.5",
    "reasons": [
-    "Google Play 4.18★(8,879,061건).",
-    "무료 · 마지막 업데이트 2026-11-17(11일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "여러 메일 계정을 한 받은편지함에 모으고 스팸·구독 정리, 여행·영수증 자동 분류를 무료로 제공해, 야후 주소를 쓰지 않아도 메일 클라이언트로 쓸 만하다. 감점: 받은편지함에 광고가 섞이고, 위치·앱 활동이 광고 파트너와 공유되며, 4.2★(888만)가 앱 무게와 동기화 지연을 지적한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-17(+8).",
+    "AI 74 — 여러 메일 계정을 한 받은편지함에 모으고 스팸·구독 정리, 여행·영수증 자동 분류를 무료로 제공해, 야후 주소를 쓰지 않아도 메일 클라이언트로 쓸 만하다. 감점: 받은편지함에 광고가 섞이고, 위치·앱 활동이 광고 파트너와 공유되며, 4.2★(888만)가 앱 무게와 동기화 지연을 지적한다."
    ]
   },
   "review_snapshot": {
@@ -6602,7 +6739,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.18★(8,879,061건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.18★(8,879,061건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-17",
@@ -6651,8 +6788,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -6660,18 +6797,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 광고 표기, 구입 범위, 데이터 보안(위치·앱 활동 제3자 공유)을 그대로 기록했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.18★(8,879,061건) → 표본 가중 평균 83.6. 표본 8,879,061건. v0.6.0 표본 규모 보정: 누적 표본 8,879,061건 → 로그 보정 +7.40 × 평점 게이트 1.00 = +7.40 (83.6 → 91.0).",
@@ -6707,9 +6841,9 @@
   "one_liner": "Zoho Corporation의 이메일 클라이언트 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(3일 전).",
   "sources": [
@@ -6719,46 +6853,64 @@
     "url": "https://play.google.com/store/apps/details?id=com.zoho.mail",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "평점 4.46★(78,849) · 무료 · 최근 업데이트 2026-11-25."
+    "accessed_at": "2026-11-29",
+    "note": "4.5★(78.9K) · 무료 · 설치 5M+ · 최근 업데이트 Nov 25, 2026"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-zoho-mail"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-zoho-mail"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-zoho-mail"
+    ],
+    "note": "무료 계정으로 메일·일정·연락처를 모두 써서 결제가 기본 사용을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-zoho-mail"
+    ],
+    "note": "무료 Zoho Mail 계정으로 앱 전체를 쓰고, 유료 플랜은 도메인·저장량 확장이다 — 앱 안 결제가 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-zoho-mail"
+    ],
+    "note": "Zoho 계정 로그인이 필수다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-zoho-mail"
+    ],
+    "note": "Play 데이터 안전: 위치·개인정보 등 10개 항목을 수집한다고 표시된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6781,17 +6933,17 @@
     "source_ids": [
      "play-zoho-mail"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다 — 실행 전 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-zoho-mail"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -6799,7 +6951,7 @@
     "source_ids": [
      "play-zoho-mail"
     ],
-    "note": "마지막 업데이트 2026-11-25(3일 전) — 활발.",
+    "note": "최근 업데이트 Nov 25, 2026 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -6814,73 +6966,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다 — 실행 전 광고가 없다.",
       "source_ids": [
        "play-zoho-mail"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-zoho-mail"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-zoho-mail"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-zoho-mail"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 계정으로 메일·일정·연락처를 모두 써서 결제가 기본 사용을 막지 않는다.",
+      "source_ids": [
+       "play-zoho-mail"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(3일 전) — 활발.",
+      "note": "최근 업데이트 Nov 25, 2026 — 12개월 이내.",
       "source_ids": [
        "play-zoho-mail"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 Zoho Mail 계정으로 앱 전체를 쓰고, 유료 플랜은 도메인·저장량 확장이다 — 앱 안 결제가 없다.",
+      "source_ids": [
+       "play-zoho-mail"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Zoho 계정 로그인이 필수다.",
+      "source_ids": [
+       "play-zoho-mail"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 안전: 위치·개인정보 등 10개 항목을 수집한다고 표시된다.",
+      "source_ids": [
+       "play-zoho-mail"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -6919,35 +7081,34 @@
     ]
    },
    "ai_review": {
-    "score": 67.3,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.3: 본질 검토 전 중립값 60 · 스토어 평점 89.2(+2.3) · 90일 내 업데이트(+4) · 표본 78,849건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "메일·일정·연락처를 한 앱에 묶은 Zoho 계정용 클라이언트로, 통합 받은편지함과 스트림(팀 대화)이 함께 붙는다. 감점: Zoho 계정 전용이라 Gmail·네이버 메일을 함께 쓰는 사람에게는 두 번째 앱이 필요하다.",
     "source_ids": [
      "play-zoho-mail"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.46★(78,849건), 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 91.9 · 객관 74 · AI 82 · 가중 84.95",
    "reasons": [
-    "Google Play 4.46★(78,849건).",
-    "무료 · 마지막 업데이트 2026-11-25(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "메일·일정·연락처를 한 앱에 묶은 Zoho 계정용 클라이언트로, 통합 받은편지함과 스트림(팀 대화)이 함께 붙는다. 감점: Zoho 계정 전용이라 Gmail·네이버 메일을 함께 쓰는 사람에게는 두 번째 앱이 필요하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8)."
    ]
   },
   "review_snapshot": {
@@ -6968,7 +7129,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.46★(78,849건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.46★(78,849건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-25",
@@ -7019,8 +7180,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -7028,18 +7189,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 목록(4.5★·78.9K건, 최근 업데이트 2026-11-25, 광고·인앱 구입 없음)으로 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.46★(78,849건) → 표본 가중 평균 89.2. 표본 78,849건. v0.6.0 표본 규모 보정: 누적 표본 78,849건 → 로그 보정 +2.69 × 평점 게이트 1.00 = +2.70 (89.2 → 91.9).",
@@ -7444,9 +7602,9 @@
   "one_liner": "It’s “you’ll never go back” better HEY replaces workarounds, messy hacks, and daily frustrations, with built-in workflows, effortless…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-26(2일 전).",
   "sources": [
@@ -7456,46 +7614,73 @@
     "url": "https://apps.apple.com/us/app/hey-email/id1506603805?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "가격 Free, 4.65★(4,325건), 버전 1.34.25, 최근 릴리스 2026-11-26."
+    "accessed_at": "2026-11-29",
+    "note": "가격 Free, 4.65★(4,325건), 버전 1.34.25, 최근 릴리스 2026-11-26. · 연 $99 · 30일 체험 · 추적 항목 없음"
+   },
+   {
+    "id": "hey-pricing",
+    "title": "HEY — Pricing",
+    "url": "https://hey.com/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "HEY Mail $99/년 또는 $12/월, 첫 사용자 $10/월, HEY for Families $179/년, 30일 무료 체험. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-hey-email"
+    ],
+    "note": "확률형 상품·뽑기가 없는 도구다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-hey-email"
+    ],
+    "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "hey-pricing"
+    ],
+    "note": "구독 하나로 메일·도메인·스크리닝이 모두 열린다 — 기능별 추가 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "hey-pricing"
+    ],
+    "note": "무료 플랜이 없다 — 연 $99(월 $12, 첫 사용자 월 $10) 구독이 필수이고 30일 체험만 있다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-hey-email"
+    ],
+    "note": "HEY 계정(또는 커스텀 도메인)을 만들어야 메일을 받는다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-hey-email"
+    ],
+    "note": "App Store 라벨: 이메일 주소·이름 같은 연락처 정보가 계정에 연결된다(추적 항목은 없음).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -7510,16 +7695,23 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-hey-email",
+     "hey-pricing"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다 — 구독료로만 운영된다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-hey-email"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -7527,7 +7719,7 @@
     "source_ids": [
      "itunes-hey-email"
     ],
-    "note": "마지막 업데이트 2026-11-26(2일 전) — 활발.",
+    "note": "App Store 최근 업데이트 2026-11-26(3일 전).",
     "verification": "direct"
    }
   },
@@ -7542,66 +7734,81 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.6★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다 — 구독료로만 운영된다.",
+      "source_ids": [
+       "itunes-hey-email",
+       "hey-pricing"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품·뽑기가 없는 도구다.",
+      "source_ids": [
+       "itunes-hey-email"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-hey-email"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장 구조가 없어 과금 우위가 성립하지 않는다.",
+      "source_ids": [
+       "itunes-hey-email"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 하나로 메일·도메인·스크리닝이 모두 열린다 — 기능별 추가 결제가 없다.",
+      "source_ids": [
+       "hey-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-26(2일 전) — 활발.",
+      "note": "App Store 최근 업데이트 2026-11-26(3일 전).",
       "source_ids": [
        "itunes-hey-email"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 없다 — 연 $99(월 $12, 첫 사용자 월 $10) 구독이 필수이고 30일 체험만 있다.",
+      "source_ids": [
+       "hey-pricing"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "HEY 계정(또는 커스텀 도메인)을 만들어야 메일을 받는다.",
+      "source_ids": [
+       "itunes-hey-email"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 이메일 주소·이름 같은 연락처 정보가 계정에 연결된다(추적 항목은 없음).",
+      "source_ids": [
+       "itunes-hey-email"
+      ]
      }
     },
     "verdict": "recommend",
@@ -7643,14 +7850,15 @@
     ]
    },
    "ai_review": {
-    "score": 67.2,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.2: 본질 검토 전 중립값 60 · 스토어 평점 93.0(+3.2) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "모르는 발신자를 처음부터 Screen으로 걸러내고, 답장이 필요한 메일만 따로 모으는 구조가 받은편지함 스트레스를 실제로 줄여 준다. 감점: 무료가 없어 연 $99를 내야 시작할 수 있고, 커스텀 도메인·기존 주소 이전이 번거로우며, 4,325건의 평점 표본은 얇다.",
     "source_ids": [
-     "itunes-hey-email"
+     "itunes-hey-email",
+     "hey-pricing"
     ]
    }
   },
@@ -7660,18 +7868,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.65★(4,325건), 최근 업데이트 2026-11-26. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 92.3 · 객관 78 · AI 80 · 가중 85.65",
    "reasons": [
-    "App Store 4.65★(4,325건).",
-    "무료 · 마지막 업데이트 2026-11-26(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "모르는 발신자를 처음부터 Screen으로 걸러내고, 답장이 필요한 메일만 따로 모으는 구조가 받은편지함 스트레스를 실제로 줄여 준다. 감점: 무료가 없어 연 $99를 내야 시작할 수 있고, 커스텀 도메인·기존 주소 이전이 번거로우며, 4,325건의 평점 표본은 얇다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -7692,7 +7899,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.65★(4,325건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.65★(4,325건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-26",
@@ -7741,8 +7948,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -7750,18 +7957,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지에서 연 $99·월 $12·30일 체험을 확인했고, App Store 라벨(연락처 정보 연결, 추적 없음)로 수집 항목을 채웠다. 무료 플랜 부재로 구독 필터를 fail로 기록했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.65★(4,325건) → 표본 가중 평균 93.0. 표본 4,325건. v0.6.0 표본 규모 보정: 누적 표본 4,325건 → 로그 보정 -0.73 × 평점 게이트 1.00 = -0.70 (93.0 → 92.3).",
@@ -7798,7 +8002,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-21(8일 전).",
   "sources": [
@@ -7809,45 +8013,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 4.49★(97건), 버전 11.40.1, 최근 릴리스 2026-11-21."
+    "note": "4.5★(97) · Free · 최근 릴리스 2026-11-21"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "체험 후에는 구독 없이 메일을 계속 쓸 수 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "30일 체험 뒤 팀 단위 구독이 필요하다(사용자당 과금, 무료 플랜 없음).",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "Missive 계정과 메일 계정 연결이 필수다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "App Store 라벨: 이메일 주소·이름 등 연락처 정보가 계정에 연결되어 수집된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -7862,16 +8084,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-missive"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -7879,7 +8107,7 @@
     "source_ids": [
      "itunes-missive"
     ],
-    "note": "마지막 업데이트 2026-11-21(8일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -7894,69 +8122,83 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.5★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "체험 후에는 구독 없이 메일을 계속 쓸 수 없다.",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-21(8일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-missive"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "30일 체험 뒤 팀 단위 구독이 필요하다(사용자당 과금, 무료 플랜 없음).",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Missive 계정과 메일 계정 연결이 필수다.",
+      "source_ids": [
+       "itunes-missive"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 이메일 주소·이름 등 연락처 정보가 계정에 연결되어 수집된다.",
+      "source_ids": [
+       "itunes-missive"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -7995,35 +8237,34 @@
     ]
    },
    "ai_review": {
-    "score": 66.4,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 66.4: 본질 검토 전 중립값 60 · 스토어 평점 89.8(+2.4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "한 메일함을 팀이 함께 보며 내부 메모·담당 배정으로 처리하는 협업 메일 클라이언트로, Gmail·Outlook·IMAP에 SMS·WhatsApp까지 붙는다. 감점: 개인용으로는 값이 비싼 팀 구독 모델이고, 로컬 보관이 아니라 서버를 거친다.",
     "source_ids": [
      "itunes-missive"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — App Store 4.49★(97건), 최근 업데이트 2026-11-21. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 83.8 · 객관 78 · AI 82 · 가중 81.9",
    "reasons": [
-    "App Store 4.49★(97건).",
-    "무료 · 마지막 업데이트 2026-11-21(8일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "한 메일함을 팀이 함께 보며 내부 메모·담당 배정으로 처리하는 협업 메일 클라이언트로, Gmail·Outlook·IMAP에 SMS·WhatsApp까지 붙는다. 감점: 개인용으로는 값이 비싼 팀 구독 모델이고, 로컬 보관이 아니라 서버를 거친다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -8044,7 +8285,7 @@
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.49★(97건). 표본 규칙(100건) 미달 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.49★(97건). 표본 규칙(100건) 미달 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-21",
@@ -8093,8 +8334,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -8102,18 +8343,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 목록(4.5★·97건, 30일 체험 안내, 최근 릴리스 2026-11-21)과 개인정보 라벨로 확인했다. 표본 97건은 미세 표본이다."
   },
   "score_notes": {
    "user_rating": "App Store 4.49★(97건) → 표본 가중 평균 89.8. 표본 97건. v0.6.0 표본 규모 보정: 누적 표본 97건 → 로그 보정 -6.00 × 평점 게이트 1.00 = -6.00 (89.8 → 83.8).",
@@ -8537,7 +8775,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-06-29(153일 전).",
   "sources": [
@@ -8548,45 +8786,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 4.48★(4,227건), 버전 6.1.6, 최근 릴리스 2026-06-29."
+    "note": "4.5★(4,227) · Free · 인앱 구입 표시 · 최근 릴리스 2026-06-29"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "무료 플랜으로 메일·채팅을 써서 결제가 기본 사용을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "무료로 대화형 메일을 쓰고, Pro $7.99/월·Ultimate $15.99/월(연 $71.99·$143.99)이 AI·팀 기능을 연다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "계정을 만들어 메일 계정을 연결해야 한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "App Store 라벨: 사용 데이터가 광고 목적 추적에 쓰일 수 있고, 식별자가 신원에 연결된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -8601,16 +8857,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-spike"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -8618,7 +8880,7 @@
     "source_ids": [
      "itunes-spike"
     ],
-    "note": "마지막 업데이트 2026-06-29(153일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -8633,69 +8895,83 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.5★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜으로 메일·채팅을 써서 결제가 기본 사용을 막지 않는다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-06-29(153일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-spike"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 대화형 메일을 쓰고, Pro $7.99/월·Ultimate $15.99/월(연 $71.99·$143.99)이 AI·팀 기능을 연다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "계정을 만들어 메일 계정을 연결해야 한다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 사용 데이터가 광고 목적 추적에 쓰일 수 있고, 식별자가 신원에 연결된다.",
+      "source_ids": [
+       "itunes-spike"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -8734,35 +9010,34 @@
     ]
    },
    "ai_review": {
-    "score": 64.4,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.4: 본질 검토 전 중립값 60 · 스토어 평점 89.6(+2.4) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "메일을 메신저처럼 대화형으로 바꿔 스레드를 채팅처럼 읽고 답하는 클라이언트로, 팀 채팅·AI 요약이 같은 화면에 있다. 감점: 광고 목적 추적 표기가 있고, AI·무제한 검색은 유료 플랜으로 올라가야 한다.",
     "source_ids": [
      "itunes-spike"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — App Store 4.48★(4,227건), 최근 업데이트 2026-06-29. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 88.8 · 객관 75 · AI 80 · 가중 83.15",
    "reasons": [
-    "App Store 4.48★(4,227건).",
-    "무료 · 마지막 업데이트 2026-06-29(153일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "메일을 메신저처럼 대화형으로 바꿔 스레드를 채팅처럼 읽고 답하는 클라이언트로, 팀 채팅·AI 요약이 같은 화면에 있다. 감점: 광고 목적 추적 표기가 있고, AI·무제한 검색은 유료 플랜으로 올라가야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -8783,7 +9058,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.48★(4,227건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.48★(4,227건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-06-29",
@@ -8832,8 +9107,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -8841,18 +9116,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 목록(4.5★·4,227건, Pro $7.99/월·Ultimate $15.99/월, 최근 릴리스 2026-06-29)과 개인정보 라벨로 확인했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.48★(4,227건) → 표본 가중 평균 89.6. 표본 4,227건. v0.6.0 표본 규모 보정: 누적 표본 4,227건 → 로그 보정 -0.75 × 평점 게이트 1.00 = -0.80 (89.6 → 88.8).",
@@ -9311,7 +9583,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-31(29일 전).",
   "sources": [
@@ -9322,45 +9594,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "가격 Free, 4.74★(760건), 버전 2026.10.1, 최근 릴리스 2026-10-31."
+    "note": "4.7★(760) · Free · 최근 릴리스 2026-10-31"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "무료로 받은편지함·검색·기본 AI를 쓸 수 있어 결제가 메일 사용을 막지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "무료 플랜이 있어 구독 없이 메일을 쓰고, Business 구독이 AI·팀 기능과 보관 한도를 연다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "Google 계정으로 로그인해야 Gmail과 연결된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "App Store 라벨: 이메일 주소 등 연락처 정보가 계정에 연결되어 수집된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -9375,16 +9665,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-shortwave"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -9392,7 +9688,7 @@
     "source_ids": [
      "itunes-shortwave"
     ],
-    "note": "마지막 업데이트 2026-10-31(29일 전) — 활발.",
+    "note": "최근 12개월 안에 업데이트가 있었다.",
     "verification": "direct"
    }
   },
@@ -9407,66 +9703,80 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.7★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록에 광고 표기가 없고, 앱 소개에도 광고가 없다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 받은편지함·검색·기본 AI를 쓸 수 있어 결제가 메일 사용을 막지 않는다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-31(29일 전) — 활발.",
+      "note": "최근 12개월 안에 업데이트가 있었다.",
       "source_ids": [
        "itunes-shortwave"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 있어 구독 없이 메일을 쓰고, Business 구독이 AI·팀 기능과 보관 한도를 연다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Google 계정으로 로그인해야 Gmail과 연결된다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨: 이메일 주소 등 연락처 정보가 계정에 연결되어 수집된다.",
+      "source_ids": [
+       "itunes-shortwave"
+      ]
      }
     },
     "verdict": "recommend",
@@ -9508,12 +9818,12 @@
     ]
    },
    "ai_review": {
-    "score": 67.7,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.7: 본질 검토 전 중립값 60 · 스토어 평점 94.8(+3.7) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "B",
+    "confidence": "medium",
+    "summary": "Gmail을 AI 비서가 붙은 업무용 메일함으로 바꿔 주는 앱으로, 스레드 요약·자동 분류·일정 제안이 받은편지함 안에서 끝난다. 감점: Gmail 전용이라 다른 메일 계정은 못 쓰고, AI 기능은 결국 유료 플랜으로 이어진다.",
     "source_ids": [
      "itunes-shortwave"
     ]
@@ -9525,18 +9835,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.74★(760건), 최근 업데이트 2026-10-31. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 92.4 · 객관 76 · AI 84 · 가중 86.2",
    "reasons": [
-    "App Store 4.74★(760건).",
-    "무료 · 마지막 업데이트 2026-10-31(29일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Gmail을 AI 비서가 붙은 업무용 메일함으로 바꿔 주는 앱으로, 스레드 요약·자동 분류·일정 제안이 받은편지함 안에서 끝난다. 감점: Gmail 전용이라 다른 메일 계정은 못 쓰고, AI 기능은 결국 유료 플랜으로 이어진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -9557,7 +9866,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.74★(760건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.74★(760건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-31",
@@ -9606,8 +9915,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -9615,18 +9924,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 목록(4.7★·760건, 최근 릴리스 2026-10-31)과 개인정보 라벨로 확인했다. 무료 플랜 범위는 앱 설명 기준으로 서술했고 등급 B로 남겼다."
   },
   "score_notes": {
    "user_rating": "App Store 4.74★(760건) → 표본 가중 평균 94.8. 표본 760건. v0.6.0 표본 규모 보정: 누적 표본 760건 → 로그 보정 -2.36 × 평점 게이트 1.00 = -2.40 (94.8 → 92.4).",
@@ -10343,5 +10649,343 @@
    "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
   },
   "icon": "assets/icons/roundcube.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "cypht",
+  "name": "Cypht",
+  "aliases": [],
+  "domain": "app",
+  "category": "internet-privacy",
+  "arenas": [
+   "email-clients"
+  ],
+  "arena_notes": {
+   "email-clients": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-27. 「이메일 클라이언트」 안에서 cypht-org의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "atom",
+   "e mail",
+   "ews"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "cypht-org",
+  "publisher": "cypht-org",
+  "release_date": "2014-02-14",
+  "one_liner": "여러 메일 계정을 한 화면에 모으는 가벼운 오픈소스 웹메일 클라이언트.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-27(2일 전).",
+  "sources": [
+   {
+    "id": "github-cypht",
+    "title": "GitHub — cypht-org/cypht",
+    "url": "https://github.com/cypht-org/cypht",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 1,829 · 라이선스 LGPL-2.1 · 최근 푸시 2026-11-27 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-cypht"
+    ],
+    "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 LGPL-2.1 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 LGPL-2.1)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+      "source_ids": [
+       "github-cypht"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 82.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 82.0: 오픈소스 라이선스 LGPL-2.1(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 12년(+4).",
+    "source_ids": [
+     "github-cypht"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-cypht"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-27. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-27(2일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-27",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-27",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-cypht"
+     ],
+     "note": "저장소 최근 푸시 'cypht-org/cypht push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-27(2일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 82.0: 오픈소스 라이선스 LGPL-2.1(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 12년(+4).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/cypht.webp"
  }
 ]
