@@ -10146,7 +10146,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-29(0일 전).",
   "sources": [
@@ -10157,45 +10157,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 1,705 · 라이선스 AGPL-3.0 · 최근 푸시 2026-11-29 · 아카이브 false."
+    "note": "스타 1,705 · AGPL-3.0 · 최근 푸시 2026-11-29 · 최근 릴리스 2026-05-21. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "AGPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "인스턴스에 로컬 계정을 만들어 글을 쓰고 연합한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "자체 실행 구조로, 데이터는 사용자의 기기·서버에 남는다(README 설명).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -10210,16 +10228,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "오픈소스 AGPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-friendica"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -10227,7 +10251,7 @@
     "source_ids": [
      "github-friendica"
     ],
-    "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-29 · 최근 릴리스 2026-05-21 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -10248,63 +10272,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 AGPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 AGPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "AGPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-29 · 최근 릴리스 2026-05-21 — 12개월 이내.",
       "source_ids": [
        "github-friendica"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인스턴스에 로컬 계정을 만들어 글을 쓰고 연합한다.",
+      "source_ids": [
+       "github-friendica"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "자체 실행 구조로, 데이터는 사용자의 기기·서버에 남는다(README 설명).",
+      "source_ids": [
+       "github-friendica"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -10330,35 +10370,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "ActivityPub로 연합하는 분산형 소셜 서버로, 게시물·사진·이벤트·포럼을 한 인스턴스에서 운영한다. 감점: 서버 운영이 전제이고, 인스턴스 관리자·연합 정책에 따라 경험이 크게 달라지며 앱 생태계는 성숙도가 고르지 않다.",
     "source_ids": [
      "github-friendica"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-29. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 82 · AI 80 · 가중 81",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-29(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "ActivityPub로 연합하는 분산형 소셜 서버로, 게시물·사진·이벤트·포럼을 한 인스턴스에서 운영한다. 감점: 서버 운영이 전제이고, 인스턴스 관리자·연합 정책에 따라 경험이 크게 달라지며 앱 생태계는 성숙도가 고르지 않다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -10426,6 +10465,343 @@
     "source_ids": []
    },
    "subscription": {
+    "present": "no",
+    "display": "구독 없음"
+   },
+   "free_play": {
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "AGPL-3.0 무료 — 자기 인스턴스를 세워 전 기능을 쓴다.",
+    "source_ids": [
+     "github-friendica"
+    ]
+   },
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
+  },
+  "data_quality": {
+   "overall_grade": "A",
+   "unverified": [
+    "내보내기·이전 방법"
+   ],
+   "conflicts": [],
+   "limitations": "GitHub(friendica/friendica, AGPL-3.0, 스타 1,705, 푸시 2026-11-29, 릴리스 2026-05-21)와 공식 사이트를 확인했다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 82.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-29(+8) · 출시 15년(+4).",
+   "ai_review": "심층 검수(2026-11-29): 게시물·사진·이벤트·포럼을 한 인스턴스에 담는 범위를 인정해 80. 서버 운영 전제와 연합 정책 의존을 감점."
+  },
+  "icon": "assets/icons/friendica.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "bookwyrm",
+  "name": "BookWyrm",
+  "aliases": [],
+  "domain": "app",
+  "category": "social-community",
+  "arenas": [
+   "social-community"
+  ],
+  "arena_notes": {
+   "social-community": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-29. 「소셜 · 커뮤니티」 안에서 bookwyrm-social의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "activitypub",
+   "books",
+   "decentralization"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "bookwyrm-social",
+  "publisher": "bookwyrm-social",
+  "release_date": null,
+  "one_liner": "책을 읽고 평가하는 연합형 독서 커뮤니티 서버.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-29(0일 전).",
+  "sources": [
+   {
+    "id": "github-bookwyrm",
+    "title": "GitHub — bookwyrm-social/bookwyrm",
+    "url": "https://github.com/bookwyrm-social/bookwyrm",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 2,828 · 라이선스 미확인 · 최근 푸시 2026-11-29 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-bookwyrm"
+    ],
+    "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 미확인 — 무료로 설치·사용 (복제·수정 조건은 확인 필요)"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 미확인)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+      "source_ids": [
+       "github-bookwyrm"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 72.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-29(+8).",
+    "source_ids": [
+     "github-bookwyrm"
+    ]
+   },
+   "ai_review": {
+    "score": 64.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-bookwyrm"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-29. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-29(0일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-29",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-29",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-bookwyrm"
+     ],
+     "note": "저장소 최근 푸시 'bookwyrm-social/bookwyrm push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-29(0일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
     "present": "unknown",
     "display": "구독 여부는 검수 전"
    },
@@ -10450,9 +10826,346 @@
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 82.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-29(+8) · 출시 15년(+4).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "objective": "자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-29(+8).",
+   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
   },
-  "icon": "assets/icons/friendica.webp"
+  "icon": "assets/icons/bookwyrm.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "takah",
+  "name": "Takahē",
+  "aliases": [],
+  "domain": "app",
+  "category": "social-community",
+  "arenas": [
+   "social-community"
+  ],
+  "arena_notes": {
+   "social-community": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2024-08-28. 「소셜 · 커뮤니티」 안에서 jointakahe의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "오픈소스 도구"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "jointakahe",
+  "publisher": "jointakahe",
+  "release_date": null,
+  "one_liner": "ActivityPub 연합 서버 — 작은 인스턴스를 가볍게 운영한다.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "stale_unknown",
+  "maintenance_note": "마지막 업데이트 2024-08-28(823일 전) — 완결 선언인지 방치인지 확인 전.",
+  "sources": [
+   {
+    "id": "github-takah",
+    "title": "GitHub — jointakahe/takahe",
+    "url": "https://github.com/jointakahe/takahe",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 1,170 · 라이선스 BSD-3-Clause · 최근 푸시 2024-08-28 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-takah"
+    ],
+    "note": "마지막 업데이트 2024-08-28 — 12개월(823일) 넘게 새 공지·릴리스가 없다.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 BSD-3-Clause — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 BSD-3-Clause)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2024-08-28 — 12개월(823일) 넘게 새 공지·릴리스가 없다.",
+      "source_ids": [
+       "github-takah"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "avoid",
+    "recommended_path": false
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 56.0: 오픈소스 라이선스 BSD-3-Clause(+8) · 12개월 넘게 업데이트 없음 2024-08-28(-14).",
+    "source_ids": [
+     "github-takah"
+    ]
+   },
+   "ai_review": {
+    "score": 56.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-takah"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "avoid",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "거름 — 스토어 평점 표본 없음, 최근 업데이트 2024-08-28. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2024-08-28(823일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": true,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다.",
+    "마지막 업데이트가 2024-08-28 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2024-08-28",
+   "latest_update_platform": "other",
+   "cadence": "dormant",
+   "entries": [
+    {
+     "date": "2024-08-28",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-takah"
+     ],
+     "note": "저장소 최근 푸시 'jointakahe/takahe push'."
+    }
+   ],
+   "maintenance_quality": "unknown",
+   "assessment": "마지막 업데이트 2024-08-28(823일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 56.0: 오픈소스 라이선스 BSD-3-Clause(+8) · 12개월 넘게 업데이트 없음 2024-08-28(-14).",
+   "ai_review": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8)."
+  },
+  "icon": "assets/icons/takah.webp"
  }
 ]

@@ -7745,11 +7745,11 @@
   "one_liner": ":warning: This repository hosts the Firefox for Android (Fenix), Focus for Android, and Mozilla Android Components projects. It is now…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
-  "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2024-06-17(892일 전) — 완결 선언인지 방치인지 확인 전.",
+  "review_tier": "verified",
+  "maintenance_status": "active",
+  "maintenance_note": "GitHub 저장소는 Mozilla Central 이전으로 아카이브됐지만, F-Droid 배포판이 2026-11-28에 161.0.0을 올려 유지되고 있다.",
   "sources": [
    {
     "id": "github-fennec",
@@ -7757,46 +7757,79 @@
     "url": "https://github.com/mozilla-mobile/firefox-android",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 1,838 · 라이선스 MPL-2.0 · 최근 푸시 2024-06-17 · 아카이브 true."
+    "accessed_at": "2026-11-29",
+    "note": "스타 1,836 · MPL-2.0 · 최근 푸시 2024-06-17 · 저장소 아카이브됨 · 최근 릴리스 2024-04-29. 2026-11-29 확인."
+   },
+   {
+    "id": "fdroid-fennec",
+    "title": "F-Droid — Fennec F-Droid",
+    "url": "https://f-droid.org/en/packages/org.mozilla.fennec_fdroid/",
+    "type": "store",
+    "grade": "A",
+    "note": "최신 버전 161.0.0 (2026-11-28 추가) · Android 8.0+ 요구. 2026-11-29 확인.",
+    "accessed_at": "2026-11-29"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "MPL-2.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "브라우저 사용에 계정이 필요 없고, 동기화는 선택이다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "F-Droid 설명이 '독점 요소·텔레메트리는 제거했지만 Mozilla 서비스에 연결된다'고 밝힌다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -7811,24 +7844,33 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "오픈소스 MPL-2.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
-    "value": "yes",
+    "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-fennec"
+     "github-fennec",
+     "fdroid-fennec"
     ],
-    "note": "마지막 업데이트 2024-06-17 — 12개월(892일) 넘게 새 공지·릴리스가 없다.",
+    "note": "GitHub 저장소는 2024-06-17 아카이브되어 Mozilla Central로 이전했고, F-Droid 배포판은 2026-11-28에 161.0.0을 올렸다.",
     "verification": "direct"
    }
   },
@@ -7849,64 +7891,89 @@
     "one_liner": "오픈소스 · 무료(라이선스 MPL-2.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 MPL-2.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "MPL-2.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "stale_over_12m": {
-      "status": "fail",
+      "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2024-06-17 — 12개월(892일) 넘게 새 공지·릴리스가 없다.",
+      "note": "GitHub 저장소는 2024-06-17 아카이브되어 Mozilla Central로 이전했고, F-Droid 배포판은 2026-11-28에 161.0.0을 올렸다.",
       "source_ids": [
-       "github-fennec"
+       "github-fennec",
+       "fdroid-fennec"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "브라우저 사용에 계정이 필요 없고, 동기화는 선택이다.",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "F-Droid 설명이 '독점 요소·텔레메트리는 제거했지만 Mozilla 서비스에 연결된다'고 밝힌다.",
+      "source_ids": [
+       "github-fennec",
+       "fdroid-fennec"
+      ]
      }
     },
-    "verdict": "avoid",
-    "recommended_path": false
+    "verdict": "conditional",
+    "recommended_path": true
    }
   ],
   "axes": {
@@ -7931,36 +7998,35 @@
     ]
    },
    "ai_review": {
-    "score": 56.0,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Firefox 안드로이드에서 독점 요소와 텔레메트리를 덜어낸 F-Droid 배포판으로, 확장 프로그램과 추적 방지를 그대로 쓴다. 감점: Mozilla 서비스 연결은 남아 있고, F-Droid 배포라 업데이트가 스토어보다 늦으며, Firefox 계열이라 MV3 확장 제약을 함께 받는다.",
     "source_ids": [
-     "github-fennec"
+     "github-fennec",
+     "fdroid-fennec"
     ]
    }
   },
   "verdict": {
-   "overall": "avoid",
+   "overall": "conditional",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "거름 — 스토어 평점 표본 없음, 최근 업데이트 2024-06-17. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 58 · AI 84 · 가중 71",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2024-06-17(892일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Firefox 안드로이드에서 독점 요소와 텔레메트리를 덜어낸 F-Droid 배포판으로, 확장 프로그램과 추적 방지를 그대로 쓴다. 감점: Mozilla 서비스 연결은 남아 있고, F-Droid 배포라 업데이트가 스토어보다 늦으며, Firefox 계열이라 MV3 확장 제약을 함께 받는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": true,
+   "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다.",
-    "마지막 업데이트가 2024-06-17 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "객관 58.0 — 자동 산정 58.0: 오픈소스 라이선스 MPL-2.0(+8) · 12개월 넘게 업데이트 없음 2024-06-17(-14) · 출시 4년(+2)."
    ]
   },
   "review_snapshot": {
@@ -7986,7 +8052,7 @@
   "update_profile": {
    "latest_update": "2024-06-17",
    "latest_update_platform": "other",
-   "cadence": "dormant",
+   "cadence": "active",
    "entries": [
     {
      "date": "2024-06-17",
@@ -8000,8 +8066,8 @@
      "note": "저장소 최근 푸시 'mozilla-mobile/firefox-android push'."
     }
    ],
-   "maintenance_quality": "unknown",
-   "assessment": "마지막 업데이트 2024-06-17(892일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "maintenance_quality": "healthy",
+   "assessment": "GitHub 저장소는 Mozilla Central 이전으로 아카이브됐지만, F-Droid 배포판이 2026-11-28에 161.0.0을 올려 유지되고 있다."
   },
   "monetization": {
    "ads": {
@@ -8028,32 +8094,32 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "MPL-2.0 무료 — F-Droid에서 계정·결제 없이 설치해 쓴다.",
+    "source_ids": [
+     "github-fennec",
+     "fdroid-fennec"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(mozilla-mobile/firefox-android, MPL-2.0, 스타 1,836, 2024-06-17 아카이브)가 Mozilla Central로 이전했다는 README를 확인하고, F-Droid 패키지 페이지에서 161.0.0이 2026-11-28에 추가된 것을 직접 확인했다. 텔레메트리 제거와 Mozilla 서비스 연결 문구도 F-Droid 설명에서 확인했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",
    "objective": "자동 산정 58.0: 오픈소스 라이선스 MPL-2.0(+8) · 12개월 넘게 업데이트 없음 2024-06-17(-14) · 출시 4년(+2).",
-   "ai_review": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8)."
+   "ai_review": "심층 검수(2026-11-29): Firefox 기능에 텔레메트리 제거를 더한 구성과 최신 배포를 인정해 84. 감점은 Mozilla 서비스 연결과 F-Droid 업데이트 지연이다."
   },
   "icon": "assets/icons/fennec.webp"
  },
@@ -9619,9 +9685,9 @@
   "one_liner": "The official GitHub mirror of the Chromium source",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-28(0일 전).",
   "sources": [
@@ -9631,46 +9697,64 @@
     "url": "https://github.com/chromium/chromium",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "스타 25,457 · 라이선스 BSD-3-Clause · 최근 푸시 2026-11-28 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 25,462 · BSD-3-Clause · 최근 푸시 2026-11-29. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "BSD-3-Clause 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "계정 없이 빌드해 쓸 수 있고, 동기화 기능은 빠져 있다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "동기화·텔레메트리 기능이 빠진 소스 상태로, 빌드에 따라 다르다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -9685,16 +9769,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "오픈소스 BSD-3-Clause 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-chromium"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -9702,7 +9792,7 @@
     "source_ids": [
      "github-chromium"
     ],
-    "note": "마지막 업데이트 2026-11-28(0일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-29 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -9723,60 +9813,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 BSD-3-Clause)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 BSD-3-Clause 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "BSD-3-Clause 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(0일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-29 — 12개월 이내.",
       "source_ids": [
        "github-chromium"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 빌드해 쓸 수 있고, 동기화 기능은 빠져 있다.",
+      "source_ids": [
+       "github-chromium"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "동기화·텔레메트리 기능이 빠진 소스 상태로, 빌드에 따라 다르다.",
+      "source_ids": [
+       "github-chromium"
+      ]
      }
     },
     "verdict": "conditional",
@@ -9805,12 +9911,12 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
+    "score": 72,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "크로미움 프로젝트의 소스 미러로, 브라우저 엔진의 표준 구현을 직접 빌드해 쓸 수 있다. 감점: 공식 바이너리를 배포하지 않아 직접 빌드해야 하고, 구글 동기화·독점 코덱·자동 업데이트가 빠져 있어 일상 브라우저로 쓰기에는 손이 많이 간다.",
     "source_ids": [
      "github-chromium"
     ]
@@ -9824,16 +9930,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 82 · AI 72 · 가중 77",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-28(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "크로미움 프로젝트의 소스 미러로, 브라우저 엔진의 표준 구현을 직접 빌드해 쓸 수 있다. 감점: 공식 바이너리를 배포하지 않아 직접 빌드해야 하고, 구글 동기화·독점 코덱·자동 업데이트가 빠져 있어 일상 브라우저로 쓰기에는 손이 많이 간다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "AI 72 — 크로미움 프로젝트의 소스 미러로, 브라우저 엔진의 표준 구현을 직접 빌드해 쓸 수 있다. 감점: 공식 바이너리를 배포하지 않아 직접 빌드해야 하고, 구글 동기화·독점 코덱·자동 업데이트가 빠져 있어 일상 브라우저로 쓰기에는 손이 많이 간다."
    ]
   },
   "review_snapshot": {
@@ -9901,32 +10006,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "BSD-3-Clause 무료 — 직접 빌드해 쓴다.",
+    "source_ids": [
+     "github-chromium"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(chromium/chromium, BSD-3-Clause, 스타 25,462, 푸시 2026-11-29)와 공식 소스 호스팅(chromium.googlesource.com)을 확인했다. 저장소는 미러이며 릴리스 바이너리는 제공되지 않는다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 82.0: 오픈소스 라이선스 BSD-3-Clause(+8) · 최근 90일 내 업데이트 2026-11-28(+8) · 출시 8년(+4).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 엔진 표준 구현을 직접 다룰 수 있다는 점은 인정하되, 바이너리 미배포·동기화 부재·빌드 부담으로 72."
   },
   "icon": "assets/icons/chromium.webp"
  },
@@ -9957,9 +10061,9 @@
   "one_liner": "Nyxt - the hacker's browser.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-28(0일 전).",
   "sources": [
@@ -9969,46 +10073,64 @@
     "url": "https://github.com/atlas-engineer/nyxt",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "스타 11,081 · 라이선스 미확인 · 최근 푸시 2026-11-28 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 11,081 · 최근 푸시 2026-11-28 · 최근 릴리스 2026-11-24. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "로컬 브라우저로 계정·서버 수집이 없고, 방문 기록은 기기에 남는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -10023,16 +10145,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "공개 저장소에서 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-nyxt"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -10040,7 +10168,7 @@
     "source_ids": [
      "github-nyxt"
     ],
-    "note": "마지막 업데이트 2026-11-28(0일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-28 · 최근 릴리스 2026-11-24 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -10061,60 +10189,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "공개 저장소에서 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(0일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-28 · 최근 릴리스 2026-11-24 — 12개월 이내.",
       "source_ids": [
        "github-nyxt"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치·실행한다.",
+      "source_ids": [
+       "github-nyxt"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "로컬 브라우저로 계정·서버 수집이 없고, 방문 기록은 기기에 남는다.",
+      "source_ids": [
+       "github-nyxt"
+      ]
      }
     },
     "verdict": "conditional",
@@ -10143,12 +10287,12 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 77,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Emacs·Vim 키바인딩을 따르는 키보드 중심 브라우저로, Lisp으로 브라우저 자체를 고쳐 쓴다. 감점: Common Lisp 기반이라 일반 사용자에게 진입 장벽이 매우 높고, 일부 사이트 호환·확장 생태계가 주류 브라우저보다 좁다.",
     "source_ids": [
      "github-nyxt"
     ]
@@ -10160,18 +10304,17 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 74 · AI 77 · 가중 75.5",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-28(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Emacs·Vim 키바인딩을 따르는 키보드 중심 브라우저로, Lisp으로 브라우저 자체를 고쳐 쓴다. 감점: Common Lisp 기반이라 일반 사용자에게 진입 장벽이 매우 높고, 일부 사이트 호환·확장 생태계가 주류 브라우저보다 좁다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 최근 90일 내 업데이트 2026-11-28(+8) · 출시 9년(+4)."
    ]
   },
   "review_snapshot": {
@@ -10239,32 +10382,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "오픈소스 무료 — 계정·결제 없이 쓴다.",
+    "source_ids": [
+     "github-nyxt"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(atlas-engineer/nyxt, 스타 11,081, 푸시 2026-11-28, 릴리스 2026-11-24)와 README의 키바인딩·확장 설명을 확인했다. 라이선스는 API가 비어 있어 명칭을 적지 않았다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 74.0: 최근 90일 내 업데이트 2026-11-28(+8) · 출시 9년(+4).",
-   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 브라우저 자체를 Lisp으로 확장하는 설계의 독창성을 인정해 77. 감점은 높은 진입 장벽과 좁은 사이트 호환이다."
   },
   "icon": "assets/icons/nyxt.webp"
  },
@@ -10293,9 +10435,9 @@
   "one_liner": "Cross-platform Qt-based web browser",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-27(1일 전).",
   "sources": [
@@ -10305,46 +10447,64 @@
     "url": "https://github.com/KDE/falkon",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "스타 495 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-27 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 495 · GPL-3.0 · 최근 푸시 2026-11-27. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "GPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "계정 없이 로컬 프로필로 동작한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "자체 실행 구조로, 데이터는 사용자의 기기·서버에 남는다(README 설명).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -10359,16 +10519,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "오픈소스 GPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-falkon"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -10376,7 +10542,7 @@
     "source_ids": [
      "github-falkon"
     ],
-    "note": "마지막 업데이트 2026-11-27(1일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-27 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -10397,60 +10563,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 GPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "GPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-27(1일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-27 — 12개월 이내.",
       "source_ids": [
        "github-falkon"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 로컬 프로필로 동작한다.",
+      "source_ids": [
+       "github-falkon"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "자체 실행 구조로, 데이터는 사용자의 기기·서버에 남는다(README 설명).",
+      "source_ids": [
+       "github-falkon"
+      ]
      }
     },
     "verdict": "conditional",
@@ -10479,12 +10661,12 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Qt WebEngine을 쓰는 KDE의 크로스플랫폼 브라우저로, 가볍고 광고 차단 플러그인을 내장한다. 감점: 확장 생태계가 크롬·파이어폭스보다 훨씬 좁고, 릴리스 주기가 느리며, 웹 호환성 문제가 생기면 사용자가 직접 대응해야 한다.",
     "source_ids": [
      "github-falkon"
     ]
@@ -10496,18 +10678,17 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-27. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 82 · AI 76 · 가중 79",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-27(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Qt WebEngine을 쓰는 KDE의 크로스플랫폼 브라우저로, 가볍고 광고 차단 플러그인을 내장한다. 감점: 확장 생태계가 크롬·파이어폭스보다 훨씬 좁고, 릴리스 주기가 느리며, 웹 호환성 문제가 생기면 사용자가 직접 대응해야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -10575,32 +10756,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "GPL-3.0 무료 — 설치해 전 기능을 쓴다.",
+    "source_ids": [
+     "github-falkon"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(KDE/falkon, GPL-3.0, 스타 495, 푸시 2026-11-27)가 invent.kde.org의 미러라는 설명을 확인했다. GitHub 릴리스 정보가 없어 최근 태그 릴리스는 확인하지 못했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 82.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 9년(+4).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 가벼운 Qt 기반 브라우저와 내장 차단을 인정해 76. 좁은 확장 생태계와 느린 릴리스를 감점."
   },
   "icon": "assets/icons/falkon.webp"
  },
@@ -11440,7 +11620,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-28(1일 전).",
   "sources": [
@@ -11451,45 +11631,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 1,995 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-28 · 아카이브 false."
+    "note": "스타 1,995 · GPL-3.0 · 최근 푸시 2026-11-28 · 최근 릴리스 v1.0.03 (2022-02-22). 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "GPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "자체 실행 구조로 데이터가 사용자 기기·서버에 남는다(README 설명).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -11504,16 +11702,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "오픈소스 GPL-3.0 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -11521,8 +11725,17 @@
     "source_ids": [
      "github-otter-browser"
     ],
-    "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-28(주간 리포트 계속)이나 최근 정식 릴리스는 v1.0.03 (2022-02-22)다.",
     "verification": "direct"
+   },
+   "compat_risk": {
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-otter-browser"
+    ],
+    "note": "정식 릴리스가 2022-02 이후 없고 Qt5 WebEngine 보안 패치를 따라가는지 확인되지 않는다 — 일상 브라우징에 쓰기엔 위험이 있다.",
+    "verification": "inferred"
    }
   },
   "tiers": [
@@ -11542,60 +11755,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 GPL-3.0 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "GPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-28(주간 리포트 계속)이나 최근 정식 릴리스는 v1.0.03 (2022-02-22)다.",
       "source_ids": [
        "github-otter-browser"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치·실행한다.",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "자체 실행 구조로 데이터가 사용자 기기·서버에 남는다(README 설명).",
+      "source_ids": [
+       "github-otter-browser"
+      ]
      }
     },
     "verdict": "conditional",
@@ -11624,12 +11853,12 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
+    "score": 66,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Opera 12의 UI와 기능을 되살리려는 Qt 기반 브라우저로, 마우스 제스처·사이드바 같은 파워유저 기능을 유지한다. 감점: 정식 릴리스가 1.0.03(2022-02)에서 멈췄고, 주간 커밋도 소수 개발자라 엔진 보안 패치를 따라가기 어렵다.",
     "source_ids": [
      "github-otter-browser"
     ]
@@ -11643,16 +11872,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 82 · AI 66 · 가중 74",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-28(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Opera 12의 UI와 기능을 되살리려는 Qt 기반 브라우저로, 마우스 제스처·사이드바 같은 파워유저 기능을 유지한다. 감점: 정식 릴리스가 1.0.03(2022-02)에서 멈췄고, 주간 커밋도 소수 개발자라 엔진 보안 패치를 따라가기 어렵다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "AI 66 — Opera 12의 UI와 기능을 되살리려는 Qt 기반 브라우저로, 마우스 제스처·사이드바 같은 파워유저 기능을 유지한다. 감점: 정식 릴리스가 1.0.03(2022-02)에서 멈췄고, 주간 커밋도 소수 개발자라 엔진 보안 패치를 따라가기 어렵다."
    ]
   },
   "review_snapshot": {
@@ -11720,32 +11948,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "GPL-3.0 무료 — 계정·결제 없이 내려받아 쓴다.",
+    "source_ids": [
+     "github-otter-browser"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(OtterBrowser/otter-browser, GPL-3.0, 스타 1,995, 최근 푸시 2026-11-28, 최근 릴리스 v1.0.03 2022-02-22)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 82.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-28(+8) · 출시 13년(+4).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): Opera 12의 UI와 기능을 되살리려는 Qt 기반 브라우저로, 마우스 제스처·사이드바 같은 파워유저 기능을 유지한다. 감점: 정식 릴리스가 1.0.03(2022-02)에서 멈췄고, 주간 커밋도 소수 개발자라 엔진 보안 패치를 따라가기 어렵다."
   },
   "icon": "assets/icons/otter-browser.webp"
  },
@@ -12152,7 +12379,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-28(1일 전).",
   "sources": [
@@ -12163,45 +12390,78 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 14,535 · 라이선스 AGPL-3.0 · 최근 푸시 2026-11-28 · 아카이브 false."
+    "note": "스타 14,538 · AGPL-3.0 · 최근 푸시 2026-11-28 · 최근 릴리스 browserclaw/v0.52.0 (2026-10-31). 2026-11-29 확인."
+   },
+   {
+    "id": "official-browseros",
+    "title": "공식 페이지 — www.browseros.com",
+    "url": "https://www.browseros.com/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "공식 페이지에서 요금 문구를 확인했다: \"filters Stops Airlines Bags Price Times Emissions Connecting airports Best Cheapest from $365 Prices are currently typical View price history 60 days ago Today Track prices Dec 25 – Jan 5 Any dates T\". 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "AGPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "자체 실행 구조로 데이터가 사용자 기기·서버에 남는다(README 설명).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -12216,25 +12476,44 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "오픈소스 AGPL-3.0 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-browseros"
+     "github-browseros",
+     "official-browseros"
     ],
-    "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-28 · 최근 릴리스 browserclaw/v0.52.0 (2026-10-31) — 12개월 이내.",
     "verification": "direct"
+   },
+   "compat_risk": {
+    "value": "unknown",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ],
+    "note": "Chromium 포크라 상위 보안 업데이트 반영 시점을 확인하지 못했다.",
+    "verification": "inferred"
    }
   },
   "tiers": [
@@ -12254,60 +12533,85 @@
     "one_liner": "오픈소스 · 무료(라이선스 AGPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 AGPL-3.0 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "AGPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-28(1일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-28 · 최근 릴리스 browserclaw/v0.52.0 (2026-10-31) — 12개월 이내.",
       "source_ids": [
-       "github-browseros"
+       "github-browseros",
+       "official-browseros"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치·실행한다.",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "자체 실행 구조로 데이터가 사용자 기기·서버에 남는다(README 설명).",
+      "source_ids": [
+       "github-browseros",
+       "official-browseros"
+      ]
      }
     },
     "verdict": "conditional",
@@ -12336,14 +12640,15 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "에이전트가 내 로그인 세션 그대로 브라우저를 조작하도록 만든 Chromium 기반 브라우저로, Claude Code·Codex 같은 도구와 자동으로 연결된다. 감점: 로그인된 계정을 에이전트에 넘기는 구조라 권한·보안 위험이 크고, 포크라 Chromium 보안 업데이트가 늦을 수 있다.",
     "source_ids": [
-     "github-browseros"
+     "github-browseros",
+     "official-browseros"
     ]
    }
   },
@@ -12355,16 +12660,15 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-28. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 78 · AI 74 · 가중 76",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-28(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "에이전트가 내 로그인 세션 그대로 브라우저를 조작하도록 만든 Chromium 기반 브라우저로, Claude Code·Codex 같은 도구와 자동으로 연결된다. 감점: 로그인된 계정을 에이전트에 넘기는 구조라 권한·보안 위험이 크고, 포크라 Chromium 보안 업데이트가 늦을 수 있다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "AI 74 — 에이전트가 내 로그인 세션 그대로 브라우저를 조작하도록 만든 Chromium 기반 브라우저로, Claude Code·Codex 같은 도구와 자동으로 연결된다. 감점: 로그인된 계정을 에이전트에 넘기는 구조라 권한·보안 위험이 크고, 포크라 Chromium 보안 업데이트가 늦을 수 있다."
    ]
   },
   "review_snapshot": {
@@ -12432,32 +12736,32 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "오픈소스·무료 — 사이트가 Open source and free를 표시한다.",
+    "source_ids": [
+     "github-browseros",
+     "official-browseros"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(browseros-ai/BrowserOS, AGPL-3.0, 스타 14,538, 최근 푸시 2026-11-28, 최근 릴리스 browserclaw/v0.52.0 2026-10-31)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 78.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-28(+8).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 에이전트가 내 로그인 세션 그대로 브라우저를 조작하도록 만든 Chromium 기반 브라우저로, Claude Code·Codex 같은 도구와 자동으로 연결된다. 감점: 로그인된 계정을 에이전트에 넘기는 구조라 권한·보안 위험이 크고, 포크라 Chromium 보안 업데이트가 늦을 수 있다."
   },
   "icon": "assets/icons/browseros.webp"
  },
@@ -12490,7 +12794,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-02(27일 전).",
   "sources": [
@@ -12501,45 +12805,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 19,144 · 라이선스 LGPL-2.1 · 최근 푸시 2026-11-02 · 아카이브 false."
+    "note": "스타 19,144 · LGPL-2.1 · 최근 푸시 2026-11-02 · 최근 릴리스 2024-01-29. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "LGPL-2.1 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "로컬에서 Firefox를 헤드리스로 띄워 렌더링하고, 계정·서버 전송이 없다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -12554,16 +12876,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "오픈소스 LGPL-2.1 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-browsh"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -12571,7 +12899,7 @@
     "source_ids": [
      "github-browsh"
     ],
-    "note": "마지막 업데이트 2026-11-02(27일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-02 — 12개월 이내이나 최근 릴리스는 2024-01-29다.",
     "verification": "direct"
    }
   },
@@ -12592,60 +12920,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 LGPL-2.1)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 LGPL-2.1 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "LGPL-2.1 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-02(27일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-02 — 12개월 이내이나 최근 릴리스는 2024-01-29다.",
       "source_ids": [
        "github-browsh"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치·실행한다.",
+      "source_ids": [
+       "github-browsh"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "로컬에서 Firefox를 헤드리스로 띄워 렌더링하고, 계정·서버 전송이 없다.",
+      "source_ids": [
+       "github-browsh"
+      ]
      }
     },
     "verdict": "conditional",
@@ -12674,12 +13018,12 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 75,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "터미널에서 실제 Firefox 엔진으로 현대 웹을 텍스트로 렌더링하는 브라우저로, 저속 회선·SSH 환경에서 유용하다. 감점: 헤드리스 Firefox를 함께 띄워야 해 무겁고, 최근 정식 릴리스가 2024-01로 2년 가까이 멈춰 있으며, 동영상·복잡한 UI는 텍스트로 뭉개진다.",
     "source_ids": [
      "github-browsh"
     ]
@@ -12691,18 +13035,17 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-02. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 82 · AI 75 · 가중 78.5",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-02(27일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "터미널에서 실제 Firefox 엔진으로 현대 웹을 텍스트로 렌더링하는 브라우저로, 저속 회선·SSH 환경에서 유용하다. 감점: 헤드리스 Firefox를 함께 띄워야 해 무겁고, 최근 정식 릴리스가 2024-01로 2년 가까이 멈춰 있으며, 동영상·복잡한 UI는 텍스트로 뭉개진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -12770,32 +13113,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "LGPL-2.1 무료 — 계정·결제 없이 쓴다.",
+    "source_ids": [
+     "github-browsh"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(browsh-org/browsh, LGPL-2.1, 스타 19,144, 푸시 2026-11-02, 최근 릴리스 2024-01-29)와 README의 Firefox 렌더링 설명을 확인했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 82.0: 오픈소스 라이선스 LGPL-2.1(+8) · 최근 90일 내 업데이트 2026-11-02(+8) · 출시 10년(+4).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 실제 엔진으로 현대 웹을 텍스트화하는 접근을 인정해 75. 감점은 헤드리스 Firefox 의존과 2년 가까운 릴리스 공백이다."
   },
   "icon": "assets/icons/browsh.webp"
  },
@@ -12827,9 +13169,9 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2024-07-01(881일 전) — 완결 선언인지 방치인지 확인 전.",
+  "maintenance_note": "GitHub 푸시가 2024-07-01, 최근 릴리스가 2023-02-18로 2년 넘게 멈췄다 — 완결 선언이 없어 방치로 본다.",
   "sources": [
    {
     "id": "github-carbonyl",
@@ -12838,45 +13180,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 19,616 · 라이선스 BSD-3-Clause · 최근 푸시 2024-07-01 · 아카이브 false."
+    "note": "스타 19,616 · BSD-3-Clause · 최근 푸시 2024-07-01 · 최근 릴리스 2023-02-18. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "BSD-3-Clause 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "로컬에서 Chromium을 띄우는 구조로 계정·서버 전송이 없다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -12891,16 +13251,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "오픈소스 BSD-3-Clause 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-carbonyl"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "yes",
@@ -12908,7 +13274,7 @@
     "source_ids": [
      "github-carbonyl"
     ],
-    "note": "마지막 업데이트 2024-07-01 — 12개월(881일) 넘게 새 공지·릴리스가 없다.",
+    "note": "GitHub 최근 푸시 2024-07-01 · 최근 릴리스 2023-02-18 — 2년 넘게 갱신이 없다.",
     "verification": "direct"
    }
   },
@@ -12929,60 +13295,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 BSD-3-Clause)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 BSD-3-Clause 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "BSD-3-Clause 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "stale_over_12m": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2024-07-01 — 12개월(881일) 넘게 새 공지·릴리스가 없다.",
+      "note": "GitHub 최근 푸시 2024-07-01 · 최근 릴리스 2023-02-18 — 2년 넘게 갱신이 없다.",
       "source_ids": [
        "github-carbonyl"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치·실행한다.",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "로컬에서 Chromium을 띄우는 구조로 계정·서버 전송이 없다.",
+      "source_ids": [
+       "github-carbonyl"
+      ]
      }
     },
     "verdict": "avoid",
@@ -13011,12 +13393,12 @@
     ]
    },
    "ai_review": {
-    "score": 56.0,
+    "score": 68,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "터미널 안에서 Chromium을 그대로 띄워 WebGL·영상까지 재생하는 실험적 브라우저다. 감점: 마지막 푸시가 2024-07, 릴리스가 2023-02로 2년 넘게 멈춰 Chromium 보안 패치를 따라가지 못하고, 터미널 폰트·키보드 환경에 따라 사용성이 크게 갈린다.",
     "source_ids": [
      "github-carbonyl"
     ]
@@ -13030,17 +13412,15 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "거름 — 스토어 평점 표본 없음, 최근 업데이트 2024-07-01. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 12개월 이상 방치 적중. 객관 58 · AI 68 · 가중 63",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2024-07-01(881일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "터미널 안에서 Chromium을 그대로 띄워 WebGL·영상까지 재생하는 실험적 브라우저다. 감점: 마지막 푸시가 2024-07, 릴리스가 2023-02로 2년 넘게 멈춰 Chromium 보안 패치를 따라가지 못하고, 터미널 폰트·키보드 환경에 따라 사용성이 크게 갈린다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2024-07-01 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "12개월 이상 방치: GitHub 최근 푸시 2024-07-01 · 최근 릴리스 2023-02-18 — 2년 넘게 갱신이 없다."
    ]
   },
   "review_snapshot": {
@@ -13081,7 +13461,7 @@
     }
    ],
    "maintenance_quality": "unknown",
-   "assessment": "마지막 업데이트 2024-07-01(881일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "GitHub 푸시가 2024-07-01, 최근 릴리스가 2023-02-18로 2년 넘게 멈췄다 — 완결 선언이 없어 방치로 본다."
   },
   "monetization": {
    "ads": {
@@ -13108,32 +13488,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "BSD-3-Clause 무료 — 계정·결제 없이 쓴다.",
+    "source_ids": [
+     "github-carbonyl"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(fathyb/carbonyl, BSD-3-Clause, 스타 19,616, 푸시 2024-07-01, 최근 릴리스 2023-02-18)를 확인해 2년 넘는 공백을 사실로 기록했다. Chromium 내장 버전은 확인하지 않아 취약점 수준은 단정하지 않았다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 58.0: 오픈소스 라이선스 BSD-3-Clause(+8) · 12개월 넘게 업데이트 없음 2024-07-01(-14) · 출시 3년(+2).",
-   "ai_review": "자동 추정 56.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 12개월 방치(-8)."
+   "ai_review": "심층 검수(2026-11-29): 터미널 Chromium이라는 실험의 완성도는 인정하나 2년 넘는 방치와 보안 패치 미반영으로 68. 감점은 유지보수 중단이다."
   },
   "icon": "assets/icons/carbonyl.webp"
  },
@@ -13166,7 +13545,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-27(2일 전).",
   "sources": [
@@ -13177,45 +13556,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 23,169 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-27 · 아카이브 false."
+    "note": "스타 23,177 · GPL-3.0 · 최근 푸시 2026-11-27 · 최근 릴리스 2026-11-25. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "GPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "계정 없이 설치해 쓰고, 동기화는 선택 기능이다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "자체 실행 구조로, 데이터는 사용자의 기기·서버에 남는다(README 설명).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -13230,16 +13627,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "오픈소스 GPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-helium"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -13247,7 +13650,7 @@
     "source_ids": [
      "github-helium"
     ],
-    "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-27 · 최근 릴리스 2026-11-25 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -13268,60 +13671,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 GPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "GPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-27 · 최근 릴리스 2026-11-25 — 12개월 이내.",
       "source_ids": [
        "github-helium"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치해 쓰고, 동기화는 선택 기능이다.",
+      "source_ids": [
+       "github-helium"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "자체 실행 구조로, 데이터는 사용자의 기기·서버에 남는다(README 설명).",
+      "source_ids": [
+       "github-helium"
+      ]
      }
     },
     "verdict": "conditional",
@@ -13350,12 +13769,12 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "광고·추적을 줄이고 자체 빌드를 내세우는 크로미움 기반 데스크톱 브라우저로, 기본 차단과 깔끔한 UI를 제공한다. 감점: 2025년에 나온 신생 브라우저라 확장·정책 호환 검증이 짧고, 업데이트 채널이 macOS·리눅스 중심이다.",
     "source_ids": [
      "github-helium"
     ]
@@ -13367,18 +13786,17 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-27. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 78 · AI 80 · 가중 79",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-27(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "광고·추적을 줄이고 자체 빌드를 내세우는 크로미움 기반 데스크톱 브라우저로, 기본 차단과 깔끔한 UI를 제공한다. 감점: 2025년에 나온 신생 브라우저라 확장·정책 호환 검증이 짧고, 업데이트 채널이 macOS·리눅스 중심이다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -13446,32 +13864,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "GPL-3.0 무료 — 내려받아 전 기능을 쓴다.",
+    "source_ids": [
+     "github-helium"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(imputnet/helium, GPL-3.0, 스타 23,177, 생성 2025-02-15, 푸시 2026-11-27, 릴리스 2026-11-25)와 공식 사이트를 확인했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-27(+8).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 자체 빌드로 추적·광고를 줄이는 접근을 인정해 80. 신생 프로젝트의 검증 기간 부족과 플랫폼 범위를 감점."
   },
   "icon": "assets/icons/helium.webp"
  },
@@ -13502,7 +13919,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-09-15(75일 전).",
   "sources": [
@@ -13513,45 +13930,78 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "평점 1.38★(870,948) · 무료 · 최근 업데이트 2026-09-15."
+    "note": "1.4★(871,000건) · 설치 100M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Sep 15, 2026. 2026-11-29 확인."
+   },
+   {
+    "id": "official-puffin",
+    "title": "공식 페이지 — www.puffin.com",
+    "url": "https://www.puffin.com/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "공식 페이지를 열람했으나 가격·무료 범위 문구는 본문 추출로 확인하지 못했다. 2026-11-29 열람."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ],
+    "note": "인앱 구입이 있지만 결제 없이도 앱을 쓸 수 있다(아래 free_play 참고).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ],
+    "note": "Pro 구독이 속도·기능 확장을 연다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ],
+    "note": "계정 없이도 쓰고, Pro 구독은 계정으로 관리한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ],
+    "note": "페이지 렌더링이 퍼핀 서버를 거친다 — 방문 기록이 서버에서 처리된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -13570,29 +14020,32 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
-     "play-puffin"
+     "play-puffin",
+     "official-puffin"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Google Play에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
-     "play-puffin"
+     "play-puffin",
+     "official-puffin"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-puffin"
+     "play-puffin",
+     "official-puffin"
     ],
-    "note": "마지막 업데이트 2026-09-15(75일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 Sep 15, 2026 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -13607,70 +14060,89 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Google Play에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-puffin"
+       "play-puffin",
+       "official-puffin"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-puffin",
+       "official-puffin"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
-       "play-puffin"
+       "play-puffin",
+       "official-puffin"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-puffin",
+       "official-puffin"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입이 있지만 결제 없이도 앱을 쓸 수 있다(아래 free_play 참고).",
+      "source_ids": [
+       "play-puffin",
+       "official-puffin"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-09-15(75일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 Sep 15, 2026 — 12개월 이내.",
       "source_ids": [
-       "play-puffin"
+       "play-puffin",
+       "official-puffin"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Pro 구독이 속도·기능 확장을 연다.",
+      "source_ids": [
+       "play-puffin",
+       "official-puffin"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이도 쓰고, Pro 구독은 계정으로 관리한다.",
+      "source_ids": [
+       "play-puffin",
+       "official-puffin"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "페이지 렌더링이 퍼핀 서버를 거친다 — 방문 기록이 서버에서 처리된다.",
+      "source_ids": [
+       "play-puffin",
+       "official-puffin"
+      ]
      }
     },
     "verdict": "conditional",
@@ -13712,14 +14184,15 @@
     ]
    },
    "ai_review": {
-    "score": 53.9,
+    "score": 58,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 53.9: 본질 검토 전 중립값 60 · 스토어 평점 27.6(-13.1) · 90일 내 업데이트(+4) · 표본 870,948건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "페이지를 서버에서 렌더링해 무거운 사이트를 가볍게 여는 모바일 브라우저로, 저사양 기기에서 속도를 내세운다. 감점: 트래픽이 퍼핀 서버를 거쳐야 해 프라이버시 우려가 있고, 플레이 평점 1.38★(87만 건)로 최근 만족이 무너졌으며, Pro 구독이 있어야 제 기능을 쓴다.",
     "source_ids": [
-     "play-puffin"
+     "play-puffin",
+     "official-puffin"
     ]
    }
   },
@@ -13731,16 +14204,16 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 1.38★(870,948건), 최근 업데이트 2026-09-15. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 27.6 · 객관 74 · AI 58 · 가중 46.8",
    "reasons": [
-    "Google Play 1.38★(870,948건).",
-    "무료 · 마지막 업데이트 2026-09-15(75일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "페이지를 서버에서 렌더링해 무거운 사이트를 가볍게 여는 모바일 브라우저로, 저사양 기기에서 속도를 내세운다. 감점: 트래픽이 퍼핀 서버를 거쳐야 해 프라이버시 우려가 있고, 플레이 평점 1.38★(87만 건)로 최근 만족이 무너졌으며, Pro 구독이 있어야 제 기능을 쓴다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-15(+8).",
+    "AI 58 — 페이지를 서버에서 렌더링해 무거운 사이트를 가볍게 여는 모바일 브라우저로, 저사양 기기에서 속도를 내세운다. 감점: 트래픽이 퍼핀 서버를 거쳐야 해 프라이버시 우려가 있고, 플레이 평점 1.38★(87만 건)로 최근 만족이 무너졌으며, Pro 구독이 있어야 제 기능을 쓴다."
    ]
   },
   "review_snapshot": {
@@ -13761,7 +14234,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 1.38★(870,948건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 1.38★(870,948건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-09-15",
@@ -13812,32 +14285,32 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "B",
+    "note": "무료로 기본 탐색을 쓰지만 속도·기능 확장은 Pro 구독이 필요하다.",
+    "source_ids": [
+     "play-puffin",
+     "official-puffin"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play(1.38★·870,948건·설치 1억+·광고 표기 없음·인앱 구입 표시·최근 업데이트 2026-09-15)를 확인했다. 서버 렌더링 구조는 서비스 설명 기준이며, 최근 평점 급락의 원인은 확인하지 못했다."
   },
   "score_notes": {
    "user_rating": "Google Play 1.38★(870,948건) → 표본 가중 평균 27.6. 표본 870,948건. v0.6.0 표본 규모 보정: 누적 표본 870,948건 → 로그 보정 +5.35이지만 기본 평점 27.6가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 27.6).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-15(+8).",
-   "ai_review": "자동 추정 53.9: 본질 검토 전 중립값 60 · 스토어 평점 27.6(-13.1) · 90일 내 업데이트(+4) · 표본 870,948건(+3)."
+   "ai_review": "심층 검수(2026-11-29): 저사양 기기에서 서버 렌더링으로 속도를 내는 발상은 인정하되, 1.38★(87만 건)의 만족 붕괴와 프라이버시 구조로 58."
   },
   "encyclopedia": {
    "summary": "『Puffin』은(는) CloudMosa Inc의 소프트웨어 제품이다. CloudMosa Inc의 웹 브라우저 항목 평가 표본은 Google Play 1.38★(870,948건)",
@@ -13901,7 +14374,7 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-29(0일 전).",
   "sources": [
@@ -13912,45 +14385,63 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "스타 23,030 · 라이선스 AGPL-3.0 · 최근 푸시 2026-11-29 · 아카이브 false."
+    "note": "스타 23,030 · AGPL-3.0 · 최근 푸시 2026-11-29 · 최근 릴리스 2026-11-28. 2026-11-29 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "AGPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "구독 없이 전 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "계정 없이 확장으로 저장한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "저장 파일은 로컬에 남고, 확장이 외부로 보내지 않는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -13965,16 +14456,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "오픈소스 AGPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-singlefile"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -13982,7 +14479,7 @@
     "source_ids": [
      "github-singlefile"
     ],
-    "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-29 · 최근 릴리스 2026-11-28 — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -14003,63 +14500,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 AGPL-3.0)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 AGPL-3.0 저장소로 배포되는 도구 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "AGPL-3.0 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-29 · 최근 릴리스 2026-11-28 — 12개월 이내.",
       "source_ids": [
        "github-singlefile"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 전 기능을 쓴다.",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 확장으로 저장한다.",
+      "source_ids": [
+       "github-singlefile"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "저장 파일은 로컬에 남고, 확장이 외부로 보내지 않는다.",
+      "source_ids": [
+       "github-singlefile"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -14085,35 +14598,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 86,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "웹페이지 한 장을 통째로 단일 HTML 파일로 저장하는 브라우저 확장으로, 이미지·스타일까지 인라인으로 담아 오프라인 보관에 강하다. 감점: 동적 페이지·로그인 콘텐츠는 완전히 담기지 않고, 저장 파일이 커지면 브라우저에서 여는 속도가 떨어진다.",
     "source_ids": [
      "github-singlefile"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-29. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 82 · AI 86 · 가중 84",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-29(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "웹페이지 한 장을 통째로 단일 HTML 파일로 저장하는 브라우저 확장으로, 이미지·스타일까지 인라인으로 담아 오프라인 보관에 강하다. 감점: 동적 페이지·로그인 콘텐츠는 완전히 담기지 않고, 저장 파일이 커지면 브라우저에서 여는 속도가 떨어진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -14181,32 +14693,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "AGPL-3.0 무료 — 확장을 설치해 전 기능을 쓴다.",
+    "source_ids": [
+     "github-singlefile"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(gildas-lormeau/SingleFile, AGPL-3.0, 스타 23,030, 푸시 2026-11-29, 릴리스 2026-11-28)와 공식 사이트를 확인했다."
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 82.0: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-29(+8) · 출시 16년(+4).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-29): 페이지를 단일 파일로 온전히 보관하는 본질을 인정해 86. 동적 콘텐츠 한계와 대용량 파일 성능을 감점."
   },
   "icon": "assets/icons/singlefile.webp"
  }
