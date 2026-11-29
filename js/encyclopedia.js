@@ -35,7 +35,7 @@ export const isComplete = (rec) =>
 
 /*
  * v48.1 — 검색 문자열을 한 번만 만들어 둔다.
- * 10,768종을 키 입력마다 전부 훑기 때문에, 같은 항목의 haystack 을 매번 새로 join·lowerCase 하면
+ * 13,686종을 키 입력마다 전부 훑기 때문에, 같은 항목의 haystack 을 매번 새로 join·lowerCase 하면
  * 모바일에서 체감 지연이 생긴다. WeakMap 이라 항목 객체가 사라지면 캐시도 같이 정리된다.
  */
 const hayCache = new WeakMap();
