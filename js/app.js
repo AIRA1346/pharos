@@ -1083,12 +1083,16 @@ async function onClick(event) {
       return;
     }
     if (kind === 'enc-clear') {
+      event.preventDefault();
       state.enc.q = '';
       const input = $('encSearch');
       if (input) {
         input.value = '';
         input.focus({ preventScroll: true });
       }
+      // 툴바는 다시 그리지 않고 결과만 갱신하므로, × 버튼은 여기서 직접 숨긴다.
+      const clear = document.querySelector('[data-action="enc-clear"]');
+      if (clear) clear.hidden = true;
       state.enc.limit = ENC_PAGE;
       renderEncResults();
       syncUrl('replace');
@@ -1143,6 +1147,18 @@ function onKeydown(event) {
     if (!$('methodBackdrop')?.hidden) return closeMethod();
     if (!$('modalBackdrop')?.hidden) return closeDetail();
     if (!$('tuneDrawer')?.hidden) return closeTune();
+    // 기본 지우기 아이콘을 뺀 검색창에서도 Esc 로 검색어를 비울 수 있게 한다.
+    if (event.target?.id === 'encSearch' && state.enc.q) {
+      event.preventDefault();
+      state.enc.q = '';
+      event.target.value = '';
+      const clear = document.querySelector('[data-action="enc-clear"]');
+      if (clear) clear.hidden = true;
+      state.enc.limit = ENC_PAGE;
+      renderEncResults();
+      syncUrl('replace');
+      return;
+    }
   }
   if (event.key === 'Tab') {
     if (!$('lhAdBackdrop')?.hidden) return trapFocus(event, $('lhAdModal'));

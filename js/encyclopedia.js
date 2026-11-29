@@ -33,8 +33,16 @@ export function resetEncState() {
 export const isComplete = (rec) =>
   (rec.taste_tags || []).includes('completed') || rec.maintenance_status === 'feature_complete';
 
-const haystack = (rec) =>
-  [
+/*
+ * v48.1 — 검색 문자열을 한 번만 만들어 둔다.
+ * 10,768종을 키 입력마다 전부 훑기 때문에, 같은 항목의 haystack 을 매번 새로 join·lowerCase 하면
+ * 모바일에서 체감 지연이 생긴다. WeakMap 이라 항목 객체가 사라지면 캐시도 같이 정리된다.
+ */
+const hayCache = new WeakMap();
+const haystack = (rec) => {
+  let hay = hayCache.get(rec);
+  if (hay) return hay;
+  hay = [
     rec.name,
     ...(rec.aliases || []),
     rec.developer,
@@ -44,6 +52,9 @@ const haystack = (rec) =>
   ]
     .join(' ')
     .toLowerCase();
+  hayCache.set(rec, hay);
+  return hay;
+};
 
 function matches(rec, tokens) {
   if (state.route.domain && rec.domain !== state.route.domain) return false;
@@ -250,14 +261,16 @@ export function renderEncyclopedia() {
     </header>
 
     <div class="enc-toolbar">
-      <label class="search enc-search">
+      <div class="search enc-search">
         <span class="search-ico" aria-hidden="true">⌕</span>
-        <input type="search" id="encSearch" autocomplete="off" value="${esc(state.enc.q)}"
+        <input type="search" id="encSearch" autocomplete="off" spellcheck="false"
+               enterkeyhint="search" value="${esc(state.enc.q)}"
                placeholder="${esc(t('encmode.searchPlaceholder'))}" aria-label="${esc(t('encmode.searchAria'))}" />
-        <button type="button" class="text-btn enc-search-clear" data-action="enc-clear" ${
+        <button type="button" class="enc-search-clear" data-action="enc-clear"
+                aria-label="${esc(t('encmode.searchClear'))}" title="${esc(t('encmode.searchClear'))}" ${
           state.enc.q ? '' : 'hidden'
-        }>${esc(t('encmode.searchClear'))}</button>
-      </label>
+        }><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 3l6 6M9 3l-6 6" /></svg></button>
+      </div>
       <div class="select-row">
         <select id="encSort" aria-label="${esc(t('encmode.sortAria'))}">${ENC_SORTS.map(
           (key) =>
