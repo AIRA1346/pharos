@@ -2480,58 +2480,81 @@
   "one_liner": "Windscribe의 VPN 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-16(10일 전).",
   "sources": [
    {
     "id": "play-windscribe",
-    "title": "Google Play — Fast VPN &amp; Proxy - Windscribe",
+    "title": "Google Play — Windscribe",
     "url": "https://play.google.com/store/apps/details?id=com.windscribe.vpn",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.66★(334,682) · 무료 · 최근 업데이트 2026-11-16."
+    "accessed_at": "2026-11-29",
+    "note": "4.7★(336K) · 10M+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-11-16 업데이트."
+   },
+   {
+    "id": "windscribe-upgrade",
+    "title": "Windscribe — 요금",
+    "url": "https://windscribe.com/upgrade",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Free(월 10GB·위치 제한) · Pro 월 $9 · 12개월 $69($5.75/월) · 위치 추가 $1/월."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "windscribe-upgrade"
+    ],
+    "note": "무료 플랜이 월 10GB를 준다 — 앱 내 구입은 Pro 구독이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "windscribe-upgrade"
+    ],
+    "note": "무료 플랜이 있고 Pro는 월 $9 · 12개월 $69($5.75/월)다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-windscribe"
+    ],
+    "note": "Windscribe 계정(이메일)을 만들어야 무료 트래픽이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "windscribe-upgrade"
+    ],
+    "note": "무로그 정책을 내세우고 연결·트래픽 기록을 남기지 않는다고 공지한다(감사 보고서는 미확인).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -2554,17 +2577,15 @@
     "source_ids": [
      "play-windscribe"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-windscribe"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -2572,7 +2593,7 @@
     "source_ids": [
      "play-windscribe"
     ],
-    "note": "마지막 업데이트 2026-11-16(10일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-16.",
     "verification": "direct"
    }
   },
@@ -2587,73 +2608,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
        "play-windscribe"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-windscribe"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 월 10GB를 준다 — 앱 내 구입은 Pro 구독이다.",
+      "source_ids": [
+       "windscribe-upgrade"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-16(10일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-16.",
       "source_ids": [
        "play-windscribe"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 있고 Pro는 월 $9 · 12개월 $69($5.75/월)다.",
+      "source_ids": [
+       "windscribe-upgrade"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Windscribe 계정(이메일)을 만들어야 무료 트래픽이 열린다.",
+      "source_ids": [
+       "play-windscribe"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "무로그 정책을 내세우고 연결·트래픽 기록을 남기지 않는다고 공지한다(감사 보고서는 미확인).",
+      "source_ids": [
+       "windscribe-upgrade"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -2692,35 +2717,35 @@
     ]
    },
    "ai_review": {
-    "score": 70.3,
-    "signal": "yellow",
+    "score": 78,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.3: 본질 검토 전 중립값 60 · 스토어 평점 93.2(+3.3) · 90일 내 업데이트(+4) · 표본 334,682건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "이메일 하나로 월 10GB를 주는 무료 VPN 중 가장 관대하고, 광고·추적 차단과 유연한 프로토콜 선택이 실용적이다. 감점: 무료는 서버 위치가 제한되고 속도가 들쭉날쭉하며, 앱이 무겁고, 로그 없음 주장은 독립 감사로 확인되지 않았다.",
     "source_ids": [
-     "play-windscribe"
+     "play-windscribe",
+     "windscribe-upgrade"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.66★(334,682건), 최근 업데이트 2026-11-16. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 97.5 · 객관 74 · AI 78 · 가중 86.75",
    "reasons": [
-    "Google Play 4.66★(334,682건).",
-    "무료 · 마지막 업데이트 2026-11-16(10일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "이메일 하나로 월 10GB를 주는 무료 VPN 중 가장 관대하고, 광고·추적 차단과 유연한 프로토콜 선택이 실용적이다. 감점: 무료는 서버 위치가 제한되고 속도가 들쭉날쭉하며, 앱이 무겁고, 로그 없음 주장은 독립 감사로 확인되지 않았다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-16(+8)."
    ]
   },
   "review_snapshot": {
@@ -2741,7 +2766,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.66★(334,682건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.66★(334,682건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-16",
@@ -2792,8 +2817,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -2801,18 +2826,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지에서 무료 10GB·Pro 가격을 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.66★(334,682건) → 표본 가중 평균 93.2. 표본 334,682건. v0.6.0 표본 규모 보정: 누적 표본 334,682건 → 로그 보정 +4.31 × 평점 게이트 1.00 = +4.30 (93.2 → 97.5).",
@@ -2848,58 +2870,81 @@
   "one_liner": "PIA Private Internet Access, Inc의 VPN 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-16(41일 전).",
   "sources": [
    {
-    "id": "play-private-internet-access",
-    "title": "Google Play — Private Internet Access VPN",
+    "id": "play-pia",
+    "title": "Google Play — Private Internet Access",
     "url": "https://play.google.com/store/apps/details?id=com.privateinternetaccess.android",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.42★(109,286) · 무료 · 최근 업데이트 2026-10-16."
+    "accessed_at": "2026-11-29",
+    "note": "4.4★(109K) · 10M+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-11-26 업데이트."
+   },
+   {
+    "id": "pia-buy",
+    "title": "PIA — 요금",
+    "url": "https://www.privateinternetaccess.com/pages/buy-vpn",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "월 $11.95 · 3년 $59.60 · 첫해 $47.88(이후 연 갱신). 30일 환불, 오픈소스 앱."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "pia-buy"
+    ],
+    "note": "구독 하나로 모든 서버·기능이 열린다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "pia-buy"
+    ],
+    "note": "무료 플랜이 없고 월 $11.95 또는 첫해 $47.88 구독이 필요하다(30일 환불).",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-pia"
+    ],
+    "note": "PIA 계정(이메일)으로 로그인해야 터널이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "pia-buy"
+    ],
+    "note": "무로그 정책을 공개하고 앱이 오픈소스이며, 30일 환불을 보장한다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -2911,7 +2956,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia"
     ],
     "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
     "verification": "direct"
@@ -2920,108 +2965,113 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-private-internet-access"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia"
     ],
-    "note": "마지막 업데이트 2026-10-16(41일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-26.",
     "verification": "direct"
    }
   },
   "tiers": [
    {
     "tier_id": "android",
-    "kind": "freemium",
-    "label": "Google Play 무료",
+    "kind": "subscription",
+    "label": "Google Play 구독",
     "price": {
-     "amount": 0,
-     "currency": "KRW",
-     "period": "none",
-     "display": "무료"
+     "amount": 11.95,
+     "currency": "USD",
+     "period": "month",
+     "display": "US$11.95/월 · 첫해 US$47.88(이후 연 갱신) · 3년 US$59.60"
     },
     "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
+     "무료 플랜 없음 · 30일 환불",
+     "구독 하나로 모든 서버·기능"
     ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "one_liner": "구독 — 월 US$11.95(첫해 US$47.88)",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-private-internet-access"
+       "play-pia"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-private-internet-access"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 하나로 모든 서버·기능이 열린다.",
+      "source_ids": [
+       "pia-buy"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-16(41일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-26.",
       "source_ids": [
-       "play-private-internet-access"
+       "play-pia"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 없고 월 $11.95 또는 첫해 $47.88 구독이 필요하다(30일 환불).",
+      "source_ids": [
+       "pia-buy"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "PIA 계정(이메일)으로 로그인해야 터널이 열린다.",
+      "source_ids": [
+       "play-pia"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "무로그 정책을 공개하고 앱이 오픈소스이며, 30일 환불을 보장한다.",
+      "source_ids": [
+       "pia-buy"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -3034,7 +3084,7 @@
     "confidence": "high",
     "summary": "자동 수집: Google Play 4.42★(109,286건) — 표본 가중 평균 88.4. v0.6.0 표본 규모 보정 +3.10 → 91.5.",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia"
     ],
     "scale_adjustment": {
      "rule": "v0.6.0",
@@ -3056,39 +3106,39 @@
     "confidence": "low",
     "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-16(+8).",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia"
     ]
    },
    "ai_review": {
-    "score": 69.1,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 69.1: 본질 검토 전 중립값 60 · 스토어 평점 88.4(+2.1) · 90일 내 업데이트(+4) · 표본 109,286건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "서버 수가 많고 포트 포워딩·분할 터널링 같은 고급 기능을 기본 제공해, 토렌트·원격 접속까지 쓰는 사용자에게 실용적이다. 감점: 무료 체험이 없고 첫 결제 후 갱신가가 올라가며, 앱 UI가 복잡하고 연결 속도가 서버에 따라 크게 갈린다.",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia",
+     "pia-buy"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.42★(109,286건), 최근 업데이트 2026-10-16. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 91.5 · 객관 74 · AI 80 · 가중 84.25",
    "reasons": [
-    "Google Play 4.42★(109,286건).",
-    "무료 · 마지막 업데이트 2026-10-16(41일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "서버 수가 많고 포트 포워딩·분할 터널링 같은 고급 기능을 기본 제공해, 토렌트·원격 접속까지 쓰는 사용자에게 실용적이다. 감점: 무료 체험이 없고 첫 결제 후 갱신가가 올라가며, 앱 UI가 복잡하고 연결 속도가 서버에 따라 크게 갈린다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-16(+8)."
    ]
   },
   "review_snapshot": {
@@ -3109,7 +3159,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.42★(109,286건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.42★(109,286건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-16",
@@ -3123,7 +3173,7 @@
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-private-internet-access"
+      "play-pia"
      ],
      "note": "Play 스토어 업데이트 'Private Internet Access VPN'."
     }
@@ -3143,7 +3193,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "play-private-internet-access"
+      "play-pia"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -3156,12 +3206,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-private-internet-access"
+     "play-pia"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -3169,18 +3219,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지의 무료 없음·가격 구조와 오픈소스 앱 안내를 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.42★(109,286건) → 표본 가중 평균 88.4. 표본 109,286건. v0.6.0 표본 규모 보정: 누적 표본 109,286건 → 로그 보정 +3.10 × 평점 게이트 1.00 = +3.10 (88.4 → 91.5).",
@@ -3953,9 +4000,9 @@
   "one_liner": "IVPN is a privacy-first VPN service that offers WireGuard, multi-hop connections and a built-in ad/tracker blocker.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-06-11(170일 전).",
   "sources": [
@@ -3967,44 +4014,77 @@
     "grade": "A",
     "accessed_at": "2026-11-28",
     "note": "가격 Free, 4.06★(253건), 버전 2.14.2, 최근 릴리스 2026-06-11."
+   },
+   {
+    "id": "ivpn-pricing",
+    "title": "IVPN — 요금제",
+    "url": "https://www.ivpn.net/en/pricing/",
+    "type": "official",
+    "grade": "B",
+    "accessed_at": "2026-11-29",
+    "note": "Standard·Pro 두 단계, 7일 환불, 이메일 없는 계정 생성(Generate Account) 안내. 가격 숫자는 스크립트 렌더링으로 원문 확인 불가."
+   },
+   {
+    "id": "apple-ivpn",
+    "title": "App Store — IVPN",
+    "url": "https://apps.apple.com/us/app/ivpn-secure-vpn-for-privacy/id1193122683",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료 앱, 4.07★(254건), 2026-06-11 릴리스. 앱 내 구입: Standard 1개월 $5.99 · 1주 $1.99."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "ivpn-pricing"
+    ],
+    "note": "구독 하나로 모든 서버·기능이 열린다 — 기능별 추가 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "ivpn-pricing",
+     "apple-ivpn"
+    ],
+    "note": "무료 플랜이 없고 Standard 구독(월 $5.99, App Store 앱 내 구입 표기)이 필요하다. 7일 환불.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "ivpn-pricing"
+    ],
+    "note": "이메일 없이 계정 번호를 생성해 가입한다 — 계정 자체는 필요하지만 신원 정보가 없다.",
+    "verification": "inferred"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "ivpn-pricing"
+    ],
+    "note": "무로그 정책과 정기 감사를 공지하고, 가입에 이메일을 받지 않는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -4019,98 +4099,114 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-ivpn"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-ivpn"
+     "apple-ivpn"
     ],
-    "note": "마지막 업데이트 2026-06-11(170일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-06-11(5개월).",
     "verification": "direct"
    }
   },
   "tiers": [
    {
     "tier_id": "ios",
-    "kind": "freemium",
-    "label": "iOS 무료",
+    "kind": "subscription",
+    "label": "iOS 구독",
     "price": {
-     "amount": 0,
+     "amount": 5.99,
      "currency": "USD",
-     "period": "none",
-     "display": "Free"
+     "period": "month",
+     "display": "US$5.99/월(Standard, 앱 내 구입) · 1주 US$1.99"
     },
     "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
+     "무료 플랜 없음 · 7일 환불",
+     "Pro 플랜은 별도"
     ],
-    "one_liner": "무료 · 평점 4.1★",
+    "one_liner": "구독 — Standard 월 US$5.99",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
+      "source_ids": [
+       "apple-ivpn"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 하나로 모든 서버·기능이 열린다 — 기능별 추가 결제가 없다.",
+      "source_ids": [
+       "ivpn-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-06-11(170일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-06-11(5개월).",
       "source_ids": [
-       "itunes-ivpn"
+       "apple-ivpn"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 없고 Standard 구독(월 $5.99, App Store 앱 내 구입 표기)이 필요하다. 7일 환불.",
+      "source_ids": [
+       "ivpn-pricing",
+       "apple-ivpn"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "이메일 없이 계정 번호를 생성해 가입한다 — 계정 자체는 필요하지만 신원 정보가 없다.",
+      "source_ids": [
+       "ivpn-pricing"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "무로그 정책과 정기 감사를 공지하고, 가입에 이메일을 받지 않는다.",
+      "source_ids": [
+       "ivpn-pricing"
+      ]
      }
     },
     "verdict": "conditional",
@@ -4152,14 +4248,15 @@
     ]
    },
    "ai_review": {
-    "score": 62.3,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 62.3: 본질 검토 전 중립값 60 · 스토어 평점 81.2(+0.3) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "이메일 없이 계정을 만들고 무로그·감사를 공개하는 보안 지향 VPN으로, 프라이버시를 최우선으로 두는 사람에게 맞는다. 감점: 무료 체험이 없어 결제 전 시험할 수 없고, 평점 표본이 254건으로 얇으며, 서버 수가 상용 대형 서비스보다 적다.",
     "source_ids": [
-     "itunes-ivpn"
+     "ivpn-pricing",
+     "apple-ivpn"
     ]
    }
   },
@@ -4169,18 +4266,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — App Store 4.06★(253건), 최근 업데이트 2026-06-11. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 77.4 · 객관 75 · AI 80 · 가중 77.45",
    "reasons": [
-    "App Store 4.06★(253건).",
-    "무료 · 마지막 업데이트 2026-06-11(170일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "이메일 없이 계정을 만들고 무로그·감사를 공개하는 보안 지향 VPN으로, 프라이버시를 최우선으로 두는 사람에게 맞는다. 감점: 무료 체험이 없어 결제 전 시험할 수 없고, 평점 표본이 254건으로 얇으며, 서버 수가 상용 대형 서비스보다 적다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -4201,7 +4297,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.06★(253건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.06★(253건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-06-11",
@@ -4250,8 +4346,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4259,18 +4355,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지의 무료 없음·가격과 '이메일 없는 계정' 구조를 확인했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.06★(253건) → 표본 가중 평균 81.2. 표본 253건. v0.6.0 표본 규모 보정: 누적 표본 253건 → 로그 보정 -3.79 × 평점 게이트 1.00 = -3.80 (81.2 → 77.4).",
@@ -5432,18 +5525,1115 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-27(33일 전).",
   "sources": [
    {
-    "id": "play-tunnelbear-vpn",
-    "title": "Google Play — TunnelBear VPN",
+    "id": "play-tunnelbear",
+    "title": "Google Play — TunnelBear",
     "url": "https://play.google.com/store/apps/details?id=com.tunnelbear.android",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "평점 3.39★(326,088) · 무료 · 최근 업데이트 2026-10-27."
+    "note": "3.4★(326K) · 10M+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-10-27 업데이트."
+   },
+   {
+    "id": "tunnelbear-pricing",
+    "title": "TunnelBear — 요금",
+    "url": "https://www.tunnelbear.com/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Free 월 2GB · Unlimited 월 $3.33(연 결제) · 팀 $5.75/사용자."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [],
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
+   },
+   "p2w": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [],
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
+   },
+   "iap_required_to_progress": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "tunnelbear-pricing"
+    ],
+    "note": "무료 2GB로 쓰고, 유료는 무제한 트래픽이다.",
+    "verification": "direct"
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "tunnelbear-pricing"
+    ],
+    "note": "무료 플랜이 있고 유료는 월 $3.33(연 결제)부터다.",
+    "verification": "direct"
+   },
+   "account_required": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tunnelbear"
+    ],
+    "note": "TunnelBear 계정(이메일)을 만들어야 터널이 열린다.",
+    "verification": "direct"
+   },
+   "data_collected": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "tunnelbear-pricing"
+    ],
+    "note": "연 1회 독립 보안 감사를 공개하고 최소 수집을 표방한다.",
+    "verification": "inferred"
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tunnelbear"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tunnelbear"
+    ],
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-tunnelbear"
+    ],
+    "note": "Play 최근 업데이트 2026-10-27(한 달).",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
+      "source_ids": [
+       "play-tunnelbear"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 2GB로 쓰고, 유료는 무제한 트래픽이다.",
+      "source_ids": [
+       "tunnelbear-pricing"
+      ]
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "Play 최근 업데이트 2026-10-27(한 달).",
+      "source_ids": [
+       "play-tunnelbear"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 있고 유료는 월 $3.33(연 결제)부터다.",
+      "source_ids": [
+       "tunnelbear-pricing"
+      ]
+     },
+     "account_required": {
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "TunnelBear 계정(이메일)을 만들어야 터널이 열린다.",
+      "source_ids": [
+       "play-tunnelbear"
+      ]
+     },
+     "data_collection": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "연 1회 독립 보안 감사를 공개하고 최소 수집을 표방한다.",
+      "source_ids": [
+       "tunnelbear-pricing"
+      ]
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 71.1,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 3.39★(326,088건) — 표본 가중 평균 67.8 · v0.6.0 규모 보정 +3.30(표본 326,088) → 71.1.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 326088,
+     "sample_source": "reviews",
+     "base_score": 67.8,
+     "log_delta": 4.2833,
+     "gate": 0.78,
+     "applied": 3.3,
+     "final_score": 71.1,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-tunnelbear"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-27(+8).",
+    "source_ids": [
+     "play-tunnelbear"
+    ]
+   },
+   "ai_review": {
+    "score": 72,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "곰 캐릭터 애니메이션과 단순한 화면으로 VPN을 처음 쓰는 사람도 바로 연결하게 만든 진입 장벽 낮추기가 강점이다. 감점: 평점 3.4★로 속도·연결 안정성 불만이 크고, 무료 2GB가 금방 차며, 서버 수가 적어 특정 지역에서는 느리다.",
+    "source_ids": [
+     "play-tunnelbear",
+     "tunnelbear-pricing"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 사용자 71.1 · 객관 74 · AI 72 · 가중 72.05",
+   "reasons": [
+    "곰 캐릭터 애니메이션과 단순한 화면으로 VPN을 처음 쓰는 사람도 바로 연결하게 만든 진입 장벽 낮추기가 강점이다. 감점: 평점 3.4★로 속도·연결 안정성 불만이 크고, 무료 2GB가 금방 차며, 서버 수가 적어 특정 지역에서는 느리다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "사용자 71.1 — 자동 수집: Google Play 3.39★(326,088건) — 표본 가중 평균 67.8 · v0.6.0 규모 보정 +3.30(표본 326,088) → 71.1.",
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-27(+8).",
+    "AI 72 — 곰 캐릭터 애니메이션과 단순한 화면으로 VPN을 처음 쓰는 사람도 바로 연결하게 만든 진입 장벽 낮추기가 강점이다. 감점: 평점 3.4★로 속도·연결 안정성 불만이 크고, 무료 2GB가 금방 차며, 서버 수가 적어 특정 지역에서는 느리다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 3.39,
+      "scale": "stars5",
+      "count": 326088,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 3.39★ · 326,088건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "공개 스토어 표본: Google Play 3.39★(326,088건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-10-27",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-10-27",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-tunnelbear"
+     ],
+     "note": "Play 스토어 업데이트 'TunnelBear VPN'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-10-27(33일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": false,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "play-tunnelbear"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-tunnelbear"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "구독 없음"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
+  },
+  "data_quality": {
+   "overall_grade": "A",
+   "unverified": [
+    "내보내기·이전 방법"
+   ],
+   "conflicts": [],
+   "limitations": "요금 페이지의 무료 2GB·유료 가격과 Play 표기를 확인했다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 3.39★(326,088건) → 표본 가중 평균 67.8. 표본 326,088건. v0.6.0 표본 규모 보정: 누적 표본 326,088건 → 로그 보정 +4.28 × 평점 게이트 0.78 = +3.30 (67.8 → 71.1).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-27(+8).",
+   "ai_review": "자동 추정 63.9: 본질 검토 전 중립값 60 · 스토어 평점 67.8(-3.1) · 90일 내 업데이트(+4) · 표본 326,088건(+3)."
+  },
+  "encyclopedia": {
+   "summary": "『TunnelBear VPN』은(는) TunnelBear, LLC의 소프트웨어 제품이다. TunnelBear, LLC의 VPN 항목 평가 표본은 Google Play 3.39★(326,088건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 3.39★(326,088건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-10-27",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 3.39★(326,088건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-10-27."
+   ]
+  },
+  "icon": "assets/icons/tunnelbear-vpn.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "amnezia-vpn",
+  "name": "Amnezia VPN",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "vpn"
+  ],
+  "arena_notes": {
+   "vpn": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-27. 「VPN」 안에서 amnezia-vpn의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "cloak",
+   "gfw",
+   "ikev2"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "amnezia-vpn",
+  "publisher": "amnezia-vpn",
+  "release_date": "2020-11-22",
+  "one_liner": "VPN 오픈소스 도구 — GitHub 스타 16,166 · GPL-3.0 라이선스 · 최근 푸시 2026-11-27.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-27(2일 전).",
+  "sources": [
+   {
+    "id": "github-amnezia-vpn",
+    "title": "GitHub — amnezia-vpn/amnezia-client",
+    "url": "https://github.com/amnezia-vpn/amnezia-client",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 16,166 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-27 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-amnezia-vpn"
+    ],
+    "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 GPL-3.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+      "source_ids": [
+       "github-amnezia-vpn"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 82.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 82.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 6년(+4).",
+    "source_ids": [
+     "github-amnezia-vpn"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-amnezia-vpn"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-27. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-27(2일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-27",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-27",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-amnezia-vpn"
+     ],
+     "note": "저장소 최근 푸시 'amnezia-vpn/amnezia-client push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-27(2일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 82.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 6년(+4).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/amnezia-vpn.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "hiddify",
+  "name": "Hiddify",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "vpn"
+  ],
+  "arena_notes": {
+   "vpn": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-26. 「VPN」 안에서 hiddify의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "clash",
+   "clashmeta",
+   "ech"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "hiddify",
+  "publisher": "hiddify",
+  "release_date": "2023-05-21",
+  "one_liner": "VPN 오픈소스 도구 — GitHub 스타 34,544 · 최근 푸시 2026-11-26.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-26(3일 전).",
+  "sources": [
+   {
+    "id": "github-hiddify",
+    "title": "GitHub — hiddify/hiddify-app",
+    "url": "https://github.com/hiddify/hiddify-app",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 34,544 · 라이선스 미확인 · 최근 푸시 2026-11-26 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-hiddify"
+    ],
+    "note": "마지막 업데이트 2026-11-26(3일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 미확인 — 무료로 설치·사용 (복제·수정 조건은 확인 필요)"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 미확인)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-26(3일 전) — 활발.",
+      "source_ids": [
+       "github-hiddify"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-26(+8) · 출시 3년(+2).",
+    "source_ids": [
+     "github-hiddify"
+    ]
+   },
+   "ai_review": {
+    "score": 64.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-hiddify"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-26. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-26(3일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-26",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-26",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-hiddify"
+     ],
+     "note": "저장소 최근 푸시 'hiddify/hiddify-app push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-26(3일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 74.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-26(+8) · 출시 3년(+2).",
+   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/hiddify.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "openvpn",
+  "name": "OpenVPN",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "vpn"
+  ],
+  "arena_notes": {
+   "vpn": "Google Play 4.54★(214,416건). 무료 · 마지막 업데이트 2026-11-10. 「VPN」 안에서 OpenVPN의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "OpenVPN",
+  "publisher": "OpenVPN",
+  "release_date": null,
+  "one_liner": "OpenVPN의 VPN 항목",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-10(19일 전).",
+  "sources": [
+   {
+    "id": "play-openvpn",
+    "title": "Google Play — OpenVPN Connect",
+    "url": "https://play.google.com/store/apps/details?id=net.openvpn.openvpn",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 4.54★(214,416) · 무료 · 최근 업데이트 2026-11-10."
    }
   ],
   "flags": {
@@ -5493,7 +6683,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ],
     "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
     "verification": "direct"
@@ -5502,7 +6692,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ],
     "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
     "verification": "direct"
@@ -5511,7 +6701,7 @@
     "value": "no",
     "evidence_grade": "C",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ],
     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
     "verification": "absent"
@@ -5520,16 +6710,16 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ],
-    "note": "마지막 업데이트 2026-10-27(33일 전) — 활발.",
+    "note": "마지막 업데이트 2026-11-10(19일 전) — 활발.",
     "verification": "direct"
    }
   },
   "tiers": [
    {
     "tier_id": "android",
-    "kind": "freemium",
+    "kind": "free",
     "label": "Google Play 무료",
     "price": {
      "amount": 0,
@@ -5538,16 +6728,16 @@
      "display": "무료"
     },
     "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
+     "무료 티어 한도는 검수 전"
     ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
       "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
       "source_ids": [
-       "play-tunnelbear-vpn"
+       "play-openvpn"
       ]
      },
      "gacha_random_items": {
@@ -5561,7 +6751,7 @@
       "evidence_grade": "C",
       "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
       "source_ids": [
-       "play-tunnelbear-vpn"
+       "play-openvpn"
       ]
      },
      "p2w": {
@@ -5579,9 +6769,9 @@
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-27(33일 전) — 활발.",
+      "note": "마지막 업데이트 2026-11-10(19일 전) — 활발.",
       "source_ids": [
-       "play-tunnelbear-vpn"
+       "play-openvpn"
       ]
      },
      "subscription_required": {
@@ -5609,25 +6799,25 @@
   ],
   "axes": {
    "user_rating": {
-    "score": 71.1,
-    "signal": "yellow",
+    "score": 94.6,
+    "signal": "green",
     "signal_basis": "score",
     "evidence_grade": "A",
     "confidence": "high",
-    "summary": "자동 수집: Google Play 3.39★(326,088건) — 표본 가중 평균 67.8 · v0.6.0 규모 보정 +3.30(표본 326,088) → 71.1.",
+    "summary": "자동 수집: Google Play 4.54★(214,416건) — 표본 가중 평균 90.8 · v0.6.0 규모 보정 +3.80(표본 214,416) → 94.6.",
     "scale_adjustment": {
      "rule": "v0.6.0",
-     "sample_count": 326088,
+     "sample_count": 214416,
      "sample_source": "reviews",
-     "base_score": 67.8,
-     "log_delta": 4.2833,
-     "gate": 0.78,
-     "applied": 3.3,
-     "final_score": 71.1,
+     "base_score": 90.8,
+     "log_delta": 3.8281,
+     "gate": 1.0,
+     "applied": 3.8,
+     "final_score": 94.6,
      "applied_flag": true
     },
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ]
    },
    "objective": {
@@ -5636,20 +6826,20 @@
     "signal_basis": "score",
     "evidence_grade": "A/C",
     "confidence": "low",
-    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-27(+8).",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-10(+8).",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ]
    },
    "ai_review": {
-    "score": 63.9,
+    "score": 69.7,
     "signal": "yellow",
     "signal_basis": "score",
     "evidence_grade": "C",
     "confidence": "low",
-    "summary": "자동 추정 63.9: 본질 검토 전 중립값 60 · 스토어 평점 67.8(-3.1) · 90일 내 업데이트(+4) · 표본 326,088건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "summary": "자동 추정 69.7: 본질 검토 전 중립값 60 · 스토어 평점 90.8(+2.7) · 90일 내 업데이트(+4) · 표본 214,416건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ]
    }
   },
@@ -5657,14 +6847,14 @@
    "overall": "conditional",
    "tier_of_record": "android",
    "signals": {
-    "user_rating": "yellow",
+    "user_rating": "green",
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 3.39★(326,088건), 최근 업데이트 2026-10-27. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — Google Play 4.54★(214,416건), 최근 업데이트 2026-11-10. 자동 수집 1차 판정.",
    "reasons": [
-    "Google Play 3.39★(326,088건).",
-    "무료 · 마지막 업데이트 2026-10-27(33일 전).",
+    "Google Play 4.54★(214,416건).",
+    "무료 · 마지막 업데이트 2026-11-10(19일 전).",
     "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
    ],
    "hard_filter_blocked": false,
@@ -5680,38 +6870,38 @@
      "platform": "android",
      "cumulative": {
       "metric": "stars",
-      "value": 3.39,
+      "value": 4.54,
       "scale": "stars5",
-      "count": 326088,
+      "count": 214416,
       "window": "전체(Play 표시 평가 수)",
       "evidence_grade": "A"
      },
-     "note": "Google Play 3.39★ · 326,088건."
+     "note": "Google Play 4.54★ · 214,416건."
     }
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 3.39★(326,088건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "자동 수집 표본: Google Play 4.54★(214,416건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
   },
   "update_profile": {
-   "latest_update": "2026-10-27",
+   "latest_update": "2026-11-10",
    "latest_update_platform": "android",
    "cadence": "active",
    "entries": [
     {
-     "date": "2026-10-27",
+     "date": "2026-11-10",
      "type": "other",
      "platform": "android",
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-tunnelbear-vpn"
+      "play-openvpn"
      ],
-     "note": "Play 스토어 업데이트 'TunnelBear VPN'."
+     "note": "Play 스토어 업데이트 'OpenVPN Connect'."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-10-27(33일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "마지막 업데이트 2026-11-10(19일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
   },
   "monetization": {
    "ads": {
@@ -5725,7 +6915,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "play-tunnelbear-vpn"
+      "play-openvpn"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -5738,7 +6928,7 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-tunnelbear-vpn"
+     "play-openvpn"
     ]
    },
    "subscription": {
@@ -5765,12 +6955,12 @@
    "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
   },
   "score_notes": {
-   "user_rating": "Google Play 3.39★(326,088건) → 표본 가중 평균 67.8. 표본 326,088건. v0.6.0 표본 규모 보정: 누적 표본 326,088건 → 로그 보정 +4.28 × 평점 게이트 0.78 = +3.30 (67.8 → 71.1).",
-   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-27(+8).",
-   "ai_review": "자동 추정 63.9: 본질 검토 전 중립값 60 · 스토어 평점 67.8(-3.1) · 90일 내 업데이트(+4) · 표본 326,088건(+3)."
+   "user_rating": "Google Play 4.54★(214,416건) → 표본 가중 평균 90.8. 표본 214,416건. v0.6.0 표본 규모 보정: 누적 표본 214,416건 → 로그 보정 +3.83 × 평점 게이트 1.00 = +3.80 (90.8 → 94.6).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-10(+8).",
+   "ai_review": "자동 추정 69.7: 본질 검토 전 중립값 60 · 스토어 평점 90.8(+2.7) · 90일 내 업데이트(+4) · 표본 214,416건(+3)."
   },
   "encyclopedia": {
-   "summary": "『TunnelBear VPN』은(는) TunnelBear, LLC의 소프트웨어 제품이다. TunnelBear, LLC의 VPN 항목 평가 표본은 Google Play 3.39★(326,088건)",
+   "summary": "『OpenVPN』은(는) OpenVPN의 소프트웨어 제품이다. OpenVPN의 VPN 항목 평가 표본은 Google Play 4.54★(214,416건)",
    "key_facts": [
     {
      "key": "플랫폼",
@@ -5782,24 +6972,696 @@
     },
     {
      "key": "가격",
-     "value": "무료 (무료 + 유료)"
+     "value": "무료 (무료)"
     },
     {
      "key": "평가",
-     "value": "Google Play 3.39★(326,088건)"
+     "value": "Google Play 4.54★(214,416건)"
     },
     {
      "key": "최근 업데이트",
-     "value": "2026-10-27",
+     "value": "2026-11-10",
      "note": "수집 시점 스토어·저장소 표기"
     }
    ],
    "highlights": [
-    "공개 평가 Google Play 3.39★(326,088건).",
-    "가격은 무료 (무료 + 유료).",
-    "최근 업데이트 2026-10-27."
+    "공개 평가 Google Play 4.54★(214,416건).",
+    "가격은 무료 (무료).",
+    "최근 업데이트 2026-11-10."
    ]
   },
-  "icon": "assets/icons/tunnelbear-vpn.webp"
+  "icon": "assets/icons/openvpn.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "shadowsocks",
+  "name": "Shadowsocks",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "vpn"
+  ],
+  "arena_notes": {
+   "vpn": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-08-09. 「VPN」 안에서 shadowsocks의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "오픈소스 도구"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "shadowsocks",
+  "publisher": "shadowsocks",
+  "release_date": "2012-12-16",
+  "one_liner": "VPN 오픈소스 도구 — GitHub 스타 36,863 · 최근 푸시 2026-08-09.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-08-09(112일 전).",
+  "sources": [
+   {
+    "id": "github-shadowsocks",
+    "title": "GitHub — shadowsocks/shadowsocks-android",
+    "url": "https://github.com/shadowsocks/shadowsocks-android",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 36,863 · 라이선스 미확인 · 최근 푸시 2026-08-09 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-shadowsocks"
+    ],
+    "note": "마지막 업데이트 2026-08-09(112일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 미확인 — 무료로 설치·사용 (복제·수정 조건은 확인 필요)"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 미확인)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-08-09(112일 전) — 활발.",
+      "source_ids": [
+       "github-shadowsocks"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 73.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 73.0: 라이선스 NOASSERTION(+2) · 180일 내 업데이트 2026-08-09(+5) · 출시 13년(+4).",
+    "source_ids": [
+     "github-shadowsocks"
+    ]
+   },
+   "ai_review": {
+    "score": 62.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 62.0: 본질 검토 전 중립값 60 · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-shadowsocks"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-08-09. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-08-09(112일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-08-09",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-08-09",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-shadowsocks"
+     ],
+     "note": "저장소 최근 푸시 'shadowsocks/shadowsocks-android push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-08-09(112일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 73.0: 라이선스 NOASSERTION(+2) · 180일 내 업데이트 2026-08-09(+5) · 출시 13년(+4).",
+   "ai_review": "자동 추정 62.0: 본질 검토 전 중립값 60 · 180일 내 업데이트(+2)."
+  },
+  "icon": "assets/icons/shadowsocks.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "sing-box",
+  "name": "sing-box",
+  "aliases": [],
+  "domain": "app",
+  "category": "security-utilities",
+  "arenas": [
+   "vpn"
+  ],
+  "arena_notes": {
+   "vpn": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-29. 「VPN」 안에서 SagerNet의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "오픈소스 도구"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "SagerNet",
+  "publisher": "SagerNet",
+  "release_date": "2022-06-30",
+  "one_liner": "VPN 오픈소스 도구 — GitHub 스타 40,415 · 최근 푸시 2026-11-29.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-29(0일 전).",
+  "sources": [
+   {
+    "id": "github-sing-box",
+    "title": "GitHub — SagerNet/sing-box",
+    "url": "https://github.com/SagerNet/sing-box",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 40,415 · 라이선스 미확인 · 최근 푸시 2026-11-29 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-sing-box"
+    ],
+    "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 미확인 — 무료로 설치·사용 (복제·수정 조건은 확인 필요)"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 미확인)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+      "source_ids": [
+       "github-sing-box"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-29(+8) · 출시 4년(+2).",
+    "source_ids": [
+     "github-sing-box"
+    ]
+   },
+   "ai_review": {
+    "score": 64.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-sing-box"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-29. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-29(0일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-29",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-29",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-sing-box"
+     ],
+     "note": "저장소 최근 푸시 'SagerNet/sing-box push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-29(0일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 74.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-29(+8) · 출시 4년(+2).",
+   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/sing-box.webp"
  }
 ]

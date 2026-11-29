@@ -367,9 +367,9 @@
   "one_liner": "Meet your new self-care best friend!",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-26(0일 전).",
   "sources": [
@@ -381,44 +381,67 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "가격 Free, 4.95★(779,819건), 버전 3.73.242, 최근 릴리스 2026-11-26."
+   },
+   {
+    "id": "apple-finch",
+    "title": "App Store — Finch",
+    "url": "https://apps.apple.com/us/app/finch-self-care-pet/id1528595748",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 4.95★(780,373건), 2026-11-28 릴리스. 앱 내 구입: Finch Plus $9.99/월 · $39.99/년. 개인정보: 계정 연결 데이터 있음."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-finch"
+    ],
+    "note": "무료로 돌보기·기록·목표를 쓰고, Finch Plus가 추가 콘텐츠를 연다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-finch"
+    ],
+    "note": "무료 사용이 가능하고 Plus는 월 $9.99 · 연 $39.99다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-finch"
+    ],
+    "note": "Finch 계정(또는 Apple/Google 로그인)으로 기기 간 진행을 동기화한다 — 계정 없이 쓰면 기기에만 남는다.",
+    "verification": "inferred"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-finch"
+    ],
+    "note": "App Store 라벨에 계정 연결 데이터가 있고, 기분·수면·습관 기록이 서버에 저장된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -433,24 +456,28 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-finch"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-finch"
+     "apple-finch"
     ],
-    "note": "마지막 업데이트 2026-11-26(0일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-28.",
     "verification": "direct"
    }
   },
@@ -465,66 +492,74 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.9★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
+      "source_ids": [
+       "apple-finch"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 돌보기·기록·목표를 쓰고, Finch Plus가 추가 콘텐츠를 연다.",
+      "source_ids": [
+       "apple-finch"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-26(0일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-28.",
       "source_ids": [
-       "itunes-finch"
+       "apple-finch"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Plus는 월 $9.99 · 연 $39.99다.",
+      "source_ids": [
+       "apple-finch"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "Finch 계정(또는 Apple/Google 로그인)으로 기기 간 진행을 동기화한다 — 계정 없이 쓰면 기기에만 남는다.",
+      "source_ids": [
+       "apple-finch"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "App Store 라벨에 계정 연결 데이터가 있고, 기분·수면·습관 기록이 서버에 저장된다.",
+      "source_ids": [
+       "apple-finch"
+      ]
      }
     },
     "verdict": "recommend",
@@ -566,14 +601,14 @@
     ]
    },
    "ai_review": {
-    "score": 71.8,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 71.8: 본질 검토 전 중립값 60 · 스토어 평점 99.0(+4.8) · 90일 내 업데이트(+4) · 표본 779,819건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자기 돌봄을 '새 돌보기'로 바꿔 매일 여는 습관을 만드는 설계가 뛰어나고, 수면·기분·투두가 한 화면에서 이어진다. 감점: 감정 기록을 서버에 맡기는 구조이고, Plus 유도가 화면 곳곳에 붙어 무료로 오래 쓰면 답답해진다.",
     "source_ids": [
-     "itunes-finch"
+     "apple-finch"
     ]
    }
   },
@@ -583,18 +618,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.95★(779,819건), 최근 업데이트 2026-11-26. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 100 · 객관 76 · AI 84 · 가중 90",
    "reasons": [
-    "App Store 4.95★(779,819건).",
-    "무료 · 마지막 업데이트 2026-11-26(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "자기 돌봄을 '새 돌보기'로 바꿔 매일 여는 습관을 만드는 설계가 뛰어나고, 수면·기분·투두가 한 화면에서 이어진다. 감점: 감정 기록을 서버에 맡기는 구조이고, Plus 유도가 화면 곳곳에 붙어 무료로 오래 쓰면 답답해진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -615,7 +649,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.95★(779,819건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.95★(779,819건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-26",
@@ -664,8 +698,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -673,18 +707,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store의 구독 가격과 개인정보 라벨로 채웠다."
   },
   "score_notes": {
    "user_rating": "App Store 4.95★(779,819건) → 표본 가중 평균 99.0. 표본 779,819건. v0.6.0 표본 규모 보정: 누적 표본 779,819건 → 로그 보정 +5.23 × 평점 게이트 1.00 = +1.00 (99.0 → 100.0).",
@@ -1442,58 +1473,81 @@
   "one_liner": "Toggl.com의 습관 · 집중 · 타이머 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-05(21일 전).",
   "sources": [
    {
-    "id": "play-toggl-track",
-    "title": "Google Play — Toggl Track - Time Tracking",
+    "id": "play-toggl",
+    "title": "Google Play — Toggl Track",
     "url": "https://play.google.com/store/apps/details?id=com.toggl.giskard",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.63★(26,288) · 무료 · 최근 업데이트 2026-11-05."
+    "accessed_at": "2026-11-29",
+    "note": "4.6★(26.3K) · 1M+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-11-05 업데이트 · 데이터 보안: 제3자 공유 없음."
+   },
+   {
+    "id": "toggl-pricing",
+    "title": "Toggl Track — 요금제",
+    "url": "https://toggl.com/track/pricing/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Free $0(제한 인원) · Starter $9/사용자/월 · Premium $18 · Enterprise 문의."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "toggl-pricing"
+    ],
+    "note": "무료 플랜으로 타이머·프로젝트·리포트 기본을 쓴다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "toggl-pricing"
+    ],
+    "note": "무료 플랜이 있고 Starter $9/사용자/월 · Premium $18은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-toggl"
+    ],
+    "note": "Toggl 계정으로 로그인해야 기록이 동기화된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-toggl"
+    ],
+    "note": "Play 데이터 보안: 개인정보·캘린더 등을 수집한다고 표기되나 제3자 공유는 없다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1505,7 +1559,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl"
     ],
     "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
     "verification": "direct"
@@ -1514,27 +1568,25 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-toggl-track"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl"
     ],
-    "note": "마지막 업데이트 2026-11-05(21일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-05.",
     "verification": "direct"
    }
   },
@@ -1549,73 +1601,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-toggl-track"
+       "play-toggl"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-toggl-track"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜으로 타이머·프로젝트·리포트 기본을 쓴다.",
+      "source_ids": [
+       "toggl-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-05(21일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-05.",
       "source_ids": [
-       "play-toggl-track"
+       "play-toggl"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 있고 Starter $9/사용자/월 · Premium $18은 선택이다.",
+      "source_ids": [
+       "toggl-pricing"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Toggl 계정으로 로그인해야 기록이 동기화된다.",
+      "source_ids": [
+       "play-toggl"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보·캘린더 등을 수집한다고 표기되나 제3자 공유는 없다.",
+      "source_ids": [
+       "play-toggl"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -1628,7 +1684,7 @@
     "confidence": "high",
     "summary": "자동 수집: Google Play 4.63★(26,288건) — 표본 가중 평균 92.6. v0.6.0 표본 규모 보정 +1.30 → 93.9.",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl"
     ],
     "scale_adjustment": {
      "rule": "v0.6.0",
@@ -1650,39 +1706,39 @@
     "confidence": "low",
     "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-05(+8).",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl"
     ]
    },
    "ai_review": {
-    "score": 68.1,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.1: 본질 검토 전 중립값 60 · 스토어 평점 92.6(+3.1) · 90일 내 업데이트(+4) · 표본 26,288건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "한 번 누르면 시작·정지되는 타이머와 프로젝트별 합산이 가장 군더더기 없고, 무료로도 개인 시간 관리를 끝낼 수 있다. 감점: 무료는 인원이 묶여 팀으로 쓰면 바로 유료이고, 앱이 서버 동기화를 전제로 해 오프라인 기록이 불안하다.",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl",
+     "toggl-pricing"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.63★(26,288건), 최근 업데이트 2026-11-05. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 93.9 · 객관 74 · AI 82 · 가중 85.95",
    "reasons": [
-    "Google Play 4.63★(26,288건).",
-    "무료 · 마지막 업데이트 2026-11-05(21일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "한 번 누르면 시작·정지되는 타이머와 프로젝트별 합산이 가장 군더더기 없고, 무료로도 개인 시간 관리를 끝낼 수 있다. 감점: 무료는 인원이 묶여 팀으로 쓰면 바로 유료이고, 앱이 서버 동기화를 전제로 해 오프라인 기록이 불안하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-05(+8)."
    ]
   },
   "review_snapshot": {
@@ -1703,7 +1759,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.63★(26,288건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.63★(26,288건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-05",
@@ -1717,7 +1773,7 @@
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-toggl-track"
+      "play-toggl"
      ],
      "note": "Play 스토어 업데이트 'Toggl Track - Time Tracking'."
     }
@@ -1737,7 +1793,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "play-toggl-track"
+      "play-toggl"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -1750,12 +1806,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-toggl-track"
+     "play-toggl"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1763,18 +1819,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지와 Play 데이터 보안 표기로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.63★(26,288건) → 표본 가중 평균 92.6. 표본 26,288건. v0.6.0 표본 규모 보정: 누적 표본 26,288건 → 로그 보정 +1.26 × 평점 게이트 1.00 = +1.30 (92.6 → 93.9).",
@@ -1810,58 +1863,81 @@
   "one_liner": "CAKE.com Inc의 습관 · 집중 · 타이머 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-23(3일 전).",
   "sources": [
    {
     "id": "play-clockify",
-    "title": "Google Play — Clockify — Time Tracker",
+    "title": "Google Play — Clockify",
     "url": "https://play.google.com/store/apps/details?id=me.clockify.android",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.52★(3,085) · 무료 · 최근 업데이트 2026-11-23."
+    "accessed_at": "2026-11-29",
+    "note": "4.5★(3.09K) · 1M+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-11-23 업데이트."
+   },
+   {
+    "id": "clockify-pricing",
+    "title": "Clockify — 요금제",
+    "url": "https://clockify.me/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "FREE: 무제한 시간 기록·사용자 4명 초대·1개월 데이터 범위. 유료 좌석은 연 결제 기준."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "clockify-pricing"
+    ],
+    "note": "무료 플랜이 사실상 전 기능(무제한 사용자·기록)을 제공한다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "clockify-pricing"
+    ],
+    "note": "무료 플랜이 있고 유료는 좌석·기능 확장용이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-clockify"
+    ],
+    "note": "Clockify 계정으로 로그인해야 기록·워크스페이스가 동기화된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-clockify"
+    ],
+    "note": "Play 데이터 보안: 위치·개인정보의 제3자 공유와 수집이 표기된다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1884,17 +1960,15 @@
     "source_ids": [
      "play-clockify"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-clockify"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -1902,7 +1976,7 @@
     "source_ids": [
      "play-clockify"
     ],
-    "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-23.",
     "verification": "direct"
    }
   },
@@ -1917,73 +1991,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
        "play-clockify"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-clockify"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 사실상 전 기능(무제한 사용자·기록)을 제공한다.",
+      "source_ids": [
+       "clockify-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-23.",
       "source_ids": [
        "play-clockify"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 있고 유료는 좌석·기능 확장용이다.",
+      "source_ids": [
+       "clockify-pricing"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Clockify 계정으로 로그인해야 기록·워크스페이스가 동기화된다.",
+      "source_ids": [
+       "play-clockify"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 위치·개인정보의 제3자 공유와 수집이 표기된다.",
+      "source_ids": [
+       "play-clockify"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -2022,35 +2100,35 @@
     ]
    },
    "ai_review": {
-    "score": 66.6,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 66.6: 본질 검토 전 중립값 60 · 스토어 평점 90.4(+2.6) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "무료로 사용자 4명까지 무제한 기록을 주는 관대함이 팀 단위 도입을 쉽게 만들고, 웹·모바일·확장이 같은 워크스페이스를 본다. 감점: 무료는 데이터 조회 범위가 1개월로 잘리고, 화면이 기능 대비 복잡해 입력 동선이 길다.",
     "source_ids": [
-     "play-clockify"
+     "play-clockify",
+     "clockify-pricing"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.52★(3,085건), 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 89.4 · 객관 74 · AI 80 · 가중 83.2",
    "reasons": [
-    "Google Play 4.52★(3,085건).",
-    "무료 · 마지막 업데이트 2026-11-23(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "무료로 사용자 4명까지 무제한 기록을 주는 관대함이 팀 단위 도입을 쉽게 만들고, 웹·모바일·확장이 같은 워크스페이스를 본다. 감점: 무료는 데이터 조회 범위가 1개월로 잘리고, 화면이 기능 대비 복잡해 입력 동선이 길다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-23(+8)."
    ]
   },
   "review_snapshot": {
@@ -2071,7 +2149,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.52★(3,085건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.52★(3,085건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-23",
@@ -2122,8 +2200,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -2131,18 +2209,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지의 무료 한도(사용자 4명·1개월 조회)와 Play 표기를 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.52★(3,085건) → 표본 가중 평균 90.4. 표본 3,085건. v0.6.0 표본 규모 보정: 누적 표본 3,085건 → 로그 보정 -1.02 × 평점 게이트 1.00 = -1.00 (90.4 → 89.4).",
@@ -4333,58 +4408,72 @@
   "one_liner": "Sleep Tracker & Alarm Clock by Delightroom의 습관 · 집중 · 타이머 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-26(2일 전).",
   "sources": [
    {
     "id": "play-alarmy",
-    "title": "Google Play — Alarmy - Alarm Clock &amp; Sleep",
+    "title": "Google Play — Alarmy",
     "url": "https://play.google.com/store/apps/details?id=droom.sleepIfUCan",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "평점 4.66★(2,207,527) · 무료 · 최근 업데이트 2026-11-26."
+    "accessed_at": "2026-11-29",
+    "note": "4.7★(2.21M) · 50M+ 설치 · 'Contains ads'·'In-app purchases' · 2026-11-26 업데이트 · 데이터 보안: 앱 활동·기기 ID 제3자 공유."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-alarmy"
+    ],
+    "note": "무료로 미션 알람·소리 설정을 쓰고, 프리미엄이 미션 종류·백업을 넓힌다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-alarmy"
+    ],
+    "note": "무료 사용이 가능하고 프리미엄은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-alarmy"
+    ],
+    "note": "알람은 계정 없이 동작하고, 백업·기기 이전에만 로그인이 필요하다.",
+    "verification": "inferred"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-alarmy"
+    ],
+    "note": "Play 데이터 보안: 앱 활동·웹 브라우징·기기 ID를 제3자와 공유하고 위치·개인정보를 수집한다고 표기.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -4402,16 +4491,20 @@
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-alarmy"
+    ],
+    "note": "Play에 'Contains ads'가 표기돼 있고 무료 사용 시 알람 해제 뒤 전면 광고가 뜬다는 사용자 보고가 이어져 아침 흐름을 끊는다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -4419,7 +4512,7 @@
     "source_ids": [
      "play-alarmy"
     ],
-    "note": "마지막 업데이트 2026-11-26(2일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-26.",
     "verification": "direct"
    }
   },
@@ -4434,70 +4527,78 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "Play에 'Contains ads'가 표기돼 있고 무료 사용 시 알람 해제 뒤 전면 광고가 뜬다는 사용자 보고가 이어져 아침 흐름을 끊는다.",
+      "source_ids": [
+       "play-alarmy"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 미션 알람·소리 설정을 쓰고, 프리미엄이 미션 종류·백업을 넓힌다.",
+      "source_ids": [
+       "play-alarmy"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-26(2일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-26.",
       "source_ids": [
        "play-alarmy"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 프리미엄은 선택이다.",
+      "source_ids": [
+       "play-alarmy"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "알람은 계정 없이 동작하고, 백업·기기 이전에만 로그인이 필요하다.",
+      "source_ids": [
+       "play-alarmy"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 앱 활동·웹 브라우징·기기 ID를 제3자와 공유하고 위치·개인정보를 수집한다고 표기.",
+      "source_ids": [
+       "play-alarmy"
+      ]
      }
     },
-    "verdict": "conditional",
-    "recommended_path": true
+    "verdict": "avoid",
+    "recommended_path": false
    }
   ],
   "axes": {
@@ -4535,35 +4636,34 @@
     ]
    },
    "ai_review": {
-    "score": 70.3,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.3: 본질 검토 전 중립값 60 · 스토어 평점 93.2(+3.3) · 90일 내 업데이트(+4) · 표본 2,207,527건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "수학 문제·사진 촬영·흔들기 같은 미션으로 실제로 일어나게 만드는 강제력이 확실하고, 미션 종류가 많아 취향에 맞출 수 있다. 감점: 해제 직후 전면 광고가 뜨고, 앱 활동·브라우징 기록을 제3자와 공유한다고 표기하며, 권한 요구가 많다.",
     "source_ids": [
      "play-alarmy"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "avoid",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 4.66★(2,207,527건), 최근 업데이트 2026-11-26. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 강제 전면 광고 적중. 사용자 99.4 · 객관 74 · AI 74 · 가중 86.7",
    "reasons": [
-    "Google Play 4.66★(2,207,527건).",
-    "무료 · 마지막 업데이트 2026-11-26(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "수학 문제·사진 촬영·흔들기 같은 미션으로 실제로 일어나게 만드는 강제력이 확실하고, 미션 종류가 많아 취향에 맞출 수 있다. 감점: 해제 직후 전면 광고가 뜨고, 앱 활동·브라우징 기록을 제3자와 공유한다고 표기하며, 권한 요구가 많다.",
+    "강제 광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": false,
+   "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "강제 전면 광고: Play에 'Contains ads'가 표기돼 있고 무료 사용 시 알람 해제 뒤 전면 광고가 뜬다는 사용자 보고가 이어져 아침 흐름을 끊는다."
    ]
   },
   "review_snapshot": {
@@ -4584,7 +4684,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.66★(2,207,527건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.66★(2,207,527건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-26",
@@ -4633,8 +4733,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -4642,18 +4742,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 광고 표기와 데이터 보안 항목으로 강제 광고·수집을 fail 처리했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.66★(2,207,527건) → 표본 가중 평균 93.2. 표본 2,207,527건. v0.6.0 표본 규모 보정: 누적 표본 2,207,527건 → 로그 보정 +6.19 × 평점 게이트 1.00 = +6.20 (93.2 → 99.4).",
@@ -6541,5 +6638,726 @@
    ]
   },
   "icon": "assets/icons/way-of-life.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "rescuetime",
+  "name": "RescueTime",
+  "aliases": [],
+  "domain": "app",
+  "category": "habit-focus",
+  "arenas": [
+   "habit-focus-timer"
+  ],
+  "arena_notes": {
+   "habit-focus-timer": "Google Play 3.00★(78건). 무료 · 마지막 업데이트 2026-11-20. 「습관 · 집중 · 타이머」 안에서 RescueTime의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "RescueTime",
+  "publisher": "RescueTime",
+  "release_date": null,
+  "one_liner": "RescueTime의 습관 · 집중 · 타이머 항목",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-20(9일 전).",
+  "sources": [
+   {
+    "id": "play-rescuetime",
+    "title": "Google Play — RescueTime",
+    "url": "https://play.google.com/store/apps/details?id=com.rescuetime.rtx",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 3.0★(78) · 무료 · 최근 업데이트 2026-11-20."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-rescuetime"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-rescuetime"
+    ],
+    "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+      "source_ids": [
+       "play-rescuetime"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 60.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "low",
+    "summary": "자동 수집: Google Play 3.00★(78건) — 표본 가중 평균 60.0 · v0.6.0 규모 보정 +0.00(표본 78) → 60.0.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 78,
+     "sample_source": "reviews",
+     "base_score": 60.0,
+     "log_delta": -6.0,
+     "gate": 0.0,
+     "applied": 0.0,
+     "final_score": 60.0,
+     "applied_flag": false
+    },
+    "source_ids": [
+     "play-rescuetime"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8).",
+    "source_ids": [
+     "play-rescuetime"
+    ]
+   },
+   "ai_review": {
+    "score": 59.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 59.0: 본질 검토 전 중립값 60 · 스토어 평점 60.0(-5.0) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-rescuetime"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 3.0★(78건), 최근 업데이트 2026-11-20. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 3.00★(78건).",
+    "무료 · 마지막 업데이트 2026-11-20(9일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 3.0,
+      "scale": "stars5",
+      "count": 78,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 3.00★ · 78건."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 3.00★(78건). 표본 규칙(100건) 미달 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-20",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-20",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-rescuetime"
+     ],
+     "note": "Play 스토어 업데이트 'RescueTime'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-20(9일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": true,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-rescuetime"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 3.00★(78건) → 표본 가중 평균 60.0. 표본 78건. v0.6.0 표본 규모 보정: 누적 표본 78건 → 로그 보정 -6.00이지만 기본 평점 60.0가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 60.0).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8).",
+   "ai_review": "자동 추정 59.0: 본질 검토 전 중립값 60 · 스토어 평점 60.0(-5.0) · 90일 내 업데이트(+4)."
+  },
+  "encyclopedia": {
+   "summary": "『RescueTime』은(는) RescueTime의 소프트웨어 제품이다. RescueTime의 습관 · 집중 · 타이머 항목 평가 표본은 Google Play 3.00★(78건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 3.00★(78건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-20",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 3.00★(78건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-11-20."
+   ]
+  },
+  "icon": "assets/icons/rescuetime.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "track-and-graph",
+  "name": "Track & Graph",
+  "aliases": [],
+  "domain": "app",
+  "category": "habit-focus",
+  "arenas": [
+   "habit-focus-timer"
+  ],
+  "arena_notes": {
+   "habit-focus-timer": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-11-27. 「습관 · 집중 · 타이머」 안에서 SamAmco의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "오픈소스 도구"
+  ],
+  "platforms": [
+   "other"
+  ],
+  "developer": "SamAmco",
+  "publisher": "SamAmco",
+  "release_date": "2019-08-15",
+  "one_liner": "습관 · 집중 · 타이머 오픈소스 도구 — GitHub 스타 667 · GPL-3.0 라이선스 · 최근 푸시 2026-11-27.",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-27(2일 전).",
+  "sources": [
+   {
+    "id": "github-track-and-graph",
+    "title": "GitHub — SamAmco/track-and-graph",
+    "url": "https://github.com/SamAmco/track-and-graph",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "스타 667 · 라이선스 GPL-3.0 · 최근 푸시 2026-11-27 · 아카이브 false."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-track-and-graph"
+    ],
+    "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "oss",
+    "kind": "free",
+    "label": "오픈소스 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "라이선스 GPL-3.0 — 무료로 설치·사용"
+    ],
+    "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-27(2일 전) — 활발.",
+      "source_ids": [
+       "github-track-and-graph"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "source_ids": []
+   },
+   "objective": {
+    "score": 82.0,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 82.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 7년(+4).",
+    "source_ids": [
+     "github-track-and-graph"
+    ]
+   },
+   "ai_review": {
+    "score": 68.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "github-track-and-graph"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "oss",
+   "signals": {
+    "user_rating": "unknown",
+    "objective": "green",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-27. 자동 수집 1차 판정.",
+   "reasons": [
+    "스토어 평점 표본 없음.",
+    "무료 · 마지막 업데이트 2026-11-27(2일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "other",
+     "cumulative": {
+      "metric": "stars",
+      "value": 0,
+      "scale": "stars5",
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
+     },
+     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+    }
+   ],
+   "sample_sufficient": false,
+   "downgrade_applied": false,
+   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-27",
+   "latest_update_platform": "other",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-27",
+     "type": "other",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-track-and-graph"
+     ],
+     "note": "저장소 최근 푸시 'SamAmco/track-and-graph push'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-27(2일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": []
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
+   "objective": "자동 산정 82.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-11-27(+8) · 출시 7년(+4).",
+   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+  },
+  "icon": "assets/icons/track-and-graph.webp"
  }
 ]

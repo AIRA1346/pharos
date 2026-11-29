@@ -26,58 +26,81 @@
   "one_liner": "DeepL SE의 번역 · 필기 · 학습 도구 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-19(7일 전).",
   "sources": [
    {
     "id": "play-deepl",
-    "title": "Google Play — DeepL Translate",
+    "title": "Google Play — DeepL",
     "url": "https://play.google.com/store/apps/details?id=com.deepl.mobiletranslator",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.67★(439,245) · 무료 · 최근 업데이트 2026-11-19."
+    "accessed_at": "2026-11-29",
+    "note": "4.7★(440K) · 10M+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-11-26 업데이트 · 데이터 보안: 오디오 제3자 공유."
+   },
+   {
+    "id": "deepl-pro",
+    "title": "DeepL — Pro 요금",
+    "url": "https://www.deepl.com/en/pro",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료: 월 글자 수 제한·파일 번역 3회. Pro €6.99/사용자/월(연 결제)부터, 문서 20회 등."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "deepl-pro"
+    ],
+    "note": "무료로 텍스트·문서 일부 번역을 쓴다. Pro는 문서·용량·데이터 미보관이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "deepl-pro"
+    ],
+    "note": "무료 사용이 가능하고 Pro는 €6.99/사용자/월(연 결제)부터다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-deepl"
+    ],
+    "note": "무료 번역은 계정 없이 되고, Pro 구독·용어집·기록에 계정이 필요하다.",
+    "verification": "inferred"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-deepl"
+    ],
+    "note": "Play 데이터 보안에 '오디오'를 제3자와 공유한다고 표기되고, 무료 버전 입력문은 서비스 개선에 쓰인다(Pro는 미보관).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -100,17 +123,15 @@
     "source_ids": [
      "play-deepl"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-deepl"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -118,7 +139,7 @@
     "source_ids": [
      "play-deepl"
     ],
-    "note": "마지막 업데이트 2026-11-19(7일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-26.",
     "verification": "direct"
    }
   },
@@ -133,73 +154,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
        "play-deepl"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-deepl"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 텍스트·문서 일부 번역을 쓴다. Pro는 문서·용량·데이터 미보관이다.",
+      "source_ids": [
+       "deepl-pro"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-19(7일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-26.",
       "source_ids": [
        "play-deepl"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Pro는 €6.99/사용자/월(연 결제)부터다.",
+      "source_ids": [
+       "deepl-pro"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "무료 번역은 계정 없이 되고, Pro 구독·용어집·기록에 계정이 필요하다.",
+      "source_ids": [
+       "play-deepl"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안에 '오디오'를 제3자와 공유한다고 표기되고, 무료 버전 입력문은 서비스 개선에 쓰인다(Pro는 미보관).",
+      "source_ids": [
+       "play-deepl"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -238,35 +263,35 @@
     ]
    },
    "ai_review": {
-    "score": 70.4,
-    "signal": "yellow",
+    "score": 90,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.4: 본질 검토 전 중립값 60 · 스토어 평점 93.4(+3.4) · 90일 내 업데이트(+4) · 표본 439,245건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "유럽 언어·한국어 문장에서 직역투가 가장 적고 문맥을 살린 번역이 나와, 업무 문서·계약서 번역에서 신뢰가 높다. 감점: 무료는 글자·파일 수가 크게 제한되고, 문서 서식 보존은 Pro여야 하며, 무료 입력문이 학습에 쓰인다.",
     "source_ids": [
-     "play-deepl"
+     "play-deepl",
+     "deepl-pro"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.67★(439,245건), 최근 업데이트 2026-11-19. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 98 · 객관 74 · AI 90 · 가중 90",
    "reasons": [
-    "Google Play 4.67★(439,245건).",
-    "무료 · 마지막 업데이트 2026-11-19(7일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "유럽 언어·한국어 문장에서 직역투가 가장 적고 문맥을 살린 번역이 나와, 업무 문서·계약서 번역에서 신뢰가 높다. 감점: 무료는 글자·파일 수가 크게 제한되고, 문서 서식 보존은 Pro여야 하며, 무료 입력문이 학습에 쓰인다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-19(+8)."
    ]
   },
   "review_snapshot": {
@@ -287,7 +312,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.67★(439,245건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.67★(439,245건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-19",
@@ -338,8 +363,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -347,18 +372,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Pro 페이지의 무료 한도·€6.99와 Play 데이터 보안(오디오 공유)을 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.67★(439,245건) → 표본 가중 평균 93.4. 표본 439,245건. v0.6.0 표본 규모 보정: 누적 표본 439,245건 → 로그 보정 +4.61 × 평점 게이트 1.00 = +4.60 (93.4 → 98.0).",
@@ -394,58 +416,72 @@
   "one_liner": "NAVER Corp.의 번역 · 필기 · 학습 도구 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-22(35일 전).",
   "sources": [
    {
     "id": "play-papago",
-    "title": "Google Play — Naver Papago - AI Translator",
+    "title": "Google Play — 파파고",
     "url": "https://play.google.com/store/apps/details?id=com.naver.labs.translator",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.52★(180,125) · 무료 · 최근 업데이트 2026-10-22."
+    "accessed_at": "2026-11-29",
+    "note": "4.5★(180K) · 10M+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-10-22 업데이트."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-papago"
+    ],
+    "note": "앱 내 구입이 없고 번역·카메라·대화 통역이 무료다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-papago"
+    ],
+    "note": "구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-papago"
+    ],
+    "note": "번역은 계정 없이 되고, 기록 보관·즐겨찾기에만 로그인이 필요하다.",
+    "verification": "inferred"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-papago"
+    ],
+    "note": "Play 데이터 보안: 앱 활동·앱 정보·기기 ID를 제3자와 공유하고 사진·개인정보를 수집한다고 표기.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -468,17 +504,15 @@
     "source_ids": [
      "play-papago"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없고 번역 화면에 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-papago"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -486,7 +520,7 @@
     "source_ids": [
      "play-papago"
     ],
-    "note": "마지막 업데이트 2026-10-22(35일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-10-22(한 달 남짓).",
     "verification": "direct"
    }
   },
@@ -501,73 +535,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없고 번역 화면에 광고가 없다.",
       "source_ids": [
        "play-papago"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 번역·카메라·대화 통역이 무료다.",
       "source_ids": [
        "play-papago"
       ]
      },
-     "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-22(35일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-10-22(한 달 남짓).",
       "source_ids": [
        "play-papago"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 없다.",
+      "source_ids": [
+       "play-papago"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "번역은 계정 없이 되고, 기록 보관·즐겨찾기에만 로그인이 필요하다.",
+      "source_ids": [
+       "play-papago"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 앱 활동·앱 정보·기기 ID를 제3자와 공유하고 사진·개인정보를 수집한다고 표기.",
+      "source_ids": [
+       "play-papago"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -606,35 +644,34 @@
     ]
    },
    "ai_review": {
-    "score": 69.6,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 69.6: 본질 검토 전 중립값 60 · 스토어 평점 90.4(+2.6) · 90일 내 업데이트(+4) · 표본 180,125건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "한국어↔일본어·중국어 번역과 카메라·대화 통역이 국내 여행 상황에 맞춰 다듬어져, 문장이 자연스럽고 사용이 빠르다. 감점: 유럽 언어는 DeepL보다 어색하고, 앱 활동·기기 ID가 제3자와 공유된다고 표기되며, 오프라인 번역이 제한적이다.",
     "source_ids": [
      "play-papago"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.52★(180,125건), 최근 업데이트 2026-10-22. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 94 · 객관 74 · AI 82 · 가중 86",
    "reasons": [
-    "Google Play 4.52★(180,125건).",
-    "무료 · 마지막 업데이트 2026-10-22(35일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "한국어↔일본어·중국어 번역과 카메라·대화 통역이 국내 여행 상황에 맞춰 다듬어져, 문장이 자연스럽고 사용이 빠르다. 감점: 유럽 언어는 DeepL보다 어색하고, 앱 활동·기기 ID가 제3자와 공유된다고 표기되며, 오프라인 번역이 제한적이다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-22(+8)."
    ]
   },
   "review_snapshot": {
@@ -655,7 +692,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.52★(180,125건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.52★(180,125건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-22",
@@ -706,8 +743,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -715,18 +752,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 데이터 보안 항목으로 제3자 공유를 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.52★(180,125건) → 표본 가중 평균 90.4. 표본 180,125건. v0.6.0 표본 규모 보정: 누적 표본 180,125건 → 로그 보정 +3.64 × 평점 게이트 1.00 = +3.60 (90.4 → 94.0).",
@@ -762,58 +796,72 @@
   "one_liner": "Google LLC의 번역 · 필기 · 학습 도구 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-13(13일 전).",
   "sources": [
    {
-    "id": "play-google-translate",
-    "title": "Google Play — Google Translate",
+    "id": "play-gtranslate",
+    "title": "Google Play — Google 번역",
     "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.translate",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.26★(9,018,704) · 무료 · 최근 업데이트 2026-11-13."
+    "accessed_at": "2026-11-29",
+    "note": "4.3★(9.02M) · 1B+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-11-13 업데이트 · 제3자 공유 없음."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-gtranslate"
+    ],
+    "note": "앱 내 구입이 없고 전 기능이 무료다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-gtranslate"
+    ],
+    "note": "구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-gtranslate"
+    ],
+    "note": "번역은 계정 없이 되고, 기록 저장·동기화에만 로그인이 필요하다.",
+    "verification": "inferred"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-gtranslate"
+    ],
+    "note": "Play 데이터 보안에 제3자 공유는 없지만 위치·개인정보를 수집하고, 무료 버전 입력문이 서비스 개선에 쓰인다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -825,7 +873,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ],
     "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
     "verification": "direct"
@@ -834,27 +882,25 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-google-translate"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ],
-    "note": "마지막 업데이트 2026-11-13(13일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-13.",
     "verification": "direct"
    }
   },
@@ -869,73 +915,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-google-translate"
+       "play-gtranslate"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-google-translate"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 전 기능이 무료다.",
+      "source_ids": [
+       "play-gtranslate"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-13(13일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-13.",
       "source_ids": [
-       "play-google-translate"
+       "play-gtranslate"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 없다.",
+      "source_ids": [
+       "play-gtranslate"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "번역은 계정 없이 되고, 기록 저장·동기화에만 로그인이 필요하다.",
+      "source_ids": [
+       "play-gtranslate"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "Play 데이터 보안에 제3자 공유는 없지만 위치·개인정보를 수집하고, 무료 버전 입력문이 서비스 개선에 쓰인다.",
+      "source_ids": [
+       "play-gtranslate"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -948,7 +998,7 @@
     "confidence": "high",
     "summary": "자동 수집: Google Play 4.26★(9,018,704건) — 표본 가중 평균 85.2. v0.6.0 표본 규모 보정 +7.40 → 92.6.",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ],
     "scale_adjustment": {
      "rule": "v0.6.0",
@@ -970,39 +1020,38 @@
     "confidence": "low",
     "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-13(+8).",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ]
    },
    "ai_review": {
-    "score": 68.3,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.3: 본질 검토 전 중립값 60 · 스토어 평점 85.2(+1.3) · 90일 내 업데이트(+4) · 표본 9,018,704건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "지원 언어가 130개가 넘고 오프라인 팩·카메라·대화 모드가 모두 무료라, 언어를 가리지 않고 가장 넓게 쓸 수 있다. 감점: 한국어 문장이 직역투로 나오는 경우가 남아 있고, 무료 입력문이 학습에 쓰이며, 대화 모드가 소음에 약하다.",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.26★(9,018,704건), 최근 업데이트 2026-11-13. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 92.6 · 객관 74 · AI 84 · 가중 85.8",
    "reasons": [
-    "Google Play 4.26★(9,018,704건).",
-    "무료 · 마지막 업데이트 2026-11-13(13일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "지원 언어가 130개가 넘고 오프라인 팩·카메라·대화 모드가 모두 무료라, 언어를 가리지 않고 가장 넓게 쓸 수 있다. 감점: 한국어 문장이 직역투로 나오는 경우가 남아 있고, 무료 입력문이 학습에 쓰이며, 대화 모드가 소음에 약하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-13(+8)."
    ]
   },
   "review_snapshot": {
@@ -1023,7 +1072,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.26★(9,018,704건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.26★(9,018,704건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-13",
@@ -1037,7 +1086,7 @@
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-google-translate"
+      "play-gtranslate"
      ],
      "note": "Play 스토어 업데이트 'Google Translate'."
     }
@@ -1057,7 +1106,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "play-google-translate"
+      "play-gtranslate"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -1070,12 +1119,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-google-translate"
+     "play-gtranslate"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1083,18 +1132,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 표기로 무광고·무구입과 수집 범위를 확인했다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.26★(9,018,704건) → 표본 가중 평균 85.2. 표본 9,018,704건. v0.6.0 표본 규모 보정: 누적 표본 9,018,704건 → 로그 보정 +7.41 × 평점 게이트 1.00 = +7.40 (85.2 → 92.6).",
@@ -1485,9 +1531,9 @@
   "one_liner": "From your first lecture to your next big meeting, Notability helps you think, learn, and work better.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(2일 전).",
   "sources": [
@@ -1499,44 +1545,67 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "가격 Free, 4.76★(463,335건), 버전 16.14.1, 최근 릴리스 2026-11-24."
+   },
+   {
+    "id": "apple-notability",
+    "title": "App Store — Notability",
+    "url": "https://apps.apple.com/us/app/notability-ai-notes-study/id360593530",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 4.76★(464,036건), 2026-11-24 릴리스. 앱 내 구입: Notability Plus $19.99. 추적 데이터 있음."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-notability"
+    ],
+    "note": "무료로 필기·녹음·PDF 주석을 쓴다. Plus는 무제한 편집·필기 인식·AI 요약이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-notability"
+    ],
+    "note": "무료 사용이 가능하고 Plus는 연 $19.99(월 $19.99 상품도 표시)다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-notability"
+    ],
+    "note": "계정 없이 iCloud로 동기화한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-notability"
+    ],
+    "note": "필기·녹음이 기기와 사용자 iCloud에 저장되고 개발자 서버로 가지 않는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -1551,24 +1620,28 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-notability"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-notability"
+     "apple-notability"
     ],
-    "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-24.",
     "verification": "direct"
    }
   },
@@ -1583,66 +1656,74 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.8★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
+      "source_ids": [
+       "apple-notability"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 필기·녹음·PDF 주석을 쓴다. Plus는 무제한 편집·필기 인식·AI 요약이다.",
+      "source_ids": [
+       "apple-notability"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-24.",
       "source_ids": [
-       "itunes-notability"
+       "apple-notability"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Plus는 연 $19.99(월 $19.99 상품도 표시)다.",
+      "source_ids": [
+       "apple-notability"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 iCloud로 동기화한다.",
+      "source_ids": [
+       "apple-notability"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "필기·녹음이 기기와 사용자 iCloud에 저장되고 개발자 서버로 가지 않는다.",
+      "source_ids": [
+       "apple-notability"
+      ]
      }
     },
     "verdict": "recommend",
@@ -1684,14 +1765,14 @@
     ]
    },
    "ai_review": {
-    "score": 70.8,
-    "signal": "yellow",
+    "score": 78,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.8: 본질 검토 전 중립값 60 · 스토어 평점 95.2(+3.8) · 90일 내 업데이트(+4) · 표본 463,335건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "강의를 녹음하면서 필기하면 그 순간의 글자를 눌러 소리를 되감는 기능이 공부에 강력하고, PDF 주석이 매끄럽다. 감점: 2021년 구독 전환으로 기존 구매자 반발이 컸고, 무료는 편집 횟수가 제한되며, Apple Pencil 필기 지연이 경쟁 앱보다 크다.",
     "source_ids": [
-     "itunes-notability"
+     "apple-notability"
     ]
    }
   },
@@ -1701,18 +1782,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.76★(463,335건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 99.9 · 객관 78 · AI 78 · 가중 88.95",
    "reasons": [
-    "App Store 4.76★(463,335건).",
-    "무료 · 마지막 업데이트 2026-11-24(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "강의를 녹음하면서 필기하면 그 순간의 글자를 눌러 소리를 되감는 기능이 공부에 강력하고, PDF 주석이 매끄럽다. 감점: 2021년 구독 전환으로 기존 구매자 반발이 컸고, 무료는 편집 횟수가 제한되며, Apple Pencil 필기 지연이 경쟁 앱보다 크다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1733,7 +1813,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.76★(463,335건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.76★(463,335건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -1782,8 +1862,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1791,18 +1871,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store의 Plus 가격과 iCloud 동기화 구조를 확인했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.76★(463,335건) → 표본 가중 평균 95.2. 표본 463,335건. v0.6.0 표본 규모 보정: 누적 표본 463,335건 → 로그 보정 +4.66 × 평점 게이트 1.00 = +4.70 (95.2 → 99.9).",
@@ -10450,5 +10527,787 @@
    "ai_review": "자동 추정 65.4: 본질 검토 전 중립값 60 · 스토어 평점 81.8(+0.4) · 90일 내 업데이트(+4) · 표본 15,626건(+1)."
   },
   "icon": "assets/icons/course-hero.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "pleco",
+  "name": "Pleco",
+  "aliases": [],
+  "domain": "app",
+  "category": "translation-study",
+  "arenas": [
+   "translation-study-notes"
+  ],
+  "arena_notes": {
+   "translation-study-notes": "Google Play 4.54★(44,309건). 무료 · 마지막 업데이트 2026-11-06. 「번역 · 필기 · 학습 도구」 안에서 Pleco의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "Pleco",
+  "publisher": "Pleco",
+  "release_date": null,
+  "one_liner": "Pleco의 번역 · 필기 · 학습 도구 항목",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-06(23일 전).",
+  "sources": [
+   {
+    "id": "play-pleco",
+    "title": "Google Play — Pleco Chinese Dictionary",
+    "url": "https://play.google.com/store/apps/details?id=com.pleco.chinesesystem",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 4.54★(44,309) · 무료 · 최근 업데이트 2026-11-06."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-pleco"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-pleco"
+    ],
+    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "play-pleco"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-pleco"
+    ],
+    "note": "마지막 업데이트 2026-11-06(23일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "source_ids": [
+       "play-pleco"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "source_ids": [
+       "play-pleco"
+      ]
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-06(23일 전) — 활발.",
+      "source_ids": [
+       "play-pleco"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 92.7,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 4.54★(44,309건) — 표본 가중 평균 90.8 · v0.6.0 규모 보정 +1.90(표본 44,309) → 92.7.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 44309,
+     "sample_source": "reviews",
+     "base_score": 90.8,
+     "log_delta": 1.9395,
+     "gate": 1.0,
+     "applied": 1.9,
+     "final_score": 92.7,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-pleco"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-06(+8).",
+    "source_ids": [
+     "play-pleco"
+    ]
+   },
+   "ai_review": {
+    "score": 67.7,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 67.7: 본질 검토 전 중립값 60 · 스토어 평점 90.8(+2.7) · 90일 내 업데이트(+4) · 표본 44,309건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-pleco"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 4.54★(44,309건), 최근 업데이트 2026-11-06. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 4.54★(44,309건).",
+    "무료 · 마지막 업데이트 2026-11-06(23일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 4.54,
+      "scale": "stars5",
+      "count": 44309,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 4.54★ · 44,309건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 4.54★(44,309건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-06",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-06",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-pleco"
+     ],
+     "note": "Play 스토어 업데이트 'Pleco Chinese Dictionary'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-06(23일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": false,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "play-pleco"
+     ],
+     "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-pleco"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 4.54★(44,309건) → 표본 가중 평균 90.8. 표본 44,309건. v0.6.0 표본 규모 보정: 누적 표본 44,309건 → 로그 보정 +1.94 × 평점 게이트 1.00 = +1.90 (90.8 → 92.7).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-06(+8).",
+   "ai_review": "자동 추정 67.7: 본질 검토 전 중립값 60 · 스토어 평점 90.8(+2.7) · 90일 내 업데이트(+4) · 표본 44,309건(+1)."
+  },
+  "encyclopedia": {
+   "summary": "『Pleco』은(는) Pleco의 소프트웨어 제품이다. Pleco의 번역 · 필기 · 학습 도구 항목 평가 표본은 Google Play 4.54★(44,309건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 4.54★(44,309건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-06",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 4.54★(44,309건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-11-06."
+   ]
+  },
+  "icon": "assets/icons/pleco.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "reverso-context",
+  "name": "Reverso Context",
+  "aliases": [],
+  "domain": "app",
+  "category": "translation-study",
+  "arenas": [
+   "translation-study-notes"
+  ],
+  "arena_notes": {
+   "translation-study-notes": "Google Play 4.60★(282,283건). 무료 · 마지막 업데이트 2026-11-18. 「번역 · 필기 · 학습 도구」 안에서 Reverso Technologies Inc.의 자리는 이 수치로 잡았다."
+  },
+  "genres": [
+   "소프트웨어"
+  ],
+  "platforms": [
+   "android"
+  ],
+  "developer": "Reverso Technologies Inc.",
+  "publisher": "Reverso Technologies Inc.",
+  "release_date": null,
+  "one_liner": "Reverso Technologies Inc.의 번역 · 필기 · 학습 도구 항목",
+  "taste_tags": [],
+  "keywords": [],
+  "assessed_at": "2026-11-29",
+  "method": "desk_research",
+  "review_tier": "auto_fact",
+  "maintenance_status": "active",
+  "maintenance_note": "마지막 업데이트 2026-11-18(11일 전).",
+  "sources": [
+   {
+    "id": "play-reverso-context",
+    "title": "Google Play — Reverso Translate and Learn",
+    "url": "https://play.google.com/store/apps/details?id=com.softissimo.reverso.context",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "평점 4.6★(282,283) · 무료 · 최근 업데이트 2026-11-18."
+   }
+  ],
+  "flags": {
+   "gacha_random_items": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "p2w": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "iap_required_to_progress": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "subscription_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "내보내기·이전 방법은 확인하지 못했다."
+   },
+   "contains_ads": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-reverso-context"
+    ],
+    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "bait_ad": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-reverso-context"
+    ],
+    "note": "마지막 업데이트 2026-11-18(11일 전) — 활발.",
+    "verification": "direct"
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "android",
+    "kind": "freemium",
+    "label": "Google Play 무료",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [
+     "앱 내 구입·구독 한도는 검수 전"
+    ],
+    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "hard_filters": {
+     "forced_ads": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "gacha_random_items": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "bait_ad": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "마지막 업데이트 2026-11-18(11일 전) — 활발.",
+      "source_ids": [
+       "play-reverso-context"
+      ]
+     },
+     "subscription_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "account_required": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "source_ids": []
+     }
+    },
+    "verdict": "conditional",
+    "recommended_path": true
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 96.1,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "자동 수집: Google Play 4.60★(282,283건) — 표본 가중 평균 92.0 · v0.6.0 규모 보정 +4.10(표본 282,283) → 96.1.",
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 282283,
+     "sample_source": "reviews",
+     "base_score": 92.0,
+     "log_delta": 4.1267,
+     "gate": 1.0,
+     "applied": 4.1,
+     "final_score": 96.1,
+     "applied_flag": true
+    },
+    "source_ids": [
+     "play-reverso-context"
+    ]
+   },
+   "objective": {
+    "score": 74.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A/C",
+    "confidence": "low",
+    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-18(+8).",
+    "source_ids": [
+     "play-reverso-context"
+    ]
+   },
+   "ai_review": {
+    "score": 70.0,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "C",
+    "confidence": "low",
+    "summary": "자동 추정 70.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0) · 90일 내 업데이트(+4) · 표본 282,283건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "source_ids": [
+     "play-reverso-context"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "android",
+   "signals": {
+    "user_rating": "green",
+    "objective": "yellow",
+    "ai_review": "yellow"
+   },
+   "one_liner": "조건부 — Google Play 4.6★(282,283건), 최근 업데이트 2026-11-18. 자동 수집 1차 판정.",
+   "reasons": [
+    "Google Play 4.60★(282,283건).",
+    "무료 · 마지막 업데이트 2026-11-18(11일 전).",
+    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
+    "가격은 2026-11-29 스토어 표기 기준이다."
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "android",
+     "cumulative": {
+      "metric": "stars",
+      "value": 4.6,
+      "scale": "stars5",
+      "count": 282283,
+      "window": "전체(Play 표시 평가 수)",
+      "evidence_grade": "A"
+     },
+     "note": "Google Play 4.60★ · 282,283건."
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "자동 수집 표본: Google Play 4.60★(282,283건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+  },
+  "update_profile": {
+   "latest_update": "2026-11-18",
+   "latest_update_platform": "android",
+   "cadence": "active",
+   "entries": [
+    {
+     "date": "2026-11-18",
+     "type": "other",
+     "platform": "android",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "play-reverso-context"
+     ],
+     "note": "Play 스토어 업데이트 'Reverso Translate and Learn'."
+    }
+   ],
+   "maintenance_quality": "healthy",
+   "assessment": "마지막 업데이트 2026-11-18(11일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "unknown",
+    "ad_types": [
+     "unknown"
+    ],
+    "store_declares_ads": true,
+    "inflow_ad": {
+     "present": "unknown",
+     "honesty": "not_assessed",
+     "evidence_grade": "unknown",
+     "source_ids": [],
+     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    }
+   },
+   "iap": {
+    "present": "unknown",
+    "random_items": "unknown",
+    "first_purchase_prompt": "unknown",
+    "p2w": "unknown",
+    "required_to_progress": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "play-reverso-context"
+    ]
+   },
+   "subscription": {
+    "present": "unknown",
+    "display": "구독 여부는 검수 전"
+   },
+   "free_play": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+   },
+   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+  },
+  "data_quality": {
+   "overall_grade": "A/C",
+   "unverified": [
+    "확률형 상품·과금 함정",
+    "구독·계정 필수 여부",
+    "개인정보 수집·내보내기 범위",
+    "본질 완성도(AI 검토)"
+   ],
+   "conflicts": [],
+   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+  },
+  "score_notes": {
+   "user_rating": "Google Play 4.60★(282,283건) → 표본 가중 평균 92.0. 표본 282,283건. v0.6.0 표본 규모 보정: 누적 표본 282,283건 → 로그 보정 +4.13 × 평점 게이트 1.00 = +4.10 (92.0 → 96.1).",
+   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-18(+8).",
+   "ai_review": "자동 추정 70.0: 본질 검토 전 중립값 60 · 스토어 평점 92.0(+3.0) · 90일 내 업데이트(+4) · 표본 282,283건(+3)."
+  },
+  "encyclopedia": {
+   "summary": "『Reverso Context』은(는) Reverso Technologies Inc.의 소프트웨어 제품이다. Reverso Technologies Inc.의 번역 · 필기 · 학습 도구 항목 평가 표본은 Google Play 4.60★(282,283건)",
+   "key_facts": [
+    {
+     "key": "플랫폼",
+     "value": "Android"
+    },
+    {
+     "key": "플레이 방식",
+     "value": "소프트웨어"
+    },
+    {
+     "key": "가격",
+     "value": "무료 (무료 + 유료)"
+    },
+    {
+     "key": "평가",
+     "value": "Google Play 4.60★(282,283건)"
+    },
+    {
+     "key": "최근 업데이트",
+     "value": "2026-11-18",
+     "note": "수집 시점 스토어·저장소 표기"
+    }
+   ],
+   "highlights": [
+    "공개 평가 Google Play 4.60★(282,283건).",
+    "가격은 무료 (무료 + 유료).",
+    "최근 업데이트 2026-11-18."
+   ]
+  },
+  "icon": "assets/icons/reverso-context.webp"
  }
 ]

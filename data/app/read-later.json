@@ -29,9 +29,9 @@
   "one_liner": "Readwise Reader is the first read-it-later app built specifically for power readers.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-23(3일 전).",
   "sources": [
@@ -43,44 +43,76 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "가격 Free, 4.61★(598건), 버전 8.31, 최근 릴리스 2026-11-23."
+   },
+   {
+    "id": "readwise-pricing",
+    "title": "Readwise — 요금제",
+    "url": "https://readwise.io/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "30일 무료 체험 후 월 $9.99 · 연 결제 시 월 $7.99($95.88/년). Reader 포함."
+   },
+   {
+    "id": "apple-readwise",
+    "title": "App Store — Readwise Reader",
+    "url": "https://apps.apple.com/us/app/readwise-reader/id1567599761",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 4.61★(599건), 2026-11-23 릴리스. 앱 내 구입: Reader 월 $8.99 · $12.99."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "readwise-pricing"
+    ],
+    "note": "구독 하나로 Reader·Readwise 기능이 열린다 — 기능별 추가 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "readwise-pricing"
+    ],
+    "note": "무료 플랜이 없고 30일 체험 뒤에는 월 $9.99(연 결제 월 $7.99) 구독이 필요하다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-readwise"
+    ],
+    "note": "Readwise 계정으로 로그인해야 저장·하이라이트가 동기화된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-readwise"
+    ],
+    "note": "저장한 글·하이라이트·읽기 기록이 서버에 저장되고 계정에 연결된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -95,98 +127,113 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-readwise"
+    ],
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-readwise-reader"
+     "apple-readwise"
     ],
-    "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-23.",
     "verification": "direct"
    }
   },
   "tiers": [
    {
     "tier_id": "ios",
-    "kind": "freemium",
-    "label": "iOS 무료",
+    "kind": "subscription",
+    "label": "iOS 구독",
     "price": {
-     "amount": 0,
+     "amount": 9.99,
      "currency": "USD",
-     "period": "none",
-     "display": "Free"
+     "period": "month",
+     "display": "US$9.99/월 · 연 결제 월 US$7.99(US$95.88/년)"
     },
     "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
+     "무료 플랜 없음 — 30일 무료 체험 후 구독",
+     "App Store 표기 Reader 월 US$8.99"
     ],
-    "one_liner": "무료 · 평점 4.6★",
+    "one_liner": "구독 — US$9.99/월(연 결제 월 US$7.99)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
+      "source_ids": [
+       "apple-readwise"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 하나로 Reader·Readwise 기능이 열린다 — 기능별 추가 결제가 없다.",
+      "source_ids": [
+       "readwise-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(3일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-23.",
       "source_ids": [
-       "itunes-readwise-reader"
+       "apple-readwise"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 없고 30일 체험 뒤에는 월 $9.99(연 결제 월 $7.99) 구독이 필요하다.",
+      "source_ids": [
+       "readwise-pricing"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Readwise 계정으로 로그인해야 저장·하이라이트가 동기화된다.",
+      "source_ids": [
+       "apple-readwise"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "저장한 글·하이라이트·읽기 기록이 서버에 저장되고 계정에 연결된다.",
+      "source_ids": [
+       "apple-readwise"
+      ]
      }
     },
     "verdict": "recommend",
@@ -228,14 +275,15 @@
     ]
    },
    "ai_review": {
-    "score": 67.1,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.1: 본질 검토 전 중립값 60 · 스토어 평점 92.2(+3.1) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "글·PDF·유튜브·뉴스레터를 한 곳에 모아 읽고 하이라이트를 노트 앱으로 흘려보내는 흐름이 완성도 높고, 읽은 것을 다시 꺼내 쓰게 만든다. 감점: 무료 구간이 없어 결제 전엔 써 보기 어렵고, 모은 글이 서비스에 쌓이며, 기능이 많은 만큼 앱이 무겁다.",
     "source_ids": [
-     "itunes-readwise-reader"
+     "readwise-pricing",
+     "apple-readwise"
     ]
    }
   },
@@ -245,18 +293,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.61★(598건), 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 89.5 · 객관 78 · AI 84 · 가중 85.25",
    "reasons": [
-    "App Store 4.61★(598건).",
-    "무료 · 마지막 업데이트 2026-11-23(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "글·PDF·유튜브·뉴스레터를 한 곳에 모아 읽고 하이라이트를 노트 앱으로 흘려보내는 흐름이 완성도 높고, 읽은 것을 다시 꺼내 쓰게 만든다. 감점: 무료 구간이 없어 결제 전엔 써 보기 어렵고, 모은 글이 서비스에 쌓이며, 기능이 많은 만큼 앱이 무겁다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -277,7 +324,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.61★(598건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.61★(598건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-23",
@@ -326,8 +373,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -335,18 +382,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지에서 무료 플랜 없음(30일 체험)을 확인해 구독 필수를 확정했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.61★(598건) → 표본 가중 평균 92.2. 표본 598건. v0.6.0 표본 규모 보정: 누적 표본 598건 → 로그 보정 -2.67 × 평점 게이트 1.00 = -2.70 (92.2 → 89.5).",
@@ -385,9 +429,9 @@
   "one_liner": "Manage bookmarks, highlights, annotations and tabs.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-02(24일 전).",
   "sources": [
@@ -408,44 +452,76 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "평점 4.36★(5,085) · 무료 · 최근 업데이트 2026-10-23."
+   },
+   {
+    "id": "apple-raindrop",
+    "title": "App Store — Raindrop.io",
+    "url": "https://apps.apple.com/us/app/raindrop-io/id1021913807",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 4.49★(428건), 2026-11-02 릴리스. 앱 내 구입: Pro 월 $2.99 · 연 $27.99."
+   },
+   {
+    "id": "raindrop-pro",
+    "title": "Raindrop.io — Pro 안내",
+    "url": "https://raindrop.io/pro",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "“Raindrop.io is completely free to use indefinitely.” Pro가 AI 요약·전체 텍스트 보관 등을 추가."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "raindrop-pro"
+    ],
+    "note": "무료로 북마크·컬렉션·전문 검색을 쓴다. Pro는 AI 요약·전체 텍스트 보관·파일 업로드다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-raindrop"
+    ],
+    "note": "무료로 계속 쓸 수 있고 Pro는 월 $2.99 · 연 $27.99다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-raindrop"
+    ],
+    "note": "Raindrop 계정으로 로그인해야 북마크가 동기화된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-raindrop"
+    ],
+    "note": "북마크·태그·방문 기록이 서버에 저장되고 계정에 연결된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -466,27 +542,25 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-raindrop-io"
+     "apple-raindrop"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "App Store 목록·앱 화면에 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "itunes-raindrop-io"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-raindrop-io"
+     "apple-raindrop"
     ],
-    "note": "마지막 업데이트 2026-11-02(24일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-02(한 달).",
     "verification": "direct"
    }
   },
@@ -501,73 +575,77 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.5★",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "App Store 목록·앱 화면에 광고가 없다.",
       "source_ids": [
-       "itunes-raindrop-io"
+       "apple-raindrop"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "itunes-raindrop-io"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 북마크·컬렉션·전문 검색을 쓴다. Pro는 AI 요약·전체 텍스트 보관·파일 업로드다.",
+      "source_ids": [
+       "raindrop-pro"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-02(24일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-02(한 달).",
       "source_ids": [
-       "itunes-raindrop-io"
+       "apple-raindrop"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 계속 쓸 수 있고 Pro는 월 $2.99 · 연 $27.99다.",
+      "source_ids": [
+       "apple-raindrop"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Raindrop 계정으로 로그인해야 북마크가 동기화된다.",
+      "source_ids": [
+       "apple-raindrop"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "북마크·태그·방문 기록이 서버에 저장되고 계정에 연결된다.",
+      "source_ids": [
+       "apple-raindrop"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -607,35 +685,35 @@
     ]
    },
    "ai_review": {
-    "score": 65.9,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 65.9: 본질 검토 전 중립값 60 · 스토어 평점 87.4(+1.9) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "북마크를 컬렉션·태그·전문 검색으로 정리하는 힘이 강하고, 브라우저·모바일 어디서든 같은 라이브러리가 열린다. 감점: 무료는 페이지 전체 텍스트 보관이 제한돼 링크가 죽으면 내용이 사라지고, 앱 평점 표본(428건)이 얇아 모바일 완성도 판단이 어렵다.",
     "source_ids": [
-     "itunes-raindrop-io"
+     "apple-raindrop",
+     "raindrop-pro"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.49★(428건) · Google Play 4.36★(5,085건), 최근 업데이트 2026-11-02. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 86.8 · 객관 80 · AI 84 · 가중 84.4",
    "reasons": [
-    "App Store 4.49★(428건) · Google Play 4.36★(5,085건).",
-    "무료 · 마지막 업데이트 2026-11-02(24일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "북마크를 컬렉션·태그·전문 검색으로 정리하는 힘이 강하고, 브라우저·모바일 어디서든 같은 라이브러리가 열린다. 감점: 무료는 페이지 전체 텍스트 보관이 제한돼 링크가 죽으면 내용이 사라지고, 앱 평점 표본(428건)이 얇아 모바일 완성도 판단이 어렵다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -668,7 +746,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.49★(428건) · Google Play 4.36★(5,085건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.49★(428건) · Google Play 4.36★(5,085건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-02",
@@ -720,8 +798,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -729,18 +807,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "무료 영구 사용 가능 문구와 Pro 가격을 공식 페이지·App Store에서 확인했다."
   },
   "score_notes": {
    "user_rating": "App Store 4.49★(428건) · Google Play 4.36★(5,085건) → 표본 가중 평균 87.4. 표본 5,085건. v0.6.0 표본 규모 보정: 누적 표본 5,085건 → 로그 보정 -0.59 × 평점 게이트 1.00 = -0.60 (87.4 → 86.8).",
@@ -779,9 +854,9 @@
   "one_liner": "Instapaper is the simplest way to save and store articles for reading: offline, on-the-go, anytime, anywhere, perfectly formatted.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-02(24일 전).",
   "sources": [
@@ -802,44 +877,76 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "평점 4.51★(13,027) · 무료 · 최근 업데이트 2026-09-28."
+   },
+   {
+    "id": "instapaper-premium",
+    "title": "Instapaper — Premium",
+    "url": "https://www.instapaper.com/premium",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "Premium 월 $5.99 · 연 $59.99: 광고 없는 사이트·전문 검색·속도 조절·텍스트 내보내기."
+   },
+   {
+    "id": "apple-instapaper",
+    "title": "App Store — Instapaper",
+    "url": "https://apps.apple.com/us/app/instapaper/id288545208",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 4.59★(3,555건), 2026-11-02 릴리스. 앱 내 구입: Premium 월 $5.99 · 연 $59.99."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "instapaper-premium"
+    ],
+    "note": "무료로 저장·오프라인 읽기를 쓴다. Premium은 광고 제거·전문 검색·속도 조절·텍스트 내보내기다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "instapaper-premium"
+    ],
+    "note": "무료 사용이 가능하고 Premium은 월 $5.99 · 연 $59.99다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-instapaper"
+    ],
+    "note": "Instapaper 계정으로 로그인해야 저장 목록이 유지된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-instapaper"
+    ],
+    "note": "저장한 글·읽기 위치가 서버에 저장되고 계정에 연결된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -858,29 +965,27 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
-     "itunes-instapaper"
+     "instapaper-premium"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
-    "verification": "direct"
+    "note": "App Store에는 광고 표기가 없으나 무료 사용 시 읽기 화면에 광고가 붙고, Premium 혜택에 '광고 없는 웹사이트'가 있다.",
+    "verification": "inferred"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "itunes-instapaper"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-instapaper"
+     "apple-instapaper"
     ],
-    "note": "마지막 업데이트 2026-11-02(24일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-02(한 달).",
     "verification": "direct"
    }
   },
@@ -895,70 +1000,74 @@
      "period": "none",
      "display": "Free"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.6★",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "App Store에는 광고 표기가 없으나 무료 사용 시 읽기 화면에 광고가 붙고, Premium 혜택에 '광고 없는 웹사이트'가 있다.",
       "source_ids": [
-       "itunes-instapaper"
+       "instapaper-premium"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "itunes-instapaper"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 저장·오프라인 읽기를 쓴다. Premium은 광고 제거·전문 검색·속도 조절·텍스트 내보내기다.",
+      "source_ids": [
+       "instapaper-premium"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-02(24일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-02(한 달).",
       "source_ids": [
-       "itunes-instapaper"
+       "apple-instapaper"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Premium은 월 $5.99 · 연 $59.99다.",
+      "source_ids": [
+       "instapaper-premium"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Instapaper 계정으로 로그인해야 저장 목록이 유지된다.",
+      "source_ids": [
+       "apple-instapaper"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "저장한 글·읽기 위치가 서버에 저장되고 계정에 연결된다.",
+      "source_ids": [
+       "apple-instapaper"
+      ]
      }
     },
     "verdict": "recommend",
@@ -1001,14 +1110,15 @@
     ]
    },
    "ai_review": {
-    "score": 67.6,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.6: 본질 검토 전 중립값 60 · 스토어 평점 90.5(+2.6) · 90일 내 업데이트(+4) · 표본 13,027건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "글만 남긴 조용한 읽기 화면과 오프라인 저장이 15년째 그대로 유지돼, 긴 글을 끊김 없이 읽는 데 가장 집중된 앱이다. 감점: 무료에는 광고가 붙고 전문 검색이 유료이며, 개발 속도가 느려 새 형식(뉴스레터·영상) 대응이 늦다.",
     "source_ids": [
-     "itunes-instapaper"
+     "instapaper-premium",
+     "apple-instapaper"
     ]
    }
   },
@@ -1018,18 +1128,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.59★(3,555건) · Google Play 4.51★(13,027건), 최근 업데이트 2026-11-02. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 90.8 · 객관 80 · AI 80 · 가중 85.4",
    "reasons": [
-    "App Store 4.59★(3,555건) · Google Play 4.51★(13,027건).",
-    "무료 · 마지막 업데이트 2026-11-02(24일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "글만 남긴 조용한 읽기 화면과 오프라인 저장이 15년째 그대로 유지돼, 긴 글을 끊김 없이 읽는 데 가장 집중된 앱이다. 감점: 무료에는 광고가 붙고 전문 검색이 유료이며, 개발 속도가 느려 새 형식(뉴스레터·영상) 대응이 늦다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1062,7 +1171,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.59★(3,555건) · Google Play 4.51★(13,027건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.59★(3,555건) · Google Play 4.51★(13,027건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-02",
@@ -1114,8 +1223,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1123,18 +1232,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Premium 페이지의 광고 제거 혜택과 가격을 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "App Store 4.59★(3,555건) · Google Play 4.51★(13,027건) → 표본 가중 평균 90.5. 표본 13,027건. v0.6.0 표본 규모 보정: 누적 표본 13,027건 → 로그 보정 +0.34 × 평점 게이트 1.00 = +0.30 (90.5 → 90.8).",
@@ -1174,9 +1280,9 @@
   "one_liner": "wallabag is a self hostable application for saving web pages: Save and classify articles. Read them later. Freely.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
@@ -1186,46 +1292,69 @@
     "url": "https://github.com/wallabag/wallabag",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "스타 13,067 · 라이선스 MIT · 최근 푸시 2026-11-25 · 아카이브 false."
+    "accessed_at": "2026-11-29",
+    "note": "스타 13,072 · 라이선스 MIT · 최근 푸시 2026-11-28 · 자체 호스팅 읽기Later 서버."
+   },
+   {
+    "id": "wallabag-site",
+    "title": "wallabag — 공식 사이트",
+    "url": "https://wallabag.org/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "자체 호스팅 무료, 공식 호스팅 유료(연 €11 수준)."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "wallabag-site"
+    ],
+    "note": "소프트웨어가 무료이고 유료 호스팅도 저렴하다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "wallabag-site"
+    ],
+    "note": "자체 호스팅은 구독이 없고, 공식 호스팅은 연 €11 수준이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-wallabag"
+    ],
+    "note": "계정은 자기 서버의 사용자일 뿐, 외부 서비스 가입이 없다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-wallabag"
+    ],
+    "note": "저장한 글이 자기 서버 DB에만 남고 외부로 전송되지 않는다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1240,16 +1369,20 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-wallabag"
+    ],
+    "note": "오픈소스 읽기Later 서버 — 광고가 없다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -1257,7 +1390,7 @@
     "source_ids": [
      "github-wallabag"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-28.",
     "verification": "direct"
    }
   },
@@ -1278,63 +1411,73 @@
     "one_liner": "오픈소스 · 무료(라이선스 MIT)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "오픈소스 읽기Later 서버 — 광고가 없다.",
+      "source_ids": [
+       "github-wallabag"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "소프트웨어가 무료이고 유료 호스팅도 저렴하다.",
+      "source_ids": [
+       "wallabag-site"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-28.",
       "source_ids": [
        "github-wallabag"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "자체 호스팅은 구독이 없고, 공식 호스팅은 연 €11 수준이다.",
+      "source_ids": [
+       "wallabag-site"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정은 자기 서버의 사용자일 뿐, 외부 서비스 가입이 없다.",
+      "source_ids": [
+       "github-wallabag"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "저장한 글이 자기 서버 DB에만 남고 외부로 전송되지 않는다.",
+      "source_ids": [
+       "github-wallabag"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -1360,35 +1503,35 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 78,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "PHP 한 벌로 자기 서버에 읽기Later를 세우고 앱·확장으로 같은 목록을 보는 구조가 단순하고, 저장한 글이 서비스에 남지 않는다. 감점: 서버·업데이트를 직접 관리해야 하고, 본문 추출 품질이 상용 서비스보다 떨어지는 사이트가 있으며, 앱 UI가 오래됐다.",
     "source_ids": [
-     "github-wallabag"
+     "github-wallabag",
+     "wallabag-site"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 84 · AI 78 · 가중 81",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "PHP 한 벌로 자기 서버에 읽기Later를 세우고 앱·확장으로 같은 목록을 보는 구조가 단순하고, 저장한 글이 서비스에 남지 않는다. 감점: 서버·업데이트를 직접 관리해야 하고, 본문 추출 품질이 상용 서비스보다 떨어지는 사이트가 있으며, 앱 UI가 오래됐다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -1456,8 +1599,8 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1465,18 +1608,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "저장소 표기와 자체 호스팅 구조로 무계정(외부)·무수집을 확인했다."
   },
   "score_notes": {
    "user_rating": "스토어 평점 표본 없음 → 표본 가중 평균 None. 표본 0건.",

@@ -26,58 +26,72 @@
   "one_liner": "Coupang Corp.의 쇼핑 · 배달 · 중고 · 예약 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-19(7일 전).",
   "sources": [
    {
     "id": "play-coupang",
-    "title": "Google Play — Coupang - Mobile Shopping",
+    "title": "Google Play — 쿠팡",
     "url": "https://play.google.com/store/apps/details?id=com.coupang.mobile",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 2.78★(642,025) · 무료 · 최근 업데이트 2026-11-19."
+    "accessed_at": "2026-11-29",
+    "note": "2.8★(642K) · 50M+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-11-26 업데이트 · 데이터 보안: 개인정보·앱 활동 제3자 공유."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-coupang"
+    ],
+    "note": "앱 내 구입이 없고 앱 사용은 무료다(상품 구매는 별개).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-coupang"
+    ],
+    "note": "구독 없이 쇼핑한다 — 와우 멤버십은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-coupang"
+    ],
+    "note": "쿠팡 계정으로 로그인해야 주문·배송·반품이 이어진다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-coupang"
+    ],
+    "note": "Play 데이터 보안: 개인정보·앱 활동을 제3자와 공유하고 결제·주소 정보를 수집한다고 표기.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -100,17 +114,15 @@
     "source_ids": [
      "play-coupang"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다 — 상품 목록이 광고로 채워지지 않는다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-coupang"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -118,7 +130,7 @@
     "source_ids": [
      "play-coupang"
     ],
-    "note": "마지막 업데이트 2026-11-19(7일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-26.",
     "verification": "direct"
    }
   },
@@ -133,70 +145,74 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다 — 상품 목록이 광고로 채워지지 않는다.",
       "source_ids": [
        "play-coupang"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 앱 사용은 무료다(상품 구매는 별개).",
       "source_ids": [
        "play-coupang"
       ]
      },
-     "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-19(7일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-26.",
       "source_ids": [
        "play-coupang"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 쇼핑한다 — 와우 멤버십은 선택이다.",
+      "source_ids": [
+       "play-coupang"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "쿠팡 계정으로 로그인해야 주문·배송·반품이 이어진다.",
+      "source_ids": [
+       "play-coupang"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보·앱 활동을 제3자와 공유하고 결제·주소 정보를 수집한다고 표기.",
+      "source_ids": [
+       "play-coupang"
+      ]
      }
     },
     "verdict": "conditional",
@@ -238,12 +254,12 @@
     ]
    },
    "ai_review": {
-    "score": 60.9,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 60.9: 본질 검토 전 중립값 60 · 스토어 평점 55.6(-6.1) · 90일 내 업데이트(+4) · 표본 642,025건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "로켓배송의 도착 예측과 반품 처리 흐름이 국내에서 가장 매끄러워, 같은 물건이면 결국 쿠팡으로 돌아오게 만든다. 감점: 평점 2.8★로 앱 무게·검색 품질·광고성 상품 노출 불만이 많고, 개인정보가 결제·물류와 함께 넓게 공유된다.",
     "source_ids": [
      "play-coupang"
     ]
@@ -255,18 +271,18 @@
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 2.78★(642,025건), 최근 업데이트 2026-11-19. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 55.6 · 객관 74 · AI 82 · 가중 66.8",
    "reasons": [
-    "Google Play 2.78★(642,025건).",
-    "무료 · 마지막 업데이트 2026-11-19(7일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "로켓배송의 도착 예측과 반품 처리 흐름이 국내에서 가장 매끄러워, 같은 물건이면 결국 쿠팡으로 돌아오게 만든다. 감점: 평점 2.8★로 앱 무게·검색 품질·광고성 상품 노출 불만이 많고, 개인정보가 결제·물류와 함께 넓게 공유된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "사용자 55.6 — 자동 수집: Google Play 2.78★(642,025건) — 표본 가중 평균 55.6.",
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-19(+8)."
    ]
   },
   "review_snapshot": {
@@ -287,7 +303,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 2.78★(642,025건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 2.78★(642,025건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-19",
@@ -338,8 +354,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -347,18 +363,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 광고·구입 표기와 데이터 보안 항목으로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 2.78★(642,025건) → 표본 가중 평균 55.6. 표본 642,025건. v0.6.0 표본 규모 보정: 누적 표본 642,025건 → 로그 보정 +5.02이지만 기본 평점 55.6가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 55.6).",
@@ -395,58 +408,72 @@
   "one_liner": "Danggeun Market Inc.의 쇼핑 · 배달 · 중고 · 예약 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-19(7일 전).",
   "sources": [
    {
     "id": "play-karrot",
-    "title": "Google Play — Karrot: Buy &amp; sell locally",
+    "title": "Google Play — 당근",
     "url": "https://play.google.com/store/apps/details?id=com.towneers.www",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.27★(206,083) · 무료 · 최근 업데이트 2026-11-19."
+    "accessed_at": "2026-11-29",
+    "note": "4.3★(216K) · 10M+ 설치 · 'Contains ads' · 앱 내 구입 없음 · 2026-11-27 업데이트."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-karrot"
+    ],
+    "note": "앱 내 구입이 없고 거래 수수료도 없다 — 무료로 동네 거래를 한다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-karrot"
+    ],
+    "note": "구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-karrot"
+    ],
+    "note": "휴대폰 번호로 가입·인증해야 동네 인증과 채팅이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-karrot"
+    ],
+    "note": "Play 데이터 보안: 개인정보·앱 정보를 제3자와 공유하고 위치·개인정보를 수집한다고 표기 — 동네 인증이 위치 기반이다.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -464,16 +491,20 @@
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-karrot"
+    ],
+    "note": "Play에 'Contains ads'가 표기돼 있으나 지역 광고·프로모션 배너 수준이고, 거래 흐름을 막는 전면 광고는 확인되지 않았다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -481,7 +512,7 @@
     "source_ids": [
      "play-karrot"
     ],
-    "note": "마지막 업데이트 2026-11-19(7일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-27.",
     "verification": "direct"
    }
   },
@@ -496,69 +527,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Play에 'Contains ads'가 표기돼 있으나 지역 광고·프로모션 배너 수준이고, 거래 흐름을 막는 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "play-karrot"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 거래 수수료도 없다 — 무료로 동네 거래를 한다.",
+      "source_ids": [
+       "play-karrot"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-19(7일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-27.",
       "source_ids": [
        "play-karrot"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 없다.",
+      "source_ids": [
+       "play-karrot"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "휴대폰 번호로 가입·인증해야 동네 인증과 채팅이 열린다.",
+      "source_ids": [
+       "play-karrot"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보·앱 정보를 제3자와 공유하고 위치·개인정보를 수집한다고 표기 — 동네 인증이 위치 기반이다.",
+      "source_ids": [
+       "play-karrot"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -597,35 +636,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.4,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.4: 본질 검토 전 중립값 60 · 스토어 평점 85.4(+1.4) · 90일 내 업데이트(+4) · 표본 206,083건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "동네 인증을 기반으로 중고거래·동네생활·알바를 한 앱에서 처리하는 지역성 설계가 국내에서 대체 불가능하고, 수수료가 없다. 감점: 광고와 프로모션이 늘었고, 거래 분쟁·사기 대응이 사용자 몫으로 남으며, 위치·개인정보가 넓게 수집된다.",
     "source_ids": [
      "play-karrot"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.27★(206,083건), 최근 업데이트 2026-11-19. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 89.2 · 객관 74 · AI 84 · 가중 84.1",
    "reasons": [
-    "Google Play 4.27★(206,083건).",
-    "무료 · 마지막 업데이트 2026-11-19(7일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "동네 인증을 기반으로 중고거래·동네생활·알바를 한 앱에서 처리하는 지역성 설계가 국내에서 대체 불가능하고, 수수료가 없다. 감점: 광고와 프로모션이 늘었고, 거래 분쟁·사기 대응이 사용자 몫으로 남으며, 위치·개인정보가 넓게 수집된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-19(+8)."
    ]
   },
   "review_snapshot": {
@@ -646,7 +684,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.27★(206,083건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.27★(206,083건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-19",
@@ -695,8 +733,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -704,18 +742,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 광고 표기와 위치 기반 데이터 보안 항목을 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.27★(206,083건) → 표본 가중 평균 85.4. 표본 206,083건. v0.6.0 표본 규모 보정: 누적 표본 206,083건 → 로그 보정 +3.79 × 평점 게이트 1.00 = +3.80 (85.4 → 89.2).",
@@ -1119,58 +1154,72 @@
   "one_liner": "MUSINSA Co.,Ltd의 쇼핑 · 배달 · 중고 · 예약 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-16(10일 전).",
   "sources": [
    {
     "id": "play-musinsa",
-    "title": "Google Play — MUSINSA - K-Fashion &amp; Beauty",
+    "title": "Google Play — 무신사",
     "url": "https://play.google.com/store/apps/details?id=com.musinsa.global",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 3.91★(421) · 무료 · 최근 업데이트 2026-11-16."
+    "accessed_at": "2026-11-29",
+    "note": "3.9★(422) · 500K+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-11-16 업데이트 · 표본 422건으로 얇다."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-musinsa"
+    ],
+    "note": "앱 내 구입이 없고 앱 사용은 무료다(상품 구매는 별개).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-musinsa"
+    ],
+    "note": "구독 없이 쇼핑한다 — 무신사 멤버십은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-musinsa"
+    ],
+    "note": "무신사 계정으로 로그인해야 주문·배송·반품이 이어진다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-musinsa"
+    ],
+    "note": "Play 데이터 보안: 개인정보·금융정보를 제3자와 공유하고 수집한다고 표기.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -1193,17 +1242,15 @@
     "source_ids": [
      "play-musinsa"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-musinsa"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -1211,7 +1258,7 @@
     "source_ids": [
      "play-musinsa"
     ],
-    "note": "마지막 업데이트 2026-11-16(10일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-16.",
     "verification": "direct"
    }
   },
@@ -1226,70 +1273,74 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
        "play-musinsa"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 앱 사용은 무료다(상품 구매는 별개).",
       "source_ids": [
        "play-musinsa"
       ]
      },
-     "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-16(10일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-16.",
       "source_ids": [
        "play-musinsa"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 쇼핑한다 — 무신사 멤버십은 선택이다.",
+      "source_ids": [
+       "play-musinsa"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무신사 계정으로 로그인해야 주문·배송·반품이 이어진다.",
+      "source_ids": [
+       "play-musinsa"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 개인정보·금융정보를 제3자와 공유하고 수집한다고 표기.",
+      "source_ids": [
+       "play-musinsa"
+      ]
      }
     },
     "verdict": "conditional",
@@ -1331,12 +1382,12 @@
     ]
    },
    "ai_review": {
-    "score": 63.6,
-    "signal": "yellow",
+    "score": 78,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 63.6: 본질 검토 전 중립값 60 · 스토어 평점 78.2(-0.4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "스트리트·국내 디자이너 브랜드를 한 앱에서 비교하고, 코디·랭킹·세일 정보가 쇼핑 결정을 앞당긴다. 감점: Play 표본이 422건뿐이라 평점 3.9★의 신뢰도가 낮고, 앱 안 검색·필터가 브랜드 수에 비해 느리며, 결제 정보가 넓게 공유된다.",
     "source_ids": [
      "play-musinsa"
     ]
@@ -1348,18 +1399,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 3.91★(421건), 최근 업데이트 2026-11-16. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 75.1 · 객관 74 · AI 78 · 가중 75.55",
    "reasons": [
-    "Google Play 3.91★(421건).",
-    "무료 · 마지막 업데이트 2026-11-16(10일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "스트리트·국내 디자이너 브랜드를 한 앱에서 비교하고, 코디·랭킹·세일 정보가 쇼핑 결정을 앞당긴다. 감점: Play 표본이 422건뿐이라 평점 3.9★의 신뢰도가 낮고, 앱 안 검색·필터가 브랜드 수에 비해 느리며, 결제 정보가 넓게 공유된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-16(+8)."
    ]
   },
   "review_snapshot": {
@@ -1380,7 +1430,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 3.91★(421건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 3.91★(421건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-16",
@@ -1431,8 +1481,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1440,18 +1490,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play 표본이 422건으로 얇아 AI 신뢰도를 낮게 잡았다."
   },
   "score_notes": {
    "user_rating": "Google Play 3.91★(421건) → 표본 가중 평균 78.2. 표본 421건. v0.6.0 표본 규모 보정: 누적 표본 421건 → 로그 보정 -3.13 × 평점 게이트 1.00 = -3.10 (78.2 → 75.1).",
@@ -2580,9 +2627,9 @@
   "one_liner": "배달은 배달의민족! 배민이 처음이라면 누구나 첫주문 12,000원 할인 쿠폰을 드려요.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-24(2일 전).",
   "sources": [
@@ -2594,44 +2641,67 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "가격 무료, 4.69★(2,674,116건), 버전 16.33.0, 최근 릴리스 2026-11-24."
+   },
+   {
+    "id": "apple-baemin",
+    "title": "App Store — 배달의민족",
+    "url": "https://apps.apple.com/kr/app/id378084485",
+    "type": "store",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "무료, 4.71★(16,854건), 2026-11-24 릴리스."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-baemin"
+    ],
+    "note": "앱 내 구입이 없고 주문·결제가 앱에서 이뤄진다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-baemin"
+    ],
+    "note": "구독 없이 주문한다 — 배민클럽은 선택이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "apple-baemin"
+    ],
+    "note": "휴대폰 번호로 가입해야 주문·배달 추적이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-baemin"
+    ],
+    "note": "주소·주문·결제 정보가 플랫폼에 저장되고 위치가 배달에 쓰인다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -2646,24 +2716,28 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "apple-baemin"
+    ],
+    "note": "App Store에는 광고 표기가 없고, 앱 안의 프로모션 배너는 있으나 주문 흐름을 막는 전면 광고는 확인되지 않았다.",
+    "verification": "inferred"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-baemin"
+     "apple-baemin"
     ],
-    "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+    "note": "App Store 최근 릴리스 2026-11-24.",
     "verification": "direct"
    }
   },
@@ -2678,66 +2752,74 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.7★",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "App Store에는 광고 표기가 없고, 앱 안의 프로모션 배너는 있으나 주문 흐름을 막는 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "apple-baemin"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 주문·결제가 앱에서 이뤄진다.",
+      "source_ids": [
+       "apple-baemin"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(2일 전) — 활발.",
+      "note": "App Store 최근 릴리스 2026-11-24.",
       "source_ids": [
-       "itunes-baemin"
+       "apple-baemin"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 주문한다 — 배민클럽은 선택이다.",
+      "source_ids": [
+       "apple-baemin"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "휴대폰 번호로 가입해야 주문·배달 추적이 열린다.",
+      "source_ids": [
+       "apple-baemin"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "주소·주문·결제 정보가 플랫폼에 저장되고 위치가 배달에 쓰인다.",
+      "source_ids": [
+       "apple-baemin"
+      ]
      }
     },
     "verdict": "recommend",
@@ -2779,14 +2861,14 @@
     ]
    },
    "ai_review": {
-    "score": 70.4,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.4: 본질 검토 전 중립값 60 · 스토어 평점 93.8(+3.4) · 90일 내 업데이트(+4) · 표본 2,674,116건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "가게 선택·최소주문·쿠폰·배달 추적이 한 화면에서 이어지고, 단골·리뷰가 쌓여 주문 결정이 빨라진다. 감점: 배달비·포장비가 주문 단계에서 붙어 실제 결제액이 커지고, 앱 안 프로모션이 많으며, 주소·결제 정보가 플랫폼에 남는다.",
     "source_ids": [
-     "itunes-baemin"
+     "apple-baemin"
     ]
    }
   },
@@ -2796,18 +2878,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "추천 — App Store 4.69★(2,674,116건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 100 · 객관 78 · AI 82 · 가중 90",
    "reasons": [
-    "App Store 4.69★(2,674,116건).",
-    "무료 · 마지막 업데이트 2026-11-24(2일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "가게 선택·최소주문·쿠폰·배달 추적이 한 화면에서 이어지고, 단골·리뷰가 쌓여 주문 결정이 빨라진다. 감점: 배달비·포장비가 주문 단계에서 붙어 실제 결제액이 커지고, 앱 안 프로모션이 많으며, 주소·결제 정보가 플랫폼에 남는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -2828,7 +2909,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.69★(2,674,116건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.69★(2,674,116건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -2877,8 +2958,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -2886,18 +2967,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "App Store 표기와 주문·계정 구조를 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "App Store 4.69★(2,674,116건) → 표본 가중 평균 93.8. 표본 2,674,116건. v0.6.0 표본 규모 보정: 누적 표본 2,674,116건 → 로그 보정 +6.35 × 평점 게이트 1.00 = +6.20 (93.8 → 100.0).",

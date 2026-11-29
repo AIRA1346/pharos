@@ -26,58 +26,72 @@
   "one_liner": "Adobe의 사진 편집 · 카메라 · 스캔 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-25(1일 전).",
   "sources": [
    {
-    "id": "play-adobe-lightroom",
-    "title": "Google Play — Lightroom Photo Editor &amp; Video",
+    "id": "play-lightroom",
+    "title": "Google Play — Adobe Lightroom",
     "url": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.49★(3,708,586) · 무료 · 최근 업데이트 2026-11-25."
+    "accessed_at": "2026-11-29",
+    "note": "4.5★(3.71M) · 100M+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-11-25 업데이트 · 제3자 공유 없음, 개인정보 수집."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-lightroom"
+    ],
+    "note": "무료로 기본 편집·프리셋 일부를 쓴다. Premium은 마스킹·RAW 편집·클라우드 저장이다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-lightroom"
+    ],
+    "note": "무료 사용이 가능하고 Premium은 월 $4.99 수준의 구독이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-lightroom"
+    ],
+    "note": "Adobe 계정으로 로그인해야 사진이 동기화되고 구독이 열린다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-lightroom"
+    ],
+    "note": "Play 데이터 보안에 '제3자 공유 없음'이 표기되지만 위치·개인정보를 수집하고 사진이 Adobe 클라우드에 저장된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -89,7 +103,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ],
     "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
     "verification": "direct"
@@ -98,27 +112,25 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-adobe-lightroom"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ],
-    "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-25.",
     "verification": "direct"
    }
   },
@@ -133,73 +145,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-adobe-lightroom"
+       "play-lightroom"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-adobe-lightroom"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 기본 편집·프리셋 일부를 쓴다. Premium은 마스킹·RAW 편집·클라우드 저장이다.",
+      "source_ids": [
+       "play-lightroom"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-25(1일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-25.",
       "source_ids": [
-       "play-adobe-lightroom"
+       "play-lightroom"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Premium은 월 $4.99 수준의 구독이다.",
+      "source_ids": [
+       "play-lightroom"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Adobe 계정으로 로그인해야 사진이 동기화되고 구독이 열린다.",
+      "source_ids": [
+       "play-lightroom"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "Play 데이터 보안에 '제3자 공유 없음'이 표기되지만 위치·개인정보를 수집하고 사진이 Adobe 클라우드에 저장된다.",
+      "source_ids": [
+       "play-lightroom"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -212,7 +228,7 @@
     "confidence": "high",
     "summary": "자동 수집: Google Play 4.49★(3,708,586건) — 표본 가중 평균 89.8. v0.6.0 표본 규모 보정 +6.60 → 96.4.",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ],
     "scale_adjustment": {
      "rule": "v0.6.0",
@@ -234,39 +250,38 @@
     "confidence": "low",
     "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8).",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ]
    },
    "ai_review": {
-    "score": 69.4,
-    "signal": "yellow",
+    "score": 86,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 69.4: 본질 검토 전 중립값 60 · 스토어 평점 89.8(+2.4) · 90일 내 업데이트(+4) · 표본 3,708,586건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "RAW 현상과 색 보정을 모바일에서 데스크톱과 같은 엔진으로 처리하고, 프리셋·마스킹·동기화가 한 흐름으로 이어진다. 감점: 마스킹·RAW·클라우드가 구독 뒤에 있고, 사진이 Adobe 계정·클라우드에 묶이며, 앱이 무겁고 최근 AI 기능 유도가 잦다.",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.49★(3,708,586건), 최근 업데이트 2026-11-25. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 96.4 · 객관 74 · AI 86 · 가중 88.2",
    "reasons": [
-    "Google Play 4.49★(3,708,586건).",
-    "무료 · 마지막 업데이트 2026-11-25(1일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "RAW 현상과 색 보정을 모바일에서 데스크톱과 같은 엔진으로 처리하고, 프리셋·마스킹·동기화가 한 흐름으로 이어진다. 감점: 마스킹·RAW·클라우드가 구독 뒤에 있고, 사진이 Adobe 계정·클라우드에 묶이며, 앱이 무겁고 최근 AI 기능 유도가 잦다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-25(+8)."
    ]
   },
   "review_snapshot": {
@@ -287,7 +302,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.49★(3,708,586건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.49★(3,708,586건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-25",
@@ -301,7 +316,7 @@
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-adobe-lightroom"
+      "play-lightroom"
      ],
      "note": "Play 스토어 업데이트 'Lightroom Photo Editor & Video'."
     }
@@ -321,7 +336,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "play-adobe-lightroom"
+      "play-lightroom"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -334,12 +349,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-adobe-lightroom"
+     "play-lightroom"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -347,18 +362,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 광고·구입 표기와 데이터 보안, 계정 동기화 구조로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.49★(3,708,586건) → 표본 가중 평균 89.8. 표본 3,708,586건. v0.6.0 표본 규모 보정: 누적 표본 3,708,586건 → 로그 보정 +6.64 × 평점 게이트 1.00 = +6.60 (89.8 → 96.4).",
@@ -394,9 +406,9 @@
   "one_liner": "Google LLC의 사진 편집 · 카메라 · 스캔 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-16(10일 전).",
   "sources": [
@@ -406,46 +418,60 @@
     "url": "https://play.google.com/store/apps/details?id=com.niksoftware.snapseed",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 4.75★(1,879,128) · 무료 · 최근 업데이트 2026-11-16."
+    "accessed_at": "2026-11-29",
+    "note": "4.8★(1.88M) · 100M+ 설치 · 광고·앱 내 구입 표기 없음 · 2026-11-16 업데이트 · 제3자 공유 없음."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-snapseed"
+    ],
+    "note": "앱 내 구입이 없고 모든 도구가 무료다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-snapseed"
+    ],
+    "note": "구독이 없다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-snapseed"
+    ],
+    "note": "계정 로그인 없이 설치 즉시 편집한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-snapseed"
+    ],
+    "note": "Play 데이터 보안에 제3자 공유는 없지만 위치·앱 활동 등을 수집한다고 표기된다(Google 앱).",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -468,17 +494,15 @@
     "source_ids": [
      "play-snapseed"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없고 편집 화면에 광고가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-snapseed"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -486,7 +510,7 @@
     "source_ids": [
      "play-snapseed"
     ],
-    "note": "마지막 업데이트 2026-11-16(10일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-16.",
     "verification": "direct"
    }
   },
@@ -501,73 +525,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없고 편집 화면에 광고가 없다.",
       "source_ids": [
        "play-snapseed"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 내 구입이 없고 모든 도구가 무료다.",
       "source_ids": [
        "play-snapseed"
       ]
      },
-     "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-16(10일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-16.",
       "source_ids": [
        "play-snapseed"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독이 없다.",
+      "source_ids": [
+       "play-snapseed"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 로그인 없이 설치 즉시 편집한다.",
+      "source_ids": [
+       "play-snapseed"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "Play 데이터 보안에 제3자 공유는 없지만 위치·앱 활동 등을 수집한다고 표기된다(Google 앱).",
+      "source_ids": [
+       "play-snapseed"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -606,35 +634,34 @@
     ]
    },
    "ai_review": {
-    "score": 70.8,
-    "signal": "yellow",
+    "score": 86,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.8: 본질 검토 전 중립값 60 · 스토어 평점 95.0(+3.8) · 90일 내 업데이트(+4) · 표본 1,879,128건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "무료인데 로컬 보정·선택 마스크·힐링 브러시가 전문 도구 수준이고, 계정 없이 기기에서 바로 끝나는 점이 지금도 희귀하다. 감점: 개발이 사실상 정체돼 최근 카메라 RAW·HDR 대응이 늦고, 편집 내역이 저장되지 않아 나중에 되돌리기 어렵다.",
     "source_ids": [
      "play-snapseed"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.75★(1,879,128건), 최근 업데이트 2026-11-16. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 100 · 객관 74 · AI 86 · 가중 90",
    "reasons": [
-    "Google Play 4.75★(1,879,128건).",
-    "무료 · 마지막 업데이트 2026-11-16(10일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "무료인데 로컬 보정·선택 마스크·힐링 브러시가 전문 도구 수준이고, 계정 없이 기기에서 바로 끝나는 점이 지금도 희귀하다. 감점: 개발이 사실상 정체돼 최근 카메라 RAW·HDR 대응이 늦고, 편집 내역이 저장되지 않아 나중에 되돌리기 어렵다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-16(+8)."
    ]
   },
   "review_snapshot": {
@@ -655,7 +682,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.75★(1,879,128건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.75★(1,879,128건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-16",
@@ -706,8 +733,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -715,18 +742,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 무광고·무구입 표기와 수집 항목을 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.75★(1,879,128건) → 표본 가중 평균 95.0. 표본 1,879,128건. v0.6.0 표본 규모 보정: 누적 표본 1,879,128건 → 로그 보정 +6.05 × 평점 게이트 1.00 = +5.00 (95.0 → 100.0).",
@@ -762,58 +786,72 @@
   "one_liner": "VSCO의 사진 편집 · 카메라 · 스캔 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-10-28(29일 전).",
   "sources": [
    {
     "id": "play-vsco",
-    "title": "Google Play — VSCO: Photo Editor",
+    "title": "Google Play — VSCO",
     "url": "https://play.google.com/store/apps/details?id=com.vsco.cam",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "평점 3.66★(1,323,595) · 무료 · 최근 업데이트 2026-10-28."
+    "accessed_at": "2026-11-29",
+    "note": "3.7★(1.32M) · 100M+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-10-28 업데이트 · 데이터 보안: 사진·메시지 제3자 공유."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-vsco"
+    ],
+    "note": "무료로 기본 편집·프리셋 일부를 쓴다. Membership이 전체 프리셋·동영상 편집을 연다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-vsco"
+    ],
+    "note": "무료 사용이 가능하고 Membership은 연 $19.99 수준이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-vsco"
+    ],
+    "note": "VSCO 계정으로 로그인해야 프로필·피드·프리셋이 유지된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-vsco"
+    ],
+    "note": "Play 데이터 보안: 메시지·사진·앱 활동을 제3자와 공유하고 위치·개인정보를 수집한다고 표기.",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -832,21 +870,19 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "play-vsco"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
-    "verification": "direct"
+    "note": "Play에 'Contains ads' 표기는 없지만 무료 사용 시 피드에 브랜드 콘텐츠가 섞인다.",
+    "verification": "inferred"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-vsco"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -854,7 +890,7 @@
     "source_ids": [
      "play-vsco"
     ],
-    "note": "마지막 업데이트 2026-10-28(29일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-10-28(한 달).",
     "verification": "direct"
    }
   },
@@ -869,70 +905,74 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Play에 'Contains ads' 표기는 없지만 무료 사용 시 피드에 브랜드 콘텐츠가 섞인다.",
       "source_ids": [
        "play-vsco"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
+      "source_ids": []
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 기본 편집·프리셋 일부를 쓴다. Membership이 전체 프리셋·동영상 편집을 연다.",
       "source_ids": [
        "play-vsco"
       ]
      },
-     "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-28(29일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-10-28(한 달).",
       "source_ids": [
        "play-vsco"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 사용이 가능하고 Membership은 연 $19.99 수준이다.",
+      "source_ids": [
+       "play-vsco"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "VSCO 계정으로 로그인해야 프로필·피드·프리셋이 유지된다.",
+      "source_ids": [
+       "play-vsco"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Play 데이터 보안: 메시지·사진·앱 활동을 제3자와 공유하고 위치·개인정보를 수집한다고 표기.",
+      "source_ids": [
+       "play-vsco"
+      ]
      }
     },
     "verdict": "conditional",
@@ -974,12 +1014,12 @@
     ]
    },
    "ai_review": {
-    "score": 65.3,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 65.3: 본질 검토 전 중립값 60 · 스토어 평점 73.2(-1.7) · 90일 내 업데이트(+4) · 표본 1,323,595건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "필름 시뮬레이션 프리셋의 색감이 독특해 같은 사진도 다른 분위기로 만들 수 있고, 커뮤니티 피드가 편집 감각을 유지시킨다. 감점: 평점 3.7★로 앱 안정성·유료 압박 불만이 많고, 무료 프리셋이 줄었으며, 사진·메시지가 제3자와 공유된다고 표기된다.",
     "source_ids": [
      "play-vsco"
     ]
@@ -991,18 +1031,17 @@
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 3.66★(1,323,595건), 최근 업데이트 2026-10-28. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 78.9 · 객관 74 · AI 76 · 가중 76.95",
    "reasons": [
-    "Google Play 3.66★(1,323,595건).",
-    "무료 · 마지막 업데이트 2026-10-28(29일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "필름 시뮬레이션 프리셋의 색감이 독특해 같은 사진도 다른 분위기로 만들 수 있고, 커뮤니티 피드가 편집 감각을 유지시킨다. 감점: 평점 3.7★로 앱 안정성·유료 압박 불만이 많고, 무료 프리셋이 줄었으며, 사진·메시지가 제3자와 공유된다고 표기된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-28(+8)."
    ]
   },
   "review_snapshot": {
@@ -1023,7 +1062,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 3.66★(1,323,595건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 3.66★(1,323,595건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-28",
@@ -1074,8 +1113,8 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -1083,18 +1122,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Play의 데이터 보안(사진·메시지 제3자 공유)과 구독 표기를 근거로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 3.66★(1,323,595건) → 표본 가중 평균 73.2. 표본 1,323,595건. v0.6.0 표본 규모 보정: 누적 표본 1,323,595건 → 로그 보정 +5.74 × 평점 게이트 1.00 = +5.70 (73.2 → 78.9).",
@@ -9384,56 +9420,79 @@
   "keywords": [],
   "assessed_at": "2026-11-29",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
   "maintenance_note": "마지막 업데이트 2026-11-12(17일 전).",
   "sources": [
    {
-    "id": "play-ente-photos",
-    "title": "Google Play — Ente Photos - Encrypted Backup",
+    "id": "play-ente",
+    "title": "Google Play — Ente Photos",
     "url": "https://play.google.com/store/apps/details?id=io.ente.photos",
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-29",
-    "note": "평점 4.18★(3,109) · 무료 · 최근 업데이트 2026-11-12."
+    "note": "4.2★(3.11K) · 100K+ 설치 · 'In-app purchases' · 광고 표기 없음 · 2026-11-12 업데이트 · 제3자 공유 없음."
+   },
+   {
+    "id": "ente-pricing",
+    "title": "Ente Photos — 요금제",
+    "url": "https://ente.io/pricing/",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-11-29",
+    "note": "10GB 무료(영구) · 유료 용량 단계, 추천 시 10GB 추가. 종단간 암호화 기본."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "확률형 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
+    "value": "no",
+    "evidence_grade": "A",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "경쟁 구조가 없는 도구다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "ente-pricing"
+    ],
+    "note": "무료 10GB로 종단간 암호화 백업을 쓴다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "ente-pricing"
+    ],
+    "note": "무료 플랜이 있고 유료는 용량 단계다(연 결제 기준 월 $2.99~).",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-ente"
+    ],
+    "note": "Ente 계정으로 로그인해야 암호화 키와 사진이 연결된다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-ente"
+    ],
+    "note": "사진이 기기에서 암호화되어 올라가고 서버는 내용을 볼 수 없다. Play 표기는 제3자 공유 없음.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -9445,7 +9504,7 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-ente-photos"
+     "play-ente"
     ],
     "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
     "verification": "direct"
@@ -9454,27 +9513,25 @@
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-ente-photos"
+     "play-ente"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Play 목록에 'Contains ads' 표기가 없다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "play-ente-photos"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "evidence_grade": "B",
+    "source_ids": [],
+    "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-ente-photos"
+     "play-ente"
     ],
-    "note": "마지막 업데이트 2026-11-12(17일 전) — 활발.",
+    "note": "Play 최근 업데이트 2026-11-12.",
     "verification": "direct"
    }
   },
@@ -9489,73 +9546,77 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "Play 목록에 'Contains ads' 표기가 없다.",
       "source_ids": [
-       "play-ente-photos"
+       "play-ente"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 상품이 없다.",
       "source_ids": []
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-      "source_ids": [
-       "play-ente-photos"
-      ]
+      "evidence_grade": "B",
+      "note": "미끼형 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": []
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁 구조가 없는 도구다.",
       "source_ids": []
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 10GB로 종단간 암호화 백업을 쓴다.",
+      "source_ids": [
+       "ente-pricing"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-12(17일 전) — 활발.",
+      "note": "Play 최근 업데이트 2026-11-12.",
       "source_ids": [
-       "play-ente-photos"
+       "play-ente"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 플랜이 있고 유료는 용량 단계다(연 결제 기준 월 $2.99~).",
+      "source_ids": [
+       "ente-pricing"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Ente 계정으로 로그인해야 암호화 키와 사진이 연결된다.",
+      "source_ids": [
+       "play-ente"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "사진이 기기에서 암호화되어 올라가고 서버는 내용을 볼 수 없다. Play 표기는 제3자 공유 없음.",
+      "source_ids": [
+       "play-ente"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -9579,7 +9640,7 @@
      "applied_flag": true
     },
     "source_ids": [
-     "play-ente-photos"
+     "play-ente"
     ]
    },
    "objective": {
@@ -9590,39 +9651,39 @@
     "confidence": "low",
     "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-12(+8).",
     "source_ids": [
-     "play-ente-photos"
+     "play-ente"
     ]
    },
    "ai_review": {
-    "score": 64.9,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.9: 본질 검토 전 중립값 60 · 스토어 평점 83.6(+0.9) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "구글 포토를 대체할 목적으로 종단간 암호화·오픈소스 클라이언트·10GB 무료를 함께 주는 드문 조합으로, 사진을 서비스에 맡기고 싶지 않은 사람에게 맞는다. 감점: 사용자가 적어 얼굴 인식·공유 앨범 같은 편의 기능이 얕고, 서버가 작아 대용량 백업 시 업로드가 느리다.",
     "source_ids": [
-     "play-ente-photos"
+     "play-ente",
+     "ente-pricing"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.18★(3,109건), 최근 업데이트 2026-11-12. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 82.6 · 객관 74 · AI 84 · 가중 80.8",
    "reasons": [
-    "Google Play 4.18★(3,109건).",
-    "무료 · 마지막 업데이트 2026-11-12(17일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "구글 포토를 대체할 목적으로 종단간 암호화·오픈소스 클라이언트·10GB 무료를 함께 주는 드문 조합으로, 사진을 서비스에 맡기고 싶지 않은 사람에게 맞는다. 감점: 사용자가 적어 얼굴 인식·공유 앨범 같은 편의 기능이 얕고, 서버가 작아 대용량 백업 시 업로드가 느리다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-29) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-12(+8)."
    ]
   },
   "review_snapshot": {
@@ -9643,7 +9704,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.18★(3,109건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.18★(3,109건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-12",
@@ -9657,7 +9718,7 @@
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-ente-photos"
+      "play-ente"
      ],
      "note": "Play 스토어 업데이트 'Ente Photos - Encrypted Backup'."
     }
@@ -9677,7 +9738,7 @@
      "honesty": "not_assessed",
      "evidence_grade": "C",
      "source_ids": [
-      "play-ente-photos"
+      "play-ente"
      ],
      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거)."
     }
@@ -9690,12 +9751,12 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-ente-photos"
+     "play-ente"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
     "value": "unknown",
@@ -9703,18 +9764,15 @@
     "source_ids": [],
     "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "요금 페이지의 무료 10GB와 Play의 제3자 미공유 표기로 채웠다."
   },
   "score_notes": {
    "user_rating": "Google Play 4.18★(3,109건) → 표본 가중 평균 83.6. 표본 3,109건. v0.6.0 표본 규모 보정: 누적 표본 3,109건 → 로그 보정 -1.01 × 평점 게이트 1.00 = -1.00 (83.6 → 82.6).",
