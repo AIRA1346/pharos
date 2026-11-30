@@ -350,6 +350,8 @@ const M = {
   'encmode.filter.complete': ['완결작', 'Completed'],
   'encmode.filter.free': ['무료로 시작', 'Free to start'],
   'encmode.count': ['{shown} / {n}종', '{shown} / {n}'],
+  'encmode.countAll': ['전체 {n}종 중 {shown}건', '{shown} of {n} across all fields'],
+  'encmode.relevance': ['관련도순', 'by relevance'],
   'encmode.filteredCount': ['{shown}종 표시', '{shown} shown'],
   'encmode.empty': ['조건에 맞는 항목이 없습니다. 필터를 풀거나 검색어를 지워 보세요.', 'Nothing matches. Clear a filter or the search.'],
   'encmode.more': ['더 보기 ({shown} / {n})', 'Show more ({shown} / {n})'],

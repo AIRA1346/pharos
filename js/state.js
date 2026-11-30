@@ -36,6 +36,22 @@ const WORK_DOMAINS = new Set(['movie', 'anime', 'manga']);
 
 export const isWorkDomain = (domain) => WORK_DOMAINS.has(domain);
 
+/* v3.54 — 추천·도감 분야 칩은 데이터(catalog.json) 순서와 상관없이 이 순서로 보여 준다.
+   게임을 맨 앞에 두고 앱·AI 도구를 뒤로 보내며, '전체'는 화면에서 맨 뒤에 붙인다.
+   순서만 화면에서 바꾸는 것이라 data/ 파일은 건드리지 않는다. */
+export const DOMAIN_ORDER = ['game', 'movie', 'anime', 'manga', 'app', 'ai'];
+
+/** 분야를 고르지 않은 채 추천·도감에 들어올 때 기본으로 열리는 분야. */
+export const DEFAULT_DOMAIN = 'game';
+
+/** 카탈로그 분야 목록을 화면 순서(DOMAIN_ORDER)로 정렬한다. 모르는 분야는 뒤에 둔다. */
+export const orderedDomains = (domains = []) => {
+  const rank = new Map(DOMAIN_ORDER.map((id, i) => [id, i]));
+  return [...domains].sort(
+    (a, b) => (rank.get(a.id) ?? DOMAIN_ORDER.length) - (rank.get(b.id) ?? DOMAIN_ORDER.length),
+  );
+};
+
 export const SORT_KEYS = ['score', 'score-asc', 'risk', 'name'];
 
 /* v38 — 📖 도감 모드의 정렬·필터. 점수 순서가 아니라 사전처럼 찾아보는 축이다. */

@@ -17,6 +17,7 @@
 
 import { t } from './i18n.js';
 import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js';
+import { searchRecords } from './data.js';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -34,41 +35,26 @@ export const isComplete = (rec) =>
   (rec.taste_tags || []).includes('completed') || rec.maintenance_status === 'feature_complete';
 
 /*
- * v48.1 — 검색 문자열을 한 번만 만들어 둔다.
- * 13,685종을 키 입력마다 전부 훑기 때문에, 같은 항목의 haystack 을 매번 새로 join·lowerCase 하면
- * 모바일에서 체감 지연이 생긴다. WeakMap 이라 항목 객체가 사라지면 캐시도 같이 정리된다.
+ * v3.54 — 도감 검색은 추천 화면과 **같은 질의 해석**(data.js searchRecords)을 쓴다.
+ *   · 검색어가 있으면 분야·장르·비교군 칩을 넘어 6개 분야 전체에서 찾는다(상단 검색창은 통합 검색).
+ *   · '에버노트 대신' → 노트 앱 대안, '광고 없는 메모앱' → 광고 없는 노트 비교군, '완결된 명작 애니' → 끝난 작품,
+ *     '할로우 나이트 같은 게임' → 같은 비교군처럼 조건·의도 낱말까지 해석한다.
+ *   · 조건과 상관없는 도감 자체 필터(사전 수록만·완결작·무료)는 검색 결과에도 그대로 건다.
  */
-const hayCache = new WeakMap();
-const haystack = (rec) => {
-  let hay = hayCache.get(rec);
-  if (hay) return hay;
-  hay = [
-    rec.name,
-    ...(rec.aliases || []),
-    rec.developer,
-    ...(rec.genres || []),
-    ...(rec.keywords || []),
-    rec.one_liner,
-  ]
-    .join(' ')
-    .toLowerCase();
-  hayCache.set(rec, hay);
-  return hay;
-};
-
-function matches(rec, tokens) {
-  if (state.route.domain && rec.domain !== state.route.domain) return false;
-  if (state.enc.category && rec.category !== state.enc.category) return false;
-  if (state.enc.arena && !(rec.arenas || []).includes(state.enc.arena)) return false;
+const passesEncFilters = (rec) => {
   const filters = state.enc.filters;
   if (filters.book && !rec.enc) return false;
   if (filters.complete && !isComplete(rec)) return false;
   if (filters.free && !rec.free) return false;
-  if (tokens.length) {
-    const hay = haystack(rec);
-    for (const token of tokens) if (!hay.includes(token)) return false;
-  }
   return true;
+};
+
+/** 분야·장르·비교군 칸 안에서 훑는 기본 목록(검색어가 없을 때). */
+function inScope(rec) {
+  if (state.route.domain && rec.domain !== state.route.domain) return false;
+  if (state.enc.category && rec.category !== state.enc.category) return false;
+  if (state.enc.arena && !(rec.arenas || []).includes(state.enc.arena)) return false;
+  return passesEncFilters(rec);
 }
 
 function collator() {
@@ -80,9 +66,11 @@ function collator() {
 }
 
 export function encPool() {
-  const q = state.enc.q.trim().toLowerCase();
-  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-  const rows = indexRecords().filter((rec) => matches(rec, tokens));
+  const q = state.enc.q.trim();
+  const hits = q ? searchRecords(state.core?.index, state.cat, q) : null;
+  const rows = hits
+    ? hits.map((row) => row.record).filter(passesEncFilters)
+    : indexRecords().filter(inScope);
   const cmp = collator();
   const byName = (a, b) => cmp.compare(a.name, b.name);
   const sorters = {
@@ -91,6 +79,8 @@ export function encPool() {
     book: (a, b) => (b.enc ? 1 : 0) - (a.enc ? 1 : 0) || byName(a, b),
     scale: (a, b) => (b.scale || 0) - (a.scale || 0) || (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
   };
+  // 검색 중에는 기본값(사전 등재 우선) 대신 검색이 매긴 관련도 순서를 그대로 둔다.
+  if (hits && state.enc.sort === 'book') return rows;
   return rows.sort(sorters[state.enc.sort] || sorters.book);
 }
 
@@ -209,10 +199,15 @@ export function renderEncResults() {
 
   const count = $('encCount');
   if (count) {
-    count.textContent = t('encmode.count', {
-      shown: num(pool.length),
-      n: num(state.core?.summary?.counts?.items ?? indexRecords().length),
-    });
+    const total = num(state.core?.summary?.counts?.items ?? indexRecords().length);
+    const searching = Boolean(state.enc.q.trim());
+    // 검색어가 있으면 분야 칩을 넘어 전체에서 찾으므로, 분야를 고른 상태에서는 범위를 밝힌다.
+    const base =
+      searching && state.route.domain
+        ? t('encmode.countAll', { shown: num(pool.length), n: total })
+        : t('encmode.count', { shown: num(pool.length), n: total });
+    // 기본 정렬(사전 등재 우선)일 때 검색은 관련도 순서를 그대로 보여 준다.
+    count.textContent = searching && state.enc.sort === 'book' ? `${base} · ${t('encmode.relevance')}` : base;
   }
   const more = $('encMore');
   if (more) {

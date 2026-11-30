@@ -1787,6 +1787,16 @@ table.data td.tier-name { font-weight: 700; color: var(--ink); }
 .home-search input::placeholder { color: var(--muted); }
 .home-search:focus-within { border-color: var(--beam); }
 
+/* v3.54 — 분야 화면 맨 위의 통합 검색줄. 홈 히어로보다 한 단 작게 두어 제목을 가리지 않는다. */
+.home-search--slim {
+  max-width: 640px;
+  margin: 0 0 16px;
+  padding: 4px 4px 4px 13px;
+}
+.home-search--slim input { padding: 6px 2px; font-size: 13.5px; }
+.home-search--slim .primary-btn { padding: 7px 16px; font-size: 12.5px; }
+.home-search--slim + .home-search-results { margin: 0 0 16px; }
+
 .hero-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
 .hero-meta b { color: var(--ink); font-family: var(--mono); font-size: 13px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

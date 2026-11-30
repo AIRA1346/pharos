@@ -17,7 +17,7 @@
 import * as engine from './engine.js';
 import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
-import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
+import { $, DEFAULT_DOMAIN, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
 import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
@@ -149,14 +149,18 @@ function parseUrl() {
   const domain = legacyMedia ? legacyMediaTarget(params) : domainParam;
   const wantsEncyclopedia = modeParam === 'encyclopedia';
   const wantsLighthouse = !wantsEncyclopedia && (domain === 'lighthouse' || tab === 'lighthouse' || modeParam === 'lighthouse');
-  // `?domain=catalog` · `?domain=all` · `?mode=recommend` 은 추천 모드 첫 화면이다.
-  const wantsCatalog =
-    !wantsEncyclopedia && (domain === 'catalog' || domain === 'all' || tab === 'catalog' || modeParam === 'recommend');
+  // `?domain=catalog` · `?domain=all` · `?tab=catalog` 은 '전체' 추천 화면이다.
+  const explicitWhole = domain === 'catalog' || domain === 'all' || tab === 'catalog';
+  const wantsCatalog = !wantsEncyclopedia && explicitWhole;
+  // `?mode=recommend` 만 있으면 분야를 고르지 않은 기본 진입이다 — v3.54 부터 기본 분야(게임).
+  const wantsRecommend = !wantsEncyclopedia && !explicitWhole && modeParam === 'recommend';
   resetEncState();
   if (wantsEncyclopedia) {
-    // 📖 도감 — 분야는 필터일 뿐이라 비교군·대분류 없이 인덱스 전체를 본다.
+    // 📖 도감 — 분야는 필터일 뿐이라 비교군·대분류 없이 인덱스를 본다.
     route.view = 'encyclopedia';
-    if (domain && domain !== 'all' && state.cat.domain(domain)) route.domain = domain;
+    if (explicitWhole) route.domain = null;
+    else if (domain && state.cat.domain(domain)) route.domain = domain;
+    else route.domain = state.cat.domain(DEFAULT_DOMAIN) ? DEFAULT_DOMAIN : null;
     state.enc.q = params.get('q') || '';
     const sort = params.get('sort');
     state.enc.sort = ENC_SORTS.includes(sort) ? sort : 'book';
@@ -191,8 +195,13 @@ function parseUrl() {
     if (platform === 'pc' || platform === 'mobile' || platform === 'all') state.lh.filters.platform = platform;
     const difficulty = params.get('lh_diff');
     if (['chill', 'normal', 'hardcore', 'all'].includes(difficulty)) state.lh.filters.difficulty = difficulty;
-  } else if (wantsCatalog) {
-    route.view = 'home';
+  } else if (wantsCatalog || wantsRecommend) {
+    // 전체 화면은 홈(모든 분야 타입·장르), 기본 진입은 그 분야의 장르 목록.
+    route.view = wantsRecommend ? 'browse' : 'home';
+    if (wantsRecommend) {
+      route.domain = domain && state.cat.domain(domain) ? domain : DEFAULT_DOMAIN;
+      if (!state.cat.domain(route.domain)) route.domain = null;
+    }
   } else if (domain && state.cat.domain(domain)) {
     route.view = 'browse';
     route.domain = domain;
@@ -301,7 +310,8 @@ function urlForRoute() {
     if (difficulty !== 'all') params.set('lh_diff', difficulty);
   } else if (route.view === 'encyclopedia') {
     params.set('mode', 'encyclopedia');
-    if (route.domain) params.set('domain', route.domain);
+    // 도감의 '전체'는 domain=all 로 남긴다 — 빈 domain 은 기본 분야(게임)로 돌아오기 때문이다.
+    params.set('domain', route.domain || 'all');
     if (state.enc.q.trim()) params.set('q', state.enc.q.trim());
     if (state.enc.sort !== 'book') params.set('sort', state.enc.sort);
     const on = ENC_FILTERS.filter((key) => state.enc.filters[key]);
@@ -427,7 +437,8 @@ export async function navigate(patch, options = {}) {
 }
 
 function goHome() {
-  return goRecommend();
+  // '전체' 추천 화면 — 분야를 고르지 않은 홈(모든 분야 타입·장르·갭 리포트·보관함).
+  return goRecommend(null);
 }
 
 /** 기본 화면인 등대 — 로고·첫 탭이 가리킨다. */
@@ -438,10 +449,13 @@ function goLighthouse() {
   return render();
 }
 
-/** 🧭 추천 모드 — 분야를 고르지 않으면 장르별 추천 첫 화면, 고르면 그 분야의 장르 목록. */
-function goRecommend(domain = null) {
+/**
+ * 🧭 추천 모드 — domain 을 넘기지 않으면 기본 분야(게임), null 이면 '전체'(홈), 분야 id 면 그 분야 목록.
+ */
+function goRecommend(domain) {
   state.query = '';
-  const valid = domain && state.cat?.domain(domain) ? domain : null;
+  const wanted = domain === undefined ? DEFAULT_DOMAIN : domain;
+  const valid = wanted && state.cat?.domain(wanted) ? wanted : null;
   state.route = {
     view: valid ? 'browse' : 'home',
     domain: valid,
@@ -454,7 +468,7 @@ function goRecommend(domain = null) {
 }
 
 /** 📖 도감 모드 — 분야는 필터로만 쓰고, 같은 분야를 유지한 채 모드를 넘어온다. */
-function goEncyclopedia(domain = state.route.domain || null) {
+function goEncyclopedia(domain = state.route.domain || DEFAULT_DOMAIN) {
   state.query = '';
   state.enc.limit = ENC_PAGE;
   const valid = domain && state.cat?.domain(domain) ? domain : null;
@@ -1135,7 +1149,7 @@ async function onClick(event) {
       return goHome();
     }
     if (kind === 'lighthouse') return goLighthouse();
-    if (kind === 'recommend') return goRecommend(state.route.view === 'lighthouse' ? null : state.route.domain);
+    if (kind === 'recommend') return goRecommend(state.route.view === 'lighthouse' ? undefined : state.route.domain || undefined);
     if (kind === 'encyclopedia') return goEncyclopedia();
     if (kind === 'enc-domain') return goEncyclopedia(action.dataset.domain || null);
     if (kind === 'enc-category') {

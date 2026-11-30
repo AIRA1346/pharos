@@ -9,7 +9,7 @@
 import * as engine from './engine.js';
 import { searchIntent, searchRecords } from './data.js';
 import { t, labeled, days } from './i18n.js';
-import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
+import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
 import { ensureIndex } from './app.js';
 import { openDetail } from './detail.js';
 import { navigate, render, renderSeq, syncUrl, toast } from './app.js';
@@ -50,17 +50,18 @@ export function renderDomainFilter() {
   }
   const encyclopedia = view === 'encyclopedia';
   const counts = encyclopedia ? encDomainCounts() : null;
-  const domains = state.cat.catalog.domains || [];
+  // v3.54 — 칩 순서는 게임·영화·애니·만화·앱·AI 도구, '전체'는 맨 뒤(누르면 전체 목록).
+  const domains = orderedDomains(state.cat.catalog.domains || []);
   const total = encyclopedia
     ? domains.reduce((sum, dom) => sum + (counts[dom.id] || 0), 0)
     : state.cat.arenasOf().length;
   const rows = [
-    { id: 'all', label: t('home.domainAll'), count: total },
     ...domains.map((dom) => ({
       id: dom.id,
       label: dom.label,
       count: encyclopedia ? counts[dom.id] || 0 : state.cat.arenasOf(dom.id).length,
     })),
+    { id: 'all', label: t('home.domainAll'), count: total },
   ];
   wrap.hidden = false;
   wrap.dataset.mode = encyclopedia ? 'encyclopedia' : 'recommend';
@@ -163,6 +164,33 @@ export function renderDatasetChip() {
 
 /* ------------------------------------------------------------------ 홈 화면 */
 
+/**
+ * 통합 검색창 — 고른 분야 칩과 상관없이 6개 분야(전체 항목)에서 찾는다.
+ * 홈(추천 첫 화면)과 분야 화면이 같은 id(#homeSearchForm·#homeSearch·#homeSearchResults)를 쓴다.
+ */
+function unifiedSearchFormHtml(extraClass = '') {
+  return `<form class="home-search${extraClass}" id="homeSearchForm" role="search" autocomplete="off">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input type="search" id="homeSearch" placeholder="${esc(t('home.search.placeholder'))}"
+               aria-label="${esc(t('home.search.aria'))}" value="${esc(state.query)}" />
+        <button type="submit" class="primary-btn">${esc(t('home.search.btn'))}</button>
+      </form>`;
+}
+
+/** 검색창을 이벤트에 묶는다 — 화면을 새로 그린 뒤마다 부른다. */
+function wireUnifiedSearch() {
+  const input = $('homeSearch');
+  if (input && input.value !== state.query) input.value = state.query;
+  const form = $('homeSearchForm');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!indexReady()) await ensureIndex();
+    const rows = searchRecords(state.core.index, state.cat, state.query);
+    if (rows.length === 1) openDetail(rows[0].record.id);
+  });
+  renderHomeSearch();
+}
+
 export function renderHome() {
   const summary = state.core.summary;
   const featured = (state.cat.catalog.home?.featured_arenas || []).map((id) => state.cat.arena(id)).filter(Boolean);
@@ -180,12 +208,7 @@ export function renderHome() {
         <h1>${t('home.title.before')}<span class="hl">${t('home.title.hl')}</span>${t('home.title.after')}</h1>
         <p class="lede">${t('home.lede')}</p>
       </div>
-      <form class="home-search" id="homeSearchForm" role="search" autocomplete="off">
-        <span class="search-ico" aria-hidden="true">⌕</span>
-        <input type="search" id="homeSearch" placeholder="${esc(t('home.search.placeholder'))}"
-               aria-label="${esc(t('home.search.aria'))}" value="${esc(state.query)}" />
-        <button type="submit" class="primary-btn">${esc(t('home.search.btn'))}</button>
-      </form>
+      ${unifiedSearchFormHtml()}
       <div class="hero-meta">
         <span>${t('home.meta.items', { n: num(counts.items) })}</span>
         <span>${t('home.meta.domains', { n: counts.domains })}</span>
@@ -238,16 +261,7 @@ export function renderHome() {
     </section>
   </section>`;
 
-  const input = $('homeSearch');
-  if (input && input.value !== state.query) input.value = state.query;
-  const form = $('homeSearchForm');
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!indexReady()) await ensureIndex();
-    const rows = searchRecords(state.core.index, state.cat, state.query);
-    if (rows.length === 1) openDetail(rows[0].record.id);
-  });
-  renderHomeSearch();
+  wireUnifiedSearch();
 }
 
 /**
@@ -470,6 +484,8 @@ export function renderDomain() {
   const total = arenas.reduce((sum, arena) => sum + (stats[arena.id]?.count || 0), 0);
   $('view').innerHTML = `
   <section class="level">
+    ${unifiedSearchFormHtml(' home-search--slim')}
+    <div id="homeSearchResults" class="home-search-results" ${state.query ? '' : 'hidden'}></div>
     <header class="level-head level-head--compact">
       <p class="eyebrow">${esc(dom.label)}</p>
       <h1>${esc(t('domain.heading', { label: dom.label, g: arenas.length, n: total }))}</h1>
@@ -488,6 +504,7 @@ export function renderDomain() {
     </header>
     <div class="genre-list">${arenas.map((arena) => genreBlockHtml(arena)).join('')}</div>
   </section>`;
+  wireUnifiedSearch();
 }
 
 export function renderCategory() {
