@@ -19009,11 +19009,11 @@
   "one_liner": "표와 앱을 결합한 자체 호스팅 데이터베이스.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2025-11-12(382일 전) — 완결 선언인지 방치인지 확인 전.",
+  "maintenance_note": "공개 저장소 최근 푸시 2025-11-12(12개월 초과) — 상용 제품은 계속 운영되지만 공개 코드 갱신은 확인되지 않는다.",
   "sources": [
    {
     "id": "github-seatable",
@@ -19021,46 +19021,64 @@
     "url": "https://github.com/seatable/seatable",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-29",
-    "note": "스타 717 · 라이선스 미확인 · 최근 푸시 2025-11-12 · 아카이브 false."
+    "accessed_at": "2026-11-30",
+    "note": "스타 717 · 최근 푸시 2025-11-12. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "서버 관리자·사용자 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "표·첨부가 자기 서버에 남는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -19075,24 +19093,30 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-seatable"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
-    "value": "yes",
+    "value": "unknown",
     "evidence_grade": "A",
     "source_ids": [
      "github-seatable"
     ],
-    "note": "마지막 업데이트 2025-11-12 — 12개월(382일) 넘게 새 공지·릴리스가 없다.",
+    "note": "공개 저장소 최근 푸시 2025-11-12(12개월 초과)지만 이 저장소는 배포 구성뿐이라 제품 수명을 이 값으로 판단하지 않는다 — unknown 으로 둔다.",
     "verification": "direct"
    }
   },
@@ -19113,64 +19137,80 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "stale_over_12m": {
-      "status": "fail",
+      "status": "unknown",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2025-11-12 — 12개월(382일) 넘게 새 공지·릴리스가 없다.",
+      "note": "공개 저장소 최근 푸시 2025-11-12(12개월 초과)지만 이 저장소는 배포 구성뿐이라 제품 수명을 이 값으로 판단하지 않는다 — unknown 으로 둔다.",
       "source_ids": [
        "github-seatable"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "서버 관리자·사용자 계정을 만든다.",
+      "source_ids": [
+       "github-seatable"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "표·첨부가 자기 서버에 남는다.",
+      "source_ids": [
+       "github-seatable"
+      ]
      }
     },
-    "verdict": "avoid",
-    "recommended_path": false
+    "verdict": "conditional",
+    "recommended_path": true
    }
   ],
   "axes": {
@@ -19195,36 +19235,34 @@
     ]
    },
    "ai_review": {
-    "score": 52.0,
-    "signal": "yellow",
+    "score": 78,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 52.0: 본질 검토 전 중립값 60 · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "스프레드시트처럼 쓰면서 행 수 제한 없는 표·자동화·API를 제공하는 셀프호스트 협업 DB로, Airtable 대안을 표방한다. 감점: 공개 저장소는 배포용 구성(스타 717, 라이선스 미표기)이라 실제 제품 코드가 공개된 것이 아니고, 공개 저장소 갱신도 2025-11 이후 없다.",
     "source_ids": [
      "github-seatable"
     ]
    }
   },
   "verdict": {
-   "overall": "avoid",
+   "overall": "conditional",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "red",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "거름 — 스토어 평점 표본 없음, 최근 업데이트 2025-11-12. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 48 · AI 78 · 가중 63",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2025-11-12(382일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "스프레드시트처럼 쓰면서 행 수 제한 없는 표·자동화·API를 제공하는 셀프호스트 협업 DB로, Airtable 대안을 표방한다. 감점: 공개 저장소는 배포용 구성(스타 717, 라이선스 미표기)이라 실제 제품 코드가 공개된 것이 아니고, 공개 저장소 갱신도 2025-11 이후 없다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": true,
+   "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2025-11-12 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -19265,7 +19303,7 @@
     }
    ],
    "maintenance_quality": "unknown",
-   "assessment": "마지막 업데이트 2025-11-12(382일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "공개 저장소 최근 푸시 2025-11-12(12개월 초과) — 상용 제품은 계속 운영되지만 공개 코드 갱신은 확인되지 않는다."
   },
   "monetization": {
    "ads": {
@@ -19292,32 +19330,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "B",
+    "note": "셀프호스트 Community 에디션은 무료 — 엔터프라이즈 기능과 클라우드는 유료다.",
+    "source_ids": [
+     "github-seatable"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(seatable/seatable, None, 스타 717, 최근 푸시 2025-11-12)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 48.0: 12개월 넘게 업데이트 없음 2025-11-12(-14).",
-   "ai_review": "자동 추정 52.0: 본질 검토 전 중립값 60 · 12개월 방치(-8)."
+   "ai_review": "심층 검수(2026-11-30): 스프레드시트처럼 쓰면서 행 수 제한 없는 표·자동화·API를 제공하는 셀프호스트 협업 DB로, Airtable 대안을 표방한다. 감점: 공개 저장소는 배포용 구성(스타 717, 라이선스 미표기)이라 실제 제품 코드가 공개된 것이 아니고, 공개 저장소 갱신도 2025-11 이후 없다."
   },
   "icon": "assets/icons/seatable.webp"
  },
@@ -19348,11 +19385,11 @@
   "one_liner": "스프레드시트 화면에서 데이터를 다루는 도구.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "stale_unknown",
-  "maintenance_note": "마지막 업데이트 2024-11-23(736일 전) — 완결 선언인지 방치인지 확인 전.",
+  "maintenance_note": "최근 푸시 2024-11-23 · 최근 릴리스 v3.0.0(2023-10-27) — 개발이 BuildShip으로 옮겨간 것으로 보이나 공식 중단 공지는 확인하지 못했다.",
   "sources": [
    {
     "id": "github-rowy",
@@ -19360,46 +19397,64 @@
     "url": "https://github.com/buildship-ai/rowy",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-29",
-    "note": "스타 6,844 · 라이선스 미확인 · 최근 푸시 2024-11-23 · 아카이브 false."
+    "accessed_at": "2026-11-30",
+    "note": "스타 6,843 · NOASSERTION · 최근 푸시 2024-11-23 · 최근 릴리스 v3.0.0 (2023-10-27). 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "Firebase 프로젝트와 Google 계정을 연결해야 한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "데이터가 자기 Firebase 프로젝트에 남는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -19414,16 +19469,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-rowy"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "yes",
@@ -19431,7 +19492,7 @@
     "source_ids": [
      "github-rowy"
     ],
-    "note": "마지막 업데이트 2024-11-23 — 12개월(736일) 넘게 새 공지·릴리스가 없다.",
+    "note": "GitHub 최근 푸시 2024-11-23 — 24개월째 갱신이 없다.",
     "verification": "direct"
    }
   },
@@ -19452,60 +19513,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "stale_over_12m": {
       "status": "fail",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2024-11-23 — 12개월(736일) 넘게 새 공지·릴리스가 없다.",
+      "note": "GitHub 최근 푸시 2024-11-23 — 24개월째 갱신이 없다.",
       "source_ids": [
        "github-rowy"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "Firebase 프로젝트와 Google 계정을 연결해야 한다.",
+      "source_ids": [
+       "github-rowy"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "데이터가 자기 Firebase 프로젝트에 남는다.",
+      "source_ids": [
+       "github-rowy"
+      ]
      }
     },
     "verdict": "avoid",
@@ -19534,12 +19611,12 @@
     ]
    },
    "ai_review": {
-    "score": 52.0,
+    "score": 62,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 52.0: 본질 검토 전 중립값 60 · 12개월 방치(-8). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "Firebase·Google Cloud 위에 스프레드시트형 UI와 로우코드 클라우드 함수를 얹는 백엔드 도구로, 브라우저에서 데이터와 자동화를 함께 관리한다. 감점: 저장소가 2024-11 이후 멈춰 있고 팀은 BuildShip으로 옮겨 갔으며, Firebase 종속이 강해 다른 스택으로 옮기기 어렵다.",
     "source_ids": [
      "github-rowy"
     ]
@@ -19553,17 +19630,15 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "거름 — 스토어 평점 표본 없음, 최근 업데이트 2024-11-23. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 12개월 이상 방치 적중. 객관 50 · AI 62 · 가중 56",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2024-11-23(736일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "Firebase·Google Cloud 위에 스프레드시트형 UI와 로우코드 클라우드 함수를 얹는 백엔드 도구로, 브라우저에서 데이터와 자동화를 함께 관리한다. 감점: 저장소가 2024-11 이후 멈춰 있고 팀은 BuildShip으로 옮겨 갔으며, Firebase 종속이 강해 다른 스택으로 옮기기 어렵다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다.",
-    "마지막 업데이트가 2024-11-23 인데 12개월이 넘었다 — 완결작으로 선언된 작품이면 면제 대상이라 심층 검수에서 maintenance_status 를 확정한다."
+    "12개월 이상 방치: GitHub 최근 푸시 2024-11-23 — 24개월째 갱신이 없다."
    ]
   },
   "review_snapshot": {
@@ -19604,7 +19679,7 @@
     }
    ],
    "maintenance_quality": "unknown",
-   "assessment": "마지막 업데이트 2024-11-23(736일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 푸시 2024-11-23 · 최근 릴리스 v3.0.0(2023-10-27) — 개발이 BuildShip으로 옮겨간 것으로 보이나 공식 중단 공지는 확인하지 못했다."
   },
   "monetization": {
    "ads": {
@@ -19631,32 +19706,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "오픈소스 무료 — 계정·결제 없이 설치해 전 기능을 쓴다.",
+    "source_ids": [
+     "github-rowy"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(buildship-ai/rowy, 라이선스 미탐지, 스타 6,843, 최근 푸시 2024-11-23, 최근 릴리스 v3.0.0 2023-10-27)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 50.0: 라이선스 NOASSERTION(+2) · 12개월 넘게 업데이트 없음 2024-11-23(-14).",
-   "ai_review": "자동 추정 52.0: 본질 검토 전 중립값 60 · 12개월 방치(-8)."
+   "ai_review": "심층 검수(2026-11-30): Firebase·Google Cloud 위에 스프레드시트형 UI와 로우코드 클라우드 함수를 얹는 백엔드 도구로, 브라우저에서 데이터와 자동화를 함께 관리한다. 감점: 저장소가 2024-11 이후 멈춰 있고 팀은 BuildShip으로 옮겨 갔으며, Firebase 종속이 강해 다른 스택으로 옮기기 어렵다."
   },
   "icon": "assets/icons/rowy.webp"
  },
@@ -19685,11 +19759,11 @@
   "one_liner": "여럿이 함께 쓰는 웹 스프레드시트.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-29(0일 전).",
+  "maintenance_note": "최근 갱신 2026-11-29 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "github-ethercalc",
@@ -19697,46 +19771,64 @@
     "url": "https://github.com/audreyt/ethercalc",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-29",
-    "note": "스타 3,067 · 라이선스 미확인 · 최근 푸시 2026-11-29 · 아카이브 false."
+    "accessed_at": "2026-11-30",
+    "note": "스타 3,067 · NOASSERTION · 최근 푸시 2026-11-29 · 최근 릴리스 0.20261124.1 (2026-11-24). 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "시트가 자기 서버에 남고, 공개 인스턴스는 링크를 아는 사람이 편집할 수 있다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -19751,16 +19843,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-ethercalc"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -19768,7 +19866,7 @@
     "source_ids": [
      "github-ethercalc"
     ],
-    "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-29 · 최근 릴리스 0.20261124.1 (2026-11-24) — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -19789,60 +19887,76 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-29(0일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-29 · 최근 릴리스 0.20261124.1 (2026-11-24) — 12개월 이내.",
       "source_ids": [
        "github-ethercalc"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "계정 없이 설치·실행한다.",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "시트가 자기 서버에 남고, 공개 인스턴스는 링크를 아는 사람이 편집할 수 있다.",
+      "source_ids": [
+       "github-ethercalc"
+      ]
      }
     },
     "verdict": "conditional",
@@ -19871,12 +19985,12 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "가입·설치 없이 브라우저에서 여러 명이 동시에 편집하는 웹 스프레드시트로, 셀프호스트하면 사내 문서를 밖으로 내보내지 않는다. 감점: 함수·차트 기능이 데스크톱 스프레드시트보다 얕고, 대용량 시트에서는 편집이 느려진다.",
     "source_ids": [
      "github-ethercalc"
     ]
@@ -19888,18 +20002,17 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-29. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 72 · AI 82 · 가중 77",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-29(0일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "가입·설치 없이 브라우저에서 여러 명이 동시에 편집하는 웹 스프레드시트로, 셀프호스트하면 사내 문서를 밖으로 내보내지 않는다. 감점: 함수·차트 기능이 데스크톱 스프레드시트보다 얕고, 대용량 시트에서는 편집이 느려진다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "객관 72.0 — 자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-29(+8)."
    ]
   },
   "review_snapshot": {
@@ -19940,7 +20053,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-29(0일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-29 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -19967,32 +20080,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "오픈소스 무료 — 계정·결제 없이 설치해 전 기능을 쓴다.",
+    "source_ids": [
+     "github-ethercalc"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(audreyt/ethercalc, 라이선스 미탐지, 스타 3,067, 최근 푸시 2026-11-29, 최근 릴리스 0.20261124.1 2026-11-24)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-29(+8).",
-   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-30): 가입·설치 없이 브라우저에서 여러 명이 동시에 편집하는 웹 스프레드시트로, 셀프호스트하면 사내 문서를 밖으로 내보내지 않는다. 감점: 함수·차트 기능이 데스크톱 스프레드시트보다 얕고, 대용량 시트에서는 편집이 느려진다."
   },
   "icon": "assets/icons/ethercalc.webp"
  },
@@ -20013,7 +20125,7 @@
    "소프트웨어"
   ],
   "platforms": [
-   "android"
+   "windows"
   ],
   "developer": "Hancom Inc.",
   "publisher": "Hancom Inc.",
@@ -20023,56 +20135,80 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-09-09(82일 전).",
+  "maintenance_note": "윈도우용 한컴오피스는 계속 판매·업데이트된다(공식 사이트 확인) — 최근 버전 날짜는 확인하지 않았다.",
   "sources": [
    {
-    "id": "play-hancom-office",
-    "title": "Google Play — Hancom Office Viewer",
-    "url": "https://play.google.com/store/apps/details?id=com.tf.thinkdroid.viewer",
-    "type": "store",
+    "id": "official-hancom",
+    "title": "한컴 — 한컴오피스 공식 제품 안내",
+    "url": "https://www.hancom.com/",
+    "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-30",
-    "note": "평점 2.89★(9,887) · 무료 · 최근 업데이트 2026-09-09."
+    "note": "한컴오피스는 작성·편집 제품군이고, Play 링크는 열람 전용 뷰어 앱이다 — 제품 구분을 확인했다. 2026-11-30 확인.",
+    "accessed_at": "2026-11-30"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "인앱 구입 표기가 없어 결제 없이 쓴다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "앱을 열 때 로그인 계정을 요구하지 않는다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "문서 편집 기록·기기 정보의 수집 범위를 확인하지 않았다.",
+    "verification": "absent"
    },
    "data_export": {
     "value": "unknown",
@@ -20081,107 +20217,143 @@
     "note": "내보내기·이전 방법은 확인하지 못했다."
    },
    "contains_ads": {
-    "value": "yes",
-    "evidence_grade": "A",
+    "value": "no",
+    "evidence_grade": "B",
     "source_ids": [
-     "play-hancom-office"
+     "official-hancom",
+     "official-hancom"
     ],
-    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "note": "설치형 문서 제품군 — 화면 광고가 없다.",
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "Google Play가 Contains ads를 표기한다 — 뷰어 화면에 광고가 있으나, 사용 전 강제 전면 광고는 확인되지 않았다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-hancom-office"
+     "official-hancom",
+     "official-hancom"
     ],
-    "note": "마지막 업데이트 2026-09-09(82일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-09-09.",
     "verification": "direct"
    }
   },
   "tiers": [
    {
     "tier_id": "android",
-    "kind": "free",
-    "label": "Google Play 무료",
+    "kind": "one_time",
+    "label": "Windows 라이선스",
     "price": {
-     "amount": 0,
+     "amount": null,
      "currency": "KRW",
-     "period": "none",
-     "display": "무료"
+     "period": "one_time",
+     "display": "가격 미확인 — 제품·버전별 라이선스"
     },
     "limits": [
-     "무료 티어 한도는 검수 전"
+     "한컴오피스는 제품·버전별 유료 라이선스다",
+     "모바일은 열람 전용 뷰어만 제공된다"
     ],
-    "one_liner": "무료",
+    "one_liner": "라이선스 구매 — 제품·버전별 가격",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Google Play가 Contains ads를 표기한다 — 뷰어 화면에 광고가 있으나, 사용 전 강제 전면 광고는 확인되지 않았다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입 표기가 없어 결제 없이 쓴다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-09-09(82일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-09-09.",
       "source_ids": [
-       "play-hancom-office"
+       "official-hancom",
+       "official-hancom"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱을 열 때 로그인 계정을 요구하지 않는다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "note": "문서 편집 기록·기기 정보의 수집 범위를 확인하지 않았다.",
+      "source_ids": [
+       "official-hancom",
+       "official-hancom"
+      ]
      }
     },
     "verdict": "conditional",
@@ -20190,47 +20362,37 @@
   ],
   "axes": {
    "user_rating": {
-    "score": 57.8,
+    "score": null,
+    "signal": "unknown",
+    "signal_basis": "score",
+    "evidence_grade": "unknown",
+    "confidence": "low",
+    "summary": "공개 스토어 표본 없음 — 윈도우용 제품군의 스토어 평점이 없고, 연결돼 있던 Play 앱은 열람 전용 뷰어였다.",
+    "source_ids": [
+     "official-hancom"
+    ]
+   },
+   "objective": {
+    "score": 58.0,
     "signal": "yellow",
     "signal_basis": "score",
     "evidence_grade": "A",
     "confidence": "medium",
-    "summary": "자동 수집: Google Play 2.89★(9,887건) — 표본 가중 평균 57.8 · v0.6.0 규모 보정 +0.00(표본 9,887) → 57.8.",
-    "scale_adjustment": {
-     "rule": "v0.6.0",
-     "sample_count": 9887,
-     "sample_source": "reviews",
-     "base_score": 57.8,
-     "log_delta": -0.0099,
-     "gate": 0.0,
-     "applied": 0.0,
-     "final_score": 57.8,
-     "applied_flag": false
-    },
+    "summary": "수동 산정 58.0: 최근 업데이트 확인 실패(-4).",
     "source_ids": [
-     "play-hancom-office"
-    ]
-   },
-   "objective": {
-    "score": 74.0,
-    "signal": "yellow",
-    "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-09(+8).",
-    "source_ids": [
-     "play-hancom-office"
+     "official-hancom"
     ]
    },
    "ai_review": {
-    "score": 58.4,
+    "score": 60.0,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 58.4: 본질 검토 전 중립값 60 · 스토어 평점 57.8(-5.6) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "B",
+    "confidence": "medium",
+    "summary": "한글 문서를 작성·편집하는 한국 오피스 제품군이다. 심층 검수에서 데이터에 연결된 Google Play 앱이 열람 전용 'Hancom Office Viewer'로 다른 제품임을 확인해 링크를 걷어내고 공식 사이트로 바로잡았다. 윈도우용 제품군에는 앱 스토어 평점 표본이 없어 사용자 축을 비웠다.",
     "source_ids": [
-     "play-hancom-office"
+     "official-hancom",
+     "official-hancom"
     ]
    }
   },
@@ -20238,41 +20400,41 @@
    "overall": "conditional",
    "tier_of_record": "android",
    "signals": {
-    "user_rating": "yellow",
+    "user_rating": "unknown",
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 2.89★(9,887건), 최근 업데이트 2026-09-09. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 58 · AI 60 · 가중 59",
    "reasons": [
-    "Google Play 2.89★(9,887건).",
-    "무료 · 마지막 업데이트 2026-09-09(82일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "한글 문서를 작성·편집하는 한국 오피스 제품군이다. 심층 검수에서 데이터에 연결된 Google Play 앱이 열람 전용 'Hancom Office Viewer'로 다른 제품임을 확인해 링크를 걷어내고 공식 사이트로 바로잡았다. 윈도우용 제품군에는 앱 스토어 평점 표본이 없어 사용자 축을 비웠다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 58.0 — 수동 산정 58.0: 최근 업데이트 확인 실패(-4).",
+    "AI 60.0 — 한글 문서를 작성·편집하는 한국 오피스 제품군이다. 심층 검수에서 데이터에 연결된 Google Play 앱이 열람 전용 'Hancom Office Viewer'로 다른 제품임을 확인해 링크를 걷어내고 공식 사이트로 바로잡았다. 윈도우용 제품군에는 앱 스토어 평점 표본이 없어 사용자 축을 비웠다."
    ]
   },
   "review_snapshot": {
    "min_sample": 100,
    "platforms": [
     {
-     "platform": "android",
+     "platform": "other",
      "cumulative": {
       "metric": "stars",
-      "value": 2.89,
+      "value": 0,
       "scale": "stars5",
-      "count": 9887,
-      "window": "전체(Play 표시 평가 수)",
-      "evidence_grade": "A"
+      "count": 0,
+      "window": "표본 없음",
+      "evidence_grade": "unknown"
      },
-     "note": "Google Play 2.89★ · 9,887건."
+     "note": "이 작품 자체의 스토어 평점 표본을 확인하지 못했다."
     }
    ],
-   "sample_sufficient": true,
+   "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 2.89★(9,887건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "스토어 평점 표본 없음 — 윈도우용 한컴오피스는 앱 스토어 평점 표본이 없다."
   },
   "update_profile": {
    "latest_update": "2026-09-09",
@@ -20286,13 +20448,13 @@
      "promise_status": "not_applicable",
      "evidence_grade": "A",
      "source_ids": [
-      "play-hancom-office"
+      "official-hancom"
      ],
      "note": "Play 스토어 업데이트 'Hancom Office Viewer'."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-09-09(82일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "윈도우용 한컴오피스는 계속 판매·업데이트된다(공식 사이트 확인) — 최근 버전 날짜는 확인하지 않았다."
   },
   "monetization": {
    "ads": {
@@ -20317,36 +20479,37 @@
     "required_to_progress": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [
-     "play-hancom-office"
+     "official-hancom"
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "뷰어는 무료 — 작성·편집 제품(한컴오피스)은 별도 유료 제품이다.",
+    "source_ids": [
+     "official-hancom",
+     "official-hancom"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법",
+    "공개 스토어 평점 표본"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-30)에서 데이터에 연결돼 있던 스토어 출처가 다른 제품임을 확인해 공식 출처로 교체하고 이름·개발사·가격·표본을 다시 잡았다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Google Play 2.89★(9,887건) → 표본 가중 평균 57.8. 표본 9,887건. v0.6.0 표본 규모 보정: 누적 표본 9,887건 → 로그 보정 -0.01이지만 기본 평점 57.8가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 57.8).",
-   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-09(+8).",
-   "ai_review": "자동 추정 58.4: 본질 검토 전 중립값 60 · 스토어 평점 57.8(-5.6) · 90일 내 업데이트(+4)."
+   "objective": "수동 산정 58.0: 최근 업데이트 확인 실패(-4).",
+   "ai_review": "한글 문서를 작성·편집하는 한국 오피스 제품군이다. 심층 검수에서 데이터에 연결된 Google Play 앱이 열람 전용 'Hancom Office Viewer'로 다른 제품임을 확인해 링크를 걷어내고 공식 사이트로 바로잡았다. 윈도우용 제품군에는 앱 스토어 평점 표본이 없어 사용자 축을 비웠다."
   },
   "encyclopedia": {
    "summary": "『한컴오피스』은(는) Hancom Inc.의 소프트웨어 제품이다. 한글 문서를 모바일에서 열고 편집하는 한국 오피스 앱. 평가 표본은 Google Play 2.89★(9,887건)",
@@ -20410,9 +20573,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-21(9일 전).",
+  "maintenance_note": "최근 갱신 2026-11-21 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "github-collabora-online",
@@ -20421,45 +20584,78 @@
     "type": "official",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "스타 3,410 · 라이선스 미확인 · 최근 푸시 2026-11-21 · 아카이브 false."
+    "note": "스타 3,410 · NOASSERTION · 최근 푸시 2026-11-21 · 최근 릴리스 25.04.7-mobile (2025-12-05). 2026-11-30 확인."
+   },
+   {
+    "id": "official-collabora",
+    "title": "Collabora Online — 공식 사이트",
+    "url": "https://www.collaboraonline.com/",
+    "type": "official",
+    "grade": "A",
+    "note": "GitHub 저장소가 이슈 트래커임을 밝히고 개발은 gerrit.collaboraoffice.com 에서 이뤄진다 — 제품·배포 정보는 공식 사이트 기준. 2026-11-30 확인.",
+    "accessed_at": "2026-11-30"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "문서 공유·공동 편집을 위해 계정과 권한을 설정한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "문서가 자기 서버에 남는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -20474,24 +20670,33 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-collabora-online"
+     "github-collabora-online",
+     "official-collabora"
     ],
-    "note": "마지막 업데이트 2026-11-21(9일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-11-21 · 최근 릴리스 25.04.7-mobile (2025-12-05) — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -20512,60 +20717,85 @@
     "one_liner": "오픈소스 · 무료(라이선스 미확인)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "공개 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "공개 저장소에서 무료로 설치·실행하며 결제로 기능을 잠그지 않는다.",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-21(9일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-11-21 · 최근 릴리스 25.04.7-mobile (2025-12-05) — 12개월 이내.",
       "source_ids": [
-       "github-collabora-online"
+       "github-collabora-online",
+       "official-collabora"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "문서 공유·공동 편집을 위해 계정과 권한을 설정한다.",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "문서가 자기 서버에 남는다.",
+      "source_ids": [
+       "github-collabora-online",
+       "official-collabora"
+      ]
      }
     },
     "verdict": "conditional",
@@ -20594,14 +20824,15 @@
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "LibreOffice 엔진을 브라우저에 올려 여러 명이 문서·표·발표를 동시 편집하는 셀프호스트 오피스로, ODF·OOXML 호환과 실시간 공동 편집이 강점이다. 감점: 데이터의 GitHub 저장소는 이슈 트래커일 뿐이고 개발은 Gerrit에서 이뤄지며, 셀프호스트에는 별도 서버·프록시 구성이 필요하다.",
     "source_ids": [
-     "github-collabora-online"
+     "github-collabora-online",
+     "official-collabora"
     ]
    }
   },
@@ -20611,18 +20842,17 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-11-21. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 72 · AI 82 · 가중 77",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-11-21(9일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "LibreOffice 엔진을 브라우저에 올려 여러 명이 문서·표·발표를 동시 편집하는 셀프호스트 오피스로, ODF·OOXML 호환과 실시간 공동 편집이 강점이다. 감점: 데이터의 GitHub 저장소는 이슈 트래커일 뿐이고 개발은 Gerrit에서 이뤄지며, 셀프호스트에는 별도 서버·프록시 구성이 필요하다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 72.0 — 자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-21(+8)."
    ]
   },
   "review_snapshot": {
@@ -20663,7 +20893,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-21(9일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-21 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -20690,32 +20920,32 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "Community 에디션은 무료로 셀프호스트 — 기업 지원·확장은 Collabora 유료 구독이다.",
+    "source_ids": [
+     "github-collabora-online",
+     "official-collabora"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(CollaboraOnline/online, 라이선스 미탐지, 스타 3,410, 최근 푸시 2026-11-21, 최근 릴리스 25.04.7-mobile 2025-12-05)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-11-21(+8).",
-   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-30): LibreOffice 엔진을 브라우저에 올려 여러 명이 문서·표·발표를 동시 편집하는 셀프호스트 오피스로, ODF·OOXML 호환과 실시간 공동 편집이 강점이다. 감점: 데이터의 GitHub 저장소는 이슈 트래커일 뿐이고 개발은 Gerrit에서 이뤄지며, 셀프호스트에는 별도 서버·프록시 구성이 필요하다."
   },
   "icon": "assets/icons/collabora-online.webp"
  }

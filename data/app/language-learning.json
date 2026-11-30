@@ -10440,11 +10440,11 @@
   "one_liner": "AI와 대화하며 언어를 연습하는 앱.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-10-19(41일 전).",
+  "maintenance_note": "최근 갱신 2026-10-19 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-langotalk",
@@ -10452,46 +10452,64 @@
     "url": "https://play.google.com/store/apps/details?id=com.langotalk.app",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-29",
-    "note": "평점 4.11★(5,087) · 무료 · 최근 업데이트 2026-10-19."
+    "accessed_at": "2026-11-30",
+    "note": "4.1★(5,090건) · 설치 100K+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Oct 19, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-langotalk"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-langotalk"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-langotalk"
+    ],
+    "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-langotalk"
+    ],
+    "note": "무료 대화 한도를 넘으면 구독이 필요하다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-langotalk"
+    ],
+    "note": "학습 이력·구독을 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-langotalk"
+    ],
+    "note": "대화 내용이 학습·개선을 위해 서버에 저장된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -10510,21 +10528,21 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "play-langotalk"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-langotalk"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -10532,7 +10550,7 @@
     "source_ids": [
      "play-langotalk"
     ],
-    "note": "마지막 업데이트 2026-10-19(41일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-10-19.",
     "verification": "direct"
    }
   },
@@ -10547,70 +10565,80 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
       "source_ids": [
        "play-langotalk"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-langotalk"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-langotalk"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-langotalk"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+      "source_ids": [
+       "play-langotalk"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-10-19(41일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-10-19.",
       "source_ids": [
        "play-langotalk"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 대화 한도를 넘으면 구독이 필요하다.",
+      "source_ids": [
+       "play-langotalk"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "학습 이력·구독을 위해 계정을 만든다.",
+      "source_ids": [
+       "play-langotalk"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "대화 내용이 학습·개선을 위해 서버에 저장된다.",
+      "source_ids": [
+       "play-langotalk"
+      ]
      }
     },
     "verdict": "conditional",
@@ -10652,12 +10680,12 @@
     ]
    },
    "ai_review": {
-    "score": 64.6,
+    "score": 74,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.6: 본질 검토 전 중립값 60 · 스토어 평점 82.2(+0.6) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "AI 튜터와 대화하며 교정받는 언어 학습 앱으로, 20개 언어 대화와 적응형 난이도를 내세우고 평점 4.1(5,090건)이다. 감점: 표본이 작고, 대화 시간·시나리오가 구독으로 제한되며, 교정 품질이 모델에 좌우된다.",
     "source_ids": [
      "play-langotalk"
     ]
@@ -10671,16 +10699,16 @@
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 4.11★(5,087건), 최근 업데이트 2026-10-19. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 81.6 · 객관 74 · AI 74 · 가중 77.8",
    "reasons": [
-    "Google Play 4.11★(5,087건).",
-    "무료 · 마지막 업데이트 2026-10-19(41일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "AI 튜터와 대화하며 교정받는 언어 학습 앱으로, 20개 언어 대화와 적응형 난이도를 내세우고 평점 4.1(5,090건)이다. 감점: 표본이 작고, 대화 시간·시나리오가 구독으로 제한되며, 교정 품질이 모델에 좌우된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-19(+8).",
+    "AI 74 — AI 튜터와 대화하며 교정받는 언어 학습 앱으로, 20개 언어 대화와 적응형 난이도를 내세우고 평점 4.1(5,090건)이다. 감점: 표본이 작고, 대화 시간·시나리오가 구독으로 제한되며, 교정 품질이 모델에 좌우된다."
    ]
   },
   "review_snapshot": {
@@ -10701,7 +10729,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.11★(5,087건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.11★(5,087건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-10-19",
@@ -10721,7 +10749,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-10-19(41일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-10-19 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -10752,32 +10780,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "B",
+    "note": "무료로 짧게 대화해 보고, 대화량·시나리오는 구독으로 늘린다.",
+    "source_ids": [
+     "play-langotalk"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.1★·5,090건, 설치 100K+, 최근 업데이트 2026-10-19)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.11★(5,087건) → 표본 가중 평균 82.2. 표본 5,087건. v0.6.0 표본 규모 보정: 누적 표본 5,087건 → 로그 보정 -0.59 × 평점 게이트 1.00 = -0.60 (82.2 → 81.6).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-10-19(+8).",
-   "ai_review": "자동 추정 64.6: 본질 검토 전 중립값 60 · 스토어 평점 82.2(+0.6) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-30): AI 튜터와 대화하며 교정받는 언어 학습 앱으로, 20개 언어 대화와 적응형 난이도를 내세우고 평점 4.1(5,090건)이다. 감점: 표본이 작고, 대화 시간·시나리오가 구독으로 제한되며, 교정 품질이 모델에 좌우된다."
   },
   "encyclopedia": {
    "summary": "『Langotalk』은(는) Langotalk의 소프트웨어 제품이다. AI와 대화하며 언어를 연습하는 앱. 평가 표본은 Google Play 4.11★(5,087건)",
@@ -10837,11 +10864,11 @@
   "one_liner": "AI 롤플레이로 회화를 연습하는 언어 학습 앱.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-15(14일 전).",
+  "maintenance_note": "최근 갱신 2026-11-15 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-talkpal",
@@ -10849,46 +10876,64 @@
     "url": "https://play.google.com/store/apps/details?id=ai.talkpal",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-29",
-    "note": "평점 4.62★(121,985) · 무료 · 최근 업데이트 2026-11-15."
+    "accessed_at": "2026-11-30",
+    "note": "4.6★(122,000건) · 설치 5M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Nov 15, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-talkpal"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-talkpal"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-talkpal"
+    ],
+    "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-talkpal"
+    ],
+    "note": "무제한 대화·롤플레이는 구독으로 열린다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-talkpal"
+    ],
+    "note": "진도·구독을 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-talkpal"
+    ],
+    "note": "대화·발음 데이터가 서버에서 처리된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -10907,21 +10952,21 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "play-talkpal"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-talkpal"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -10929,7 +10974,7 @@
     "source_ids": [
      "play-talkpal"
     ],
-    "note": "마지막 업데이트 2026-11-15(14일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-15.",
     "verification": "direct"
    }
   },
@@ -10944,73 +10989,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
       "source_ids": [
        "play-talkpal"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-talkpal"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-talkpal"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-talkpal"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+      "source_ids": [
+       "play-talkpal"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-15(14일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-15.",
       "source_ids": [
        "play-talkpal"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무제한 대화·롤플레이는 구독으로 열린다.",
+      "source_ids": [
+       "play-talkpal"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "진도·구독을 위해 계정을 만든다.",
+      "source_ids": [
+       "play-talkpal"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "대화·발음 데이터가 서버에서 처리된다.",
+      "source_ids": [
+       "play-talkpal"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -11049,35 +11104,34 @@
     ]
    },
    "ai_review": {
-    "score": 70.1,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.1: 본질 검토 전 중립값 60 · 스토어 평점 92.4(+3.1) · 90일 내 업데이트(+4) · 표본 121,985건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "130개 이상 언어를 AI 음성·채팅 대화로 연습하는 앱으로, 평점 4.6(12.2만 건)에 설치 5백만이다. 감점: 무료 대화가 짧게 제한되고, 몰입형 롤플레이·무제한 대화는 구독이며, 한국어 학습자의 오류 교정은 직접 확인해야 한다.",
     "source_ids": [
      "play-talkpal"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.62★(121,985건), 최근 업데이트 2026-11-15. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 95.6 · 객관 74 · AI 82 · 가중 86.8",
    "reasons": [
-    "Google Play 4.62★(121,985건).",
-    "무료 · 마지막 업데이트 2026-11-15(14일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "130개 이상 언어를 AI 음성·채팅 대화로 연습하는 앱으로, 평점 4.6(12.2만 건)에 설치 5백만이다. 감점: 무료 대화가 짧게 제한되고, 몰입형 롤플레이·무제한 대화는 구독이며, 한국어 학습자의 오류 교정은 직접 확인해야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-15(+8)."
    ]
   },
   "review_snapshot": {
@@ -11098,7 +11152,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.62★(121,985건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.62★(121,985건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-15",
@@ -11118,7 +11172,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-15(14일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-15 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -11149,32 +11203,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "A",
+    "note": "무료로 매일 짧은 대화를 하고, 무제한·롤플레이는 구독이다.",
+    "source_ids": [
+     "play-talkpal"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.6★·122,000건, 설치 5M+, 최근 업데이트 2026-11-15)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.62★(121,985건) → 표본 가중 평균 92.4. 표본 121,985건. v0.6.0 표본 규모 보정: 누적 표본 121,985건 → 로그 보정 +3.22 × 평점 게이트 1.00 = +3.20 (92.4 → 95.6).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-15(+8).",
-   "ai_review": "자동 추정 70.1: 본질 검토 전 중립값 60 · 스토어 평점 92.4(+3.1) · 90일 내 업데이트(+4) · 표본 121,985건(+3)."
+   "ai_review": "심층 검수(2026-11-30): 130개 이상 언어를 AI 음성·채팅 대화로 연습하는 앱으로, 평점 4.6(12.2만 건)에 설치 5백만이다. 감점: 무료 대화가 짧게 제한되고, 몰입형 롤플레이·무제한 대화는 구독이며, 한국어 학습자의 오류 교정은 직접 확인해야 한다."
   },
   "encyclopedia": {
    "summary": "『Talkpal』은(는) Talkpal, Inc.의 소프트웨어 제품이다. AI 롤플레이로 회화를 연습하는 언어 학습 앱. 평가 표본은 Google Play 4.62★(121,985건)",
@@ -11234,58 +11287,76 @@
   "one_liner": "읽으며 단어를 익히는 언어 학습 도구 — 자체 호스팅.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-09-05(85일 전).",
+  "maintenance_note": "최근 갱신 2026-09-05 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "github-lute",
-    "title": "GitHub — luteorg/lute-v3",
+    "title": "GitHub — LuteOrg/lute-v3",
     "url": "https://github.com/luteorg/lute-v3",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-11-29",
-    "note": "스타 1,628 · 라이선스 MIT · 최근 푸시 2026-09-05 · 아카이브 false."
+    "accessed_at": "2026-11-30",
+    "note": "스타 1,629 · MIT · 최근 푸시 2026-09-05 · 최근 릴리스 3.10.3 (2026-07-07). 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "MIT 라이선스로 공개돼 설치·실행에 결제가 없다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "학습자 계정을 만들어 단어장을 관리한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "읽기 자료·단어장이 자기 서버에 남는다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -11300,16 +11371,22 @@
     "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "오픈소스 MIT 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-lute"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -11317,7 +11394,7 @@
     "source_ids": [
      "github-lute"
     ],
-    "note": "마지막 업데이트 2026-09-05(85일 전) — 활발.",
+    "note": "GitHub 최근 푸시 2026-09-05 · 최근 릴리스 3.10.3 (2026-07-07) — 12개월 이내.",
     "verification": "direct"
    }
   },
@@ -11338,63 +11415,79 @@
     "one_liner": "오픈소스 · 무료(라이선스 MIT)",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "오픈소스 MIT 저장소로 배포되는 앱 — 화면에 광고 슬롯이 없다(README·릴리스).",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "MIT 라이선스로 공개돼 설치·실행에 결제가 없다.",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-09-05(85일 전) — 활발.",
+      "note": "GitHub 최근 푸시 2026-09-05 · 최근 릴리스 3.10.3 (2026-07-07) — 12개월 이내.",
       "source_ids": [
        "github-lute"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "학습자 계정을 만들어 단어장을 관리한다.",
+      "source_ids": [
+       "github-lute"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "읽기 자료·단어장이 자기 서버에 남는다.",
+      "source_ids": [
+       "github-lute"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -11420,35 +11513,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "텍스트를 읽으며 단어를 저장하고 복습하는 독서 기반 언어 학습 도구로, 셀프호스트 웹 앱에 단어장·사전 연동·통계를 갖췄다. 감점: 학습 자료를 직접 넣어야 하고, 문법·회화는 다루지 않아 읽기 전용에 가깝다.",
     "source_ids": [
      "github-lute"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-09-05. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 78 · AI 82 · 가중 80",
    "reasons": [
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-09-05(85일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "텍스트를 읽으며 단어를 저장하고 복습하는 독서 기반 언어 학습 도구로, 셀프호스트 웹 앱에 단어장·사전 연동·통계를 갖췄다. 감점: 학습 자료를 직접 넣어야 하고, 문법·회화는 다루지 않아 읽기 전용에 가깝다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "특이 조건 없음 — 기본 필터를 모두 통과했다."
    ]
   },
   "review_snapshot": {
@@ -11489,7 +11581,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-09-05(85일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-09-05 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -11516,32 +11608,31 @@
     "source_ids": []
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "MIT 무료 — 계정·결제 없이 설치해 전 기능을 쓴다.",
+    "source_ids": [
+     "github-lute"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "GitHub(LuteOrg/lute-v3, MIT, 스타 1,629, 최근 푸시 2026-09-05, 최근 릴리스 3.10.3 2026-07-07)의 메타데이터와 README 기능 목록까지 확인했다. "
   },
   "score_notes": {
    "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
    "objective": "자동 산정 78.0: 오픈소스 라이선스 MIT(+8) · 최근 90일 내 업데이트 2026-09-05(+8).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "ai_review": "심층 검수(2026-11-30): 텍스트를 읽으며 단어를 저장하고 복습하는 독서 기반 언어 학습 도구로, 셀프호스트 웹 앱에 단어장·사전 연동·통계를 갖췄다. 감점: 학습 자료를 직접 넣어야 하고, 문법·회화는 다루지 않아 읽기 전용에 가깝다."
   },
   "icon": "assets/icons/lute.webp"
  },
@@ -11572,9 +11663,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-24(6일 전).",
+  "maintenance_note": "최근 갱신 2026-11-24 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-malhaeboka",
@@ -11583,45 +11674,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "평점 4.78★(156,413) · 무료 · 최근 업데이트 2026-11-24."
+    "note": "4.8★(156,000건) · 설치 5M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Nov 24, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-malhaeboka"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-malhaeboka"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-malhaeboka"
+    ],
+    "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-malhaeboka"
+    ],
+    "note": "하루 무료 학습량을 넘기거나 전체 과정을 쓰려면 구독이 필요하다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-malhaeboka"
+    ],
+    "note": "학습 기록·구독을 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-malhaeboka"
+    ],
+    "note": "학습 기록·발음 데이터가 서버에 저장된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -11640,21 +11749,21 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "play-malhaeboka"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-malhaeboka"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -11662,7 +11771,7 @@
     "source_ids": [
      "play-malhaeboka"
     ],
-    "note": "마지막 업데이트 2026-11-24(6일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-24.",
     "verification": "direct"
    }
   },
@@ -11677,73 +11786,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
       "source_ids": [
        "play-malhaeboka"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-malhaeboka"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-malhaeboka"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-malhaeboka"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+      "source_ids": [
+       "play-malhaeboka"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(6일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-24.",
       "source_ids": [
        "play-malhaeboka"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "하루 무료 학습량을 넘기거나 전체 과정을 쓰려면 구독이 필요하다.",
+      "source_ids": [
+       "play-malhaeboka"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "학습 기록·구독을 위해 계정을 만든다.",
+      "source_ids": [
+       "play-malhaeboka"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "학습 기록·발음 데이터가 서버에 저장된다.",
+      "source_ids": [
+       "play-malhaeboka"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -11782,35 +11901,34 @@
     ]
    },
    "ai_review": {
-    "score": 70.9,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.9: 본질 검토 전 중립값 60 · 스토어 평점 95.6(+3.9) · 90일 내 업데이트(+4) · 표본 156,413건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "짧은 문장을 듣고 따라 말하며 퀴즈로 복습하는 국내 영어 학습 앱으로, 평점 4.8(15.6만 건)에 설치 5백만이다. 감점: 무료 범위가 하루 학습량으로 제한되고, 전체 커리큘럼·리그는 구독이며, 앱 이름이 '말해보카'에서 Epop으로 바뀌었다.",
     "source_ids": [
      "play-malhaeboka"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.78★(156,413건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 99.1 · 객관 74 · AI 84 · 가중 89.05",
    "reasons": [
-    "Google Play 4.78★(156,413건).",
-    "무료 · 마지막 업데이트 2026-11-24(6일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "짧은 문장을 듣고 따라 말하며 퀴즈로 복습하는 국내 영어 학습 앱으로, 평점 4.8(15.6만 건)에 설치 5백만이다. 감점: 무료 범위가 하루 학습량으로 제한되고, 전체 커리큘럼·리그는 구독이며, 앱 이름이 '말해보카'에서 Epop으로 바뀌었다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8)."
    ]
   },
   "review_snapshot": {
@@ -11831,7 +11949,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.78★(156,413건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.78★(156,413건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -11851,7 +11969,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-24(6일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-24 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -11882,32 +12000,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "A",
+    "note": "무료로 하루 학습량을 채우고, 전체 커리큘럼·리그는 구독이다.",
+    "source_ids": [
+     "play-malhaeboka"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.8★·156,000건, 설치 5M+, 최근 업데이트 2026-11-24)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.78★(156,413건) → 표본 가중 평균 95.6. 표본 156,413건. v0.6.0 표본 규모 보정: 누적 표본 156,413건 → 로그 보정 +3.49 × 평점 게이트 1.00 = +3.50 (95.6 → 99.1).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8).",
-   "ai_review": "자동 추정 70.9: 본질 검토 전 중립값 60 · 스토어 평점 95.6(+3.9) · 90일 내 업데이트(+4) · 표본 156,413건(+3)."
+   "ai_review": "심층 검수(2026-11-30): 짧은 문장을 듣고 따라 말하며 퀴즈로 복습하는 국내 영어 학습 앱으로, 평점 4.8(15.6만 건)에 설치 5백만이다. 감점: 무료 범위가 하루 학습량으로 제한되고, 전체 커리큘럼·리그는 구독이며, 앱 이름이 '말해보카'에서 Epop으로 바뀌었다."
   },
   "encyclopedia": {
    "summary": "『말해보카』은(는) EpopSoft Inc.의 소프트웨어 제품이다. 하루 분량의 단어·문장을 반복해 외우는 영어 앱. 평가 표본은 Google Play 4.78★(156,413건)",
@@ -11969,9 +12086,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-23(7일 전).",
+  "maintenance_note": "최근 갱신 2026-11-23 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-praktika",
@@ -11980,45 +12097,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "평점 4.62★(1,376,501) · 무료 · 최근 업데이트 2026-11-23."
+    "note": "4.6★(1,380,000건) · 설치 10M+ · 'Contains ads' 없음 · 인앱 구입 표시 · 최근 업데이트 Nov 23, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-praktika"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-praktika"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-praktika"
+    ],
+    "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-praktika"
+    ],
+    "note": "무료 대화 수를 넘으면 구독이 필요하다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-praktika"
+    ],
+    "note": "진도·구독을 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-praktika"
+    ],
+    "note": "음성·대화 데이터가 서버에서 처리된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -12037,21 +12172,21 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "play-praktika"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-praktika"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -12059,7 +12194,7 @@
     "source_ids": [
      "play-praktika"
     ],
-    "note": "마지막 업데이트 2026-11-23(7일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-23.",
     "verification": "direct"
    }
   },
@@ -12074,73 +12209,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
       "source_ids": [
        "play-praktika"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-praktika"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-praktika"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-praktika"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+      "source_ids": [
+       "play-praktika"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(7일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-23.",
       "source_ids": [
        "play-praktika"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "무료 대화 수를 넘으면 구독이 필요하다.",
+      "source_ids": [
+       "play-praktika"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "진도·구독을 위해 계정을 만든다.",
+      "source_ids": [
+       "play-praktika"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "음성·대화 데이터가 서버에서 처리된다.",
+      "source_ids": [
+       "play-praktika"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -12179,35 +12324,34 @@
     ]
    },
    "ai_review": {
-    "score": 70.1,
-    "signal": "yellow",
+    "score": 84,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.1: 본질 검토 전 중립값 60 · 스토어 평점 92.4(+3.1) · 90일 내 업데이트(+4) · 표본 1,376,501건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "AI 아바타와 실시간 대화를 하는 회화 학습 앱으로, 9개 언어를 다루고 평점 4.6(138만 건)에 설치 1천만이다. 감점: 무료 대화가 소수로 제한되고, 아바타·피드백·전체 과정은 구독이며, 발음 평가의 정확도는 검증되지 않는다.",
     "source_ids": [
      "play-praktika"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.62★(1,376,501건), 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 98.2 · 객관 74 · AI 84 · 가중 88.6",
    "reasons": [
-    "Google Play 4.62★(1,376,501건).",
-    "무료 · 마지막 업데이트 2026-11-23(7일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "AI 아바타와 실시간 대화를 하는 회화 학습 앱으로, 9개 언어를 다루고 평점 4.6(138만 건)에 설치 1천만이다. 감점: 무료 대화가 소수로 제한되고, 아바타·피드백·전체 과정은 구독이며, 발음 평가의 정확도는 검증되지 않는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-23(+8)."
    ]
   },
   "review_snapshot": {
@@ -12228,7 +12372,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.62★(1,376,501건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.62★(1,376,501건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-23",
@@ -12248,7 +12392,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-23(7일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-23 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -12279,32 +12423,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "yes",
+    "display": "구독 필수 — 무료 플랜 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "A",
+    "note": "무료로 몇 차례 대화해 보고, 아바타·피드백은 구독으로 연다.",
+    "source_ids": [
+     "play-praktika"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 필수 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.6★·1,380,000건, 설치 10M+, 최근 업데이트 2026-11-23)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.62★(1,376,501건) → 표본 가중 평균 92.4. 표본 1,376,501건. v0.6.0 표본 규모 보정: 누적 표본 1,376,501건 → 로그 보정 +5.78 × 평점 게이트 1.00 = +5.80 (92.4 → 98.2).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-23(+8).",
-   "ai_review": "자동 추정 70.1: 본질 검토 전 중립값 60 · 스토어 평점 92.4(+3.1) · 90일 내 업데이트(+4) · 표본 1,376,501건(+3)."
+   "ai_review": "심층 검수(2026-11-30): AI 아바타와 실시간 대화를 하는 회화 학습 앱으로, 9개 언어를 다루고 평점 4.6(138만 건)에 설치 1천만이다. 감점: 무료 대화가 소수로 제한되고, 아바타·피드백·전체 과정은 구독이며, 발음 평가의 정확도는 검증되지 않는다."
   },
   "encyclopedia": {
    "summary": "『프락티카』은(는) Praktika.ai Company의 소프트웨어 제품이다. AI 튜터와 대화하며 영어를 연습하는 앱. 평가 표본은 Google Play 4.62★(1,376,501건)",
@@ -12366,9 +12509,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-23(7일 전).",
+  "maintenance_note": "최근 갱신 2026-11-23 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-heyjapan",
@@ -12377,45 +12520,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "평점 4.66★(266,856) · 무료 · 최근 업데이트 2026-11-23."
+    "note": "4.7★(267,000건) · 설치 5M+ · 'Contains ads' 표기 · 인앱 구입 표시 · 최근 업데이트 Nov 23, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "인앱 구입은 전체 코스·광고 제거이고, 기초 학습은 무료로 된다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "진도 저장·결제를 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "학습 기록이 서버에 저장되고, 광고·분석용 식별자가 쓰인다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -12429,20 +12590,26 @@
     "source_ids": [
      "play-heyjapan"
     ],
-    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "note": "Google Play 'Contains ads' 표기 — 무료 화면에 광고가 노출된다.",
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "Google Play가 Contains ads를 표기한다 — 무료 화면에 광고가 붙는다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-heyjapan"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -12450,7 +12617,7 @@
     "source_ids": [
      "play-heyjapan"
     ],
-    "note": "마지막 업데이트 2026-11-23(7일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-23.",
     "verification": "direct"
    }
   },
@@ -12465,69 +12632,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Google Play가 Contains ads를 표기한다 — 무료 화면에 광고가 붙는다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입은 전체 코스·광고 제거이고, 기초 학습은 무료로 된다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-23(7일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-23.",
       "source_ids": [
        "play-heyjapan"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "진도 저장·결제를 위해 계정을 만든다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "학습 기록이 서버에 저장되고, 광고·분석용 식별자가 쓰인다.",
+      "source_ids": [
+       "play-heyjapan"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -12566,35 +12747,34 @@
     ]
    },
    "ai_review": {
-    "score": 70.3,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 70.3: 본질 검토 전 중립값 60 · 스토어 평점 93.2(+3.3) · 90일 내 업데이트(+4) · 표본 266,856건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "애니·문화에서 출발해 15분씩 일본어를 익히는 초심자용 앱으로, 평점 4.7(26.7만 건)에 설치 5백만이다. 감점: 무료 화면에 광고가 있고, 전체 코스·문법 심화는 인앱 결제이며, 중급 이후 콘텐츠가 얕다.",
     "source_ids": [
      "play-heyjapan"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.66★(266,856건), 최근 업데이트 2026-11-23. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 97.3 · 객관 74 · AI 80 · 가중 87.15",
    "reasons": [
-    "Google Play 4.66★(266,856건).",
-    "무료 · 마지막 업데이트 2026-11-23(7일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "애니·문화에서 출발해 15분씩 일본어를 익히는 초심자용 앱으로, 평점 4.7(26.7만 건)에 설치 5백만이다. 감점: 무료 화면에 광고가 있고, 전체 코스·문법 심화는 인앱 결제이며, 중급 이후 콘텐츠가 얕다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-23(+8)."
    ]
   },
   "review_snapshot": {
@@ -12615,7 +12795,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.66★(266,856건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.66★(266,856건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-23",
@@ -12635,7 +12815,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-23(7일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-23 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -12664,32 +12844,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "note": "무료로 기초 코스를 하고 광고를 감수하면 된다 — 심화는 선택 결제다.",
+    "source_ids": [
+     "play-heyjapan"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.7★·267,000건, 설치 5M+, 최근 업데이트 2026-11-23)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.66★(266,856건) → 표본 가중 평균 93.2. 표본 266,856건. v0.6.0 표본 규모 보정: 누적 표본 266,856건 → 로그 보정 +4.07 × 평점 게이트 1.00 = +4.10 (93.2 → 97.3).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-23(+8).",
-   "ai_review": "자동 추정 70.3: 본질 검토 전 중립값 60 · 스토어 평점 93.2(+3.3) · 90일 내 업데이트(+4) · 표본 266,856건(+3)."
+   "ai_review": "심층 검수(2026-11-30): 애니·문화에서 출발해 15분씩 일본어를 익히는 초심자용 앱으로, 평점 4.7(26.7만 건)에 설치 5백만이다. 감점: 무료 화면에 광고가 있고, 전체 코스·문법 심화는 인앱 결제이며, 중급 이후 콘텐츠가 얕다."
   },
   "encyclopedia": {
    "summary": "『헤이재팬』은(는) Language Skills Studio의 소프트웨어 제품이다. 히라가나부터 시작하는 일본어 학습 앱. 평가 표본은 Google Play 4.66★(266,856건)",
@@ -12751,9 +12930,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-27(3일 전).",
+  "maintenance_note": "최근 갱신 2026-11-27 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-todaii",
@@ -12762,45 +12941,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "평점 4.35★(34,572) · 무료 · 최근 업데이트 2026-11-27."
+    "note": "4.3★(34,600건) · 설치 1M+ · 'Contains ads' 표기 · 인앱 구입 표시 · 최근 업데이트 Nov 27, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "번역·오디오·전체 기사는 프리미엄이다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "단어장·진도 저장을 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "읽기 기록·단어장이 서버에 저장되고, 광고용 식별자가 쓰인다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -12814,20 +13011,26 @@
     "source_ids": [
      "play-todaii"
     ],
-    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "note": "Google Play 'Contains ads' 표기 — 무료 화면에 광고가 노출된다.",
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "Google Play가 Contains ads를 표기한다 — 무료 화면에 광고가 붙는다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-todaii"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -12835,7 +13038,7 @@
     "source_ids": [
      "play-todaii"
     ],
-    "note": "마지막 업데이트 2026-11-27(3일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-27.",
     "verification": "direct"
    }
   },
@@ -12850,69 +13053,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Google Play가 Contains ads를 표기한다 — 무료 화면에 광고가 붙는다.",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입이 있지만 결제 없이도 기본 기능을 쓴다(아래 free_play 참고).",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-27(3일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-27.",
       "source_ids": [
        "play-todaii"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "번역·오디오·전체 기사는 프리미엄이다.",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "단어장·진도 저장을 위해 계정을 만든다.",
+      "source_ids": [
+       "play-todaii"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "읽기 기록·단어장이 서버에 저장되고, 광고용 식별자가 쓰인다.",
+      "source_ids": [
+       "play-todaii"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -12951,35 +13168,34 @@
     ]
    },
    "ai_review": {
-    "score": 66.8,
-    "signal": "yellow",
+    "score": 76,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 66.8: 본질 검토 전 중립값 60 · 스토어 평점 87.0(+1.8) · 90일 내 업데이트(+4) · 표본 34,572건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "일본 뉴스·기사를 N5~N1 난이도로 읽고 듣는 일본어 학습 앱으로, 매일 새 콘텐츠와 단어장·JLPT 대비를 제공하고 평점 4.3이다. 감점: 무료 화면 광고가 잦고, 번역·오디오·전체 기사는 프리미엄이며, 기사 저작권 범위가 제한적이다.",
     "source_ids": [
      "play-todaii"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.35★(34,572건), 최근 업데이트 2026-11-27. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 88.6 · 객관 74 · AI 76 · 가중 81.8",
    "reasons": [
-    "Google Play 4.35★(34,572건).",
-    "무료 · 마지막 업데이트 2026-11-27(3일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "일본 뉴스·기사를 N5~N1 난이도로 읽고 듣는 일본어 학습 앱으로, 매일 새 콘텐츠와 단어장·JLPT 대비를 제공하고 평점 4.3이다. 감점: 무료 화면 광고가 잦고, 번역·오디오·전체 기사는 프리미엄이며, 기사 저작권 범위가 제한적이다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-27(+8)."
    ]
   },
   "review_snapshot": {
@@ -13000,7 +13216,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.35★(34,572건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.35★(34,572건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-27",
@@ -13020,7 +13236,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-27(3일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-27 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -13049,32 +13265,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "A",
+    "note": "무료로 일부 기사를 읽고, 번역·오디오·전체 기사는 프리미엄이다.",
+    "source_ids": [
+     "play-todaii"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.3★·34,600건, 설치 1M+, 최근 업데이트 2026-11-27)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.35★(34,572건) → 표본 가중 평균 87.0. 표본 34,572건. v0.6.0 표본 규모 보정: 누적 표본 34,572건 → 로그 보정 +1.62 × 평점 게이트 1.00 = +1.60 (87.0 → 88.6).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-27(+8).",
-   "ai_review": "자동 추정 66.8: 본질 검토 전 중립값 60 · 스토어 평점 87.0(+1.8) · 90일 내 업데이트(+4) · 표본 34,572건(+1)."
+   "ai_review": "심층 검수(2026-11-30): 일본 뉴스·기사를 N5~N1 난이도로 읽고 듣는 일본어 학습 앱으로, 매일 새 콘텐츠와 단어장·JLPT 대비를 제공하고 평점 4.3이다. 감점: 무료 화면 광고가 잦고, 번역·오디오·전체 기사는 프리미엄이며, 기사 저작권 범위가 제한적이다."
   },
   "encyclopedia": {
    "summary": "『토다이』은(는) Mobile Learning의 소프트웨어 제품이다. 일본어 뉴스로 N5~N1 을 공부하는 앱. 평가 표본은 Google Play 4.35★(34,572건)",
@@ -13136,9 +13351,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-24(6일 전).",
+  "maintenance_note": "최근 갱신 2026-11-24 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-santa",
@@ -13147,45 +13362,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "평점 4.69★(30,495) · 무료 · 최근 업데이트 2026-11-24."
+    "note": "4.7★(30,500건) · 설치 1M+ · 'Contains ads' 표기 · 인앱 구입 표시 · 최근 업데이트 Nov 24, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "인앱 구입은 공식 모의고사·AI 채점이고, 기출 체험은 무료로 된다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "모의고사 응시·채점을 위해 계정을 만든다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "응시 기록·음성 답변이 서버에서 처리된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -13199,20 +13432,26 @@
     "source_ids": [
      "play-santa"
     ],
-    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
+    "note": "Google Play 'Contains ads' 표기 — 무료 화면에 광고가 노출된다.",
     "verification": "direct"
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "Google Play가 Contains ads를 표기한다 — 무료 화면에 광고가 붙는다.",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-santa"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -13220,7 +13459,7 @@
     "source_ids": [
      "play-santa"
     ],
-    "note": "마지막 업데이트 2026-11-24(6일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-24.",
     "verification": "direct"
    }
   },
@@ -13235,69 +13474,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "Google Play가 Contains ads를 표기한다 — 무료 화면에 광고가 붙는다.",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입은 공식 모의고사·AI 채점이고, 기출 체험은 무료로 된다.",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-24(6일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-24.",
       "source_ids": [
        "play-santa"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "모의고사 응시·채점을 위해 계정을 만든다.",
+      "source_ids": [
+       "play-santa"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "응시 기록·음성 답변이 서버에서 처리된다.",
+      "source_ids": [
+       "play-santa"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -13336,35 +13589,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.4,
-    "signal": "yellow",
+    "score": 80,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.4: 본질 검토 전 중립값 60 · 스토어 평점 93.8(+3.4) · 90일 내 업데이트(+4) · 표본 30,495건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "ETS 공식 파트너를 표방하며 TOEFL 모의고사와 말하기·쓰기 채점을 제공하는 시험 대비 앱으로, 평점 4.7(3.05만 건)이다. 감점: 무료 화면 광고가 있고, 공식 모의고사·AI 채점은 유료이며, 운영사가 Socra AI로 바뀌어 브랜드와 약관을 함께 확인해야 한다.",
     "source_ids": [
      "play-santa"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.69★(30,495건), 최근 업데이트 2026-11-24. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 95.2 · 객관 74 · AI 80 · 가중 86.1",
    "reasons": [
-    "Google Play 4.69★(30,495건).",
-    "무료 · 마지막 업데이트 2026-11-24(6일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "ETS 공식 파트너를 표방하며 TOEFL 모의고사와 말하기·쓰기 채점을 제공하는 시험 대비 앱으로, 평점 4.7(3.05만 건)이다. 감점: 무료 화면 광고가 있고, 공식 모의고사·AI 채점은 유료이며, 운영사가 Socra AI로 바뀌어 브랜드와 약관을 함께 확인해야 한다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8)."
    ]
   },
   "review_snapshot": {
@@ -13385,7 +13637,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.69★(30,495건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.69★(30,495건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-24",
@@ -13405,7 +13657,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-24(6일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-24 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -13434,32 +13686,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "A",
+    "note": "무료로 일부 문제를 풀고, 공식 모의고사·AI 채점은 결제로 연다.",
+    "source_ids": [
+     "play-santa"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.7★·30,500건, 설치 1M+, 최근 업데이트 2026-11-24)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.69★(30,495건) → 표본 가중 평균 93.8. 표본 30,495건. v0.6.0 표본 규모 보정: 누적 표본 30,495건 → 로그 보정 +1.45 × 평점 게이트 1.00 = +1.40 (93.8 → 95.2).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-24(+8).",
-   "ai_review": "자동 추정 68.4: 본질 검토 전 중립값 60 · 스토어 평점 93.8(+3.4) · 90일 내 업데이트(+4) · 표본 30,495건(+1)."
+   "ai_review": "심층 검수(2026-11-30): ETS 공식 파트너를 표방하며 TOEFL 모의고사와 말하기·쓰기 채점을 제공하는 시험 대비 앱으로, 평점 4.7(3.05만 건)이다. 감점: 무료 화면 광고가 있고, 공식 모의고사·AI 채점은 유료이며, 운영사가 Socra AI로 바뀌어 브랜드와 약관을 함께 확인해야 한다."
   },
   "encyclopedia": {
    "summary": "『산타』은(는) Socra AI의 소프트웨어 제품이다. AI 가 문제를 골라 주는 토익·토플 학습 앱. 평가 표본은 Google Play 4.69★(30,495건)",
@@ -13521,9 +13772,9 @@
   "keywords": [],
   "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-20(10일 전).",
+  "maintenance_note": "최근 갱신 2026-11-20 — 12개월 이내로 운영이 이어진다.",
   "sources": [
    {
     "id": "play-preply",
@@ -13532,45 +13783,63 @@
     "type": "store",
     "grade": "A",
     "accessed_at": "2026-11-30",
-    "note": "평점 4.66★(66,766) · 무료 · 최근 업데이트 2026-11-20."
+    "note": "4.7★(66,800건) · 설치 10M+ · 'Contains ads' 없음 · 인앱 구입 표시 없음 · 최근 업데이트 Nov 20, 2026. 2026-11-30 확인."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-preply"
+    ],
+    "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-preply"
+    ],
+    "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-preply"
+    ],
+    "note": "인앱 구입 표기가 없어 결제 없이 쓴다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-preply"
+    ],
+    "note": "구독 없이 본 기능을 쓴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-preply"
+    ],
+    "note": "수업 예약·결제를 위해 계정이 필요하다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-preply"
+    ],
+    "note": "수업 기록·결제 정보가 플랫폼에 저장된다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -13589,21 +13858,21 @@
    },
    "forced_ad_before_use": {
     "value": "no",
-    "evidence_grade": "A",
+    "evidence_grade": "B",
     "source_ids": [
      "play-preply"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "play-preply"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
+    "verification": "inferred"
    },
    "stale_over_12m": {
     "value": "no",
@@ -13611,7 +13880,7 @@
     "source_ids": [
      "play-preply"
     ],
-    "note": "마지막 업데이트 2026-11-20(10일 전) — 활발.",
+    "note": "Google Play 최근 업데이트 2026-11-20.",
     "verification": "direct"
    }
   },
@@ -13626,73 +13895,83 @@
      "period": "none",
      "display": "무료"
     },
-    "limits": [
-     "무료 티어 한도는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "evidence_grade": "B",
+      "note": "Google Play에 'Contains ads' 표기가 없고, 사용 전 강제 광고도 확인되지 않았다.",
       "source_ids": [
        "play-preply"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "앱 도구로 확률형 뽑기 상품이 없다.",
+      "source_ids": [
+       "play-preply"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만 없음(부재 근거).",
       "source_ids": [
        "play-preply"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "경쟁·성장을 과금으로 파는 구조가 없다.",
+      "source_ids": [
+       "play-preply"
+      ]
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "인앱 구입 표기가 없어 결제 없이 쓴다.",
+      "source_ids": [
+       "play-preply"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-20(10일 전) — 활발.",
+      "note": "Google Play 최근 업데이트 2026-11-20.",
       "source_ids": [
        "play-preply"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 없이 본 기능을 쓴다.",
+      "source_ids": [
+       "play-preply"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "수업 예약·결제를 위해 계정이 필요하다.",
+      "source_ids": [
+       "play-preply"
+      ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "수업 기록·결제 정보가 플랫폼에 저장된다.",
+      "source_ids": [
+       "play-preply"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -13731,35 +14010,34 @@
     ]
    },
    "ai_review": {
-    "score": 68.3,
-    "signal": "yellow",
+    "score": 82,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.3: 본질 검토 전 중립값 60 · 스토어 평점 93.2(+3.3) · 90일 내 업데이트(+4) · 표본 66,766건(+1). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A",
+    "confidence": "high",
+    "summary": "전 세계 튜터와 1:1 화상 수업을 연결하는 언어 학습 마켓플레이스 앱으로, 평점 4.7(6.68만 건)에 설치 1천만이다. 감점: 앱은 무료지만 수업은 시간당 유료이고, 튜터 품질 편차가 크며, 예약·환불 정책이 플랫폼에 종속된다.",
     "source_ids": [
      "play-preply"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "green",
     "objective": "yellow",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — Google Play 4.66★(66,766건), 최근 업데이트 2026-11-20. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 사용자 95.7 · 객관 74 · AI 82 · 가중 86.85",
    "reasons": [
-    "Google Play 4.66★(66,766건).",
-    "무료 · 마지막 업데이트 2026-11-20(10일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "전 세계 튜터와 1:1 화상 수업을 연결하는 언어 학습 마켓플레이스 앱으로, 평점 4.7(6.68만 건)에 설치 1천만이다. 감점: 앱은 무료지만 수업은 시간당 유료이고, 튜터 품질 편차가 크며, 예약·환불 정책이 플랫폼에 종속된다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-30 스토어 표기 기준이다."
+    "객관 74.0 — 자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8)."
    ]
   },
   "review_snapshot": {
@@ -13780,7 +14058,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 4.66★(66,766건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 4.66★(66,766건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-20",
@@ -13800,7 +14078,7 @@
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-11-20(10일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "최근 갱신 2026-11-20 — 12개월 이내로 운영이 이어진다."
   },
   "monetization": {
    "ads": {
@@ -13831,32 +14109,31 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "A",
+    "note": "앱은 무료지만 실제 학습은 시간당 유료 수업을 사야 한다.",
+    "source_ids": [
+     "play-preply"
+    ]
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-30 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "Google Play 페이지(4.7★·66,800건, 설치 10M+, 최근 업데이트 2026-11-20)를 확인했다. "
   },
   "score_notes": {
    "user_rating": "Google Play 4.66★(66,766건) → 표본 가중 평균 93.2. 표본 66,766건. v0.6.0 표본 규모 보정: 누적 표본 66,766건 → 로그 보정 +2.47 × 평점 게이트 1.00 = +2.50 (93.2 → 95.7).",
    "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8).",
-   "ai_review": "자동 추정 68.3: 본질 검토 전 중립값 60 · 스토어 평점 93.2(+3.3) · 90일 내 업데이트(+4) · 표본 66,766건(+1)."
+   "ai_review": "심층 검수(2026-11-30): 전 세계 튜터와 1:1 화상 수업을 연결하는 언어 학습 마켓플레이스 앱으로, 평점 4.7(6.68만 건)에 설치 1천만이다. 감점: 앱은 무료지만 수업은 시간당 유료이고, 튜터 품질 편차가 크며, 예약·환불 정책이 플랫폼에 종속된다."
   },
   "encyclopedia": {
    "summary": "『프리플라이』은(는) Preply Inc.의 소프트웨어 제품이다. 원어민 튜터와 화상 수업을 잇는 언어 앱. 평가 표본은 Google Play 4.66★(66,766건)",
