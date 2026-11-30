@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v3.50 (모바일 위계·여백 개편 · 13,686종 · 사전 2,124종 · 등대 v3 4분야 271목표 · KO/EN · 기준표 v0.9.0 · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v3.51 (5차 통합 병합·오식별 정정 · 13,685종 · verified 8,081 · 사전 2,124종 · 등대 v3 4분야 271목표 · KO/EN · 기준표 v0.9.0 · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 점수·신호·판정은 전부 브라우저에서 `schema/item.schema.json` 의
@@ -15,6 +15,35 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v3.51 — 5차 통합 병합 · 오식별 정정 (2026-11-30)
+
+11~19차 심층 검수 **3,849종**(앱 236 · AI 133 · 게임 1,800 · 미디어 1,680)을 합쳐 `verified` 가
+**4,250 → 8,081종**이 됐다(전체 13,685종). 앱 1,580종과 AI 396종은 **100% 검수 완료**, 게임은 3,000종(85.0%),
+영화·애니·만화는 각 1,035종(약 37.5%)이다. 판정 분포는 추천 5,337 · 조건부 7,900 · 거름 448.
+
+- **검수 4분기** — 앱은 `flags_patch` 전체(`contains_ads` 포함) · `tiers_patch` 하드필터 · `axes_ai` · `free_play` ·
+  `score_notes` · `maintenance_status/note` · `update_profile` 을 옮겼고, 게임·AI 는 `axes_objective`·`axes_ai`·
+  `tiers_patch`(kind·price·feature_complete)·비필터 플래그를, 미디어는 `axes_workmanship`→`axes.ai_review` 와
+  `verdict` 문장·`data_quality`·`update_profile` 을 반영했다. 패치가 적어 둔 판정은 **3,849건 모두 재계산과 일치**했다.
+- **오식별·출처 정정** — 앱 6건(`potplayer`=Windows 전용·`yes24`=Play 링크가 '예스24 티켓'·`hancom-office`=Play 링크가
+  열람 전용 뷰어·`qownnotes`=빌드 테스트 저장소·`graphviz`=2018 동결 GitHub → 공식 저장소), AI 3건(`pi-assistant`=Pi
+  Network 암호화폐 앱·`jasper`·`copy-ai`=동명 개인 앱 → 공식 서비스), 게임 7건(`tera`=TeraBlaster·`ashen`=Ashen Empires·
+  `n-plus-plus`=NBA 2K27·`mega-man-2`·`homeworld-2`=사운드트랙·`street-fighter-v`=사운드트랙·`banana`=Banana Airways·
+  `football-manager-26`=에디터 DLC)에서 **잘못된 스토어 출처를 걷어내고 실제 작품 값으로 다시 잡았다**. 잘못된 링크의
+  평점 표본은 그 제품의 것이 아니므로 사용자 축을 비웠고, 실제 작품의 표본이 확인된 5건(Ashen 66%·1,672 · N++ 95%·2,361 ·
+  Banana 78%·21,763 · Football Manager 26 38%·15,686 · Street Fighter V 65%·20,304)은 v0.6.0 규모 보정을 다시 계산해 넣었다.
+- **`access-by-kai`** — 항목 이름이 코레일을 가리켰지만 연결 앱은 인도네시아 KAI 앱이었고 코레일 앱은 `korail-talk` 로
+  이미 있어, 이 항목을 실제 앱(Access by KAI, PT Kereta Api Indonesia) 기준으로 바로잡았다.
+- **중복 1건 제거(13,686 → 13,685)** — `mechwarrior-online`("MechWarrior Online Solaris 7", appid 829960)은 게임이
+  아니라 이미 수록된 `MechWarrior Online™ Legends`(appid 342200)의 유료 DLC(Solaris 7 Hero Pack)였다. 게임 도감에
+  DLC 를 남기지 않기 위해 항목을 빼고, 남은 아이콘 파일은 미참조 경고로만 남겼다.
+- **검증** — `validate.py` PASS(13,685건 스키마 100% · 판정 재계산 일치 · 음성 테스트 33/33 · 완결작 면제 9/9 ·
+  강도 3단계 10/10 · 아이콘·영문 13,685/13,685 · web/ 사본 일치 · 등대 139종/271퀘스트 · 사전 2,124건/관련작 444) ·
+  `check_en_leaks.py --all` **0건** · `sync_web_data.py` PASS(검색 인덱스 13,685건 · 10.12MB · 21 gap) ·
+  스모크 9종 로컬·라이브 PASS.
+- **영문 오버레이** — 바뀐 축·판정·플래그·티어·출처·`monetization.free_play` 를 모두 영문으로 다시 썼고, 검수 메모에
+  섞여 들어온 한글 문장은 영문 필드에서 덜어냈다(`data_quality.conflicts` 의 필드 이름도 영문으로 옮겼다).
 
 ## v3.50 — 모바일 위계·여백 개편 (2026-11-30)
 
@@ -661,7 +690,7 @@ web/
   data/game/mobile-strategy-defense.json 모바일 전략·디펜스 6건
   data/ai/ai-assistants.json           AI 어시스턴트·검색 5건
   data/ai/ai-coding-tools.json         AI 코딩 에디터·에이전트 4건
-  assets/icons/        13,686종 아이콘·포스터 webp(192×192 또는 포스터) + manifest.json(출처·확보 방법)
+  assets/icons/        13,685종 아이콘·포스터 webp(192×192 또는 포스터) + manifest.json(출처·확보 방법)
   schema/item.schema.json  배포용 스키마 사본 (v0.4.0)
   preview-v3-home.png        홈 — 장르별 추천 타일 (1440px)
   preview-v3-game.png        게임 도메인 — 장르별 추천 타일
