@@ -290,11 +290,11 @@ function homeGenreHint(arenas) {
 
 function arenaPickRecords(arenaId, limit = 4) {
   const rank = { recommend: 0, conditional: 1, avoid: 2 };
-  if (!indexReady()) {
-    // 첫 화면 요약에 비교군별 추천 타일 4개가 이미 정해져 있다(인덱스 없이 그린다).
-    const stat = state.core.summary?.arena_stats?.[arenaId];
-    return (stat?.picks || []).map((id) => recordById(id)).filter(Boolean).slice(0, limit);
-  }
+  // 추천 타일은 첫 화면 요약이 정한 그대로 쓴다 — 인덱스가 도착해도 순서가 바뀌지 않고(같은 화면이 두 번 그려져도 같다),
+  // 비교군을 그릴 때마다 13,685건을 다시 훑지 않아도 된다. 요약에 없는 비교군만 아래에서 인덱스로 고른다.
+  const stat = state.core.summary?.arena_stats?.[arenaId];
+  if (stat?.picks?.length) return stat.picks.map((id) => recordById(id)).filter(Boolean).slice(0, limit);
+  if (!indexReady()) return [];
   const recs = indexRecords().filter((rec) => (rec.arenas || []).includes(arenaId));
   const sorted = [...recs].sort(
     (a, b) =>
