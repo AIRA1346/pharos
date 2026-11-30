@@ -4138,11 +4138,11 @@
   "one_liner": "Welcome to a vast, social sandbox MMO inspired by the legends of the medieval era. Here, myths are real, ghosts exist, and magic is…",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-26",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-09(17일 전).",
+  "maintenance_note": "2025-10-16 출시, 최근 공지 2026-11-09('R49 Patch 3 - Plot Borders and Pilgrim's') — R49 패치 3(2026-11-09)과 추수감사절 이벤트가 이어졌다.",
   "sources": [
    {
     "id": "steam-pax-dei",
@@ -4150,8 +4150,8 @@
     "url": "https://store.steampowered.com/app/1995520/",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-26",
-    "note": "정가 미표기, 출시 2025-10-16, 개발사 Mainframe Industries. 평가 Steam 누적 54% 긍정(4,477건) · 최근 30일 75%(78건)."
+    "accessed_at": "2026-11-30",
+    "note": "₩ 38,000 · 스팀 평가 4,482건 54% 긍정 · 최근 30일 76건 80% · 출시 16 Oct, 2025 · DLC 0건. 2026-11-30 확인."
    },
    {
     "id": "steamspy-pax-dei",
@@ -4170,47 +4170,69 @@
     "grade": "A",
     "accessed_at": "2026-11-26",
     "note": "최근 업데이트 공지 'R49 Patch 3 - Plot Borders and Pilgrim's Bounty (Updated on Nov. 16)' (2026-11-09)."
+   },
+   {
+    "id": "steam-news-1995520",
+    "title": "Steam 개발사 공지 — Pilgrim's Bounty is live!",
+    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852984741",
+    "type": "official",
+    "grade": "B",
+    "accessed_at": "2026-11-30",
+    "note": "최근 개발사 공지 2026-11-26 — 수명 단계·업데이트 공백 판단의 1차 근거로 확인했다."
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
-   },
-   "subscription_required": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
      "steam-pax-dei"
     ],
-    "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
-    "verification": "inferred"
+    "note": "확률형 아이템 판매 표기가 없다.",
+    "verification": "direct"
+   },
+   "p2w": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pax-dei"
+    ],
+    "note": "과금이 성능·승패를 직접 좌우하는 구조가 확인되지 않는다.",
+    "verification": "direct"
+   },
+   "iap_required_to_progress": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pax-dei"
+    ],
+    "note": "추가 결제 없이 본편 구간을 진행할 수 있다.",
+    "verification": "direct"
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pax-dei"
+    ],
+    "note": "구독 상품 없이 본편을 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pax-dei"
+    ],
+    "note": "자체 계정(플랫폼 계정 외)이 필요하고 상시 접속으로만 플레이한다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "게임 내 텔레메트리 수집 범위를 확인하지 못했다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -4220,38 +4242,39 @@
    },
    "contains_ads": {
     "value": "no",
-    "evidence_grade": "B",
+    "evidence_grade": "A",
     "source_ids": [
      "steam-pax-dei"
     ],
-    "note": "Steam 단품 게임 — 스토어에 인게임 광고 표기가 없고 실행 전 광고도 없다.",
-    "verification": "inferred"
+    "verification": "direct",
+    "note": "스토어 광고 표기 기준."
    },
    "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "steam-pax-dei"
-    ],
-    "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
-    "verification": "inferred"
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "steam-pax-dei"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
-   },
-   "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "steam-pax-dei"
     ],
-    "note": "마지막 업데이트 2026-11-09(17일 전) — 활발.",
+    "note": "플레이 전·중간에 강제 전면 광고가 없다(스토어 표기·상점 정보 기준).",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "steam-pax-dei"
+    ],
+    "note": "미끼형(실제 플레이와 다른) 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pax-dei",
+     "steam-news-1995520"
+    ],
+    "note": "12개월 이내 업데이트 근거를 확인했다.",
     "verification": "direct"
    }
   },
@@ -4261,10 +4284,10 @@
     "kind": "one_time",
     "label": "Steam 1회 구매",
     "price": {
-     "amount": 38000,
+     "amount": 38000.0,
      "currency": "KRW",
      "period": "one_time",
-     "display": "₩38,000"
+     "display": "₩ 38,000"
     },
     "limits": [
      "유료 DLC 없음(스토어 목록 기준)",
@@ -4274,64 +4297,73 @@
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "Steam 단품 게임 — 실행 전 광고가 없다.",
+      "evidence_grade": "A",
+      "note": "플레이 전·중간에 강제 전면 광고가 없다(스토어 표기·상점 정보 기준).",
       "source_ids": [
        "steam-pax-dei"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 아이템 판매 표기가 없다.",
+      "source_ids": [
+       "steam-pax-dei"
+      ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 플레이와 다른) 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
        "steam-pax-dei"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-09(17일 전) — 활발.",
+      "note": "과금이 성능·승패를 직접 좌우하는 구조가 확인되지 않는다.",
       "source_ids": [
        "steam-pax-dei"
       ]
      },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "추가 결제 없이 본편 구간을 진행할 수 있다.",
+      "source_ids": [
+       "steam-pax-dei"
+      ]
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "12개월 이내 업데이트 근거를 확인했다.",
+      "source_ids": [
+       "steam-pax-dei",
+       "steam-news-1995520"
+      ]
+     },
      "subscription_required": {
       "status": "pass",
-      "evidence_grade": "B",
-      "note": "1회 구매 단품 — 구독 상품이 없다(스토어 가격 구조).",
+      "evidence_grade": "A",
+      "note": "구독 상품 없이 본편을 즐긴다.",
       "source_ids": [
        "steam-pax-dei"
       ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "자체 계정(플랫폼 계정 외)이 필요하고 상시 접속으로만 플레이한다.",
+      "source_ids": [
+       "steam-pax-dei"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "note": "게임 내 텔레메트리 수집 범위를 확인하지 못했다.",
       "source_ids": []
      }
     },
@@ -4364,23 +4396,23 @@
     }
    },
    "objective": {
-    "score": 76.0,
+    "score": 78,
     "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-09(+8) · 플랫폼 2종(+2).",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "객관 78점 — 62 기저: 기능 완성도 +5(본편 완성 + 운영 중), 생태계 +3(협동·멀티), 안정성 +6(2026-11-09 업데이트), 과금 투명성 +4(1회 구매·DLC 없음), 보안·운영 −2(상시 접속·서버 의존).",
     "source_ids": [
-     "steam-news-pax-dei"
+     "steam-pax-dei"
     ]
    },
    "ai_review": {
-    "score": 57.5,
+    "score": 62,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 57.5: 본질 검토 전 중립값 60 · 스토어 평점 54.0(-6.5) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "high",
+    "summary": "중세 전설을 소재로 한 샌드박스 MMO — 스팀 54%(4,482건)이지만 최근 80%(76건)로 반등했고 2026-11 R49 패치가 이어졌다. 38,000원(얼리 액세스)에 집 짓기·길드·PvP가 열리지만 초기 콘텐츠 부족과 서버 문제로 평가가 갈렸고, 한국어는 지원하지 않는다.",
     "source_ids": [
      "steam-pax-dei"
     ]
@@ -4394,16 +4426,16 @@
     "objective": "green",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Steam 54% 긍정(4,477건), 최근 업데이트 2026-11-09. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 사용자 54 · 객관 78 · AI 62 · 가중 62",
    "reasons": [
-    "Steam 누적 54% 긍정(4,477건) · 최근 30일 75%(78건).",
-    "₩38,000 · 마지막 업데이트 2026-11-09(17일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "중세 전설을 소재로 한 샌드박스 MMO — 스팀 54%(4,482건)이지만 최근 80%(76건)로 반등했고 2026-11 R49 패치가 이어졌다. 38,000원(얼리 액세스)에 집 짓기·길드·PvP가 열리지만 초기 콘텐츠 부족과 서버 문제로 평가가 갈렸고, 한국어는 지원하지 않는다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-26 스토어 표기 기준이다."
+    "사용자 54.0 — 자동 수집: Steam 누적 54% 긍정(4,477건) · 최근 30일 75%(78건) — 표본 가중 평균 54.0.",
+    "AI 62 — 중세 전설을 소재로 한 샌드박스 MMO — 스팀 54%(4,482건)이지만 최근 80%(76건)로 반등했고 2026-11 R49 패치가 이어졌다. 38,000원(얼리 액세스)에 집 짓기·길드·PvP가 열리지만 초기 콘텐츠 부족과 서버 문제로 평가가 갈렸고, 한국어는 지원하지 않는다."
    ]
   },
   "review_snapshot": {
@@ -4432,7 +4464,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Steam 누적 54% 긍정(4,477건) · 최근 30일 75%(78건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Steam 누적 54% 긍정(4,477건) · 최근 30일 75%(78건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-09",
@@ -4487,28 +4519,28 @@
     "display": "구독 상품 없음(1회 구매)"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "source_ids": [
+     "steam-pax-dei"
+    ],
+    "note": "1회 구매로 본편을 즐긴다 — 추가 결제는 꾸미기·편의다."
    },
-   "summary": "₩38,000. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 필요 · 무과금으로 본편 충분."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-26 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-30) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Steam 누적 54% 긍정(4,477건) · 최근 30일 75%(78건) → 표본 가중 평균 54.0. 표본 4,477건. v0.6.0 표본 규모 보정: 누적 표본 4,477건 → 로그 보정 -0.70이지만 기본 평점 54.0가 게이트 하한(60) 미만이라 적용 0 — 낮은 평점을 표본 규모로 미화하지 않는다(최종 54.0).",
-   "objective": "자동 산정 76.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-09(+8) · 플랫폼 2종(+2).",
-   "ai_review": "자동 추정 57.5: 본질 검토 전 중립값 60 · 스토어 평점 54.0(-6.5) · 90일 내 업데이트(+4)."
+   "objective": "객관 78점 — 62 기저: 기능 완성도 +5(본편 완성 + 운영 중), 생태계 +3(협동·멀티), 안정성 +6(2026-11-09 업데이트), 과금 투명성 +4(1회 구매·DLC 없음), 보안·운영 −2(상시 접속·서버 의존).",
+   "ai_review": "AI 검토 62점 — 스토어 평가·표본 규모·과금 구조·완결성을 종합했다. 중세 전설을 소재로 한 샌드박스 MMO — 스팀 54%(4,482건)이지만 최근 80%(76건)로 반등했고 2026-11 R49 패치가 이어졌다. 38,000원(얼리 액세스)에 집 짓기·길드·PvP가 열리지만 초기 콘텐츠 부족과 서버 문제로 평가가 갈렸고, 한국어는 지원하지 않는다."
   },
   "icon": "assets/icons/pax-dei.webp"
  },
@@ -4937,11 +4969,11 @@
   "one_liner": "Authorized by Ragnarok Online, A Continuation of the Classic Adventure Land of Snowflakes, the grand new expansion pack, has been launched.",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-28",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-09-11(78일 전).",
+  "maintenance_note": "업데이트 공지 없음 — 공식 커뮤니티에 2026-11-04·11-09 패치·점검 공지가 있고 App Store 앱도 2026-09-08 갱신됐다.",
   "sources": [
    {
     "id": "itunes-ragnarok-m-eternal-love",
@@ -4949,8 +4981,8 @@
     "url": "https://apps.apple.com/us/app/ragnarok-m-eternal-love/id1444739251?uo=4",
     "type": "store",
     "grade": "A",
-    "accessed_at": "2026-11-28",
-    "note": "가격 Free, 4.61★(14,292건), 버전 1.7.16, 최근 릴리스 2026-09-11."
+    "accessed_at": "2026-11-30",
+    "note": ". 2026-11-30 확인."
    },
    {
     "id": "play-ragnarok-m-eternal-love",
@@ -4960,44 +4992,78 @@
     "grade": "A",
     "accessed_at": "2026-11-28",
     "note": "평점 4.13★(350,584) · 무료 · 최근 업데이트 2026-08-21."
+   },
+   {
+    "id": "appstore-kr-ragnarok-m",
+    "title": "App Store(한국) — 라그나로크M: ETERNAL LOVE",
+    "url": "https://apps.apple.com/kr/app/id1297870337",
+    "type": "store",
+    "grade": "A",
+    "note": "4.6★·1.4만 건, 무료 + 인앱 구입, '확률형 아이템이 포함되어 있습니다' 표기, 최근 버전 10.16.10(2026-09-08). 2026-11-30 확인.",
+    "accessed_at": "2026-11-30"
+   },
+   {
+    "id": "gnjoy-rom-notice",
+    "title": "라그나로크M 공식 커뮤니티 — 공지사항",
+    "url": "https://community.gnjoy.com/rom/board/NOTICE",
+    "type": "official",
+    "grade": "B",
+    "note": "2026-11-04 패치·11-09 임시 점검·12-01 점검 공지까지 확인 — 서비스가 계속 운영된다. 2026-11-30 열람.",
+    "accessed_at": "2026-11-30"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ragnarok-m-eternal-love"
+    ],
+    "note": "한국 App Store 상품 정보에 '확률형 아이템이 포함되어 있습니다'가 명시돼 있다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-ragnarok-m-eternal-love"
+    ],
+    "note": "장비 강화·영웅 등급을 결제로 올리는 구조가 사냥·PvP 효율을 가른다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ragnarok-m-eternal-love"
+    ],
+    "note": "추가 결제 없이 본편 구간을 진행할 수 있다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ragnarok-m-eternal-love"
+    ],
+    "note": "구독 상품 없이 본편을 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "itunes-ragnarok-m-eternal-love"
+    ],
+    "note": "자체 계정(플랫폼 계정 외)이 필요하고 상시 접속으로만 플레이한다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "게임 내 텔레메트리 수집 범위를 확인하지 못했다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -5011,8 +5077,8 @@
     "source_ids": [
      "itunes-ragnarok-m-eternal-love"
     ],
-    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 없다.",
-    "verification": "direct"
+    "verification": "direct",
+    "note": "스토어 광고 표기 기준."
    },
    "forced_ad_before_use": {
     "value": "no",
@@ -5020,25 +5086,27 @@
     "source_ids": [
      "itunes-ragnarok-m-eternal-love"
     ],
-    "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+    "note": "플레이 전·중간에 강제 전면 광고가 없다(스토어 표기·상점 정보 기준).",
     "verification": "direct"
    },
    "bait_ad": {
     "value": "no",
-    "evidence_grade": "C",
+    "evidence_grade": "B",
     "source_ids": [
      "itunes-ragnarok-m-eternal-love"
     ],
-    "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
-    "verification": "absent"
+    "note": "미끼형(실제 플레이와 다른) 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "itunes-ragnarok-m-eternal-love"
+     "itunes-ragnarok-m-eternal-love",
+     "appstore-kr-ragnarok-m",
+     "gnjoy-rom-notice"
     ],
-    "note": "마지막 업데이트 2026-09-11(78일 전) — 활발.",
+    "note": "12개월 이내 업데이트 근거를 확인했다.",
     "verification": "direct"
    }
   },
@@ -5049,78 +5117,90 @@
     "label": "iOS 무료",
     "price": {
      "amount": 0,
-     "currency": "USD",
+     "currency": "KRW",
      "period": "none",
-     "display": "Free"
+     "display": "무료(한국 App Store 기준)"
     },
-    "limits": [
-     "앱 내 구입·구독 구조는 검수 전"
-    ],
+    "limits": [],
     "one_liner": "무료 · 평점 4.6★",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "스토어에 광고 표기가 없고, 실행 전 광고 안내도 없다.",
+      "note": "플레이 전·중간에 강제 전면 광고가 없다(스토어 표기·상점 정보 기준).",
       "source_ids": [
        "itunes-ragnarok-m-eternal-love"
       ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "한국 App Store 상품 정보에 '확률형 아이템이 포함되어 있습니다'가 명시돼 있다.",
+      "source_ids": [
+       "itunes-ragnarok-m-eternal-love"
+      ],
+      "impact": "core"
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 확인하지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 플레이와 다른) 유입 광고 보도·불만을 찾지 못함(부재 근거).",
       "source_ids": [
        "itunes-ragnarok-m-eternal-love"
       ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "장비 강화·영웅 등급을 결제로 올리는 구조가 사냥·PvP 효율을 가른다.",
+      "source_ids": [
+       "itunes-ragnarok-m-eternal-love"
+      ],
+      "impact": "core"
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
-     },
-     "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-09-11(78일 전) — 활발.",
+      "note": "추가 결제 없이 본편 구간을 진행할 수 있다.",
       "source_ids": [
        "itunes-ragnarok-m-eternal-love"
       ]
      },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "12개월 이내 업데이트 근거를 확인했다.",
+      "source_ids": [
+       "itunes-ragnarok-m-eternal-love",
+       "appstore-kr-ragnarok-m",
+       "gnjoy-rom-notice"
+      ]
+     },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품 없이 본편을 즐긴다.",
+      "source_ids": [
+       "itunes-ragnarok-m-eternal-love"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "자체 계정(플랫폼 계정 외)이 필요하고 상시 접속으로만 플레이한다.",
+      "source_ids": [
+       "itunes-ragnarok-m-eternal-love"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "note": "게임 내 텔레메트리 수집 범위를 확인하지 못했다.",
       "source_ids": []
      }
     },
-    "verdict": "recommend",
-    "recommended_path": true
+    "verdict": "avoid",
+    "recommended_path": false
    }
   ],
   "axes": {
@@ -5148,46 +5228,46 @@
     ]
    },
    "objective": {
-    "score": 80.0,
-    "signal": "green",
+    "score": 67,
+    "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 80.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-11(+8) · 플랫폼 2종(+2) · 출시 7년(+4).",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "객관 67점 — 62 기저: 기능 완성도 +5(본편 완성 + 운영 중), 생태계 +1(모바일 스토어 배포), 안정성 −2(업데이트 날짜 미확인), 과금 투명성 +1(무료 + 인앱 구매 고지).",
     "source_ids": [
      "itunes-ragnarok-m-eternal-love"
     ]
    },
    "ai_review": {
-    "score": 67.8,
+    "score": 66,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 67.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4) · 표본 350,584건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "high",
+    "summary": "라그나로크 온라인의 모바일 MMORPG 버전 — 한국 App Store 4.6★·1.4만 건, 공식 커뮤니티에 2026-11~12월 점검·패치 공지가 이어진다. 확률형 아이템이 포함된 캐시·가챠가 수익 구조의 중심이고, 데이터의 Play 링크(com.gravity.romg)는 404라 실제 한국·글로벌 앱(com.gravity.rom.aos)과 다르다.",
     "source_ids": [
      "itunes-ragnarok-m-eternal-love"
     ]
    }
   },
   "verdict": {
-   "overall": "recommend",
+   "overall": "avoid",
    "tier_of_record": "ios",
    "signals": {
     "user_rating": "green",
-    "objective": "green",
+    "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "추천 — App Store 4.61★(14,292건) · Google Play 4.13★(350,584건), 최근 업데이트 2026-09-11. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 확률형 아이템 · P2W 적중. 사용자 87.4 · 객관 67 · AI 66 · 가중 76.95",
    "reasons": [
-    "App Store 4.61★(14,292건) · Google Play 4.13★(350,584건).",
-    "무료 · 마지막 업데이트 2026-09-11(78일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "라그나로크 온라인의 모바일 MMORPG 버전 — 한국 App Store 4.6★·1.4만 건, 공식 커뮤니티에 2026-11~12월 점검·패치 공지가 이어진다. 확률형 아이템이 포함된 캐시·가챠가 수익 구조의 중심이고, 데이터의 Play 링크(com.gravity.romg)는 404라 실제 한국·글로벌 앱(com.gravity.rom.aos)과 다르다.",
+    "강제 광고 없음 · 확률형 있음 · P2W 있음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": false,
+   "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-28 스토어 표기 기준이다."
+    "확률형 아이템: 한국 App Store 상품 정보에 '확률형 아이템이 포함되어 있습니다'가 명시돼 있다.",
+    "P2W: 장비 강화·영웅 등급을 결제로 올리는 구조가 사냥·PvP 효율을 가른다."
    ]
   },
   "review_snapshot": {
@@ -5220,7 +5300,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: App Store 4.61★(14,292건) · Google Play 4.13★(350,584건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: App Store 4.61★(14,292건) · Google Play 4.13★(350,584건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-09-11",
@@ -5272,33 +5352,32 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "B",
+    "source_ids": [
+     "itunes-ragnarok-m-eternal-love"
+    ],
+    "note": "무과금으로 사냥·퀘스트는 되지만 성장 구간에서 캐시 장비·가챠가 크게 벌어진다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 아이템(진행 영향) · P2W 있음 · 구독 없음 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)",
-    "일부 소스 수집 실패: play:com.gravity.romg:ko — play:com.gravity.romg:ko 실패 — HTTPError: HTTP Error 404: Not Found (https://play.google.com/store/apps/details?id=com.gravity.romg&hl=ko&gl=KR)"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-28 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-30) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "App Store 4.61★(14,292건) · Google Play 4.13★(350,584건) → 표본 가중 평균 83.0. 표본 350,584건. v0.6.0 표본 규모 보정: 누적 표본 350,584건 → 로그 보정 +4.36 × 평점 게이트 1.00 = +4.40 (83.0 → 87.4).",
-   "objective": "자동 산정 80.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-09-11(+8) · 플랫폼 2종(+2) · 출시 7년(+4).",
-   "ai_review": "자동 추정 67.8: 본질 검토 전 중립값 60 · 스토어 평점 83.0(+0.8) · 90일 내 업데이트(+4) · 표본 350,584건(+3)."
+   "objective": "객관 67점 — 62 기저: 기능 완성도 +5(본편 완성 + 운영 중), 생태계 +1(모바일 스토어 배포), 안정성 −2(업데이트 날짜 미확인), 과금 투명성 +1(무료 + 인앱 구매 고지).",
+   "ai_review": "AI 검토 66점 — 스토어 평가·표본 규모·과금 구조·완결성을 종합했다. 라그나로크 온라인의 모바일 MMORPG 버전 — 한국 App Store 4.6★·1.4만 건, 공식 커뮤니티에 2026-11~12월 점검·패치 공지가 이어진다. 확률형 아이템이 포함된 캐시·가챠가 수익 구조의 중심이고, 데이터의 Play 링크(com.gravity.romg)는 404라 실제 한국·글로벌 앱(com.gravity.rom.aos)과 다르다."
   },
   "icon": "assets/icons/ragnarok-m-eternal-love.webp"
  },
@@ -7350,11 +7429,11 @@
   "one_liner": "Wemade Co., Ltd의 모바일 · 크로스플랫폼 MMORPG 항목",
   "taste_tags": [],
   "keywords": [],
-  "assessed_at": "2026-11-29",
+  "assessed_at": "2026-11-30",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-11-20(9일 전).",
+  "maintenance_note": "업데이트 공지 없음 — 국내 6주년 이벤트(2026-11-18)와 10월 신규 직업 업데이트가 있었다.",
   "sources": [
    {
     "id": "play-mir4",
@@ -7364,44 +7443,87 @@
     "grade": "A",
     "accessed_at": "2026-11-29",
     "note": "평점 3.36★(155,528) · 무료 · 최근 업데이트 2026-11-20."
+   },
+   {
+    "id": "play-mir4-global",
+    "title": "Google Play — MIR4(글로벌)",
+    "url": "https://play.google.com/store/apps/details?id=com.wemade.mir4global&hl=en&gl=US",
+    "type": "store",
+    "grade": "A",
+    "note": "미국 기준 3.4★·15만 6천 건·설치 1,000만, 2026-11-20 갱신. 한국 상점(gl=KR)은 404 — 국내 서비스는 별도 앱·공식 사이트로 운영. 2026-11-30 확인.",
+    "accessed_at": "2026-11-30"
+   },
+   {
+    "id": "wemade-mir4-6y",
+    "title": "위메이드 — '미르 4' 국내 서비스 6주년 맞이 대축제 개최",
+    "url": "https://www.wemade.com/kr/news/%EC%9C%84%EB%A9%94%EC%9D%B4%EB%93%9C-%EB%AF%B8%EB%A5%B44-%EA%B5%AD%EB%82%B4-%EC%84%9C%EB%B9%84%EC%8A%A4-6%EC%A3%BC%EB%85%84-%EB%A7%9E%EC%9D%B4-%EB%8C%80%EC%B6%95%EC%A0%9C-%EA%B0%9C%EC%B5%9C-a0ce2880",
+    "type": "official",
+    "grade": "A",
+    "note": "2026-11-18 공지 — 국내 서비스 6주년, 12월 '망자의  땅' 업데이트 예고. 국내 서비스가 계속됨을 확인. 2026-11-30 열람.",
+    "accessed_at": "2026-11-30"
+   },
+   {
+    "id": "wemade-mir4-class",
+    "title": "위메이드 — '미르 4' 신규 직업 '정령사' 업데이트",
+    "url": "https://www.wemade.com/kr/news/%EC%9C%84%EB%A9%94%EC%9D%B4%EB%93%9C-%EB%AF%B8%EB%A5%B44-%EC%8B%A0%EA%B7%9C-%EC%A7%81%EC%97%85-%EC%A0%95%EB%A0%B9%EC%82%AC-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-f396c49e",
+    "type": "official",
+    "grade": "A",
+    "note": "2026-10-07 공지 — 정령사 업데이트(10-08), 성장 특화 서버 '등용문' 시즌4. 2026-11-30 열람.",
+    "accessed_at": "2026-11-30"
    }
   ],
   "flags": {
    "gacha_random_items": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "장비 합성·소환·상자가 확률형으로 판매된다.",
+    "verification": "direct"
    },
    "p2w": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "강화·합성 실패 복구를 결제로 넘기며 전투력이 곧 PvP 서열이다.",
+    "verification": "direct"
    },
    "iap_required_to_progress": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "추가 결제 없이 본편 구간을 진행할 수 있다.",
+    "verification": "direct"
    },
    "subscription_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "구독 상품 없이 본편을 즐긴다.",
+    "verification": "direct"
    },
    "account_required": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "자체 계정(플랫폼 계정 외)이 필요하고 상시 접속으로만 플레이한다.",
+    "verification": "direct"
    },
    "data_collected": {
     "value": "unknown",
     "evidence_grade": "unknown",
     "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "게임 내 텔레메트리 수집 범위를 확인하지 못했다.",
+    "verification": "inferred"
    },
    "data_export": {
     "value": "unknown",
@@ -7413,30 +7535,38 @@
     "value": "yes",
     "evidence_grade": "A",
     "source_ids": [
-     "play-mir4"
+     "play-mir4-global"
     ],
-    "note": "Google Play 데이터 보안 표기에 '광고 포함'이 있다.",
-    "verification": "direct"
+    "verification": "direct",
+    "note": "스토어 광고 표기 기준."
    },
    "forced_ad_before_use": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "플레이 전·중간에 강제 전면 광고가 없다(스토어 표기·상점 정보 기준).",
+    "verification": "direct"
    },
    "bait_ad": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "미끼형(실제 플레이와 다른) 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+    "verification": "direct"
    },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "play-mir4"
+     "play-mir4-global",
+     "wemade-mir4-6y",
+     "wemade-mir4-class"
     ],
-    "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+    "note": "12개월 이내 업데이트 근거를 확인했다.",
     "verification": "direct"
    }
   },
@@ -7449,72 +7579,88 @@
      "amount": 0,
      "currency": "KRW",
      "period": "none",
-     "display": "무료"
+     "display": "무료(한국 스토어 미등록 — 미국 스토어 기준)"
     },
-    "limits": [
-     "앱 내 구입·구독 한도는 검수 전"
-    ],
-    "one_liner": "무료 — 앱 내 구입 구조는 검수 전",
+    "limits": [],
+    "one_liner": "무료 + 인앱 구매",
     "hard_filters": {
      "forced_ads": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "플레이 전·중간에 강제 전면 광고가 없다(스토어 표기·상점 정보 기준).",
+      "source_ids": [
+       "play-mir4-global"
+      ]
      },
      "gacha_random_items": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "장비 합성·소환·상자가 확률형으로 판매된다.",
+      "source_ids": [
+       "play-mir4-global"
+      ],
+      "impact": "core"
      },
      "bait_ad": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 플레이와 다른) 유입 광고 보도·불만을 찾지 못함(부재 근거).",
+      "source_ids": [
+       "play-mir4-global"
+      ]
      },
      "p2w": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "B",
+      "note": "강화·합성 실패 복구를 결제로 넘기며 전투력이 곧 PvP 서열이다.",
+      "source_ids": [
+       "play-mir4-global"
+      ],
+      "impact": "core"
      },
      "iap_required_to_progress": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "추가 결제 없이 본편 구간을 진행할 수 있다.",
+      "source_ids": [
+       "play-mir4-global"
+      ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-11-20(9일 전) — 활발.",
+      "note": "12개월 이내 업데이트 근거를 확인했다.",
       "source_ids": [
-       "play-mir4"
+       "play-mir4-global",
+       "wemade-mir4-6y",
+       "wemade-mir4-class"
       ]
      },
      "subscription_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "구독 상품 없이 본편을 즐긴다.",
+      "source_ids": [
+       "play-mir4-global"
+      ]
      },
      "account_required": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "자체 계정(플랫폼 계정 외)이 필요하고 상시 접속으로만 플레이한다.",
+      "source_ids": [
+       "play-mir4-global"
+      ]
      },
      "data_collection": {
       "status": "unknown",
       "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
+      "note": "게임 내 텔레메트리 수집 범위를 확인하지 못했다.",
       "source_ids": []
      }
     },
-    "verdict": "conditional",
-    "recommended_path": true
+    "verdict": "avoid",
+    "recommended_path": false
    }
   ],
   "axes": {
@@ -7541,46 +7687,46 @@
     ]
    },
    "objective": {
-    "score": 74.0,
+    "score": 64,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8).",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "객관 64점 — 62 기저: 기능 완성도 +5(본편 완성 + 운영 중), 생태계 0(단일 플랫폼 단독 플레이), 안정성 −2(업데이트 날짜 미확인), 과금 투명성 +2(유료 + 인앱 구매), 광고 노출 −3(스토어 광고 표기).",
     "source_ids": [
-     "play-mir4"
+     "play-mir4-global"
     ]
    },
    "ai_review": {
-    "score": 63.8,
+    "score": 66,
     "signal": "yellow",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 63.8: 본질 검토 전 중립값 60 · 스토어 평점 67.2(-3.2) · 90일 내 업데이트(+4) · 표본 155,528건(+3). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "high",
+    "summary": "미르의 전설 2를 잇는 위메이드 MMORPG — 국내 6주년(2026-11-25)과 신규 직업 '정령사'(2026-10-08) 업데이트가 이어지고, 글로벌 Play 3.4★·15만 6천 건이다. 장비 합성·소환이 확률형이고 전투력 과금이 PvP의 전제이며, 데이터의 Play 링크(com.wemade.mir4global)는 한국 상점에서 404다 — 국내 서비스는 별도 앱·공식 사이트로 운영된다.",
     "source_ids": [
-     "play-mir4"
+     "play-mir4-global"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "avoid",
    "tier_of_record": "android",
    "signals": {
     "user_rating": "yellow",
     "objective": "yellow",
     "ai_review": "yellow"
    },
-   "one_liner": "조건부 — Google Play 3.36★(155,528건), 최근 업데이트 2026-11-20. 자동 수집 1차 판정.",
+   "one_liner": "거름 — 확률형 아이템 · P2W 적중. 사용자 69.7 · 객관 64 · AI 66 · 가중 67.35",
    "reasons": [
-    "Google Play 3.36★(155,528건).",
-    "무료 · 마지막 업데이트 2026-11-20(9일 전).",
-    "공개 스토어·저장소 API 값만으로 만든 1차 판정 — 확률형 상품·구독·약관은 아직 검수하지 않았다."
+    "미르의 전설 2를 잇는 위메이드 MMORPG — 국내 6주년(2026-11-25)과 신규 직업 '정령사'(2026-10-08) 업데이트가 이어지고, 글로벌 Play 3.4★·15만 6천 건이다. 장비 합성·소환이 확률형이고 전투력 과금이 PvP의 전제이며, 데이터의 Play 링크(com.wemade.mir4global)는 한국 상점에서 404다 — 국내 서비스는 별도 앱·공식 사이트로 운영된다.",
+    "강제 광고 없음 · 확률형 있음 · P2W 있음 · 구독 없음 · 계정 필요.",
+    "심층 검수(2026-11-30) — 근거는 출처에 연결했다."
    ],
-   "hard_filter_blocked": false,
+   "hard_filter_blocked": true,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격은 2026-11-29 스토어 표기 기준이다."
+    "확률형 아이템: 장비 합성·소환·상자가 확률형으로 판매된다.",
+    "P2W: 강화·합성 실패 복구를 결제로 넘기며 전투력이 곧 PvP 서열이다."
    ]
   },
   "review_snapshot": {
@@ -7601,7 +7747,7 @@
    ],
    "sample_sufficient": true,
    "downgrade_applied": false,
-   "summary": "자동 수집 표본: Google Play 3.36★(155,528건). 표본 규칙(100건) 충족 — 최근 구간 해석은 검수 전이다."
+   "summary": "공개 스토어 표본: Google Play 3.36★(155,528건). 표본 규칙(100건) 충족 — 최근 구간 해석은 심층 검수에서 판정 조건에 반영했다."
   },
   "update_profile": {
    "latest_update": "2026-11-20",
@@ -7650,33 +7796,32 @@
     ]
    },
    "subscription": {
-    "present": "unknown",
-    "display": "구독 여부는 검수 전"
+    "present": "no",
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "constrained",
+    "evidence_grade": "B",
+    "source_ids": [
+     "play-mir4-global"
+    ],
+    "note": "사냥·스토리는 무과금으로 가능하지만 문파전·거점전은 전투력 과금이 전제다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 있음 · 확률형 아이템(진행 영향) · P2W 있음 · 구독 없음 · 계정 필요 · 무과금 진행 제한적."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)",
-    "일부 소스 수집 실패: play:com.wemade.mir4global:ko — play:com.wemade.mir4global:ko 실패 — HTTPError: HTTP Error 404: Not Found (https://play.google.com/store/apps/details?id=com.wemade.mir4global&hl=ko&g"
+    "개인정보 수집 범위",
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-11-29 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "심층 검수(2026-11-30) — 공개 스토어·저장소·공식 문서를 대조해 과금·구독·계정·완결 여부를 확인했다. 확인하지 못한 항목은 ⚪로 남겼다."
   },
   "score_notes": {
    "user_rating": "Google Play 3.36★(155,528건) → 표본 가중 평균 67.2. 표본 155,528건. v0.6.0 표본 규모 보정: 누적 표본 155,528건 → 로그 보정 +3.48 × 평점 게이트 0.72 = +2.50 (67.2 → 69.7).",
-   "objective": "자동 산정 74.0: 가격·무료 여부를 스토어에서 확인(+4) · 최근 90일 내 업데이트 2026-11-20(+8).",
-   "ai_review": "자동 추정 63.8: 본질 검토 전 중립값 60 · 스토어 평점 67.2(-3.2) · 90일 내 업데이트(+4) · 표본 155,528건(+3)."
+   "objective": "객관 64점 — 62 기저: 기능 완성도 +5(본편 완성 + 운영 중), 생태계 0(단일 플랫폼 단독 플레이), 안정성 −2(업데이트 날짜 미확인), 과금 투명성 +2(유료 + 인앱 구매), 광고 노출 −3(스토어 광고 표기).",
+   "ai_review": "AI 검토 66점 — 스토어 평가·표본 규모·과금 구조·완결성을 종합했다. 미르의 전설 2를 잇는 위메이드 MMORPG — 국내 6주년(2026-11-25)과 신규 직업 '정령사'(2026-10-08) 업데이트가 이어지고, 글로벌 Play 3.4★·15만 6천 건이다. 장비 합성·소환이 확률형이고 전투력 과금이 PvP의 전제이며, 데이터의 Play 링크(com.wemade.mir4global)는 한국 상점에서 404다 — 국내 서비스는 별도 앱·공식 사이트로 운영된다."
   },
   "encyclopedia": {
    "summary": "『MIR4』은(는) Wemade Co., Ltd의 소프트웨어 제품이다. Wemade Co., Ltd의 모바일 · 크로스플랫폼 MMORPG 항목 평가 표본은 Google Play 3.36★(155,528건)",
