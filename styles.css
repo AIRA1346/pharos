@@ -4398,10 +4398,10 @@ html[data-theme="light"] .enc-done-chip {
 }
 
 @media (max-width: 420px) {
-  /* 아주 좁은 폭: 보조 칩은 아이콘을 빼고 글자만 — 탭과의 크기 차이를 유지한다. */
+  /* 아주 좁은 폭에서도 세 축 탭의 글자 크기는 그대로 둔다(360px 실측 KO '🚨 등대' ≈ 66px < 칸 105px).
+     EN 라벨은 위 `html[lang="en"]` 규칙이 따로 줄인다. */
   #themeToggle .ghost-ico { display: inline; }
   .topbar-side .ghost-btn { padding: 4px 8px; }
-  .mode-tabs button { font-size: 14px; }
 }
 
 /* v3.50.1 — 721~900px 대역에서 데이터 칩(`기준 v0.9.0 · 13,686건 · 비교군 101`)이
