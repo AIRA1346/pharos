@@ -4403,3 +4403,11 @@ html[data-theme="light"] .enc-done-chip {
   .topbar-side .ghost-btn { padding: 4px 8px; }
   .mode-tabs button { font-size: 14px; }
 }
+
+/* v3.50.1 — 721~900px 대역에서 데이터 칩(`기준 v0.9.0 · 13,686건 · 비교군 101`)이
+   브랜드 워드마크 위로 겹쳐 글자가 뭉개지던 것(768px 실측). 720px 이하에서 이미 숨기는 칩이라
+   같은 기준으로 900px 까지 숨기고, 좁은 대역에서는 도구 줄이 줄바꿈을 허용한다. */
+@media (max-width: 900px) and (min-width: 721px) {
+  .dataset-chip { display: none; }
+  .topbar-side { flex-wrap: wrap; }
+}
