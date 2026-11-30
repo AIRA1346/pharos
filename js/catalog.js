@@ -9,7 +9,8 @@
 import * as engine from './engine.js';
 import { searchIntent, searchRecords } from './data.js';
 import { t, labeled, days } from './i18n.js';
-import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, esc, iconHtml, indexRecords, locale, num, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
+import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
+import { ensureIndex } from './app.js';
 import { openDetail } from './detail.js';
 import { navigate, render, renderSeq, syncUrl, toast } from './app.js';
 
@@ -143,7 +144,7 @@ export function renderBreadcrumb() {
 export function renderDatasetChip() {
   const chip = $('datasetChip');
   if (!chip) return;
-  const idx = state.core.index;
+  const idx = state.core.summary || state.core.index;
   chip.textContent = t('dataset.chip', {
     v: criteriaVersion(),
     n: num(idx.counts.items),
@@ -163,13 +164,13 @@ export function renderDatasetChip() {
 /* ------------------------------------------------------------------ 홈 화면 */
 
 export function renderHome() {
-  const idx = state.core.index;
+  const summary = state.core.summary;
   const featured = (state.cat.catalog.home?.featured_arenas || []).map((id) => state.cat.arena(id)).filter(Boolean);
   const arenas = featured.length ? featured : state.cat.arenasOf();
   const gapLimit = state.cat.catalog.home?.gap_report?.limit ?? 4;
-  const gapItems = idx.gap_report.items.slice(0, gapLimit).map(recordById).filter(Boolean);
-  const lastAssessed = indexRecords().map((rec) => rec.assessed_at).filter(Boolean).sort().pop();
-  const counts = idx.counts;
+  const gapItems = (summary.gap_report.items || []).slice(0, gapLimit).map(recordById).filter(Boolean);
+  const lastAssessed = summary.last_assessed;
+  const counts = summary.counts;
 
   $('view').innerHTML = `
   <section class="home">
@@ -231,13 +232,7 @@ export function renderHome() {
       </div>
       <div class="bookmark-list">
         ${
-          state.bookmarks.length
-            ? state.bookmarks
-                .map((id) => recordById(id))
-                .filter(Boolean)
-                .map(bookmarkRowHtml)
-                .join('')
-            : `<p class="empty">${esc(t('home.bookmarkEmpty'))}</p>`
+          bookmarkRowsHtml()
         }
       </div>
     </section>
@@ -246,12 +241,35 @@ export function renderHome() {
   const input = $('homeSearch');
   if (input && input.value !== state.query) input.value = state.query;
   const form = $('homeSearchForm');
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!indexReady()) await ensureIndex();
     const rows = searchRecords(state.core.index, state.cat, state.query);
     if (rows.length === 1) openDetail(rows[0].record.id);
   });
   renderHomeSearch();
+}
+
+/**
+ * 보관함 목록 — 첫 화면 요약에 없는 항목(예전에 보관한 작품)은 검색 인덱스가 필요하다.
+ * 목록이 비어 있지 않은데 이름을 모르는 항목이 있으면, 배경에서 인덱스를 받아 한 번만 다시 그린다.
+ */
+function bookmarkRowsHtml() {
+  if (!state.bookmarks.length) return `<p class="empty">${esc(t('home.bookmarkEmpty'))}</p>`;
+  const rows = state.bookmarks.map((id) => recordById(id));
+  const missing = rows.filter((rec) => !rec).length;
+  if (missing && !indexReady()) {
+    ensureIndex()
+      .then(() => {
+        if (state.route.view === 'home' && !state.route.domain && $('bookmarkSection')) renderHome();
+      })
+      .catch(() => {});
+  }
+  const known = rows.filter(Boolean).map(bookmarkRowHtml).join('');
+  const wait = missing
+    ? `<p class="search-loading"><span class="skeleton-spin" aria-hidden="true"></span>${esc(t('boot.loading'))}</p>`.repeat(1)
+    : '';
+  return known + wait;
 }
 
 /**
@@ -272,6 +290,11 @@ function homeGenreHint(arenas) {
 
 function arenaPickRecords(arenaId, limit = 4) {
   const rank = { recommend: 0, conditional: 1, avoid: 2 };
+  if (!indexReady()) {
+    // 첫 화면 요약에 비교군별 추천 타일 4개가 이미 정해져 있다(인덱스 없이 그린다).
+    const stat = state.core.summary?.arena_stats?.[arenaId];
+    return (stat?.picks || []).map((id) => recordById(id)).filter(Boolean).slice(0, limit);
+  }
   const recs = indexRecords().filter((rec) => (rec.arenas || []).includes(arenaId));
   const sorted = [...recs].sort(
     (a, b) =>
@@ -287,14 +310,15 @@ function arenaPickRecords(arenaId, limit = 4) {
 function pickTileHtml(rec) {
   const verdict = engine.VERDICT_META[rec.verdict] || engine.VERDICT_META.conditional;
   const score = typeof rec.score === 'number' ? rec.score.toFixed(1) : '—';
-  const tagline = rec.tagline || rec.one_liner || '';
+  const tagline = displayTagline(rec);
+  const name = displayName(rec);
   // 타일에는 한글 이름만 — 영어 원어가 괄호로 붙은 이름은 좁은 폭에서 먼저 잘린다(전체 이름은 상세·title).
-  const shortName = String(rec.name || '').replace(/\s*[(\(][^)\)]*[)\)]\s*$/, '').trim() || rec.name;
+  const shortName = String(name || '').replace(/\s*[(\(][^)\)]*[)\)]\s*$/, '').trim() || name;
   return `
   <button type="button" class="pick-tile pick-tile--${verdict.tone}" data-action="item" data-item="${esc(rec.id)}"
           data-verdict="${esc(rec.verdict)}" data-score="${typeof rec.score === 'number' ? rec.score.toFixed(2) : ''}"
-          title="${esc(rec.name)}"
-          aria-label="${esc(t('tile.aria', { name: rec.name, verdict: verdict.label, score }))}">
+          title="${esc(name)}"
+          aria-label="${esc(t('tile.aria', { name, verdict: verdict.label, score }))}">
     ${iconHtml(rec, 'pick')}
     <span class="pick-text">
       <span class="pick-name">${esc(shortName)}</span>
@@ -309,7 +333,7 @@ function pickTileHtml(rec) {
 
 /** 장르 한 블록 — 장르 이름(헤더 클릭 = 비교군 이동)과 추천 타일 줄. */
 function genreBlockHtml(arena, options = {}) {
-  const stat = state.core.index.arena_stats[arena.id];
+  const stat = (state.core.index?.arena_stats || state.core.summary?.arena_stats || {})[arena.id];
   const picks = arenaPickRecords(arena.id, options.limit ?? 4);
   if (!picks.length) return '';
   const cat = state.cat.category(arena.category);
@@ -338,11 +362,20 @@ function gapRowHtml(rec) {
   const verdict = engine.VERDICT_META[rec.verdict];
   const stars = rec.gap?.stars ?? rec.store_stars?.value;
   const count = rec.store_stars?.count;
+  const name = displayName(rec);
+  const drivers = (rec.drivers || [])
+    .slice(0, 3)
+    .map((driver) => {
+      const tone = driver.tone || 'warn';
+      const label = driver.ko ? (state.lang === 'en' && driver.en ? driver.en : driver.ko) : driver.label || '';
+      return `<span class="reason-chip reason-chip--${esc(tone)}">${esc(label)}</span>`;
+    })
+    .join('');
   return `
   <article class="gap-row" data-item="${esc(rec.id)}" role="button" tabindex="0">
     <div class="gap-title">
       ${iconHtml(rec, 'small')}
-      <strong>${esc(rec.name)}</strong>
+      <strong>${esc(name)}</strong>
       <span class="chips">
         <span class="chip chip--cat">${esc(state.cat.domainLabel(rec.domain))}</span>
         <span class="chip chip--arena">${esc(state.cat.arenaLabel(rec.arenas[0]))}</span>
@@ -354,20 +387,21 @@ function gapRowHtml(rec) {
       <span class="gap-score"><b>${rec.score ?? '—'}</b><small>${esc(t('home.gapScore'))}</small></span>
       <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
     </div>
-    <p class="gap-drivers">${(rec.drivers || []).slice(0, 3).map((d) => `<span class="reason-chip reason-chip--${esc(d.tone || 'warn')}">${esc(d.label)}</span>`).join('') || `<span class="reason-chip">${esc(t('home.gapSignal'))}</span>`}</p>
+    <p class="gap-drivers">${drivers || `<span class="reason-chip">${esc(t('home.gapSignal'))}</span>`}</p>
     <span class="gap-more">${esc(t('home.gapMore'))}</span>
   </article>`;
 }
 
 export function bookmarkRowHtml(rec) {
   const verdict = engine.VERDICT_META[rec.verdict];
+  const name = displayName(rec);
   return `
   <article class="bookmark-row" data-item="${esc(rec.id)}" role="button" tabindex="0">
-    <span class="bookmark-name">${iconHtml(rec, 'small')}<span class="search-row-text">${esc(rec.name)}</span></span>
+    <span class="bookmark-name">${iconHtml(rec, 'small')}<span class="search-row-text">${esc(name)}</span></span>
     <span class="chip chip--arena">${esc(state.cat.arenaLabel(rec.arenas[0]))}</span>
     <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
     <span class="bookmark-score">${rec.score ?? '—'}</span>
-    <button type="button" class="text-btn" data-bookmark="${esc(rec.id)}" aria-label="${esc(t('card.bookmarkRemove', { name: rec.name }))}">${esc(t('bookmark.remove'))}</button>
+    <button type="button" class="text-btn" data-bookmark="${esc(rec.id)}" aria-label="${esc(t('card.bookmarkRemove', { name }))}">${esc(t('bookmark.remove'))}</button>
   </article>`;
 }
 
@@ -380,12 +414,19 @@ export function renderHomeSearch() {
     wrap.innerHTML = '';
     return;
   }
+  if (!indexReady()) {
+    wrap.hidden = false;
+    wrap.innerHTML = `<p class="search-loading"><span class="skeleton-spin" aria-hidden="true"></span>${esc(
+      t('search.loading'),
+    )}</p>`;
+    return;
+  }
   const rows = searchRecords(state.core.index, state.cat, q);
   const intent = searchIntent(state.core.index, state.cat, q);
   wrap.hidden = false;
   const head = intent
     ? `<span class="mini-label">${esc(t('search.intentHead'))}</span>
-       <strong>${esc(intent.subject.name)}</strong>
+       <strong>${esc(displayName(intent.subject))}</strong>
        ${intent.arenaLabels.length ? `<span class="chip chip--arena">${esc(intent.arenaLabels.join(' · '))}</span>` : ''}
        <span class="muted">${esc(t('search.intentCount', { n: rows.length }))}</span>
        <button type="button" class="text-btn" data-action="clear-search">${esc(t('search.clear'))}</button>`
@@ -403,9 +444,11 @@ export function renderHomeSearch() {
               .map(({ record }) => {
                 const verdict = engine.VERDICT_META[record.verdict];
                 return `<button type="button" class="search-row" data-action="item" data-item="${esc(record.id)}">
-                  <span class="search-row-name">${iconHtml(record, 'small')}<span class="search-row-text">${esc(record.name)}</span></span>
+                  <span class="search-row-name">${iconHtml(record, 'small')}<span class="search-row-text">${esc(
+                    displayName(record),
+                  )}</span></span>
                   <span class="chip chip--arena">${esc(state.cat.arenaLabel(record.arenas[0]))}</span>
-                  <span class="search-row-desc">${esc(record.one_liner)}</span>
+                  <span class="search-row-desc">${esc(record.one_liner || '')}</span>
                   <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
                   <span class="search-row-score">${record.score ?? '—'}</span>
                 </button>`;
@@ -423,7 +466,8 @@ export function renderDomain() {
   const categories = state.cat.categoriesOf(dom.id);
   const arenas = state.cat.arenasOf(dom.id);
   const pack = state.cat.filterPack(dom.filter_pack);
-  const total = arenas.reduce((sum, arena) => sum + (state.core.index.arena_stats[arena.id]?.count || 0), 0);
+  const stats = state.core.index?.arena_stats || state.core.summary?.arena_stats || {};
+  const total = arenas.reduce((sum, arena) => sum + (stats[arena.id]?.count || 0), 0);
   $('view').innerHTML = `
   <section class="level">
     <header class="level-head level-head--compact">
@@ -526,7 +570,7 @@ export async function renderArena(seq) {
 
 function arenaPool() {
   const items = state.arenaItems || [];
-  if (!state.query.trim()) return items;
+  if (!state.query.trim() || !indexReady()) return items;
   const rows = searchRecords(state.core.index, state.cat, state.query, { intent: false }).map((row) => row.record.id);
   const allowed = new Set(rows.filter((id) => recordById(id)?.arenas.includes(state.route.arena)));
   return items.filter((item) => allowed.has(item.id));

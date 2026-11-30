@@ -38,6 +38,10 @@ const M = {
   'nav.theme.toggle': ['테마 전환', 'Toggle theme'],
   'nav.lang': ['언어', 'Language'],
   'nav.lang.ko': ['한국어', '한국어'],
+  /* 첫 로딩·지연 로딩 — 검색 인덱스(10MB)를 받기 전에 빈 화면 대신 보여 준다. */
+  'boot.loading': ['불러오는 중…', 'Loading…'],
+  'boot.loadingHint': ['목록을 준비하고 있습니다.', 'Preparing the list.'],
+  'search.loading': ['검색 목록을 불러오는 중…', 'Loading the search index…'],
   'nav.lang.en': ['English', 'English'],
   'dataset.loading': ['불러오는 중…', 'Loading…'],
   'dataset.title': ['평가 기준·스키마·데이터 버전', 'Criteria, schema and data versions'],

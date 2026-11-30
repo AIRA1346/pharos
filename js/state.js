@@ -155,7 +155,33 @@ export const criteriaVersion = () => {
 
 export const indexRecords = () => state.core?.index?.items || [];
 
-export const recordById = (id) => indexRecords().find((rec) => rec.id === id) || null;
+/** 검색 인덱스가 도착했는가 — 도감·검색은 이것이 참일 때만 전체 목록을 훑을 수 있다. */
+export const indexReady = () => Boolean(state.core?.index);
+
+/** 첫 화면 요약의 최소 레코드(추천 타일·갭 리포트·등대 작품) — 인덱스 없이도 이름·아이콘·판정이 있다. */
+export const summaryRecords = () => state.core?.summary?.records || [];
+export const summaryRecord = (id) => state.core?.summaryMap?.get(id) || null;
+
+/** 항목 조회 — 전체 인덱스가 있으면 그것을, 없으면 첫 화면 요약 레코드를 쓴다. */
+export const recordById = (id) => {
+  const items = state.core?.index?.items;
+  if (items) {
+    const hit = items.find((rec) => rec.id === id);
+    if (hit) return hit;
+  }
+  // 지금 열어 둔 비교군의 전체 항목(비교·상세가 쓰는 실제 레코드) — 인덱스 전에도 있다.
+  const pool = state.arenaItems;
+  if (pool) {
+    const hit = pool.find((rec) => rec.id === id);
+    if (hit) return hit;
+  }
+  return summaryRecord(id);
+};
+
+/** 표시 이름·한 줄 — 영어 모드에서는 요약 레코드의 name_en·tagline_en 을 먼저 쓴다. */
+export const displayName = (rec) => ((state.lang === 'en' && rec?.name_en) || rec?.name || '');
+export const displayTagline = (rec) =>
+  (state.lang === 'en' && rec?.tagline_en) || rec?.tagline || rec?.one_liner || '';
 
 export const settings = () => ({
   contract: contract(),

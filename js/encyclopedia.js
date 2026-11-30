@@ -16,7 +16,7 @@
  */
 
 import { t } from './i18n.js';
-import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, esc, num, state } from './state.js';
+import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -82,7 +82,7 @@ function collator() {
 export function encPool() {
   const q = state.enc.q.trim().toLowerCase();
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-  const rows = (state.core?.index?.items || []).filter((rec) => matches(rec, tokens));
+  const rows = indexRecords().filter((rec) => matches(rec, tokens));
   const cmp = collator();
   const byName = (a, b) => cmp.compare(a.name, b.name);
   const sorters = {
@@ -96,7 +96,7 @@ export function encPool() {
 
 export function domainCounts() {
   const counts = {};
-  for (const rec of (state.core?.index?.items || [])) counts[rec.domain] = (counts[rec.domain] || 0) + 1;
+  for (const rec of indexRecords()) counts[rec.domain] = (counts[rec.domain] || 0) + 1;
   return counts;
 }
 
@@ -120,17 +120,18 @@ function subLine(rec) {
 
 function encCard(rec) {
   const src = posterSrc(rec.icon);
-  const initial = String(rec.name || '?').trim().slice(0, 1).toUpperCase();
+  const name = displayName(rec);
+  const initial = String(name || '?').trim().slice(0, 1).toUpperCase();
   const complete = isComplete(rec);
   return `
   <article class="enc-card" role="button" tabindex="0" data-item="${esc(rec.id)}" data-id="${esc(rec.id)}"
     data-release="${esc(rec.release_date || '')}" data-scale="${Number(rec.scale || 0)}" data-book="${rec.enc ? 1 : 0}"
-    aria-label="${esc(t('encmode.cardAria', { name: rec.name }))}">
+    aria-label="${esc(t('encmode.cardAria', { name }))}">
     <span class="item-icon item-icon--poster" data-initial="${esc(initial)}" aria-hidden="true">${
       src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''
     }</span>
     <div class="enc-card-body">
-      <h3 class="enc-card-title" title="${esc(rec.name)}">${esc(rec.name)}</h3>
+      <h3 class="enc-card-title" title="${esc(name)}">${esc(name)}</h3>
       <p class="enc-card-sub">${esc(subLine(rec))}</p>
     </div>
     ${complete ? `<span class="enc-done-chip">${esc(t('encmode.badge.complete'))}</span>` : ''}
@@ -210,7 +211,7 @@ export function renderEncResults() {
   if (count) {
     count.textContent = t('encmode.count', {
       shown: num(pool.length),
-      n: num((state.core?.index?.items || []).length),
+      n: num(state.core?.summary?.counts?.items ?? indexRecords().length),
     });
   }
   const more = $('encMore');
@@ -230,11 +231,11 @@ export function renderEncResults() {
 /* ------------------------------------------------------------------ 화면 */
 
 export function renderEncyclopedia() {
-  const records = (state.core?.index?.items || []);
-  const counts = state.core.index.counts;
+  const records = indexRecords();
+  const counts = state.core.index?.counts || state.core.summary?.counts || {};
   const books = records.filter((rec) => rec.enc).length;
   const domain = state.route.domain ? state.cat.domain(state.route.domain) : null;
-  const last = records.map((rec) => rec.assessed_at).filter(Boolean).sort().pop();
+  const last = state.core.summary?.last_assessed || records.map((rec) => rec.assessed_at).filter(Boolean).sort().pop();
 
   const filterCell = (key) =>
     `<label class="enc-filter"><input type="checkbox" data-enc-filter="${esc(key)}" ${

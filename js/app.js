@@ -15,7 +15,7 @@
  */
 
 import * as engine from './engine.js';
-import { loadCore, createCatalogView, createArenaStore, searchRecords } from './data.js';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
 import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
 import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, toggleCompare } from './catalog.js';
@@ -25,12 +25,63 @@ import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick
 
 document.getElementById('bootNote')?.remove();
 
+/* ------------------------------------------------------- 지연 로딩·스켈레톤
+   첫 화면은 카탈로그·스키마·첫 화면 요약(약 250KB)만 받는다. search-index.json(10MB)은
+   검색창에 닿거나 도감·비교·?item= 처럼 항목 목록이 필요한 화면에 들어갈 때 한 번만 받는다. */
+
+let indexTask = null;
+
+/** 검색 인덱스 보장 — 이미 받았으면 즉시, 받는 중이면 같은 promise. */
+export function ensureIndex() {
+  if (!state.core) return Promise.resolve(null);
+  if (state.core.index) return Promise.resolve(state.core.index);
+  if (!indexTask) {
+    indexTask = loadSearchIndex(state.core).catch((err) => {
+      indexTask = null;
+      throw err;
+    });
+  }
+  return indexTask;
+}
+
+/** 가벼운 스켈레톤 — 빈 화면 대신 카드 자리와 안내 한 줄을 보여 준다. */
+function skeletonHtml(rows = 6, note = '') {
+  return `<div class="skeleton" role="status" aria-live="polite">
+    <p class="skeleton-note"><span class="skeleton-spin" aria-hidden="true"></span>${esc(note || t('boot.loading'))}<small>${esc(
+      t('boot.loadingHint'),
+    )}</small></p>
+    <div class="skeleton-grid">${Array.from({ length: rows }, () => '<span class="skeleton-card"></span>').join('')}</div>
+  </div>`;
+}
+
+function showSkeleton(rows, note) {
+  const view = $('view');
+  if (view) view.innerHTML = skeletonHtml(rows, note);
+}
+
+/** 이 화면이 항목 목록(검색 인덱스)을 요구하는가. */
+function routeNeedsIndex(route) {
+  if (!route) return false;
+  if (route.view === 'encyclopedia') return true;
+  if (route.view === 'compare') return true;
+  if (route.view === 'home' && state.query.trim()) return true;
+  return false;
+}
+
+/** 주소만 보고 항목 목록이 필요한지 — ?item=·?compare=·?q=·도감 모드. */
+function urlNeedsIndex() {
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode') || params.get('view');
+  return Boolean(params.get('item') || params.get('compare') || params.get('q') || mode === 'encyclopedia');
+}
+
 async function init() {
   state.lang = initLang();
   initTheme();
   applyStaticI18n();
   applyDocumentLang();
   bindEvents();
+  showSkeleton(6);
   try {
     const core = await loadCore(state.lang);
     state.core = core;
@@ -44,6 +95,14 @@ async function init() {
   await loadLighthouse();
   buildMethodBody();
   renderDatasetChip();
+  if (urlNeedsIndex()) {
+    try {
+      await ensureIndex();
+    } catch (err) {
+      renderFatal(err);
+      return;
+    }
+  }
   await applyUrl();
 
   window.Pharos = {
@@ -56,7 +115,11 @@ async function init() {
       setPreset: (id) => applyPreset(id),
       toggleBookmark,
       toggleCompare,
-      search: (q) => searchRecords(state.core.index, state.cat, q),
+      search: async (q) => {
+        if (!state.core.index) await ensureIndex();
+        return searchRecords(state.core.index, state.cat, q);
+      },
+      ensureIndex: () => ensureIndex(),
       loadArena: (id) => state.store.load(id),
       currentUrl: () => location.href,
     },
@@ -290,6 +353,16 @@ export let renderSeq = 0;
 
 export async function render({ replace = false } = {}) {
   const seq = ++renderSeq;
+  if (routeNeedsIndex(state.route) && !state.core.index) {
+    showSkeleton(8, t('search.loading'));
+    try {
+      await ensureIndex();
+    } catch (err) {
+      renderFatal(err);
+      return;
+    }
+    if (seq !== renderSeq) return;
+  }
   syncUrl(replace || state.route.item ? 'replace' : 'push');
   renderDomainTabs();
   renderDomainFilter();
@@ -902,6 +975,11 @@ function bindEvents() {
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
   document.addEventListener('input', onInput);
+  // 검색창에 닿는 순간 인덱스를 미리 받기 시작한다(타이핑이 끝나기 전에 도착해 결과가 바로 뜬다).
+  document.addEventListener('focusin', (event) => {
+    const id = event.target?.id;
+    if (id === 'homeSearch' || id === 'arenaSearch' || id === 'encSearch') ensureIndex().catch(() => {});
+  });
   document.addEventListener('change', onChange);
   $('themeToggle')?.addEventListener('click', toggleTheme);
   $('tuneBtn')?.addEventListener('click', () => ($('tuneDrawer').hidden ? openTune() : closeTune()));
@@ -1188,11 +1266,34 @@ function trapFocus(event, root) {
   }
 }
 
+/**
+ * 검색 입력 — 인덱스가 아직 없으면 결과 자리에 '불러오는 중'을 두고, 도착하면 그때 그린다.
+ * 입력이 계속되면 state.query 는 최신 값이므로 마지막 입력 결과만 남는다.
+ */
+async function searchWhenReady(kind) {
+  const wrap = kind === 'arena' ? $('arenaResults') : $('homeSearchResults');
+  if (wrap) {
+    wrap.innerHTML = `<p class="search-loading"><span class="skeleton-spin" aria-hidden="true"></span>${esc(
+      t('search.loading'),
+    )}</p>`;
+    if (kind !== 'arena') wrap.hidden = false;
+  }
+  try {
+    await ensureIndex();
+  } catch {
+    toast(t('error.data'));
+    return;
+  }
+  if (kind === 'arena') renderArenaResults();
+  else renderHomeSearch();
+}
+
 function onInput(event) {
   const target = event.target;
   if (target.id === 'homeSearch') {
     state.query = target.value;
-    renderHomeSearch();
+    if (state.core.index || !state.query.trim()) renderHomeSearch();
+    else searchWhenReady('home');
   } else if (target.id === 'encSearch') {
     state.enc.q = target.value;
     state.enc.limit = ENC_PAGE;
@@ -1202,7 +1303,8 @@ function onInput(event) {
     syncUrl('replace');
   } else if (target.id === 'arenaSearch') {
     state.query = target.value;
-    renderArenaResults();
+    if (state.core.index || !state.query.trim()) renderArenaResults();
+    else searchWhenReady('arena');
   } else if (target.matches?.('input[type="range"][data-axis]')) {
     state.weights[target.dataset.axis] = Number(target.value);
     state.preset = detectPreset() || 'custom';

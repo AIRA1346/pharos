@@ -7,7 +7,7 @@
 
 import * as engine from './engine.js';
 import { t, getLang } from './i18n.js';
-import { $, LS, esc, iconHtml, locale, num, readStore, recordById, state, writeStore } from './state.js';
+import { $, LS, displayName, esc, iconHtml, locale, num, readStore, recordById, state, writeStore } from './state.js';
 import { showDetail } from './detail.js';
 import { syncUrl, toast } from './app.js';
 
@@ -398,7 +398,7 @@ function lhCatalogBanner() {
       <a class="lh-catalog-banner" href="?lang=${esc(state.lang)}&domain=catalog" data-action="catalog">
         <span class="lh-catalog-main">
           <span class="lh-catalog-kicker">${esc(t('lh.catalog.kicker'))}</span>
-          <strong class="lh-catalog-link">${esc(t('lh.catalog.link', { n: num(state.core.index.counts.items) }))}<span class="lh-catalog-arrow" aria-hidden="true">→</span></strong>
+          <strong class="lh-catalog-link">${esc(t('lh.catalog.link', { n: num(state.core.summary?.counts?.items || 0) }))}<span class="lh-catalog-arrow" aria-hidden="true">→</span></strong>
         </span>
         <span class="lh-catalog-sub">${esc(t('lh.catalog.sub'))}</span>
       </a>`;
@@ -428,7 +428,7 @@ function lhHistoryHtml() {
               : '';
             const title = getLang() === 'en' ? row.title_en : row.title_ko;
             const diff = LH_DIFFICULTIES.includes(row.difficulty) ? t(`lh.diff.${row.difficulty}`) : '';
-            return `<span class="lh-badge" title="${esc(title || '')}">${rec ? iconHtml(rec, 'small') : ''}<span class="lh-badge-text">${esc(rec?.name || row.item_id)}<b>${esc(title || '')}</b></span>${diff ? `<span class="lh-badge-diff">${esc(diff)}</span>` : ''}<span class="lh-badge-date">${esc(dateText)}</span></span>`;
+            return `<span class="lh-badge" title="${esc(title || '')}">${rec ? iconHtml(rec, 'small') : ''}<span class="lh-badge-text">${esc(rec ? displayName(rec) : row.item_id)}<b>${esc(title || '')}</b></span>${diff ? `<span class="lh-badge-diff">${esc(diff)}</span>` : ''}<span class="lh-badge-date">${esc(dateText)}</span></span>`;
           })
           .join('')}</div>`
         : `<p class="lh-history-empty">${esc(t('lh.historyEmpty'))}</p>`}
@@ -459,7 +459,7 @@ function lhSampleGoals() {
           .map(
             (row) => `<li class="lh-sample">
               ${iconHtml(row.rec, 'small')}
-              <span class="lh-sample-text"><b>${esc(lhText(row.quest, 'title'))}</b><span>${esc(row.rec.name)} · ${esc(lhText(lhTierMeta(row.quest.tier), 'label'))}</span></span>
+              <span class="lh-sample-text"><b>${esc(lhText(row.quest, 'title'))}</b><span>${esc(displayName(row.rec))} · ${esc(lhText(lhTierMeta(row.quest.tier), 'label'))}</span></span>
             </li>`,
           )
           .join('')}
@@ -703,7 +703,7 @@ function lhResultHtml() {
               ${verdictChip}
               <span class="lh-score">${esc(t('lh.score', { score: scoreText }))}</span>
             </div>
-            <h1 class="lh-game-name">${esc(rec.name)}</h1>
+            <h1 class="lh-game-name">${esc(displayName(rec))}</h1>
             <p class="lh-game-meta">${esc(catLabel)}${rec.developer ? ` · ${esc(rec.developer)}` : ''}</p>
           </div>
         </div>

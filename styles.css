@@ -4411,3 +4411,67 @@ html[data-theme="light"] .enc-done-chip {
   .dataset-chip { display: none; }
   .topbar-side { flex-wrap: wrap; }
 }
+
+/* v3.52 — 첫 화면·검색 지연 로딩 스켈레톤.
+   search-index.json(10MB)을 첫 화면에서 받지 않게 되면서, 도착 전 빈 화면 대신
+   카드 자리와 안내 한 줄을 보여 준다(레이아웃 시프트 없는 고정 높이). */
+.skeleton {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0 8px;
+}
+.skeleton-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.skeleton-note small {
+  color: var(--muted);
+  opacity: 0.8;
+  font-size: 12px;
+}
+.skeleton-spin {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--beam);
+  animation: skeleton-spin 0.9s linear infinite;
+  flex: none;
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.skeleton-card {
+  display: block;
+  height: 104px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: linear-gradient(100deg, var(--card) 30%, var(--card-2) 50%, var(--card) 70%);
+  background-size: 240% 100%;
+  animation: skeleton-sheen 1.5s ease-in-out infinite;
+}
+.search-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@keyframes skeleton-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes skeleton-sheen {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-card, .skeleton-spin { animation: none; }
+}
