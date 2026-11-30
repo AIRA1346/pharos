@@ -524,7 +524,7 @@ function tokenVariants(token) {
   return stem !== token && stem.length >= 2 ? [token, stem] : [token];
 }
 
-/** 항목의 검색 문자열 — 한 번만 만들어 캐시한다(키 입력마다 13,685건을 다시 join 하지 않게). */
+/** 항목의 검색 문자열 — 한 번만 만들어 캐시한다(키 입력마다 13,681건을 다시 join 하지 않게). */
 const hayCache = new WeakMap();
 function recHay(rec) {
   let hay = hayCache.get(rec);
