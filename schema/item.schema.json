@@ -1577,7 +1577,7 @@
     "client": {
       "note": "정적 웹 프론트엔드가 서버 없이 계산하는 계약. 아이템 1건 × 티어 1개 단위로 적용한다.",
       "media_independence": {
-        "version": "v0.8.0",
+        "version": "v1.0.0",
         "domains": [
           "movie",
           "anime",
@@ -1640,6 +1640,22 @@
             }
           ],
           "note": "수상·후보는 Wikidata 진술(등급 B), 문서 폭은 위키백과 언어판 수(등급 C). 작품성 심층 검수 전 자동 기록."
+        },
+        "merit_formula": {
+          "version": "v1.0.0",
+          "note": "작품성 축은 매체 안 상대 눈금이다 — 언어판 문서·수상 절대량이 매체마다 달라 매체 간 비교에는 쓰지 않는다.",
+          "evidence": "3·log2(1+위키백과 언어판 문서) + 2·log2(1+수상) + 1·log2(1+수상 후보)",
+          "standardization": "same_medium_z",
+          "curve_base": 74,
+          "curve_slope": 9,
+          "curve_min": 58,
+          "curve_max": 95,
+          "human_adjustment": 8,
+          "unmatched_base": 62,
+          "objective_base": 78,
+          "objective_routes_delta": 4,
+          "objective_ongoing_delta": -4,
+          "objective_hiatus_delta": -10
         },
         "forbidden_hosts": [
           "anilist.co",

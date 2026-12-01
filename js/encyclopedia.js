@@ -10,20 +10,20 @@
  *   · 모바일 3열 · 데스크톱 6열 고밀도 그리드라 한 화면에 여러 작품이 함께 보인다.
  *   · 분야를 고르면 그 분야의 대분류(장르) 칩 바가, 대분류를 고르면 비교군 칩이 이어진다.
  *
- * 정렬은 사전 등재 우선 · 이름순 · 최신 출시순 · 인기·규모순 네 가지이고,
+ * 정렬은 인기·규모순(기본) · 사전 등재 우선 · 이름순 · 최신 출시순 네 가지이고,
  * 필터는 사전 수록만 · 완결작 · 무료로 시작 세 가지다. 4,436장을 한 번에 그리지 않고
  * ENC_PAGE(120)장씩 '더 보기'로 이어 그린다.
  */
 
 import { t } from './i18n.js';
-import { $, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js';
 import { searchRecords } from './data.js';
 
 /* ------------------------------------------------------------------ 상태 */
 
 export function resetEncState() {
   state.enc.q = '';
-  state.enc.sort = 'book';
+  state.enc.sort = ENC_DEFAULT_SORT;
   state.enc.filters = { book: false, complete: false, free: false };
   state.enc.category = null;
   state.enc.arena = null;
@@ -79,9 +79,9 @@ export function encPool() {
     book: (a, b) => (b.enc ? 1 : 0) - (a.enc ? 1 : 0) || byName(a, b),
     scale: (a, b) => (b.scale || 0) - (a.scale || 0) || (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
   };
-  // 검색 중에는 기본값(사전 등재 우선) 대신 검색이 매긴 관련도 순서를 그대로 둔다.
-  if (hits && state.enc.sort === 'book') return rows;
-  return rows.sort(sorters[state.enc.sort] || sorters.book);
+  // 검색 중에는 기본 정렬 대신 검색이 매긴 관련도 순서를 그대로 둔다.
+  if (hits && state.enc.sort === ENC_DEFAULT_SORT) return rows;
+  return rows.sort(sorters[state.enc.sort] || sorters[ENC_DEFAULT_SORT]);
 }
 
 export function domainCounts() {
@@ -206,8 +206,8 @@ export function renderEncResults() {
       searching && state.route.domain
         ? t('encmode.countAll', { shown: num(pool.length), n: total })
         : t('encmode.count', { shown: num(pool.length), n: total });
-    // 기본 정렬(사전 등재 우선)일 때 검색은 관련도 순서를 그대로 보여 준다.
-    count.textContent = searching && state.enc.sort === 'book' ? `${base} · ${t('encmode.relevance')}` : base;
+    // 기본 정렬일 때 검색은 관련도 순서를 그대로 보여 준다.
+    count.textContent = searching && state.enc.sort === ENC_DEFAULT_SORT ? `${base} · ${t('encmode.relevance')}` : base;
   }
   const more = $('encMore');
   if (more) {

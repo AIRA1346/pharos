@@ -469,6 +469,7 @@ export function renderHomeSearch() {
                     displayName(record),
                   )}</span></span>
                   <span class="chip chip--arena">${esc(state.cat.arenaLabel(record.arenas[0]))}</span>
+                  ${reviewTierChip(record)}
                   <span class="search-row-desc">${esc(record.one_liner || '')}</span>
                   <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
                   <span class="search-row-score">${record.score ?? '—'}</span>
@@ -497,15 +498,23 @@ export function renderDomain() {
       <p class="eyebrow">${esc(dom.label)}</p>
       <h1>${esc(t('domain.heading', { label: dom.label, g: arenas.length, n: total }))}</h1>
       <p class="lede lede--line">${esc(dom.description)}</p>
-      <div class="level-badges">
-        ${categories
+      <div class="level-badges" data-cats-open="false">
+        <span class="cat-chips">${categories
           .map((cat) => {
             const members = state.cat.arenasOf(dom.id, cat.id);
             return `<button type="button" class="chip chip--link" data-action="category" data-domain="${esc(dom.id)}" data-category="${esc(cat.id)}">${esc(
               cat.label,
             )} <b>${members.length}</b></button>`;
           })
-          .join('')}
+          .join('')}</span>
+        ${
+          categories.length > 4
+            ? `<button type="button" class="chip chip--link chip--cats-toggle" data-action="toggle-cats" aria-expanded="false"
+                 data-more="${esc(t('domain.moreCats', { n: categories.length }))}" data-less="${esc(t('domain.lessCats'))}">${esc(
+                 t('domain.moreCats', { n: categories.length }),
+               )} ▾</button>`
+            : ''
+        }
         <span class="chip chip--muted">${esc(t('domain.filterPack', { pack: pack?.label || dom.filter_pack }))}</span>
       </div>
     </header>

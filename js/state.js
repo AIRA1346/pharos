@@ -56,6 +56,9 @@ export const SORT_KEYS = ['score', 'score-asc', 'risk', 'name'];
 
 /* v38 — 📖 도감 모드의 정렬·필터. 점수 순서가 아니라 사전처럼 찾아보는 축이다. */
 export const ENC_SORTS = ['book', 'name', 'newest', 'scale'];
+// v3.58 — 도감 기본 정렬은 '인기·규모순'. '사전 등재 우선' 은 알파벳 특수문자 작품(.hack//G.U. …)을
+// 맨 앞에 세워 첫 화면이 "꼬마 작품" 으로 보이던 문제가 있어 선택지로만 남긴다.
+export const ENC_DEFAULT_SORT = 'scale';
 export const ENC_FILTERS = ['book', 'complete', 'free'];
 export const ENC_PAGE = 120;
 

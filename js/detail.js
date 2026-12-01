@@ -6,7 +6,7 @@
 
 import * as engine from './engine.js';
 import { t, labeled, days } from './i18n.js';
-import { $, L, RULE_INDEX, contract, esc, iconHtml, isWorkDomain, num, pct, recordById, safeUrl, schemaVersion, settings, state } from './state.js';
+import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, isWorkDomain, num, pct, recordById, safeUrl, settings, state } from './state.js';
 import { computeViews, freshnessChip, maintenanceChip, reviewTierChip, ring, storeStarsLabel, storeStarsText } from './catalog.js';
 import { render, syncUrl } from './app.js';
 
@@ -169,7 +169,8 @@ function sectionEncyclopedia(view) {
     const rows = [];
     if (item.one_liner) rows.push({ key: t('enc.field.overview'), value: item.one_liner });
     if (item.developer || item.publisher) {
-      const creator = [item.developer, item.publisher].filter(Boolean);
+      // 개발사와 퍼블리셔가 같은 문자열이면 한 번만 적는다("Coupang Corp. · Coupang Corp." 방지).
+      const creator = [...new Set([item.developer, item.publisher].map((v) => String(v || '').trim()).filter(Boolean))];
       rows.push({ key: t(isWorkDomain(item.domain) ? 'enc.field.creator' : 'enc.field.developer'), value: creator.join(' · ') });
     }
     if (item.release_date) rows.push({ key: t('enc.field.release'), value: item.release_date });
@@ -490,7 +491,7 @@ function sectionOpinion(view) {
     <div class="m-sec-head"><span class="sec-num">03</span><h3>${esc(t('modal.sec3'))}</h3>
       <span class="pill pill--warn">${esc(t('opinion.badge'))}</span>
     </div>
-    <p class="m-sec-note">${t('opinion.note', { v: esc(schemaVersion()) })}</p>
+    <p class="m-sec-note">${t('opinion.note', { v: esc(criteriaVersion()) })}</p>
     <div class="opinion-grid">
       <article class="opinion-card">
         <h4>${esc(t('opinion.reasons'))}</h4>

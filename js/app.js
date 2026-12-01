@@ -17,7 +17,7 @@
 import * as engine from './engine.js';
 import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
-import { $, DEFAULT_DOMAIN, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
 import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
@@ -163,7 +163,7 @@ function parseUrl() {
     else route.domain = state.cat.domain(DEFAULT_DOMAIN) ? DEFAULT_DOMAIN : null;
     state.enc.q = params.get('q') || '';
     const sort = params.get('sort');
-    state.enc.sort = ENC_SORTS.includes(sort) ? sort : 'book';
+    state.enc.sort = ENC_SORTS.includes(sort) ? sort : ENC_DEFAULT_SORT;
     const filters = (params.get('filter') || '')
       .split(',')
       .map((key) => key.trim())
@@ -313,7 +313,7 @@ function urlForRoute() {
     // 도감의 '전체'는 domain=all 로 남긴다 — 빈 domain 은 기본 분야(게임)로 돌아오기 때문이다.
     params.set('domain', route.domain || 'all');
     if (state.enc.q.trim()) params.set('q', state.enc.q.trim());
-    if (state.enc.sort !== 'book') params.set('sort', state.enc.sort);
+    if (state.enc.sort !== ENC_DEFAULT_SORT) params.set('sort', state.enc.sort);
     const on = ENC_FILTERS.filter((key) => state.enc.filters[key]);
     if (on.length) params.set('filter', on.join(','));
     if (state.enc.category) params.set('category', state.enc.category);
@@ -770,6 +770,21 @@ function buildMethodBody() {
   const rules = contract().verdict_rules || [];
   const media = contract().media_independence || null;
   const merit = media?.merit_axis || null;
+  // v3.58 — 게시하는 작품성 공식은 계약(media_independence.merit_formula, 기준표 v1.0.0)에서 읽는다.
+  // 예전에는 v0.8.0 눈금(기저 62 + 수상/문서 가산)을 표로 그려 실제 계산(74 + 9 × z)과 달랐다.
+  const formula = media?.merit_formula || {};
+  const b3 = {
+    curve_base: formula.curve_base ?? 74,
+    curve_slope: formula.curve_slope ?? 9,
+    curve_min: formula.curve_min ?? 58,
+    curve_max: formula.curve_max ?? 95,
+    human_adjustment: formula.human_adjustment ?? 8,
+    unmatched_base: formula.unmatched_base ?? merit?.base ?? 62,
+    objective_base: formula.objective_base ?? 78,
+    objective_routes_delta: formula.objective_routes_delta ?? 4,
+    objective_ongoing_delta: formula.objective_ongoing_delta ?? -4,
+    objective_hiatus_delta: formula.objective_hiatus_delta ?? -10,
+  };
   const axisWhy = {
     user_rating: t('method.b.user'),
     objective: t('method.b.objective'),
@@ -840,13 +855,23 @@ function buildMethodBody() {
       <div class="m-sec-head"><span class="sec-num">B3</span><h3>${esc(t('method.b3.title'))}</h3></div>
       <p class="m-sec-note">${t('method.b3.note1')}</p>
       <div class="table-wrap"><table class="data">
-        <thead><tr><th>${esc(t('method.b3.scale'))}</th><th>${esc(t('method.b3.delta'))}</th></tr></thead>
+        <thead><tr><th>${esc(t('method.b3.step'))}</th><th>${esc(t('method.b3.formula'))}</th></tr></thead>
         <tbody>
-          <tr><td>${esc(t('method.b3.base'))}</td><td>${merit.base}</td></tr>
-          ${(merit.awards || []).map((row) => `<tr><td>${esc(t('method.b3.awards', { min: row.min }))}</td><td>+${row.delta}</td></tr>`).join('')}
-          ${(merit.nominations || []).map((row) => `<tr><td>${esc(t('method.b3.noms', { min: row.min }))}</td><td>+${row.delta}</td></tr>`).join('')}
-          ${(merit.documentation || []).map((row) => `<tr><td>${esc(t('method.b3.docs', { min: row.min }))}</td><td>+${row.delta}</td></tr>`).join('')}
-          <tr><td>${esc(t('method.b3.cap', { cap: merit.cap }))}</td><td>—</td></tr>
+          <tr><td>${esc(t('method.b3.evidence'))}</td><td><code>${esc(t('method.b3.evidenceEq'))}</code></td></tr>
+          <tr><td>${esc(t('method.b3.z'))}</td><td>${esc(t('method.b3.zEq'))}</td></tr>
+          <tr><td>${esc(t('method.b3.curve'))}</td><td><code>${esc(
+            t('method.b3.curveEq', { base: b3.curve_base, slope: b3.curve_slope, min: b3.curve_min, max: b3.curve_max }),
+          )}</code></td></tr>
+          <tr><td>${esc(t('method.b3.human'))}</td><td>${esc(t('method.b3.humanVal', { n: b3.human_adjustment }))}</td></tr>
+          <tr><td>${esc(t('method.b3.unmatched'))}</td><td>${esc(t('method.b3.unmatchedVal', { base: b3.unmatched_base }))}</td></tr>
+          <tr><td>${esc(t('method.b3.objective'))}</td><td><code>${esc(
+            t('method.b3.objectiveEq', {
+              base: b3.objective_base,
+              routes: b3.objective_routes_delta,
+              ongoing: b3.objective_ongoing_delta,
+              hiatus: b3.objective_hiatus_delta,
+            }),
+          )}</code></td></tr>
         </tbody>
       </table></div>
       <p class="m-sec-note">${t('method.b3.note2')}</p>
@@ -1199,6 +1224,17 @@ async function onClick(event) {
     if (kind === 'catalog') {
       event.preventDefault();
       return goHome();
+    }
+    if (kind === 'toggle-cats') {
+      // v3.58 — 모바일 추천 첫 화면의 대분류(장르) 칩 접기/펼치기. 화면을 다시 그리지 않는다.
+      event.preventDefault();
+      const box = action.closest('.level-badges');
+      if (!box) return;
+      const open = box.dataset.catsOpen === 'true';
+      box.dataset.catsOpen = open ? 'false' : 'true';
+      action.setAttribute('aria-expanded', String(!open));
+      action.textContent = open ? `${action.dataset.more} ▾` : `${action.dataset.less} ▴`;
+      return;
     }
     if (kind === 'lighthouse') return goLighthouse();
     if (kind === 'recommend') return goRecommend(state.route.view === 'lighthouse' ? undefined : state.route.domain || undefined);

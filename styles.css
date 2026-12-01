@@ -1915,6 +1915,15 @@ table.data td.tier-name { font-weight: 700; color: var(--ink); }
 .level-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
 .level-note b { color: var(--ink-2); }
 .level-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+/* v3.58 — 모바일 추천 첫 화면: 대분류(장르) 칩이 30~35개면 10줄을 차지해 첫 추천 카드를 가린다.
+   720px 이하에서는 앞 4개만 보이고 "장르 전체 보기 (35) ▾" 로 펼친다(데스크톱은 그대로 펼침). */
+.chip--cats-toggle { display: none; }
+/* 대분류 칩 묶음은 flex 흐름에 그대로 참여시킨다(묶음 상자가 따로 줄바꿈하지 않게). */
+.level-badges .cat-chips { display: contents; }
+@media (max-width: 720px) {
+  .level-badges[data-cats-open='false'] .cat-chips > .chip--link:nth-child(n + 5) { display: none; }
+  .level-badges .chip--cats-toggle { display: inline-flex; align-items: center; gap: 4px; }
+}
 
 .category-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .category-card {

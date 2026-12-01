@@ -173,6 +173,9 @@ const M = {
   /* 도메인·대분류·비교군 화면 */
   'domain.heading': ['{label} — 장르 {g} · {n}건', '{label} — {g} genres · {n} entries'],
   'domain.filterPack': ['필터 팩 · {pack}', 'Filter pack · {pack}'],
+  // v3.58 — 모바일 추천 첫 화면의 대분류(장르) 칩은 4개만 보이고 나머지는 이 버튼으로 펼친다.
+  'domain.moreCats': ['장르 전체 보기 ({n})', 'All genres ({n})'],
+  'domain.lessCats': ['장르 접기', 'Collapse genres'],
   'category.eyebrow': ['{domain} · 대분류', '{domain} · Category'],
   'arena.entries': ['{n}건', '{n} entries'],
   'arena.filterPack': ['필터 팩 · {pack}', 'Filter pack · {pack}'],
@@ -466,7 +469,7 @@ const M = {
   /* 03 의견 */
   'opinion.badge': ['AI·편집 검토 · 사실과 구분', 'AI and editorial review · kept apart from facts'],
   'opinion.note': [
-    '아래는 기준표 v{v}에 따라 AI와 편집자가 내린 <b>판단</b>입니다. 02번 사실과 섞이지 않게 따로 두었고, 판정 규칙과 계산 과정은 01번에서 그대로 공개합니다.',
+    '아래는 기준표 {v}에 따라 AI와 편집자가 내린 <b>판단</b>입니다. 02번 사실과 섞이지 않게 따로 두었고, 판정 규칙과 계산 과정은 01번에서 그대로 공개합니다.',
     'These are <b>judgements</b> made by AI and editors under criteria v{v}, kept apart from the facts in section 02. The verdict rules and calculation are published in full in section 01.',
   ],
   'opinion.reasons': ['판정 이유', 'Why this verdict'],
@@ -796,17 +799,35 @@ const M = {
   ],
   'method.b3.title': ['미디어(영화·애니·만화)의 작품성 축 — 외부 평점 없이 판정하기', 'The media merit axis — judging film, anime and manga without external ratings'],
   'method.b3.note1': [
-    '미디어는 AniList·Letterboxd 같은 외부 평점 서비스의 점수·인기도·URL을 쓰지 않습니다(v0.8.0). <b>사용자 축은 비워 두고(⚪)</b> 판정은 <b>객관 축</b>(완결성·접근 경로·작품 수명)과 <b>작품성 축</b>(수상·수상 후보·교차 검증 폭)으로 계산합니다. 점수가 있는 두 축만 남으므로 실효 배분은 <b>객관 50 : 작품성 50</b> 입니다.',
-    'Media does not use scores, popularity or URLs from external rating services such as AniList or Letterboxd (v0.8.0). <b>The user axis is left empty (⚪)</b>; the verdict comes from the <b>objective axis</b> (completion, access routes, work lifespan) and the <b>merit axis</b> (awards, nominations, cross-verification breadth). With only those two axes scored, the effective split is <b>objective 50 : merit 50</b>.',
+    '미디어는 AniList·Letterboxd 같은 외부 평점 서비스의 점수·인기도·URL을 쓰지 않습니다. <b>사용자 축은 비워 두고(⚪)</b> 판정은 <b>객관 축</b>(감상 경로·기록 생존)과 <b>작품성 축</b>으로 계산합니다. 점수가 있는 두 축만 남으므로 실효 배분은 <b>객관 50 : 작품성 50</b> 입니다.',
+    'Media does not use scores, popularity or URLs from external rating services such as AniList or Letterboxd. <b>The user axis is left empty (⚪)</b>; the verdict comes from the <b>objective axis</b> (access routes, record survival) and the <b>merit axis</b>. With only those two axes scored, the effective split is <b>objective 50 : merit 50</b>.',
   ],
-  'method.b3.scale': ['작품성 축 눈금', 'Merit axis scale'],
-  'method.b3.rule': ['기준', 'Basis'],
-  'method.b3.delta': ['가산', 'Delta'],
-  'method.b3.base': ['기저 — 작품성 검수 전 출발점', 'Base — starting point before the merit review'],
-  'method.b3.awards': ['수상 {min}건 이상 (Wikidata, 등급 B)', '{min}+ awards (Wikidata, grade B)'],
-  'method.b3.noms': ['수상 후보 {min}건 이상 (Wikidata, 등급 B)', '{min}+ nominations (Wikidata, grade B)'],
-  'method.b3.docs': ['교차 검증 폭 — 위키백과 {min}개 언어 문서 이상 (등급 C)', 'Cross-verification breadth — {min}+ Wikipedia language editions (grade C)'],
-  'method.b3.cap': ['상한 {cap}', 'Capped at {cap}'],
+  'method.b3.step': ['단계', 'Step'],
+  'method.b3.formula': ['식', 'Formula'],
+  'method.b3.evidence': ['증거 점수', 'Evidence score'],
+  'method.b3.evidenceEq': [
+    '3·log2(1+위키백과 언어판 문서) + 2·log2(1+수상) + 1·log2(1+수상 후보)',
+    '3·log2(1+Wikipedia language editions) + 2·log2(1+awards) + 1·log2(1+award nominations)',
+  ],
+  'method.b3.z': ['매체 안 표준화', 'Standardization within the medium'],
+  'method.b3.zEq': [
+    '같은 매체(영화·애니·만화)의 중앙값·표준편차로 z 표준화 — 언어판 문서·수상의 절대량이 매체마다 달라, 이 축은 "같은 매체 안에서 얼마나 널리 검증된 작품인가"를 재고 매체 간 비교에는 쓰지 않습니다.',
+    'Standardized to z with the median and standard deviation of the same medium (film, anime or manga) — absolute edition and award counts differ by medium, so this axis measures "how widely verified the work is inside its own medium" and is not used to compare media.',
+  ],
+  'method.b3.curve': ['공통 곡선', 'Common curve'],
+  'method.b3.curveEq': ['{base} + {slope} × z (꼬리 압축, {min}~{max})', '{base} + {slope} × z (tails compressed, {min}–{max})'],
+  'method.b3.human': ['사람 검수 보정', 'Human review adjustment'],
+  'method.b3.humanVal': ['±{n} — 등대 수록작처럼 사람이 다시 매긴 값', '±{n} — for works re-scored by a person, such as the lighthouse titles'],
+  'method.b3.unmatched': ['Wikidata 미동정', 'No Wikidata match'],
+  'method.b3.unmatchedVal': [
+    '기저 {base} — 동정되지 않은 작품은 판정에서 사실상 조건부(🟡)',
+    'Base {base} — an unmatched work is effectively conditional (🟡) in the verdict',
+  ],
+  'method.b3.objective': ['객관 축', 'Objective axis'],
+  'method.b3.objectiveEq': [
+    '{base} + 감상 경로 2개 이상 {routes} − 연재·방영 중 {ongoing} − 휴재·중단 {hiatus}',
+    '{base} + two or more access routes {routes} − ongoing serialization {ongoing} − hiatus or cancelled {hiatus}',
+  ],
   'method.b3.note2': [
     '완결성·접근성은 객관 축에만 두어 같은 사실을 두 번 깎지 않습니다. 확인하지 못한 것은 지어내지 않고 <code>unverified</code> 로 남기며, 출처는 Wikidata(등급 B)와 매칭되지 않은 작품의 파로스 자체 기록(등급 C)입니다.',
     'Completion and access live only on the objective axis, so the same fact is never deducted twice. What we could not verify is never invented — it stays <code>unverified</code> — and sources are Wikidata (grade B) or, for unmatched works, the Pharos internal record (grade C).',
