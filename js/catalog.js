@@ -948,6 +948,7 @@ export async function renderCompare(seq) {
   const arena = state.cat.arena(arenaId);
   const axisLabel = (key) => labeled('axis', key, contract().axes?.find((def) => def.key === key)?.label || key);
   const axisScore = (v, key) => v.recordEval.axisStates.find((row) => row.key === key)?.score;
+  const allMedia = views.every((v) => engine.isMediaDomain(v.item.domain));
   const rows = [
     {
       id: 'score',
@@ -976,9 +977,15 @@ export async function renderCompare(seq) {
     })),
     {
       id: 'impact',
-      label: t('compare.row.impact'),
+      label: allMedia ? t('media.critAccess') : t('compare.row.impact'),
       render: (v) => {
-        if (engine.isMediaDomain(v.item.domain)) return `<span class="muted">${esc(t('media.tierNoFilters'))}</span>`;
+        if (engine.isMediaDomain(v.item.domain)) {
+          const cond = (key) => {
+            const value = v.item.flags?.[key]?.value;
+            return esc(value === 'yes' ? t('media.condYes') : value === 'no' ? t('media.condNo') : t('media.condUnknown'));
+          };
+          return `<span class="muted">${esc(t('media.condSubscription'))} ${cond('subscription_required')} · ${esc(t('media.condAccount'))} ${cond('account_required')}</span>`;
+        }
         if (v.pending) return `<span class="muted" title="${esc(t('pending.cardTagTitle'))}">${esc(t('pending.short'))}</span>`;
         const impact = engine.monetizationImpactOf(v.recordEval);
         if (impact === 'none') return `<span class="muted">${esc(t('compare.noImpact'))}</span>`;
@@ -989,9 +996,12 @@ export async function renderCompare(seq) {
     },
     {
       id: 'filters',
-      label: t('compare.row.filters'),
+      label: allMedia ? t('media.critTitle') : t('compare.row.filters'),
       render: (v) => {
-        if (engine.isMediaDomain(v.item.domain)) return `<span class="muted">${esc(t('media.tierNoFilters'))}</span>`;
+        if (engine.isMediaDomain(v.item.domain)) {
+          const life = engine.MAINTENANCE_STATUS_META[v.item.maintenance_status]?.label || '—';
+          return `<span class="muted">${esc(t('media.tierFilters', { v: life }))}</span>`;
+        }
         if (v.pending) return `<span class="muted" title="${esc(t('pending.cardTagTitle'))}">${esc(t('pending.cardTag'))}</span>`;
         const fails = engine.failedFilters(v.recordEval);
         const optional = engine.optionalFilters(v.recordEval);
@@ -1015,7 +1025,7 @@ export async function renderCompare(seq) {
     { id: 'more', label: '', render: (v) => `<button type="button" class="ghost-btn" data-action="item" data-item="${esc(v.item.id)}">${esc(t('card.more'))}</button>` },
   ];
   // 미디어는 외부 평점을 쓰지 않는다(v0.8.0) — 별점·최근 리뷰 줄은 미디어만 비교할 때 뺀다.
-  const mediaOnly = views.every((v) => ['movie', 'anime', 'manga'].includes(v.item.domain));
+  const mediaOnly = allMedia;
   const shownRows = mediaOnly ? rows.filter((row) => row.id !== 'stars' && row.id !== 'recent') : rows;
   const bestOf = (def) => {
     if (!def.num) return -1;

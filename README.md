@@ -55,7 +55,16 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
   `check_en_leaks.py --all` 14,920건 한글 잔존 0, 스모크 10종 PASS(v21 120/120 · v22 69/69 · v23 66/66 · v26 20/20 · v28 101/101 ·
   v30 41/41 · v31 69/69 · v35 46/46 · v38 87/87 · v52 35/35), v3.58 전용 34/34, **v3.59 전용 63/63**(`scripts/smoke_v59.py` —
   미검수 수·타일·카드·검색·비교·상세·미디어 약속·미세조정·방법론·EN·모바일·콘솔).
-- **검증(라이브)** — 아래 「라이브 검증」 절 참고.
+- **검증(라이브, `https://aira1346.github.io/pharos/`)** — 배포 커밋 `5abe3b6`(Pages 빌드 `built`) 뒤 실측:
+  v3.59 전용 **50/50**(데이터 계약 제외) · v21 120/120 · v22 69/69 · v23 66/66 · v26 20/20 · v28 101/101 · v30 41/41 ·
+  v35 46/46(1회차는 아이콘 503 1건으로 45/46 → 재시도 46/46) · v38 87/87(같은 이유로 1회 재시도) · v52 35/35 · v58 28/28.
+  **v31 은 3회 시도 모두 GitHub Pages 429**(`/data/*.json` 이 `Rate limit exceeded` HTML, `retry-after: 0`)로 중단되어
+  로컬 69/69 로 갈음했다(v3.57·v3.58 과 같은 인프라 현상 — 코드 문제가 아니다). 아이콘 503 은 v59 스모크에서만
+  인프라 오류로 분류해 세고 실패로 보지 않는다.
+  대표 캡처 — `projects/pharos/live/live-v59-pending-detail.png`(미검수 상세) · `live-v59-arena-pending-section.png`(미검수 72건 섹션) ·
+  `live-v59-compare-pending.png`(미검수 2건 비교) · `live-v59-media-detail.png`(작품 기준·감상 경로) · `live-v59-tune-media.png`(작품 약속만) ·
+  `live-v59-method.png`(A0 두 가지 약속) · `live-v59-home.png`(약속 칩) · `live-v59-arena-en.png` · `live-v59-pending-detail-en.png` ·
+  `live-v59-arena-mobile.png`(390×844) · `live-v59-search-pending.png`.
 - **데이터 수량은 그대로** — 14,920종(verified 11,341 · auto_fact 3,579). 판정·점수도 그대로이고, 보이는 방식과 약속 문구만 바뀌었다.
 
 ## v3.58 — 1단계 신뢰 정비 & 첫인상 (2026-12-01)
