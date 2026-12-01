@@ -4631,3 +4631,17 @@ body.help-open .topbar { z-index: 40; }
   .lang-toggle button { min-width: 29px; padding: 0 5px; font-size: 11px; }
   .topbar .help-btn { width: 30px; height: 30px; }
 }
+
+/* 예전 모바일 보조 칩 스타일(`#tuneBtn { color: var(--muted) }` 등)이 팝업 항목에도 걸려
+   세 항목 중 미세조정만 흐리게 보였다 — 팝업 안에서는 셋을 같은 색·같은 여백으로 맞춘다. */
+#bookmarkBtn.help-item, #methodBtn.help-item, #tuneBtn.help-item {
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+}
+#bookmarkBtn.help-item:hover, #methodBtn.help-item:hover, #tuneBtn.help-item:hover,
+#bookmarkBtn.help-item:focus-visible, #methodBtn.help-item:focus-visible, #tuneBtn.help-item:focus-visible {
+  color: var(--ink);
+  background: var(--card-2);
+}
+#tuneBtn.help-item .help-ico { color: var(--beam); }
