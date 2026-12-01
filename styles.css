@@ -4485,3 +4485,149 @@ html[data-theme="light"] .enc-done-chip {
 @media (prefers-reduced-motion: reduce) {
   .skeleton-card, .skeleton-spin { animation: none; }
 }
+
+/* ==========================================================================
+   v3.56 — 헤더 `?` 메뉴 통합 & 등대 탭 아이콘
+   --------------------------------------------------------------------------
+   지적: 1줄(브랜드·테마·KO/EN) 아래 3줄로 보관함·방법론·내 기준 미세조정이
+        따로 서 있어 상단이 세 줄로 부풀었고, 세 축 탭의 등대는 우리 등대가
+        아닌 🚨 이모지였다.
+   처방: 1) 세 버튼을 KO/EN 오른쪽 `?` 하나로 모으고, 누르면 아래로 작은
+           팝업(보관함 · 방법론 · 내 기준 미세조정)이 내려온다.
+        2) 보관함에 하나라도 담기면 `?` 우상단에 작은 금색 점.
+        3) 등대 탭은 등대 히어로와 같은 결의 라인 SVG(활성=금색, 비활성=뮤트).
+   모바일은 1줄(브랜드 · 테마 · KO/EN · ?) → 2줄(세 축 탭)로 끝나고 3줄이 사라진다.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- `?` 버튼 */
+.help-menu { position: relative; display: inline-flex; flex: none; }
+.topbar .help-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ink-2);
+}
+.topbar .help-btn .help-mark { display: grid; place-items: center; transform: translateY(-0.5px); }
+.topbar .help-btn:hover { border-color: var(--line-strong); color: var(--beam); }
+.topbar .help-btn:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
+.topbar .help-btn[aria-expanded="true"] { border-color: var(--beam); color: var(--beam); background: var(--beam-soft); }
+.help-dot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--beam);
+  box-shadow: 0 0 0 2px var(--panel-solid);
+}
+.help-dot[hidden] { display: none; }
+
+/* 팝업 — 버튼 아래로 내려오는 작은 메뉴. 테마 변수를 그대로 써서 다크/라이트가 함께 바뀐다. */
+.help-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  min-width: 208px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow-soft), 0 18px 44px rgba(0, 0, 0, 0.32);
+  animation: help-pop-in 0.13s ease-out;
+}
+.help-pop[hidden] { display: none; }
+@keyframes help-pop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-pop { animation: none; }
+}
+.help-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.help-item:hover { background: var(--card-2); color: var(--ink); }
+.help-item:focus-visible { outline: 2px solid var(--beam); outline-offset: -2px; color: var(--ink); }
+.help-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  color: var(--beam);
+  font-size: 12px;
+  line-height: 1;
+}
+.help-label { flex: 1 1 auto; white-space: nowrap; }
+.help-item .count-pill { flex: none; height: 17px; min-width: 17px; font-size: 10px; }
+/* 팝업이 열려 있는 동안 상단 바가 2차 분야 바(z 12) 위로 올라와야 팝업이 가려지지 않는다. */
+body.help-open .topbar { z-index: 40; }
+
+/* ------------------------------------------------------------- 등대 탭 아이콘 */
+.mode-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.mode-tabs .mode-ico {
+  flex: none;
+  display: block;
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+}
+.mode-tabs .mode-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  /* 1줄: 브랜드 · (테마 · KO/EN · ?) — `?` 는 언어 전환 오른쪽 끝. */
+  #helpMenu { order: 1; }
+  .topbar .help-btn { width: 32px; height: 32px; font-size: 13px; }
+  .help-dot { top: 3px; right: 4px; width: 5.5px; height: 5.5px; }
+  .help-pop { top: calc(100% + 6px); min-width: 200px; }
+  .help-item { min-height: 40px; font-size: 13px; }
+  .mode-tabs .mode-ico { width: 22px; height: 22px; }
+}
+
+@media (max-width: 420px) {
+  .topbar .help-btn { width: 30px; height: 30px; padding: 0; }
+  .topbar-side .help-item { padding: 4px 8px; }
+}
+
+/* 360px 대역 — 브랜드(로고+워드마크+파로스) · 테마 · KO/EN · `?` 네 가지가 한 줄에 남도록
+   브랜드 쪽을 반 칸씩 줄인다(390px 의 여유로운 배치는 그대로 둔다). */
+@media (max-width: 380px) {
+  .topbar { gap: 8px 6px; }
+  .brand { gap: 8px; }
+  .mark { width: 28px; height: 28px; }
+  .wordmark { font-size: 14px; letter-spacing: 0.14em; gap: 6px; }
+  .wordmark-sub { font-size: 9.5px; letter-spacing: 0.1em; }
+  #themeToggle { padding-left: 7px; padding-right: 7px; }
+  .lang-toggle { padding: 2px; }
+  .lang-toggle button { min-width: 29px; padding: 0 5px; font-size: 11px; }
+  .topbar .help-btn { width: 30px; height: 30px; }
+}

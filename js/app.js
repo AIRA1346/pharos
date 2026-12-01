@@ -706,6 +706,43 @@ function renderTunePacksActiveState() {
   });
 }
 
+/* ------------------------------------------- `?` 메뉴 (보관함·방법론·미세조정)
+   v3.56 — 상단에 따로 서 있던 세 버튼을 언어 전환 오른쪽 `?` 하나로 모았다.
+   누르면 버튼 아래로 작은 팝업이 내려오고, 바깥 클릭·Esc 로 닫힌다. */
+
+function openHelpMenu() {
+  const pop = $('helpPopover');
+  const btn = $('helpBtn');
+  if (!pop || !btn || !pop.hidden) return;
+  // 모바일은 `?` 아래가 곷 세 축 탭이다 — 팝업이 탭을 덮으면 도감을 누를 때 방법론이 열린다.
+  // 그래서 좁은 화면에서는 상단 바(탭 줄) 바로 아래로 내리고, 데스크톱은 버튼 바로 아래에 둔다.
+  if (window.matchMedia('(max-width: 720px)').matches) {
+    const bar = document.querySelector('.topbar')?.getBoundingClientRect();
+    const menu = $('helpMenu')?.getBoundingClientRect();
+    if (bar && menu) pop.style.top = `${Math.round(bar.bottom - menu.top + 6)}px`;
+  } else {
+    pop.style.top = '';
+  }
+  pop.hidden = false;
+  btn.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('help-open');
+}
+
+function closeHelpMenu({ restoreFocus = false } = {}) {
+  const pop = $('helpPopover');
+  if (!pop || pop.hidden) return;
+  pop.hidden = true;
+  pop.style.top = '';
+  $('helpBtn')?.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('help-open');
+  if (restoreFocus) $('helpBtn')?.focus({ preventScroll: true });
+}
+
+function toggleHelpMenu() {
+  if ($('helpPopover')?.hidden) openHelpMenu();
+  else closeHelpMenu({ restoreFocus: true });
+}
+
 function openTune() {
   buildTuneBody();
   $('tuneBackdrop').hidden = false;
@@ -720,7 +757,10 @@ function closeTune() {
   $('tuneDrawer').hidden = true;
   $('tuneBtn').setAttribute('aria-expanded', 'false');
   document.body.classList.remove('drawer-open');
-  $('tuneBtn').focus({ preventScroll: true });
+  // 돌아갈 곳은 `?` 메뉴 — 항목(tuneBtn)은 팝업이 닫혀 있으면 화면에 없으므로 `?` 로 돌린다.
+  const back = $('tuneBtn');
+  if (back && back.offsetParent !== null) back.focus({ preventScroll: true });
+  else $('helpBtn')?.focus({ preventScroll: true });
 }
 
 /* ------------------------------------------------------------- 방법론 모달 */
@@ -996,10 +1036,18 @@ function bindEvents() {
   });
   document.addEventListener('change', onChange);
   $('themeToggle')?.addEventListener('click', toggleTheme);
-  $('tuneBtn')?.addEventListener('click', () => ($('tuneDrawer').hidden ? openTune() : closeTune()));
+  $('helpBtn')?.addEventListener('click', () => toggleHelpMenu());
+  $('tuneBtn')?.addEventListener('click', () => {
+    closeHelpMenu();
+    if ($('tuneDrawer').hidden) openTune();
+    else closeTune();
+  });
   $('tuneClose')?.addEventListener('click', closeTune);
   $('tuneBackdrop')?.addEventListener('click', closeTune);
-  $('methodBtn')?.addEventListener('click', openMethod);
+  $('methodBtn')?.addEventListener('click', () => {
+    closeHelpMenu();
+    openMethod();
+  });
   $('methodClose')?.addEventListener('click', closeMethod);
   $('methodBackdrop')?.addEventListener('mousedown', (event) => {
     if (event.target === $('methodBackdrop')) closeMethod();
@@ -1012,6 +1060,7 @@ function bindEvents() {
     if (!$('lhAdSkip').disabled) lhSkipComplete();
   });
   $('bookmarkBtn')?.addEventListener('click', async () => {
+    closeHelpMenu();
     if (state.route.view !== 'home') await goHome();
     $('bookmarkSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -1043,6 +1092,9 @@ function bindEvents() {
 
 async function onClick(event) {
   const target = event.target;
+
+  // `?` 팝업은 바깥을 누르면 닫힌다(팝업 안 항목은 각자 닫고 해당 화면을 연다).
+  if (!target.closest?.('#helpMenu')) closeHelpMenu();
 
   // 등대 — 위저드 단계 이동·분야 선택·조건 선택·추첨·완료·광고 슬롯·상세 열기
   const lhGoto = target.closest('[data-lh-goto]');
@@ -1239,6 +1291,7 @@ function onKeydown(event) {
     if (!$('methodBackdrop')?.hidden) return closeMethod();
     if (!$('modalBackdrop')?.hidden) return closeDetail();
     if (!$('tuneDrawer')?.hidden) return closeTune();
+    if (!$('helpPopover')?.hidden) return closeHelpMenu({ restoreFocus: true });
     // 기본 지우기 아이콘을 뺀 검색창에서도 Esc 로 검색어를 비울 수 있게 한다.
     if (event.target?.id === 'encSearch' && state.enc.q) {
       event.preventDefault();

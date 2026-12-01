@@ -14,13 +14,17 @@ import { ensureIndex } from './app.js';
 import { openDetail } from './detail.js';
 import { navigate, render, renderSeq, syncUrl, toast } from './app.js';
 
+/* v3.56 — 등대 탭 아이콘. 첫 화면 등대 히어로(금색 라인 드로잉)와 같은 결의 라인 SVG를
+   탭 크기(약 17px)로 줄여 쓴다. 색은 currentColor 라서 비활성=뮤트, 활성=금색으로 따라간다. */
+const LH_TAB_ICON = `<svg class="mode-ico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.4v1.6M9.2 7.2 12 3.4l2.8 3.8M9.9 7.2v3.4h4.2V7.2M8.6 10.6h6.8M9.9 10.6 8.2 20.4h7.6l-1.7-9.8M6.8 20.4h10.4M9.4 13.6h5.2M8.8 17h6.4M9.9 8.6 6.2 7.6M14.1 8.6l3.7-1"/></svg>`;
+
 export function renderDomainTabs() {
   const wrap = $('domainTabs');
   if (!wrap) return;
   const view = state.route.view;
   const active = view === 'lighthouse' ? 'lighthouse' : view === 'encyclopedia' ? 'encyclopedia' : 'recommend';
   const modes = [
-    { key: 'lighthouse', label: t('nav.lighthouse'), action: 'lighthouse' },
+    { key: 'lighthouse', label: t('nav.lighthouse'), action: 'lighthouse', icon: LH_TAB_ICON },
     { key: 'recommend', label: t('nav.recommend'), action: 'recommend' },
     { key: 'encyclopedia', label: t('nav.encyclopedia'), action: 'encyclopedia' },
   ];
@@ -29,7 +33,7 @@ export function renderDomainTabs() {
       (mode) =>
         `<button type="button" role="tab" data-action="${mode.action}" aria-selected="${
           active === mode.key ? 'true' : 'false'
-        }">${esc(mode.label)}</button>`,
+        }">${mode.icon || ''}<span class="mode-label">${esc(mode.label)}</span></button>`,
     )
     .join('');
 }
@@ -160,6 +164,9 @@ export function renderDatasetChip() {
   });
   const count = $('bookmarkCount');
   if (count) count.textContent = String(state.bookmarks.length);
+  // v3.56 — `?` 버튼 우상단의 작은 점: 보관함에 하나라도 담겼을 때만.
+  const dot = $('helpDot');
+  if (dot) dot.hidden = state.bookmarks.length === 0;
 }
 
 /* ------------------------------------------------------------------ 홈 화면 */
