@@ -210,6 +210,28 @@ export const settings = () => ({
   strictMonetization: state.strictMonetization,
 });
 
+/**
+ * v3.59 — 분야의 약속에 맞는 하드 필터만 쓴다.
+ * 미디어(영화·애니·만화)는 완결성(stale_over_12m)만 적용하고, 강제 광고·과금·구독 필터는 쓰지 않는다.
+ * 소프트웨어(앱·게임·AI)는 사용자가 켜 둔 필터를 그대로 쓴다.
+ */
+export function enabledFiltersFor(domainId) {
+  if (!engine.isMediaDomain(domainId)) return state.enabledFilters;
+  const dom = state.cat?.domain ? state.cat.domain(domainId) : null;
+  const allowed = dom ? state.cat.filterPack(dom.filter_pack)?.filters : null;
+  if (!Array.isArray(allowed)) return state.enabledFilters;
+  return state.enabledFilters.filter((key) => allowed.includes(key));
+}
+
+/** 아이템 1건의 평가 설정 — 미디어면 약속 필터로 좁힌다. */
+export function settingsFor(item) {
+  const base = settings();
+  if (!engine.isMediaDomain(item?.domain)) return base;
+  const enabled = enabledFiltersFor(item.domain);
+  if (enabled.length === base.enabledFilters.length) return base;
+  return { ...base, enabledFilters: enabled };
+}
+
 /* ------------------------------------------------------------------ 초기화 */
 
 export function readStore(key, fallback) {

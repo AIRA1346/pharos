@@ -1572,10 +1572,51 @@
   },
   "x-pharos": {
     "schema_version": "0.4.0",
-    "criteria_version": "v1.0.0",
+    "app_version": "v3.59",
+    "criteria_version": "v1.1.0",
     "criteria_doc": "projects/pharos/criteria.md",
     "client": {
       "note": "정적 웹 프론트엔드가 서버 없이 계산하는 계약. 아이템 1건 × 티어 1개 단위로 적용한다.",
+      "promise": {
+        "version": "v1.0.0",
+        "note": "v3.59 — 화면이 약속하는 기준을 두 갈래로 나눈다. 소프트웨어(앱·게임·AI)는 '사기·쓰기 전에 조건으로 거르는 기준', 미디어(영화·애니·만화)는 '작품 기록·발견·완결성/작품성 기준'이다. 미디어에는 소프트웨어 하드 필터(강제 광고·확률형·P2W·구독·계정)를 적용하지 않는다.",
+        "software": {
+          "label": "소프트웨어",
+          "label_en": "Software",
+          "domains": [
+            "app",
+            "game",
+            "ai"
+          ],
+          "promise": "사기·쓰기 전에 조건으로 거른다 — 강제 광고·확률형 뽑기·P2W·과금 없이 진행 불가·계정/구독 강제·12개월 방치·과도한 데이터 수집이 판정을 가르고, 같은 비교군의 대체제와 비교한다.",
+          "promise_en": "Filter on terms before you buy or install: forced ads, gacha, pay-to-win, paywalls on progress, forced accounts or subscriptions, dormancy and heavy data collection decide the verdict, compared only against real alternatives in the same arena.",
+          "filters": [
+            "forced_ads",
+            "gacha_random_items",
+            "bait_ad",
+            "p2w",
+            "iap_required_to_progress",
+            "stale_over_12m",
+            "subscription_required",
+            "account_required",
+            "data_collection"
+          ]
+        },
+        "media": {
+          "label": "미디어",
+          "label_en": "Media",
+          "domains": [
+            "movie",
+            "anime",
+            "manga"
+          ],
+          "promise": "작품을 기록하고 발견한다 — 작품 자체를 완결성·작품성(수상·교차 검증)·감상 경로로 읽고, 구독·계정·지역 같은 감상 조건은 거름이 아니라 조건으로 적는다.",
+          "promise_en": "Record and discover the work itself: completion, craft (awards and cross-checks) and where you can watch or read it. Subscription, account or region requirements are recorded as conditions, not used to filter the work out.",
+          "filters": [
+            "stale_over_12m"
+          ]
+        }
+      },
       "media_independence": {
         "version": "v1.0.0",
         "domains": [
@@ -1804,13 +1845,15 @@
           "key": "verified",
           "label": "검증 완료",
           "label_en": "Verified",
-          "description": "사람이 약관·과금 구조·KO/EN 문장까지 검토한 항목. review_tier 필드가 없으면 기본값이다."
+          "description": "사람이 약관·과금 구조·KO/EN 문장까지 검토한 항목. review_tier 필드가 없으면 기본값이다.",
+          "display_rule": "판정(추천·조건부·거름)과 점수를 그대로 보여 준다."
         },
         {
           "key": "auto_fact",
-          "label": "자동 수집",
-          "label_en": "Auto-collected",
-          "description": "공개 스토어·저장소 API 값만으로 만든 1차 판정. 카드·상세에 배지와 안내 문구를 띄우고, 세부 약관·과금 함정·본질 검토는 순차 심층 검수에서 확정한다. 확인하지 못한 항목은 지어내지 않고 unknown 으로 둔다."
+          "label": "미검수",
+          "label_en": "Unverified",
+          "description": "공개 스토어·저장소 API 값만으로 모은 1차 기록(검수 대기). 세부 약관·과금 함정·본질 검토는 순차 심층 검수에서 확정한다. 확인하지 못한 항목은 지어내지 않고 unknown 으로 둔다.",
+          "display_rule": "미검수 — 추천·조건부·거름 판정 배지와 판정 문구를 붙이지 않고 '검수 대기 · 미검수'로 표시한다. 점수는 수집된 사실로 계산한 참고값이며, 데이터의 verdict 필드는 지우지 않고 보존한다."
         }
       ],
       "default_review_tier": "verified",
@@ -2064,6 +2107,8 @@
       },
       "display": {
         "card_signals": "verdict.signals 또는 티어 유효 신호 3~4개",
+        "pending_review": "review_tier 가 verified 가 아닌 항목(auto_fact)은 추천·조건부·거름 판정 배지와 판정 문구를 화면 어디에도 붙이지 않는다. 카드·타일·검색 결과·상세·비교에서 판정 자리에 '미검수'(EN: Unverified) 상태를 넣고 '검수 대기' 안내를 함께 보여 준다. 점수는 '참고 점수'로만 쓴다(데이터의 verdict 필드는 보존).",
+        "promise_split": "화면의 약속을 도메인 묶음으로 나눈다 — 소프트웨어(앱·게임·AI)는 조건 필터, 미디어(영화·애니·만화)는 작품 기록·발견·완결성/작품성. 미디어 상세의 01·04·08 절과 미세조정 드로어에는 소프트웨어 하드 필터(강제 광고·과금 거름)를 안내하지 않는다.",
         "tier_badges": "tiers[].label + tiers[].verdict (최대 2개)",
         "cheapest_path": "tiers[].recommended_path == true 인 티어를 하단 고정",
         "maintenance_badge": "item.maintenance_status 가 active 가 아니면 카드에 상태 배지(완결작·상태 미확인·방치) + title=maintenance_note, 상세 06번 섹션에 항상 상태 필",

@@ -4666,3 +4666,115 @@ body.help-open .topbar { z-index: 40; }
   background: var(--card-2);
 }
 #tuneBtn.help-item .help-ico { color: var(--beam); }
+
+/* ==========================================================================
+   v3.59 — 미검수(검수 대기) 상태 · 약속 분리(소프트웨어 / 미디어)
+
+   미검수(auto_fact) 항목은 판정(🟢 추천 · 🟡 조건부 · 🔴 거름) 대신 중립 회색의
+   `미검수` 상태를 쓴다 — 색으로 좋고 나쁨을 말하지 않고, 점선 테두리로 '아직 검수 전'임을 보인다.
+   ========================================================================== */
+
+.chip--pending,
+.pill--pending {
+  color: var(--ink-2);
+  border-color: var(--line-strong);
+  border-style: dashed;
+  background: var(--card-2);
+}
+.chip--pending { font-weight: 700; letter-spacing: 0.01em; }
+.pill--pending { font-weight: 700; }
+.chip--pending::before,
+.pill--pending::before {
+  content: "⌛";
+  font-size: 9px;
+  margin-right: 3px;
+  opacity: 0.7;
+}
+
+.verdict--pending {
+  color: var(--ink-2);
+  border-color: var(--line-strong);
+  border-style: dashed;
+  background: var(--card-2);
+}
+.card--pending { border-left: 3px solid var(--line-strong); }
+.card--pending .ring-value { stroke: var(--line-strong); }
+.score-num--pending { color: var(--ink-2); }
+.stat--pending::after { background: var(--line-strong); }
+.stat--pending .stat-value { color: var(--ink-2); }
+.verdict-dot--pending { background: var(--line-strong); box-shadow: none; border: 1px dashed var(--muted); }
+
+.hero-verdict--pending { color: var(--ink-2); }
+.verdict-hero--pending {
+  border-color: var(--line-strong);
+  background: var(--card-2);
+}
+.sig-pill--pending {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+  background: transparent;
+}
+.axis-score--pending { color: var(--ink-2); }
+.pick-tile--pending { border-style: dashed; border-color: var(--line-strong); }
+.pick-tile--pending .pick-score { color: var(--ink-2); }
+.grid--pending { border-top: 1px dashed var(--line-strong); padding-top: 14px; }
+.callout--pending {
+  margin-bottom: 14px;
+  border-left-color: var(--line-strong);
+  border-style: dashed;
+  background: var(--card-2);
+}
+
+/* 약속 분리 — 첫 화면 · 방법론 · 도메인 */
+.promise-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.promise-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.promise-chip b { font-weight: 700; color: var(--ink); }
+.promise-chip--software { border-color: color-mix(in srgb, var(--sea) 45%, var(--line)); }
+.promise-chip--software b { color: var(--sea); }
+.promise-chip--media { border-color: color-mix(in srgb, var(--beam) 45%, var(--line)); }
+.promise-chip--media b { color: var(--beam); }
+.chip--promise {
+  color: var(--beam);
+  border-color: color-mix(in srgb, var(--beam) 45%, var(--line));
+  background: transparent;
+}
+.pill--promise {
+  color: var(--beam);
+  border-color: color-mix(in srgb, var(--beam) 45%, var(--line));
+  background: transparent;
+}
+.promise-table td { vertical-align: top; font-size: 12px; line-height: 1.6; }
+.promise-table td:first-child { white-space: nowrap; }
+.method-media-note { border-top: 1px dashed var(--line); padding-top: 8px; }
+.tune-promise-note {
+  border-left: 2px solid var(--beam);
+  padding-left: 8px;
+  color: var(--ink-2);
+}
+.media-crit dt { width: 88px; }
+.enc-pending-chip {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(8, 10, 14, 0.6);
+  color: #e6ebf2;
+  font-size: 8.6px;
+  font-weight: 700;
+  line-height: 1.7;
+  pointer-events: none;
+}
+html[data-theme="light"] .enc-pending-chip { background: rgba(255, 255, 255, 0.86); color: #3a4655; }

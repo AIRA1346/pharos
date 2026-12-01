@@ -9,7 +9,7 @@
 import * as engine from './engine.js';
 import { searchIntent, searchRecords } from './data.js';
 import { t, labeled, days } from './i18n.js';
-import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settings, shortText, sortLabel, state } from './state.js';
+import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js';
 import { ensureIndex } from './app.js';
 import { openDetail } from './detail.js';
 import { navigate, render, renderSeq, syncUrl, toast } from './app.js';
@@ -214,6 +214,10 @@ export function renderHome() {
         <p class="eyebrow">${esc(t('home.eyebrow'))}</p>
         <h1>${t('home.title.before')}<span class="hl">${t('home.title.hl')}</span>${t('home.title.after')}</h1>
         <p class="lede">${t('home.lede')}</p>
+        <p class="promise-strip" aria-label="${esc(t('promise.splitTitle'))}">
+          <span class="promise-chip promise-chip--software" title="${esc(t('promise.software.body').replace(/<[^>]+>/g, ''))}"><b>${esc(t('promise.software.label'))}</b> · ${esc(t('promise.software.title'))}</span>
+          <span class="promise-chip promise-chip--media" title="${esc(t('promise.media.body').replace(/<[^>]+>/g, ''))}"><b>${esc(t('promise.media.label'))}</b> · ${esc(t('promise.media.title'))}</span>
+        </p>
       </div>
       ${unifiedSearchFormHtml()}
       <div class="hero-meta">
@@ -317,8 +321,10 @@ function arenaPickRecords(arenaId, limit = 4) {
   if (stat?.picks?.length) return stat.picks.map((id) => recordById(id)).filter(Boolean).slice(0, limit);
   if (!indexReady()) return [];
   const recs = indexRecords().filter((rec) => (rec.arenas || []).includes(arenaId));
+  // v3.59 — 추천 타일은 검수 완료(verified) 항목을 먼저 쓰고, 미검수(auto_fact)는 그 뒤에만 온다.
   const sorted = [...recs].sort(
     (a, b) =>
+      (engine.isPending(a) ? 1 : 0) - (engine.isPending(b) ? 1 : 0) ||
       (rank[a.verdict] ?? 9) - (rank[b.verdict] ?? 9) ||
       (b.score ?? -1) - (a.score ?? -1) ||
       a.name.localeCompare(b.name, locale()),
@@ -327,27 +333,34 @@ function arenaPickRecords(arenaId, limit = 4) {
   return (picks.length ? picks : sorted).slice(0, limit);
 }
 
-/** 장르 쇼케이스 타일 — 공식 아이콘 + 이름 + 판정 배지 + 가중 점수. 누르면 상세 모달이 열린다. */
+/** 장르 쇼케이스 타일 — 공식 아이콘 + 이름 + 상태 배지 + 가중 점수. 누르면 상세 모달이 열린다. */
 function pickTileHtml(rec) {
+  const pending = engine.isPending(rec);
   const verdict = engine.VERDICT_META[rec.verdict] || engine.VERDICT_META.conditional;
   const score = typeof rec.score === 'number' ? rec.score.toFixed(1) : '—';
   const tagline = displayTagline(rec);
   const name = displayName(rec);
   // 타일에는 한글 이름만 — 영어 원어가 괄호로 붙은 이름은 좁은 폭에서 먼저 잘린다(전체 이름은 상세·title).
   const shortName = String(name || '').replace(/\s*[(\(][^)\)]*[)\)]\s*$/, '').trim() || name;
+  const statusBadge = pending
+    ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : `<span class="verdict verdict--${verdict.tone}"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${verdict.label}</span>`;
+  const aria = pending
+    ? t('pending.aria', { name, score })
+    : t('tile.aria', { name, verdict: verdict.label, score });
   return `
-  <button type="button" class="pick-tile pick-tile--${verdict.tone}" data-action="item" data-item="${esc(rec.id)}"
-          data-verdict="${esc(rec.verdict)}" data-score="${typeof rec.score === 'number' ? rec.score.toFixed(2) : ''}"
+  <button type="button" class="pick-tile pick-tile--${pending ? 'pending' : verdict.tone}" data-action="item" data-item="${esc(rec.id)}"
+          data-verdict="${esc(pending ? 'pending' : rec.verdict)}" data-score="${typeof rec.score === 'number' ? rec.score.toFixed(2) : ''}"
           title="${esc(name)}"
-          aria-label="${esc(t('tile.aria', { name, verdict: verdict.label, score }))}">
+          aria-label="${esc(aria)}">
     ${iconHtml(rec, 'pick')}
     <span class="pick-text">
       <span class="pick-name">${esc(shortName)}</span>
       <span class="pick-tagline">${esc(tagline)}</span>
     </span>
     <span class="pick-meta">
-      <span class="verdict verdict--${verdict.tone}"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${verdict.label}</span>
-      <span class="pick-score" title="${esc(t('tile.scoreTitle'))}">${score}</span>
+      ${statusBadge}
+      <span class="pick-score${pending ? ' pick-score--pending' : ''}" title="${esc(pending ? t('pending.scoreTitle') : t('tile.scoreTitle'))}">${score}</span>
     </span>
   </button>`;
 }
@@ -372,7 +385,8 @@ function genreBlockHtml(arena, options = {}) {
       </button>
       <span class="genre-stat">${esc(t('genre.entries', { n: count }))}${
         stat ? ` · <span class="ok">${esc(t('genre.recommended', { n: stat.verdicts.recommend }))}</span>` : ''
-      }</span>
+      }${stat?.pending ? ` · <span class="muted">${esc(t('genre.pending', { n: stat.pending }))}</span>` : ''}
+      </span>
       <button type="button" class="genre-more" ${go}>${esc(t('genre.more', { n: count }))}</button>
     </header>
     <div class="pick-row">${picks.map(pickTileHtml).join('')}</div>
@@ -380,7 +394,11 @@ function genreBlockHtml(arena, options = {}) {
 }
 
 function gapRowHtml(rec) {
+  const pending = engine.isPending(rec);
   const verdict = engine.VERDICT_META[rec.verdict];
+  const statusHtml = pending
+    ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>`
+    : `<span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>`;
   const stars = rec.gap?.stars ?? rec.store_stars?.value;
   const count = rec.store_stars?.count;
   const name = displayName(rec);
@@ -406,7 +424,7 @@ function gapRowHtml(rec) {
       <span class="gap-stars"><b>★ ${Number(stars || 0).toFixed(1)}</b><small>${count ? esc(t('home.gapCount', { n: num(count), platform: rec.store_stars?.platform || '' })) : esc(t('home.gapStoreTotal'))}</small></span>
       <span class="gap-vs">${esc(t('home.gapStars'))}</span>
       <span class="gap-score"><b>${rec.score ?? '—'}</b><small>${esc(t('home.gapScore'))}</small></span>
-      <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
+      ${statusHtml}
     </div>
     <p class="gap-drivers">${drivers || `<span class="reason-chip">${esc(t('home.gapSignal'))}</span>`}</p>
     <span class="gap-more">${esc(t('home.gapMore'))}</span>
@@ -414,13 +432,17 @@ function gapRowHtml(rec) {
 }
 
 export function bookmarkRowHtml(rec) {
+  const pending = engine.isPending(rec);
   const verdict = engine.VERDICT_META[rec.verdict];
   const name = displayName(rec);
+  const statusHtml = pending
+    ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : `<span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>`;
   return `
   <article class="bookmark-row" data-item="${esc(rec.id)}" role="button" tabindex="0">
     <span class="bookmark-name">${iconHtml(rec, 'small')}<span class="search-row-text">${esc(name)}</span></span>
     <span class="chip chip--arena">${esc(state.cat.arenaLabel(rec.arenas[0]))}</span>
-    <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
+    ${statusHtml}
     <span class="bookmark-score">${rec.score ?? '—'}</span>
     <button type="button" class="text-btn" data-bookmark="${esc(rec.id)}" aria-label="${esc(t('card.bookmarkRemove', { name }))}">${esc(t('bookmark.remove'))}</button>
   </article>`;
@@ -463,15 +485,18 @@ export function renderHomeSearch() {
           ? rows
               .slice(0, 8)
               .map(({ record }) => {
+                const pending = engine.isPending(record);
                 const verdict = engine.VERDICT_META[record.verdict];
+                const statusHtml = pending
+                  ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+                  : `<span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>`;
                 return `<button type="button" class="search-row" data-action="item" data-item="${esc(record.id)}">
                   <span class="search-row-name">${iconHtml(record, 'small')}<span class="search-row-text">${esc(
                     displayName(record),
                   )}</span></span>
                   <span class="chip chip--arena">${esc(state.cat.arenaLabel(record.arenas[0]))}</span>
-                  ${reviewTierChip(record)}
                   <span class="search-row-desc">${esc(record.one_liner || '')}</span>
-                  <span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>
+                  ${statusHtml}
                   <span class="search-row-score">${record.score ?? '—'}</span>
                 </button>`;
               })
@@ -515,7 +540,9 @@ export function renderDomain() {
                )} ▾</button>`
             : ''
         }
-        <span class="chip chip--muted">${esc(t('domain.filterPack', { pack: pack?.label || dom.filter_pack }))}</span>
+        ${dom.promise === 'media'
+          ? `<span class="chip chip--promise" title="${esc(t('promise.media.chipTitle'))}">${esc(t('promise.media.chip'))}</span>`
+          : `<span class="chip chip--muted" title="${esc(t('promise.software.chipTitle'))}">${esc(t('domain.filterPack', { pack: pack?.label || dom.filter_pack }))}</span>`}
       </div>
     </header>
     <div class="genre-list">${arenas.map((arena) => genreBlockHtml(arena)).join('')}</div>
@@ -556,6 +583,7 @@ export async function renderArena(seq) {
   state.arenaItems = items;
   const cat = state.cat.category(arena.category);
   const pack = state.cat.filterPack(state.cat.domain(arena.domain)?.filter_pack);
+  const promiseMedia = engine.isMediaDomain(arena.domain);
   $('view').innerHTML = `
   <section class="level">
     <header class="level-head level-head--arena">
@@ -564,7 +592,9 @@ export async function renderArena(seq) {
       <p class="lede lede--line">${esc(shortText(arena.description))}</p>
       <div class="level-badges">
         <span class="chip">${esc(t('arena.entries', { n: items.length }))}</span>
-        <span class="chip chip--muted">${esc(pack?.label ? t('arena.filterPack', { pack: pack.label }) : t('arena.filterPackCore'))}</span>
+        ${promiseMedia
+          ? `<span class="chip chip--promise" title="${esc(t('promise.media.chipTitle'))}">${esc(t('promise.media.chip'))}</span>`
+          : `<span class="chip chip--muted">${esc(pack?.label ? t('arena.filterPack', { pack: pack.label }) : t('arena.filterPackCore'))}</span>`}
         <button type="button" class="ghost-btn ghost-btn--tune" data-action="open-tune">⚙ ${esc(t('arena.tuneLead'))} <b id="tuneSummary">${esc(presetLabel())}</b></button>
         <button type="button" class="ghost-btn ghost-btn--copy" data-copy-link title="${esc(t('arena.copyLinkTitle'))}">${esc(t('arena.copyLink'))}</button>
       </div>
@@ -610,8 +640,8 @@ function arenaPool() {
 }
 
 export function computeViews(items) {
-  const cfg = settings();
   return items.map((item) => {
+    const cfg = settingsFor(item);
     const recordTier = engine.tierById(item, item.verdict?.tier_of_record);
     const tierEvals = (item.tiers || []).map((tier) => ({ tier, evaluation: engine.evaluateTier(item, tier, cfg) }));
     const recordEval =
@@ -622,6 +652,8 @@ export function computeViews(items) {
       recordTier,
       recordEval,
       tierEvals,
+      /** v3.59 — 검수 완료(verified)만 판정을 보여 준다. auto_fact 는 '미검수'. */
+      pending: engine.isPending(item),
       cheapest: engine.recommendedTier(item),
       fresh: engine.freshness(item, cfg.contract),
       worstGap: worstGap(item),
@@ -651,12 +683,15 @@ export function renderArenaResults() {
   if (!wrap) return;
   const pool = arenaPool();
   const views = sortViews(computeViews(pool));
-  const picks = views.filter((view) => view.recordEval.verdict !== 'avoid');
-  const avoided = views.filter((view) => view.recordEval.verdict === 'avoid');
+  // v3.59 — 검수 완료 항목만 판정으로 줄을 세운다. 미검수(auto_fact)는 판정 없이 따로 모아 보여 준다.
+  const judged = views.filter((view) => !view.pending);
+  const pendingViews = views.filter((view) => view.pending);
+  const picks = judged.filter((view) => view.recordEval.verdict !== 'avoid');
+  const avoided = judged.filter((view) => view.recordEval.verdict === 'avoid');
   const counts = { recommend: 0, conditional: 0, avoid: 0 };
   let sum = 0;
   let n = 0;
-  for (const view of views) {
+  for (const view of judged) {
     counts[view.recordEval.verdict] += 1;
     if (typeof view.recordEval.score === 'number') {
       sum += view.recordEval.score;
@@ -670,7 +705,8 @@ export function renderArenaResults() {
       <div class="stat stat--ok"><span class="stat-label">${esc(t('stats.recommend'))}</span><span class="stat-value">${counts.recommend}</span><span class="stat-sub">${esc(t('stats.recommendSub'))}</span></div>
       <div class="stat stat--warn"><span class="stat-label">${esc(t('stats.conditional'))}</span><span class="stat-value">${counts.conditional}</span><span class="stat-sub">${esc(t('stats.conditionalSub'))}</span></div>
       <div class="stat stat--bad"><span class="stat-label">${esc(t('stats.avoid'))}</span><span class="stat-value">${counts.avoid}</span><span class="stat-sub">${esc(t('stats.avoidSub'))}</span></div>
-      <div class="stat stat--avg"><span class="stat-label">${esc(t('stats.avg'))}</span><span class="stat-value">${avg}</span><span class="stat-sub">${esc(t('stats.avgSub', { preset: presetLabel(), n: views.length }))}</span></div>
+      ${pendingViews.length ? `<div class="stat stat--pending"><span class="stat-label">${esc(t('stats.pending'))}</span><span class="stat-value">${pendingViews.length}</span><span class="stat-sub">${esc(t('stats.pendingSub'))}</span></div>` : ''}
+      <div class="stat stat--avg"><span class="stat-label">${esc(t('stats.avg'))}</span><span class="stat-value">${avg}</span><span class="stat-sub">${esc(t('stats.avgSub', { preset: presetLabel(), n }))}</span></div>
     </div>
     <div class="section-head">
       <h2>${esc(t('arena.resultsTitle'))}</h2>
@@ -686,6 +722,14 @@ export function renderArenaResults() {
       <p class="hint section-sub">${esc(t('arena.avoidHint'))}</p>
       <div class="grid grid--avoided" id="avoidGrid">${avoided.map(cardHtml).join('')}</div>
       <p class="empty" id="emptyAvoid" hidden>${esc(t('arena.avoidEmpty'))}</p>
+    </section>
+    <section class="result-section" id="pendingSection" ${pendingViews.length ? '' : 'hidden'}>
+      <div class="section-head">
+        <h2><span class="verdict-dot verdict-dot--pending"></span>${esc(t('pending.sectionTitle'))}</h2>
+        <span class="section-hint">${esc(t('pending.sectionHint', { n: pendingViews.length }))}</span>
+      </div>
+      <p class="hint section-sub">${esc(t('pending.sectionNote'))}</p>
+      <div class="grid grid--pending" id="pendingGrid">${pendingViews.map(cardHtml).join('')}</div>
     </section>`;
   $('listCount').textContent = t('arena.listCountValue', { shown: views.length, total: (state.arenaItems || []).length });
   renderCompareBar();
@@ -708,10 +752,10 @@ export function ring(score) {
     </svg>`;
 }
 
-/* 발행 단계 배지 — `auto_fact`(공개 API 대량 적재) 항목에만 붙는다. `verified` 는 배지 없음. */
+/* 발행 단계 배지 — 미검수(auto_fact) 항목에만 붙는다. 검수 완료(verified)는 배지 없음. */
 export function reviewTierChip(item) {
-  if (!item || item.review_tier !== 'auto_fact') return '';
-  return `<span class="chip chip--auto" title="${esc(t('reviewTier.badgeTitle'))}">${esc(t('reviewTier.badge'))}</span>`;
+  if (!item || !engine.isPending(item)) return '';
+  return `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`;
 }
 
 export function maintenanceChip(item) {
@@ -739,6 +783,10 @@ export function freshnessChip(item) {
 
 function cardTagsHtml(view) {
   const { item, recordEval: e } = view;
+  // v3.59 — 미검수 항목에는 필터 적중·근거 약함 같은 판정성 배지를 붙이지 않는다.
+  if (view.pending) {
+    return `<span class="chip chip--pending" title="${esc(t('pending.cardTagTitle'))}">${esc(t('pending.cardTag'))}</span>`;
+  }
   const tags = [];
   const push = (html) => {
     if (tags.length < 2 && !tags.includes(html)) tags.push(html);
@@ -777,33 +825,42 @@ function cardTagsHtml(view) {
 function cardHtml(view) {
   const { item, recordTier, recordEval } = view;
   const verdictMeta = engine.VERDICT_META[recordEval.verdict];
+  const pending = view.pending;
+  const tone = pending ? 'pending' : verdictMeta.tone;
   const scoreText = typeof recordEval.score === 'number' ? recordEval.score.toFixed(1) : '—';
   const genres = (item.genres || []).slice(0, 2).join(' / ');
   const devLine = [item.developer, genres].filter(Boolean).join(' · ');
   const summary = recordTier?.one_liner || item.verdict?.one_liner || item.one_liner || '';
+  const oneLiner = pending ? item.one_liner || summary : summary;
   const selectable = state.route.arena && state.route.view !== 'compare';
   const checked = state.route.compare.includes(item.id);
   const bookmarked = state.bookmarks.includes(item.id);
+  const statusHtml = pending
+    ? `<span class="verdict verdict--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : `<span class="verdict verdict--${verdictMeta.tone}"><span class="v-emoji" aria-hidden="true">${verdictMeta.emoji}</span>${verdictMeta.label}</span>`;
+  const aria = pending
+    ? t('pending.aria', { name: item.name, score: scoreText })
+    : t('card.aria', { name: item.name, verdict: verdictMeta.label, score: scoreText });
+  const scoreTitle = pending ? ` title="${esc(t('pending.scoreTitle'))}"` : '';
 
   return `
-  <article class="card card--${verdictMeta.tone}" role="button" tabindex="0" data-item="${esc(item.id)}" data-id="${esc(item.id)}"
-           data-verdict="${esc(recordEval.verdict)}" data-score="${typeof recordEval.score === 'number' ? recordEval.score.toFixed(2) : ''}"
-           aria-label="${esc(t('card.aria', { name: item.name, verdict: verdictMeta.label, score: scoreText }))}">
+  <article class="card card--${tone}" role="button" tabindex="0" data-item="${esc(item.id)}" data-id="${esc(item.id)}"
+           data-verdict="${esc(pending ? 'pending' : recordEval.verdict)}" data-score="${typeof recordEval.score === 'number' ? recordEval.score.toFixed(2) : ''}"
+           aria-label="${esc(aria)}">
     <header class="card-head">
       ${iconHtml(item, 'card')}
       <div class="card-name-text">
         <h3>${esc(item.name)}</h3>
         <p class="card-dev">${esc(devLine)}</p>
-        ${reviewTierChip(item)}
       </div>
       <div class="card-score">
-        <span class="verdict verdict--${verdictMeta.tone}"><span class="v-emoji" aria-hidden="true">${verdictMeta.emoji}</span>${verdictMeta.label}</span>
-        <span class="score-num">${scoreText}</span>
-        <span class="score-cap">${esc(t('card.weighted'))}</span>
+        ${statusHtml}
+        <span class="score-num${pending ? ' score-num--pending' : ''}"${scoreTitle}>${scoreText}</span>
+        <span class="score-cap">${esc(pending ? t('pending.scoreLabel') : t('card.weighted'))}</span>
       </div>
     </header>
 
-    <p class="one-liner">${esc(summary)}</p>
+    <p class="one-liner">${esc(oneLiner)}</p>
     <div class="card-tags">${cardTagsHtml(view)}</div>
 
     <div class="card-tools">
@@ -912,13 +969,17 @@ export async function renderCompare(seq) {
       render: (v) => {
         const axis = v.recordEval.axisStates.find((row) => row.key === key);
         const meta = engine.SIGNAL_META[axis?.signal] || engine.SIGNAL_META.unknown;
-        return axis ? `${meta.emoji} <b>${axis.score ?? '—'}</b>` : '—';
+        if (!axis) return '—';
+        // 미검수는 축 신호(🟢/🟡/🔴)를 판정처럼 보이지 않게 숫자만 둔다.
+        return v.pending ? `<b>${axis.score ?? '—'}</b>` : `${meta.emoji} <b>${axis.score ?? '—'}</b>`;
       },
     })),
     {
       id: 'impact',
       label: t('compare.row.impact'),
       render: (v) => {
+        if (engine.isMediaDomain(v.item.domain)) return `<span class="muted">${esc(t('media.tierNoFilters'))}</span>`;
+        if (v.pending) return `<span class="muted" title="${esc(t('pending.cardTagTitle'))}">${esc(t('pending.short'))}</span>`;
         const impact = engine.monetizationImpactOf(v.recordEval);
         if (impact === 'none') return `<span class="muted">${esc(t('compare.noImpact'))}</span>`;
         return `<span class="pill pill--${impact === 'optional' ? 'sea' : 'bad'}">${esc(
@@ -930,6 +991,8 @@ export async function renderCompare(seq) {
       id: 'filters',
       label: t('compare.row.filters'),
       render: (v) => {
+        if (engine.isMediaDomain(v.item.domain)) return `<span class="muted">${esc(t('media.tierNoFilters'))}</span>`;
+        if (v.pending) return `<span class="muted" title="${esc(t('pending.cardTagTitle'))}">${esc(t('pending.cardTag'))}</span>`;
         const fails = engine.failedFilters(v.recordEval);
         const optional = engine.optionalFilters(v.recordEval);
         const chips = [
@@ -1003,8 +1066,10 @@ export async function renderCompare(seq) {
           <tr>
             <th class="compare-rowlabel" scope="col">${esc(t('compare.basis'))}</th>
             ${views.map((v) => `<th scope="col"><span class="compare-head-name">${iconHtml(v.item, 'compare')}<span class="compare-head-text">${esc(v.item.name)}</span></span><span class="verdict verdict--${
-              engine.VERDICT_META[v.recordEval.verdict].tone
-            }">${engine.VERDICT_META[v.recordEval.verdict].emoji} ${engine.VERDICT_META[v.recordEval.verdict].label}</span></th>`).join('')}
+              v.pending ? 'pending' : engine.VERDICT_META[v.recordEval.verdict].tone
+            }"${v.pending ? ` title="${esc(engine.PENDING_META.title)}"` : ''}>${v.pending
+              ? esc(t('pending.short'))
+              : `${engine.VERDICT_META[v.recordEval.verdict].emoji} ${engine.VERDICT_META[v.recordEval.verdict].label}`}</span></th>`).join('')}
           </tr>
         </thead>
         <tbody>

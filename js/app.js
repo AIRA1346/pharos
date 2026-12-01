@@ -488,7 +488,11 @@ function buildTuneBody() {
   const dom = state.route.domain ? state.cat.domain(state.route.domain) : null;
   const packKey = dom?.filter_pack || 'core';
   const packs = state.cat.catalog.filter_packs || {};
-  const orderedPacks = [packKey, ...Object.keys(packs).filter((key) => key !== packKey)];
+  // v3.59 — 미디어(영화·애니·만화)는 작품 약속만 쓴다. 소프트웨어 필터 팩은 이 분야에 보이지 않는다.
+  const mediaDomain = engine.isMediaDomain(dom?.id);
+  const orderedPacks = mediaDomain
+    ? [packKey]
+    : [packKey, ...Object.keys(packs).filter((key) => key !== packKey)];
   const filterDefs = new Map((contract().hard_filters || []).map((def) => [def.key, def]));
   const defaults = new Set(contract().default_enabled_filters || []);
 
@@ -527,6 +531,7 @@ function buildTuneBody() {
     <section class="tune-sec">
       <div class="panel-head"><h3>${esc(t('tune.hardFilters'))}</h3><span class="panel-hint" id="filterCount">0/0</span></div>
       <p class="hint">${t('tune.hardFiltersHint')}</p>
+      ${mediaDomain ? `<p class="hint tune-promise-note">${esc(t('promise.media.tuneNote'))}</p>` : ''}
       ${orderedPacks
         .map((key, index) => {
           const pack = packs[key];
@@ -557,7 +562,7 @@ function buildTuneBody() {
       <button type="button" class="text-btn" data-action="reset-filters">${esc(t('tune.reset'))}</button>
     </section>
 
-    <section class="tune-sec">
+    <section class="tune-sec" data-software-only>
       <div class="panel-head"><h3>${esc(t('tune.spendTitle'))}</h3><span class="panel-hint" id="strictMonetizationState">${state.strictMonetization ? 'ON' : 'OFF'}</span></div>
       <label class="switch">
         <input type="checkbox" id="strictMonetizationToggle" ${state.strictMonetization ? 'checked' : ''} />
@@ -567,7 +572,7 @@ function buildTuneBody() {
       <p class="hint" id="strictMonetizationHint">${state.strictMonetization ? esc(t('tune.spendOn')) : esc(t('tune.spendOff'))}</p>
     </section>
 
-    <section class="tune-sec">
+    <section class="tune-sec" data-software-only>
       <div class="panel-head"><h3>${esc(t('tune.evidenceMode'))}</h3><span class="panel-hint" id="strictState">${state.strict ? 'ON' : 'OFF'}</span></div>
       <label class="switch">
         <input type="checkbox" id="strictToggle" ${state.strict ? 'checked' : ''} />
@@ -584,6 +589,8 @@ function buildTuneBody() {
       <button type="button" class="text-btn" data-action="share-state">${esc(t('tune.copy'))}</button>
     </footer>`;
 
+  // v3.59 — 미디어에서는 소프트웨어 약속의 토글(확률형 거름·근거 모드)을 보여 주지 않는다.
+  if (mediaDomain) $('tuneBody').querySelectorAll('[data-software-only]').forEach((el) => el.remove());
   const search = $('tuneBody').querySelector('#weights');
   search?.querySelectorAll('input[type="range"]').forEach((input) => {
     input.style.setProperty('--fill', `${Math.min(100, Number(input.value))}%`);
@@ -635,7 +642,17 @@ function renderWeights() {
 
 function updateTuneMeta() {
   const count = $('filterCount');
-  if (count) count.textContent = `${state.enabledFilters.length}/${(contract().hard_filters || []).length}`;
+  if (count) {
+    // v3.59 — 미디어는 작품 약속 팩의 필터만 세고, 소프트웨어 필터는 이 분야에 쓰이지 않는다.
+    const dom = state.route.domain ? state.cat.domain(state.route.domain) : null;
+    const pack = dom && engine.isMediaDomain(dom.id) ? state.cat.filterPack(dom.filter_pack) : null;
+    if (pack?.filters?.length) {
+      const on = pack.filters.filter((key) => state.enabledFilters.includes(key)).length;
+      count.textContent = `${on}/${pack.filters.length}`;
+    } else {
+      count.textContent = `${state.enabledFilters.length}/${(contract().hard_filters || []).length}`;
+    }
+  }
   const strict = $('strictState');
   if (strict) strict.textContent = state.strict ? 'ON' : 'OFF';
   const monetization = $('strictMonetizationState');
@@ -769,6 +786,8 @@ function buildMethodBody() {
   const axes = contract().axes || [];
   const rules = contract().verdict_rules || [];
   const media = contract().media_independence || null;
+  const domains = state.cat.catalog.domains || [];
+  const labelsOf = (promise) => domains.filter((dom) => (dom.promise || 'software') === promise).map((dom) => dom.label).join(' · ');
   const merit = media?.merit_axis || null;
   // v3.58 — 게시하는 작품성 공식은 계약(media_independence.merit_formula, 기준표 v1.0.0)에서 읽는다.
   // 예전에는 v0.8.0 눈금(기저 62 + 수상/문서 가산)을 표로 그려 실제 계산(74 + 9 × z)과 달랐다.
@@ -793,6 +812,17 @@ function buildMethodBody() {
   };
   $('methodBody').innerHTML = `
     <p class="method-version">${t('method.versionline', { v: criteriaVersion(), s: contract().schema_version || '0.4.0' })}</p>
+    <section class="m-sec m-sec--promise">
+      <div class="m-sec-head"><span class="sec-num">A0</span><h3>${esc(t('method.promise.title'))}</h3></div>
+      <p class="m-sec-note">${t('method.promise.note')}</p>
+      <div class="table-wrap"><table class="data promise-table">
+        <thead><tr><th>${esc(t('method.promise.promise'))}</th><th>${esc(t('method.promise.what'))}</th><th>${esc(t('method.promise.domains'))}</th></tr></thead>
+        <tbody>
+          <tr><td><b>${esc(t('promise.software.label'))}</b><br><span class="muted">${esc(t('promise.software.title'))}</span></td><td>${t('promise.software.body')}</td><td>${esc(labelsOf('software'))}</td></tr>
+          <tr><td><b>${esc(t('promise.media.label'))}</b><br><span class="muted">${esc(t('promise.media.title'))}</span></td><td>${t('promise.media.body')}</td><td>${esc(labelsOf('media'))}</td></tr>
+        </tbody>
+      </table></div>
+    </section>
     <section class="m-sec">
       <div class="m-sec-head"><span class="sec-num">A</span><h3>${esc(t('method.a.title'))}</h3></div>
       <p class="m-sec-note">${t('method.a.note')}</p>
@@ -903,6 +933,7 @@ function buildMethodBody() {
         </tbody>
       </table></div>
       <p class="m-sec-note">${t('method.d.note2')}</p>
+      <p class="m-sec-note method-media-note">${t('media.methodNote')}</p>
     </section>
 
     <section class="m-sec">

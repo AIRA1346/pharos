@@ -680,12 +680,16 @@ function lhResultHtml() {
   if (!quest) return '';
   const isGame = entry.category === 'game';
   const verdict = engine.VERDICT_META[rec.verdict] || engine.VERDICT_META.conditional;
+  const pending = engine.isPending(rec);
   const scoreText = typeof rec.score === 'number' ? rec.score.toFixed(1) : '—';
   // 카드의 주인공은 '구매 판정'이 아니라 '검수된 목표' — 추천만 그대로 보이고, 조건이 붙는 작품은
   // 거름/조건부 배지를 그대로 붙이지 않고 '조건 확인'으로 안내한다(상세에 사유가 있다).
-  const verdictChip = rec.verdict === 'recommend'
-    ? `<span class="verdict verdict--ok"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>`
-    : `<span class="lh-chip lh-chip--check" title="${esc(t('lh.review.condTitle'))}">${rec.verdict === 'avoid' ? '🔴' : '🟡'} ${esc(t('lh.review.check'))}</span>`;
+  // v3.59 — 미검수 항목은 판정 대신 '미검수'를 붙인다.
+  const verdictChip = pending
+    ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : rec.verdict === 'recommend'
+      ? `<span class="verdict verdict--ok"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>`
+      : `<span class="lh-chip lh-chip--check" title="${esc(t('lh.review.condTitle'))}">${rec.verdict === 'avoid' ? '🔴' : '🟡'} ${esc(t('lh.review.check'))}</span>`;
   const statusChip = isGame
     ? (entry.free_to_play ? t('lh.badge.free') : t('lh.badge.paid'))
     : lhMediaStatusChip(rec);
@@ -706,7 +710,7 @@ function lhResultHtml() {
               ${platformChip}
               <span class="lh-chip lh-chip--review" title="${esc(t('lh.review.chipTitle'))}">🏮 ${esc(t('lh.review.chip'))}</span>
               ${verdictChip}
-              <span class="lh-score">${esc(t('lh.score', { score: scoreText }))}</span>
+              <span class="lh-score"${pending ? ` title="${esc(t('pending.scoreTitle'))}"` : ''}>${esc(t('lh.score', { score: scoreText }))}</span>
             </div>
             <h1 class="lh-game-name">${esc(displayName(rec))}</h1>
             <p class="lh-game-meta">${esc(catLabel)}${rec.developer ? ` · ${esc(rec.developer)}` : ''}</p>

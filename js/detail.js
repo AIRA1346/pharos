@@ -50,6 +50,8 @@ export async function showDetail(id, arenaOverride = null) {
   if (!item) return;
   const view = computeViews([item])[0];
   const verdictMeta = engine.VERDICT_META[view.recordEval.verdict];
+  const pending = view.pending;
+  const mediaWork = engine.isMediaDomain(item.domain);
   const fresh = view.fresh;
 
   state.lastFocus = document.activeElement;
@@ -84,14 +86,15 @@ export async function showDetail(id, arenaOverride = null) {
     <button type="button" class="icon-btn ${bookmarked ? 'is-on' : ''}" data-bookmark="${esc(item.id)}" aria-pressed="${bookmarked}" title="${esc(saveLabel)}" aria-label="${esc(saveLabel)}">${bookmarked ? '★' : '☆'}</button>
     <button type="button" class="icon-btn" id="modalClose" aria-label="${esc(t('modal.detailClose'))}">✕</button>`;
 
-  const tierNotice = item.review_tier === 'auto_fact'
-    ? `<div class="callout callout--auto" role="note">${t('reviewTier.notice')}</div>`
+  const tierNotice = pending
+    ? `<div class="callout callout--pending" role="note">${t('reviewTier.notice')}</div>`
     : '';
   // 📖 도감 모드에서는 사전·제원·출처를 먼저, 점수·판정은 아래에서 참고한다.
   const encyclopediaMode = state.route.view === 'encyclopedia';
   const sections = {
     enc: sectionEncyclopedia(view),
     verdict: sectionVerdict(view, verdictMeta),
+    promise: mediaWork ? sectionPromise(view) : '',
     facts: sectionFacts(view),
     opinion: sectionOpinion(view),
     tiers: sectionTiers(view),
@@ -103,8 +106,8 @@ export async function showDetail(id, arenaOverride = null) {
     evidence: sectionEvidence(view),
   };
   const order = encyclopediaMode
-    ? ['enc', 'facts', 'evidence', 'verdict', 'opinion', 'tiers', 'axes', 'alternatives', 'reviews', 'money', 'updates']
-    : ['enc', 'verdict', 'facts', 'opinion', 'tiers', 'axes', 'alternatives', 'reviews', 'money', 'updates', 'evidence'];
+    ? ['enc', 'facts', 'evidence', 'verdict', 'promise', 'opinion', 'tiers', 'axes', 'alternatives', 'reviews', 'money', 'updates']
+    : ['enc', 'verdict', 'promise', 'facts', 'opinion', 'tiers', 'axes', 'alternatives', 'reviews', 'money', 'updates', 'evidence'];
   $('modalBody').innerHTML = [
     tierNotice,
     encyclopediaMode ? `<div class="callout callout--enc" role="note">${esc(t('encmode.detailNote'))}</div>` : '',
@@ -272,23 +275,34 @@ function sectionEncyclopedia(view) {
 /* --- 01 판정 요약 --- */
 function sectionVerdict(view, verdictMeta) {
   const e = view.recordEval;
+  const pending = view.pending;
+  const mediaWork = engine.isMediaDomain(view.item.domain);
   const rule = ruleDescription(e);
   const signals = e.axisStates
-    .map(
-      (axis) =>
-        `<span class="sig-pill sig-pill--${esc(axis.signal)}">${esc(engine.SIGNAL_META[axis.signal]?.emoji || '')} ${esc(
-          axis.label,
-        )} <b>${axis.score ?? '—'}</b></span>`,
+    .map((axis) =>
+      `<span class="sig-pill sig-pill--${pending ? 'pending' : esc(axis.signal)}"${pending ? ` title="${esc(t('pending.axisNote'))}"` : ''}>${
+        pending ? '' : `${esc(engine.SIGNAL_META[axis.signal]?.emoji || '')} `
+      }${esc(axis.label)} <b>${axis.score ?? '—'}</b></span>`,
     )
     .join('');
-  const filterChips = e.filterChecks.filter((f) => f.enabled).map(filterPill).join('');
+  const filterChips = mediaWork
+    ? `<span class="muted">${esc(t('media.tierNoFilters'))}</span>`
+    : e.filterChecks.filter((f) => f.enabled).map(filterPill).join('');
+  const heroStatus = pending
+    ? `<span class="hero-verdict hero-verdict--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : `<span class="hero-verdict hero-verdict--${verdictMeta.tone}">${verdictMeta.emoji} ${verdictMeta.label}</span>`;
+  const heroOneLiner = pending
+    ? view.item.one_liner || view.recordTier?.one_liner || ''
+    : view.recordTier?.one_liner || view.item.verdict?.one_liner || view.item.one_liner;
 
   return `
   <section class="m-sec" id="secVerdict">
     <div class="m-sec-head"><span class="sec-num">01</span><h3>${esc(t('modal.sec1'))}</h3>
-      <span class="pill pill--beam">${esc(view.recordTier?.label || t('verdict.representative'))}</span>
+      ${pending
+        ? `<span class="pill pill--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.badge'))}</span>`
+        : `<span class="pill pill--beam">${esc(view.recordTier?.label || t('verdict.representative'))}</span>`}
       ${view.cheapest ? `<span class="pill pill--sea">${esc(t('verdict.cheapest', { tier: view.cheapest.label }))}</span>` : ''}
-      ${view.recordEval.optionalMonetization ? `<span class="pill pill--sea">${esc(t('verdict.optional'))}</span>` : ''}
+      ${!pending && view.recordEval.optionalMonetization ? `<span class="pill pill--sea">${esc(t('verdict.optional'))}</span>` : ''}
       <span class="pill pill--${view.fresh.stale ? 'warn' : 'ok'}">${esc(
         view.fresh.stale ? view.fresh.label : t('verdict.fresh', { n: days(view.fresh.elapsed) }),
       )}</span>
@@ -300,26 +314,62 @@ function sectionVerdict(view, verdictMeta) {
           limit: view.fresh.limit,
         })}</div>`
       : ''}
-    <div class="verdict-hero verdict-hero--${verdictMeta.tone}">
+    <div class="verdict-hero verdict-hero--${pending ? 'pending' : verdictMeta.tone}">
       <div class="hero-score">
         <div class="score">${ring(e.score ?? 0)}
-          <div class="score-inner"><span class="score-num">${e.score != null ? e.score.toFixed(1) : '—'}</span><span class="score-cap">${esc(t('card.weighted'))}</span></div>
+          <div class="score-inner"><span class="score-num">${e.score != null ? e.score.toFixed(1) : '—'}</span><span class="score-cap">${esc(t(pending ? 'pending.scoreLabel' : 'card.weighted'))}</span></div>
         </div>
-        <span class="hero-verdict hero-verdict--${verdictMeta.tone}">${verdictMeta.emoji} ${verdictMeta.label}</span>
+        ${heroStatus}
       </div>
       <div class="hero-body">
-        <p class="hero-oneliner">${esc(view.recordTier?.one_liner || view.item.verdict?.one_liner || view.item.one_liner)}</p>
+        <p class="hero-oneliner">${esc(heroOneLiner)}</p>
         <div class="hero-signals">${signals}</div>
-        <p class="rule-line">${t('verdict.rule', {
-          rule: esc(rule.short),
-          weak: e.weakFails.length ? esc(t('verdict.weakWarn')) : '',
-          unknown: e.unknowns ? esc(t('verdict.unknownAxes', { n: e.unknowns })) : '',
-        })}</p>
-        <div class="m-sec-note">${t('verdict.activeFilters', { chips: filterChips || `<span class="muted">${esc(t('verdict.noFilters'))}</span>` })}</div>
+        ${pending
+          ? `<p class="rule-line">${esc(t('pending.ruleNote'))}</p>`
+          : `<p class="rule-line">${t('verdict.rule', {
+              rule: esc(rule.short),
+              weak: e.weakFails.length ? esc(t('verdict.weakWarn')) : '',
+              unknown: e.unknowns ? esc(t('verdict.unknownAxes', { n: e.unknowns })) : '',
+            })}</p>`}
+        <div class="m-sec-note">${mediaWork
+          ? esc(t('media.accessNote'))
+          : pending
+            ? esc(t('pending.filtersNote'))
+            : t('verdict.activeFilters', { chips: filterChips || `<span class="muted">${esc(t('verdict.noFilters'))}</span>` })}</div>
       </div>
     </div>
+    ${pending ? `<div class="callout callout--pending">${t('pending.heroNote')}</div>` : ''}
     ${arenaNotesHtml(view.item)}
     ${renderCalc(view)}
+  </section>`;
+}
+
+/* --- 01-1 작품 기준(미디어 약속) — 소프트웨어 하드 필터 대신 완결성·감상 경로·조건·작품성 --- */
+function sectionPromise(view) {
+  const item = view.item;
+  const e = view.recordEval;
+  const life = engine.MAINTENANCE_STATUS_META[item.maintenance_status];
+  const routes = (item.platforms || []).map((p) => engine.PLATFORM_LABEL[p] || p).filter(Boolean);
+  const condOf = (key) => {
+    const value = item.flags?.[key]?.value;
+    if (value === 'yes') return t('media.condYes');
+    if (value === 'no') return t('media.condNo');
+    return t('media.condUnknown');
+  };
+  const access = `${t('media.condSubscription')} ${condOf('subscription_required')} · ${t('media.condAccount')} ${condOf('account_required')}`;
+  const craft = e.axisStates.find((axis) => axis.key === 'ai_review');
+  return `
+  <section class="m-sec" id="secPromise">
+    <div class="m-sec-head"><span class="sec-num">${esc(t('media.critNum'))}</span><h3>${esc(t('media.critTitle'))}</h3>
+      <span class="pill pill--promise">${esc(t('promise.media.chip'))}</span>
+    </div>
+    <p class="m-sec-note">${t('promise.media.detailNote')}</p>
+    <dl class="kv media-crit">
+      <dt>${esc(t('media.critCompletion'))}</dt><dd>${esc(life?.label || '—')}${item.maintenance_note ? `<span class="muted"> · ${esc(item.maintenance_note)}</span>` : ''}</dd>
+      <dt>${esc(t('media.critRoutes'))}</dt><dd>${routes.length ? esc(routes.join(' · ')) : esc(t('media.condUnknown'))}</dd>
+      <dt>${esc(t('media.critAccess'))}</dt><dd>${esc(access)}</dd>
+      <dt>${esc(t('media.critCraft'))}</dt><dd>${craft ? `${craft.score ?? '—'} · ${esc(engine.SIGNAL_META[craft.signal]?.label || '')}` : '—'}</dd>
+    </dl>
   </section>`;
 }
 
@@ -389,6 +439,8 @@ export function calcRuleText(i) {
 
 function renderCalc(view) {
   const e = view.recordEval;
+  const pending = view.pending;
+  const mediaWork = engine.isMediaDomain(view.item.domain);
   const rules = (contract().verdict_rules || []).map((rule) => rule.replace(/^\s*\d+\.\s*/, ''));
   const activeIndex = ruleDescription(e).index;
   const contributions = e.axisStates.filter((axis) => axis.weight > 0 && axis.score != null);
@@ -406,31 +458,36 @@ function renderCalc(view) {
   const disabled = e.filterChecks.filter((f) => !f.enabled);
 
   return `
-    <details class="calc-block" ${e.verdict === 'avoid' || e.weakFails.length ? 'open' : ''}>
+    <details class="calc-block" ${!pending && (e.verdict === 'avoid' || e.weakFails.length) ? 'open' : ''}>
       <summary class="calc-summary">${esc(t('verdict.calcOpen', {
         w: pct(e.denominator),
-        n: e.filterChecks.filter((f) => f.enabled).length,
+        n: mediaWork ? 1 : e.filterChecks.filter((f) => f.enabled).length,
         mode: e.strict ? t('verdict.modeStrict') : t('verdict.modeRelaxed'),
       }))}</summary>
       <div class="calc">
         <p class="mini-label" style="margin:10px 0 4px">${esc(t('verdict.calcScore'))}</p>
         ${lines || `<p class="muted">${esc(t('verdict.noScore'))}</p>`}
         <div class="calc-total"><span>Σ(w×s) = ${e.numerator.toFixed(2)} · Σw = ${e.denominator.toFixed(2)}</span><b>${e.score != null ? e.score.toFixed(2) : '—'}</b></div>
-        <p class="mini-label" style="margin:12px 0 4px">${t('verdict.calcFilters', { tier: esc(e.tierId) })}</p>
-        <div class="tag-cloud">${e.filterChecks.filter((f) => f.enabled).map(filterPill).join('') || `<span class="muted">${esc(t('verdict.noFilters'))}</span>`}</div>
-        ${e.blocking.length ? `<div class="callout callout--bad">${t('verdict.blocked', { list: e.blocking.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
-        ${e.optionalFails.length ? `<div class="callout callout--warn">${t('verdict.optionalFails', { list: e.optionalFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
-        ${e.weakFails.length ? `<div class="callout callout--warn">${t('verdict.weakFails', { list: e.weakFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
-        ${disabled.length ? `<details><summary class="calc-summary">${esc(t('verdict.disabledFilters', { n: disabled.length }))}</summary><div class="tag-cloud" style="margin-top:6px">${disabled.map(filterPill).join('')}</div></details>` : ''}
-        <p class="mini-label" style="margin:12px 0 4px">${esc(t('verdict.calcRules'))}</p>
-        <ol class="rules">${rules
-          .map((rule, i) => `<li class="${i === activeIndex ? 'is-active' : ''}" title="${esc(calcRuleText(i) || rule)}">${esc(calcRuleText(i) || rule)}</li>`)
-          .join('')}</ol>
-        <p class="table-note">${t('verdict.defaultSet', {
-          set: esc((contract().default_enabled_filters || []).join(', ')),
-          result: engine.defaultBlocked(view.item, view.recordTier, contract()) ? esc(t('verdict.avoid')) : esc(t('verdict.pass')),
-          stored: esc(engine.VERDICT_META[e.storedVerdict]?.label || e.storedVerdict),
-        })}</p>
+        ${mediaWork
+          ? `<p class="mini-label" style="margin:12px 0 4px">${esc(t('media.critTitle'))}</p>
+             <p class="m-sec-note">${t('promise.media.detailNote')}</p>`
+          : `<p class="mini-label" style="margin:12px 0 4px">${t('verdict.calcFilters', { tier: esc(e.tierId) })}</p>
+             <div class="tag-cloud">${e.filterChecks.filter((f) => f.enabled).map(filterPill).join('') || `<span class="muted">${esc(t('verdict.noFilters'))}</span>`}</div>
+             ${e.blocking.length ? `<div class="callout callout--bad">${t('verdict.blocked', { list: e.blocking.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
+             ${e.optionalFails.length ? `<div class="callout callout--warn">${t('verdict.optionalFails', { list: e.optionalFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
+             ${e.weakFails.length ? `<div class="callout callout--warn">${t('verdict.weakFails', { list: e.weakFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
+             ${disabled.length ? `<details><summary class="calc-summary">${esc(t('verdict.disabledFilters', { n: disabled.length }))}</summary><div class="tag-cloud" style="margin-top:6px">${disabled.map(filterPill).join('')}</div></details>` : ''}
+             <p class="mini-label" style="margin:12px 0 4px">${esc(t('verdict.calcRules'))}</p>
+             <ol class="rules">${rules
+               .map((rule, i) => `<li class="${i === activeIndex ? 'is-active' : ''}" title="${esc(calcRuleText(i) || rule)}">${esc(calcRuleText(i) || rule)}</li>`)
+               .join('')}</ol>
+             ${pending
+               ? `<p class="table-note">${esc(t('pending.ruleNote'))}</p>`
+               : `<p class="table-note">${t('verdict.defaultSet', {
+                   set: esc((contract().default_enabled_filters || []).join(', ')),
+                   result: engine.defaultBlocked(view.item, view.recordTier, contract()) ? esc(t('verdict.avoid')) : esc(t('verdict.pass')),
+                   stored: esc(engine.VERDICT_META[e.storedVerdict]?.label || e.storedVerdict),
+                 })}</p>`}`}
       </div>
     </details>`;
 }
@@ -441,6 +498,7 @@ function sectionFacts(view) {
   const ads = item.monetization?.ads || {};
   const iap = item.monetization?.iap || {};
   const tier = view.recordTier;
+  const work = engine.isMediaDomain(item.domain);
   // 미디어는 외부 평점을 쓰지 않는다(v0.8.0) — 누적 별점 행 자체를 두지 않는다.
   const hasRating = Boolean(item.review_snapshot?.platforms?.length);
   const stars = storeStarsText(item);
@@ -454,8 +512,13 @@ function sectionFacts(view) {
         ? ` · ${esc(engine.KIND_LABEL[tier.kind] || tier.kind)}`
         : ''
     }</span>`],
-    [t('facts.storeAds'), ads.store_declares_ads === true ? t('modal.yes') : ads.store_declares_ads === false ? t('modal.no') : t('modal.na')],
-    [t('facts.randomItems'), esc(engine.TRI_LABEL[iap.random_items] || t('modal.na'))],
+    // v3.59 — 미디어는 스토어 광고·확률형 표기 대신 완결성을 사실로 적는다.
+    ...(work
+      ? [[t('media.critCompletion'), esc(engine.MAINTENANCE_STATUS_META[item.maintenance_status]?.label || '—')]]
+      : [
+          [t('facts.storeAds'), ads.store_declares_ads === true ? t('modal.yes') : ads.store_declares_ads === false ? t('modal.no') : t('modal.na')],
+          [t('facts.randomItems'), esc(engine.TRI_LABEL[iap.random_items] || t('modal.na'))],
+        ]),
     [t('facts.latestUpdate'), `${esc(item.update_profile?.latest_update || t('modal.na'))}${
       item.update_profile?.latest_update_platform
         ? ` · ${esc(engine.PLATFORM_LABEL[item.update_profile.latest_update_platform] || item.update_profile.latest_update_platform)}`
@@ -483,7 +546,8 @@ function sectionFacts(view) {
 function sectionOpinion(view) {
   const item = view.item;
   const e = view.recordEval;
-  const reasons = item.verdict?.reasons || [];
+  const isPendingItem = view.pending;
+  const reasons = isPendingItem ? (item.verdict?.reasons || []).filter((row) => !/^(추천|조건부|거름)\s*—/.test(String(row))) : (item.verdict?.reasons || []);
   const conditions = item.verdict?.condition_notes || [];
   const ai = item.axes?.ai_review;
   return `
@@ -492,9 +556,10 @@ function sectionOpinion(view) {
       <span class="pill pill--warn">${esc(t('opinion.badge'))}</span>
     </div>
     <p class="m-sec-note">${t('opinion.note', { v: esc(criteriaVersion()) })}</p>
+    ${view.pending ? `<p class="m-sec-note">${esc(t('pending.opinionNote'))}</p>` : ''}
     <div class="opinion-grid">
       <article class="opinion-card">
-        <h4>${esc(t('opinion.reasons'))}</h4>
+        <h4>${esc(t(isPendingItem ? 'pending.reasonsTitle' : 'opinion.reasons'))}</h4>
         ${reasons.length ? `<ul class="list">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : `<p class="muted">${esc(t('opinion.noReasons'))}</p>`}
         ${conditions.length ? `<div class="callout callout--warn"><b>${esc(t('opinion.conditions'))}</b><ul class="list list--muted">${conditions
           .map((n) => `<li>${esc(n)}</li>`)
@@ -505,7 +570,7 @@ function sectionOpinion(view) {
           t('axes.evidence', { grade: engine.gradeWeakest(ai?.evidence_grade || 'unknown') }),
         )}</span></h4>
         <p class="axis-summary">${esc(ai?.summary || t('opinion.noAi'))}</p>
-        <p class="source-meta">${esc(t('opinion.deductions'))}</p>
+        <p class="source-meta">${esc(t(isPendingItem ? 'pending.deductions' : 'opinion.deductions'))}</p>
       </article>
       <article class="opinion-card">
         <h4>${esc(t('opinion.fit'))}</h4>
@@ -523,6 +588,9 @@ function sectionOpinion(view) {
 
 /* --- 04 티어별 --- */
 function sectionTiers(view) {
+  const pending = view.pending;
+  const mediaWork = engine.isMediaDomain(view.item.domain);
+  const lifeLabel = engine.MAINTENANCE_STATUS_META[view.item.maintenance_status]?.label || '—';
   const rows = view.tierEvals
     .map(({ tier, evaluation }) => {
       const meta = engine.VERDICT_META[evaluation.verdict];
@@ -537,6 +605,17 @@ function sectionTiers(view) {
             )
             .join('<br>')
         : '<span class="muted">—</span>';
+      const verdictCell = pending
+        ? `<span class="pill pill--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span><div class="source-meta">${esc(t('pending.tierNote'))}</div>`
+        : `<span class="pill pill--${meta.tone}">${meta.emoji} ${meta.label}</span><div class="source-meta">${esc(
+            t('tiers.recorded', { verdict: engine.VERDICT_META[evaluation.storedVerdict]?.label || evaluation.storedVerdict }),
+          )}</div>${
+            evaluation.optionalFails.length
+              ? `<div class="source-meta">${esc(t('verdict.optional'))}</div>`
+              : ''
+          }`;
+      // v3.59 — 미디어는 소프트웨어 하드 필터 대신 작품 기준(완결성)을 보여 준다.
+      const filtersCell = mediaWork ? `<span class="muted">${esc(t('media.tierFilters', { v: lifeLabel }))}</span>` : fails;
       return `
       <tr>
         <td class="tier-name">
@@ -547,15 +626,9 @@ function sectionTiers(view) {
           ${(tier.limits || []).length ? `<div class="source-meta">${esc(t('tiers.limits', { limits: tier.limits.join(', ') }))}</div>` : ''}
         </td>
         <td>${esc(tier.price?.display || '—')}</td>
-        <td><span class="pill pill--${meta.tone}">${meta.emoji} ${meta.label}</span><div class="source-meta">${esc(
-          t('tiers.recorded', { verdict: engine.VERDICT_META[evaluation.storedVerdict]?.label || evaluation.storedVerdict }),
-        )}</div>${
-          evaluation.optionalFails.length
-            ? `<div class="source-meta">${esc(t('verdict.optional'))}</div>`
-            : ''
-        }</td>
+        <td>${verdictCell}</td>
         <td class="num">${evaluation.score != null ? evaluation.score.toFixed(1) : '—'}</td>
-        <td>${fails}</td>
+        <td>${filtersCell}</td>
         <td>${esc(tier.one_liner || '')}</td>
       </tr>`;
     })
@@ -563,13 +636,13 @@ function sectionTiers(view) {
 
   return `
   <section class="m-sec">
-    <div class="m-sec-head"><span class="sec-num">04</span><h3>${esc(t('modal.sec4'))}</h3>
+    <div class="m-sec-head"><span class="sec-num">04</span><h3>${esc(t(pending ? 'modal.sec4.pending' : mediaWork ? 'media.tiersTitle' : 'modal.sec4'))}</h3>
       <span class="pill">${esc(t('tiers.badge', { n: view.tierEvals.length }))}</span>
     </div>
-    <p class="m-sec-note">${esc(t('tiers.note'))}</p>
+    <p class="m-sec-note">${esc(pending ? t('pending.tiersNote') : mediaWork ? t('media.tiersNote') : t('tiers.note'))}</p>
     <div class="table-wrap">
       <table class="data tier-table">
-        <thead><tr><th>${esc(t('tiers.name'))}</th><th>${esc(t('tiers.price'))}</th><th>${esc(t('tiers.verdict'))}</th><th>${esc(t('tiers.score'))}</th><th>${esc(t('tiers.filters'))}</th><th>${esc(t('tiers.oneLiner'))}</th></tr></thead>
+        <thead><tr><th>${esc(t('tiers.name'))}</th><th>${esc(t('tiers.price'))}</th><th>${esc(t('tiers.verdict'))}</th><th>${esc(t('tiers.score'))}</th><th>${esc(mediaWork ? t('media.critTitle') : t('tiers.filters'))}</th><th>${esc(t('tiers.oneLiner'))}</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
@@ -582,17 +655,19 @@ function isMediaWork(item) {
 }
 
 function sectionAxes(view) {
+  const pending = view.pending;
   const cards = view.recordEval.axisStates
     .map((axis) => {
       const meta = engine.SIGNAL_META[axis.signal] || engine.SIGNAL_META.unknown;
+      const tone = pending ? 'pending' : axis.signal === 'green' ? 'ok' : axis.signal === 'yellow' ? 'warn' : axis.signal === 'red' ? 'bad' : 'muted';
       return `
       <article class="axis-card">
         <div class="axis-card-head">
           <h4>${esc(axis.label)}${axis.profileScoped ? `<small>${esc(t('axes.profileOnly'))}</small>` : ''}</h4>
-          <span class="axis-score axis-score--${esc(axis.signal)}">${axis.score ?? '—'}</span>
+          <span class="axis-score axis-score--${pending ? 'pending' : esc(axis.signal)}">${axis.score ?? '—'}</span>
         </div>
         <div class="axis-meta">
-          <span class="pill pill--${axis.signal === 'green' ? 'ok' : axis.signal === 'yellow' ? 'warn' : axis.signal === 'red' ? 'bad' : 'muted'}">${meta.emoji} ${meta.label}</span>
+          <span class="pill pill--${tone}"${pending ? ` title="${esc(t('pending.scoreTitle'))}"` : ''}>${pending ? esc(t('pending.scoreLabel')) : `${meta.emoji} ${meta.label}`}</span>
           <span class="pill">${esc(t('axes.evidence', { grade: engine.gradeWeakest(axis.evidenceGrade || 'unknown') }))}</span>
           <span class="pill">${esc(t('axes.confidence', { level: { high: t('axes.confidenceHigh'), medium: t('axes.confidenceMedium'), low: t('axes.confidenceLow') }[axis.confidence] || '—' }))}</span>
           ${axis.source === 'tier' ? `<span class="pill pill--beam">${esc(t('axes.tierOverride'))}</span>` : ''}
@@ -609,9 +684,10 @@ function sectionAxes(view) {
   return `
   <section class="m-sec">
     <div class="m-sec-head"><span class="sec-num">05</span><h3>${esc(t('modal.sec5'))}</h3>
-      <span class="pill">🟢 ≥ ${contract().signal_thresholds?.green_min ?? 75} · 🟡 ≥ ${contract().signal_thresholds?.yellow_min ?? 50}</span>
+      <span class="pill">${pending ? esc(t('pending.scoreLabel')) : `🟢 ≥ ${contract().signal_thresholds?.green_min ?? 75} · 🟡 ≥ ${contract().signal_thresholds?.yellow_min ?? 50}`}</span>
     </div>
     <div class="axis-grid">${cards}</div>
+    ${pending ? `<p class="m-sec-note">${esc(t('pending.axisNote'))}</p>` : ''}
     ${isMediaWork(view.item)
       ? `<p class="m-sec-note">${esc(t('axes.mediaNote'))}</p><p class="m-sec-note">${esc(t('axes.mediaCraftNote'))}</p>`
       : ''}
@@ -652,14 +728,15 @@ function sourceChips(ids, item) {
 /* --- 06 대체제 --- */
 function sectionAlternatives(view) {
   const item = view.item;
+  // v3.59 — 미검수 항목에는 판정이 없으므로 '대체제'를 권하지 않는다(검수 후 조건부·거름이면 다시 보인다).
+  if (view.pending) return '';
   const pool = state.store.get(state.route.arena) || [];
   const alts = engine.alternatives(item, pool, settings()).slice(0, 3);
   if (!alts.length) return '';
   const isBad = view.recordEval.verdict !== 'recommend';
   return `
   <section class="m-sec" id="secAlternatives">
-    <div class="m-sec-head"><span class="sec-num">06</span><h3>${esc(isBad ? t('modal.sec6a') : t('modal.sec6b'))}</h3>
-      <span class="pill pill--sea">${esc(t('alt.scope', { arena: state.cat.arenaLabel(state.route.arena) }))}</span>
+    <div class="m-sec-head"><span class="sec-num">06</span><h3>${esc(view.pending ? t('pending.alternativesTitle') : isBad ? t('modal.sec6a') : t('modal.sec6b'))}</h3>      <span class="pill pill--sea">${esc(t('alt.scope', { arena: state.cat.arenaLabel(state.route.arena) }))}</span>
     </div>
     <p class="m-sec-note">${esc(t('alt.note'))}</p>
     <div class="alt-list">
@@ -746,6 +823,7 @@ function sectionReviews(view) {
 function sectionMoney(view) {
   const money = view.item.monetization;
   if (!money) return '';
+  if (engine.isMediaDomain(view.item.domain)) return sectionMediaMoney(view, money);
   const ads = money.ads || {};
   const iap = money.iap || {};
   const range = iap.price_range || {};
@@ -770,11 +848,34 @@ function sectionMoney(view) {
   </section>`;
 }
 
-/* --- 08-1 확률형·P2W 강도 --- */
+/* --- 08-1 감상 경로·비용(미디어) — 소프트웨어 '과금·광고' 섹션 대신 --- */
+function sectionMediaMoney(view, money) {
+  const ads = money.ads || {};
+  const iap = money.iap || {};
+  const routes = (view.item.platforms || []).map((p) => engine.PLATFORM_LABEL[p] || p).filter(Boolean);
+  return `
+  <section class="m-sec">
+    <div class="m-sec-head"><span class="sec-num">08</span><h3>${esc(t('media.moneyTitle'))}</h3>
+      <span class="pill pill--promise">${esc(t('promise.media.chip'))}</span>
+    </div>
+    <p class="m-sec-note">${esc(t('media.moneyNote'))}</p>
+    <dl class="kv">
+      <dt>${esc(t('media.moneyRoutes'))}</dt><dd>${routes.length ? esc(routes.join(' · ')) : esc(t('media.condUnknown'))}</dd>
+      <dt>${esc(t('media.moneySub'))}</dt><dd>${esc(money.subscription?.display || (money.subscription?.present === 'yes' ? t('media.condYes') : t('media.condUnknown')))}</dd>
+      <dt>${esc(t('media.moneyUnit'))}</dt><dd>${esc(engine.TRI_LABEL[iap.present] || t('modal.na'))}</dd>
+      <dt>${esc(t('media.moneyAds'))}</dt><dd>${esc(engine.EXPOSURE_LABEL[ads.in_app_exposure] || ads.in_app_exposure || t('modal.na'))}</dd>
+    </dl>
+    ${money.summary ? `<p class="money-note">${esc(money.summary)}</p>` : ''}
+  </section>`;
+}
+
+/* --- 08-2 확률형·P2W 강도 --- */
 function impactBlockHtml(view) {
   const checks = view.recordEval.filterChecks.filter((check) => check.impactKey);
   const free = view.item.monetization?.free_play;
   if (!checks.length) return '';
+  // v3.59 — 미검수 항목에는 강도 판정(impact)을 부여하지 않는다(사실은 02·08에 그대로 있다).
+  if (view.pending) return `<p class="money-note">${esc(t('pending.filtersNote'))}</p>`;
   const tone = (check) =>
     check.status === 'pass' ? 'ok' : check.status === 'fail' ? (check.impact === 'optional' ? 'sea' : 'bad') : 'muted';
   return `

@@ -67,8 +67,8 @@ const M = {
   'home.title.hl': ['내 기준', 'your own standards'],
   'home.title.after': ['으로 거르는 앱·게임·AI 도구·영상 작품 선별', ', not star ratings'],
   'home.lede': [
-    '강제 광고·확률형 뽑기·불투명 크레딧·계정 필수 같은 <strong>절대 거름 조건</strong>을 먼저 적용하고, 같은 자리의 대체제끼리만 비교합니다.',
-    'Hard filters come first — forced ads, gacha pulls, opaque credits, mandatory accounts — and then only the real alternatives in the same arena are compared.',
+    '앱·게임·AI 도구는 <strong>강제 광고·확률형 뽑기·계정 필수</strong> 같은 절대 거름 조건을 먼저 적용하고, 영화·애니·만화는 작품 자체를 <strong>완결성·작품성</strong>으로 기록합니다. 비교는 언제나 같은 자리의 대체제끼리만 합니다.',
+    'For apps, games and AI tools, hard filters come first — <strong>forced ads, gacha pulls, mandatory accounts</strong>. Films, anime and manga are recorded on <strong>completion and craft</strong>. Either way, only real alternatives in the same arena are compared.',
   ],
   'home.search.placeholder': [
     '이름·키워드로 검색 — ‘에버노트 대신’처럼 대안도 찾습니다',
@@ -141,6 +141,7 @@ const M = {
   /* 장르 블록·타일·카드 */
   'genre.entries': ['{n}종', '{n} entries'],
   'genre.recommended': ['추천 {n}', '{n} recommended'],
+  'genre.pending': ['미검수 {n}', '{n} unverified'],
   'genre.more': ['전체 {n}종 비교 →', 'Compare all {n} →'],
   'tile.aria': ['{name} 상세 보기 — {verdict}, 가중 점수 {score}', '{name} details — {verdict}, weighted score {score}'],
   'tile.scoreTitle': ['가중 점수(균형 기본 기준)', 'Weighted score (balanced default)'],
@@ -160,15 +161,153 @@ const M = {
   ],
   'card.optional': ['선택 과금 · 무과금 가능', 'Optional spend · playable free'],
   'card.redSignals': ['🔴 신호 {n}개', '🔴 {n} red signals'],
-  'reviewTier.badge': ['자동 수집', 'Auto-collected'],
+  'reviewTier.badge': ['미검수', 'Unverified'],
   'reviewTier.badgeTitle': [
-    '공개 스토어·저장소 API 데이터로 자동 생성한 1차 판정입니다. 세부 약관·과금 함정은 순차 검수 중입니다.',
-    'A first-pass verdict generated from public store and repository APIs. Detailed terms and monetization traps are still being reviewed.',
+    '검수 대기 — 공개 스토어·저장소 API 로 모은 1차 기록만 있고, 사람이 약관·과금·본질을 검수하지 않았습니다. 추천·조건부·거름 판정은 검수 후 확정합니다.',
+    'Pending review — only a first-pass record collected from public store and repository APIs exists; no one has yet reviewed the terms, monetisation or essence. Recommended / conditional / filtered verdicts are set only after review.',
   ],
   'reviewTier.notice': [
-    '<b>자동 수집</b> — 공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중입니다.  점수·판정은 수집된 사실로 계산했고, 확인하지 못한 항목은 ⚪로 두었습니다.',
-    '<b>Auto-collected</b> — a first-pass verdict built from public store and repository APIs. Detailed terms and monetization traps are still being reviewed. Scores and verdicts are computed from collected facts; anything unconfirmed stays ⚪.',
+    '<b>검수 대기(미검수)</b> — 공개 스토어·저장소 API 로 모은 사실만으로 만든 1차 기록입니다. 사람이 약관·과금 구조·본질을 검수하지 않았으므로 <b>추천·조건부·거름 판정을 붙이지 않습니다</b>. 점수는 수집된 사실로 계산한 참고값이고, 확인하지 못한 항목은 ⚪로 둡니다.',
+    '<b>Pending review (unverified)</b> — a first-pass record built only from facts collected through public store and repository APIs. Nobody has reviewed the terms, monetisation or essence yet, so <b>no recommended / conditional / filtered verdict is attached</b>. Scores are reference values computed from collected facts; anything unconfirmed stays ⚪.',
   ],
+
+  /* v3.59 — 미검수 상태(판정 대신 붙는 표시) */
+  'pending.badge': ['검수 대기', 'Pending review'],
+  'pending.short': ['미검수', 'Unverified'],
+  'pending.scoreLabel': ['참고 점수', 'Reference score'],
+  'pending.scoreTitle': [
+    '검수 전 참고 점수 — 판정이 아닙니다. 검수 후 확정합니다.',
+    'Reference score before review — not a verdict. It is settled after review.',
+  ],
+  'pending.cardTag': ['검수 대기 · 판정 보류', 'Pending review · no verdict'],
+  'pending.cardTagTitle': [
+    '공개 API 1차 기록 — 사람이 검수하기 전이라 추천·조건부·거름을 매기지 않습니다.',
+    'A first-pass API record — no recommended / conditional / filtered verdict until someone reviews it.',
+  ],
+  'pending.aria': ['{name} · 미검수 · 참고 점수 {score}', '{name} · unverified · reference score {score}'],
+  'pending.sectionTitle': ['검수 대기 — 판정 보류', 'Pending review — no verdict yet'],
+  'pending.sectionHint': [
+    '{n}건 · 공개 API 1차 기록이라 추천·조건부·거름을 매기지 않습니다',
+    '{n} · first-pass API records, so no recommended / conditional / filtered verdict',
+  ],
+  'pending.sectionNote': [
+    '공개 API로 모은 1차 기록 — 사람이 검수하기 전이라 추천·조건부·거름을 매기지 않고, 점수는 참고값으로만 보여 줍니다.',
+    'First-pass records from public APIs — no recommended / conditional / filtered verdict until someone reviews them, and scores are shown for reference only.',
+  ],
+  'pending.heroNote': [
+    '<b>검수 대기</b> — 이 항목은 공개 API 로 모은 1차 기록입니다. 사람이 약관·과금·본질을 검수하지 않아 <b>추천·조건부·거름 판정을 붙이지 않습니다</b>. 점수는 참고값이며, 검수에서 판정이 확정됩니다.',
+    '<b>Pending review</b> — this entry is a first-pass record collected from public APIs. Nobody has reviewed its terms, monetisation or essence, so <b>no recommended / conditional / filtered verdict is attached</b>. The score is a reference value; the verdict is set during review.',
+  ],
+  'pending.axisNote': [
+    '축 점수도 수집된 사실 기준의 참고값입니다 — 판정과 등급은 검수 후 확정합니다.',
+    'Axis scores are reference values from collected facts too — verdicts and grades are settled after review.',
+  ],
+  'pending.tierNote': [
+    '티어 판정도 검수 후 확정합니다 — 지금은 수집된 필터 상태만 참고로 보여 줍니다.',
+    'Tier verdicts are settled after review too — for now only the collected filter states are shown, for reference.',
+  ],
+  'pending.ruleNote': ['판정 보류 — 검수 전이라 판정 규칙을 적용하지 않습니다.', 'Verdict withheld — the verdict rules are not applied before review.'],
+  'pending.opinionNote': [
+    '검수 전 의견 — 수집된 사실과 자동 산정 요약입니다. 판정 의견은 검수에서 확정합니다.',
+    'Pre-review opinion — collected facts and an automated summary. The verdict opinion is settled during review.',
+  ],
+  'pending.tiersNote': ['검수 전이라 티어별 판정을 매기지 않습니다 — 수집된 사실과 참고 점수만 보여 줍니다.', 'No tier verdicts before review — only collected facts and reference scores are shown.'],
+  'pending.filtersNote': [
+    '필터 상태는 수집된 사실 기준입니다 — 판정은 검수 후 확정합니다.',
+    'Filter states reflect collected facts — the verdict is settled after review.',
+  ],
+  'pending.reasonsTitle': ['기록 이유', 'Why it is recorded'],
+  'pending.deductions': ['축 점수와 등급은 05번 축별 근거에서 확인할 수 있습니다 — 판정은 검수 후 확정합니다.', 'Axis scores and grades are in section 05 — the verdict is settled after review.'],
+  'pending.alternativesTitle': ['같은 비교군의 검수 완료 항목', 'Reviewed entries in the same arena'],
+  'pending.encChip': ['미검수', 'Unverified'],
+  'pending.encTitle': ['검수 대기 — 공개 API 1차 기록', 'Pending review — a first-pass API record'],
+
+  /* v3.59 — 약속 분리: 소프트웨어(앱·게임·AI)와 미디어(영화·애니·만화)는 다른 약속을 건다. */
+  'promise.software.label': ['소프트웨어', 'Software'],
+  'promise.media.label': ['미디어', 'Media'],
+  'promise.software.title': ['사기 전에 조건으로 거른다', 'Filter on the terms before you pay'],
+  'promise.software.body': [
+    '앱·게임·AI 도구는 <b>강제 광고·확률형 뽑기·P2W·과금 없이 진행 불가·계정/구독 강제·12개월 방치</b> 같은 절대 거름 조건을 먼저 적용하고, 같은 비교군의 대체제와만 비교합니다.',
+    'For apps, games and AI tools we apply absolute filters first — <b>forced ads, gacha pulls, pay-to-win, progress paywalls, forced accounts and subscriptions, twelve months of dormancy</b> — and compare only against real alternatives in the same arena.',
+  ],
+  'promise.media.title': ['작품을 기록하고 발견한다', 'Record and discover the work'],
+  'promise.media.body': [
+    '영화·애니·만화는 사기 전에 조건으로 거르지 않습니다. 작품 자체를 <b>완결성 · 작품성(수상·교차 검증) · 감상 경로</b>로 기록하고, 구독·계정·지역 같은 감상 조건은 거름이 아니라 <b>조건</b>으로 적습니다.',
+    'Films, anime and manga are not filtered on purchase terms. The work itself is recorded through <b>completion, craft (awards and cross-checks) and where you can watch or read it</b>; subscription, account and region are noted as <b>conditions</b>, not reasons to filter it out.',
+  ],
+  'promise.software.chip': ['약속 · 조건 필터', 'Promise · term filters'],
+  'promise.media.chip': ['약속 · 작품 기록·발견', 'Promise · record & discover'],
+  'promise.software.chipTitle': [
+    '소프트웨어(앱·게임·AI) — 사기 전에 조건으로 거르는 기준. 강제 광고·과금·방치·대안으로 판정합니다.',
+    'Software (apps, games, AI) — terms filter before purchase: forced ads, monetisation, dormancy and real alternatives decide.',
+  ],
+  'promise.media.chipTitle': [
+    '미디어(영화·애니·만화) — 작품 기록·발견·완결성/작품성 기준. 구독·계정·지역은 감상 조건으로 적습니다.',
+    'Media (film, anime, manga) — record, discovery, completion and craft. Subscription, account and region are noted as viewing conditions.',
+  ],
+  'promise.media.detailNote': [
+    '영화·애니·만화는 <b>사기 전에 조건으로 거르지 않습니다</b> — 완결성·작품성·감상 경로로 읽고, 구독·계정·지역은 거름이 아니라 감상 조건으로 적습니다. 강제 광고·과금 하드 필터는 앱·게임·AI 도구(소프트웨어)의 기준입니다.',
+    'Films, anime and manga are <b>not filtered on purchase terms</b> — they are read through completion, craft and where you can watch or read them, and subscription, account or region are noted as viewing conditions rather than filters. Forced-ad and monetisation hard filters are the standard for apps, games and AI tools (software).',
+  ],
+  'promise.media.tuneNote': [
+    '이 분야는 작품 약속을 따릅니다. 하드 필터는 완결성(휴재·중단)만 적용하고, 나머지 소프트웨어 필터는 영화·애니·만화 판정에 쓰지 않습니다.',
+    'This field follows the works promise. Only completion (hiatus or dropped works) is applied as a filter; the other software filters are not used in the verdict for film, anime or manga.',
+  ],
+  'promise.software.tuneNote': [
+    '이 분야는 소프트웨어 약속을 따릅니다 — 사기 전에 조건으로 거르는 하드 필터가 판정을 가릅니다.',
+    'This field follows the software promise — the term filters decide the verdict before you buy.',
+  ],
+  'promise.splitTitle': ['두 가지 약속', 'Two promises'],
+  'promise.splitNote': ['파로스는 앱·게임·AI 도구와 영화·애니·만화를 같은 잣대로 재지 않습니다.',
+    'Pharos does not judge apps, games and AI tools with the same yardstick as films, anime and manga.'],
+
+  /* v3.59 — 미디어 상세의 작품 기준(소프트웨어 하드 필터 대신) */
+  'media.critNum': ['품', 'C'],
+  'media.critTitle': ['작품 기준', 'Work criteria'],
+  'media.critCompletion': ['완결성', 'Completion'],
+  'media.critRoutes': ['감상 경로', 'Where to watch'],
+  'media.critAccess': ['감상 조건', 'Access conditions'],
+  'media.critCraft': ['작품성', 'Craft'],
+  'media.condSubscription': ['구독', 'Subscription'],
+  'media.condAccount': ['계정', 'Account'],
+  'media.condYes': ['필요할 수 있음', 'may be required'],
+  'media.condNo': ['없이 감상 가능', 'not required'],
+  'media.condUnknown': ['미확인', 'unconfirmed'],
+  'media.accessNote': [
+    '구독·계정·지역은 작품을 거르는 조건이 아니라 감상 조건입니다 — 아래에 조건으로 적습니다.',
+    'Subscription, account and region do not filter a work out; they are viewing conditions and are recorded as such below.',
+  ],
+  'media.craftValue': ['{score}점 · {label}', '{score} · {label}'],
+  'media.tierFilters': ['완결성 · {v}', 'Completion · {v}'],
+  'media.tiersTitle': ['티어별 기록', 'Record by tier'],
+  'media.tiersNote': [
+    '한 편·한 권 단위로 기록합니다 — 판정은 완결성과 객관·작품성 축으로 계산하고, 소프트웨어 하드 필터는 쓰지 않습니다.',
+    'Recorded per work — the verdict is computed from completion and the objective and craft axes, without software hard filters.',
+  ],
+  'media.tierNoFilters': ['작품 기준 — 하드 필터 없음', 'Work criteria — no hard filters'],
+  'media.moneyTitle': ['감상 경로·비용', 'Where to watch & cost'],
+  'media.moneyRoutes': ['감상 경로', 'Where to watch'],
+  'media.moneyUnit': ['작품 단위 결제', 'Purchase per work'],
+  'media.moneyAds': ['작품 내 광고', 'Ads inside the work'],
+  'media.moneySub': ['구독', 'Subscription'],
+  'media.moneyNote': [
+    '작품 단위 결제·광고는 사실로만 적습니다 — 구독·계정 같은 감상 조건은 거름이 아닙니다.',
+    'Per-work purchases and ads are recorded as facts only — viewing conditions such as subscription or account never filter a work out.',
+  ],
+  'media.methodNote': [
+    'D·E의 하드 필터·판정 규칙은 <b>소프트웨어(앱·게임·AI 도구)</b>에 적용합니다. 영화·애니·만화는 B3의 작품성 눈금과 완결성·감상 경로로 읽고, 구독·계정·지역은 거름이 아니라 조건으로 적습니다.',
+    'The hard filters and verdict rules in D and E apply to <b>software (apps, games, AI tools)</b>. Film, anime and manga are read through the craft scale in B3 plus completion and viewing routes; subscription, account and region are recorded as conditions, not filters.',
+  ],
+
+  /* 방법론 — 약속 두 가지 */
+  'method.promise.title': ['약속 — 소프트웨어와 미디어는 다르게 본다', 'Two promises — software and media'],
+  'method.promise.note': [
+    '파로스는 모든 것을 한 잣대로 묶지 않습니다. 앱·게임·AI 도구는 <b>사기·쓰기 전에 조건으로 거르는 기준</b>, 영화·애니·만화는 <b>작품 기록·발견·완결성/작품성 기준</b>을 약속합니다. 아래 B2·C·D·E는 소프트웨어에, B3는 미디어에 적용합니다.',
+    'Pharos does not put everything on one yardstick. Apps, games and AI tools get <b>terms that filter before you buy</b>; films, anime and manga get <b>record, discovery, completion and craft</b>. Below, B2, C, D and E apply to software and B3 applies to media.',
+  ],
+  'method.promise.promise': ['약속', 'Promise'],
+  'method.promise.what': ['무엇으로 보는가', 'What it judges'],
+  'method.promise.domains': ['적용 분야', 'Domains'],
 
   /* 도메인·대분류·비교군 화면 */
   'domain.heading': ['{label} — 장르 {g} · {n}건', '{label} — {g} genres · {n} entries'],
@@ -206,6 +345,8 @@ const M = {
   'stats.recommendSub': ['가중 점수 80+ · 신호 양호', 'Weighted 80+ · healthy signals'],
   'stats.conditionalSub': ['감수할 조건이 있음', 'Comes with conditions'],
   'stats.avoidSub': ['필터·신호 기준 차단', 'Blocked by filters or signals'],
+  'stats.pending': ['미검수', 'Unverified'],
+  'stats.pendingSub': ['검수 전 · 판정 보류', 'Not reviewed · no verdict'],
   'stats.avg': ['평균 가중 점수', 'Average weighted score'],
   'stats.avgSub': ['{preset} · 이 비교군 {n}건', '{preset} · {n} entries in this arena'],
   'arena.resultsTitle': ['선별 결과', 'Screened results'],
@@ -290,6 +431,7 @@ const M = {
   'modal.sec2': ['사실 (Fact)', 'Facts'],
   'modal.sec3': ['의견 (Opinion)', 'Opinion'],
   'modal.sec4': ['티어별 판정 비교', 'Verdict by tier'],
+  'modal.sec4.pending': ['티어별 기록 비교', 'Record by tier'],
   'modal.sec5': ['축별 신호와 근거', 'Signals and evidence by axis'],
   'modal.sec6a': ['같은 비교군 상위 추천 대체제', 'Top alternatives in this arena'],
   'modal.sec6b': ['같은 비교군의 다른 선택', 'Other choices in this arena'],

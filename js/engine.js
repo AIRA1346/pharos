@@ -19,6 +19,49 @@ export const VERDICT_META = {
   avoid: { emoji: '🔴', get label() { return t('verdictMeta.avoid'); }, tone: 'bad' },
 };
 
+/* v3.59 — 검수 상태.
+   verified 만 판정(🟢 추천·🟡 조건부·🔴 거름)을 붙인다.
+   auto_fact(미검수)는 판정 자리에 '미검수'를 넣고, 점수는 참고값으로만 보여 준다.
+   데이터의 verdict 필드는 지우지 않는다 — 화면 표시 경계에서만 가른다. */
+export const REVIEWED_TIER = 'verified';
+
+export function reviewTierOf(item) {
+  return (item && item.review_tier) || REVIEWED_TIER;
+}
+
+export function isReviewed(item) {
+  return reviewTierOf(item) === REVIEWED_TIER;
+}
+
+export function isPending(item) {
+  return !isReviewed(item);
+}
+
+/** 판정 자리에 넣는 상태 — 검수 완료면 판정, 미검수면 미검수(이모지 없음). */
+export const PENDING_META = {
+  emoji: '',
+  tone: 'pending',
+  get label() { return t('pending.short'); },
+  get long() { return t('pending.badge'); },
+  get title() { return t('reviewTier.badgeTitle'); },
+};
+
+export function statusOf(item, verdict) {
+  return isPending(item) ? PENDING_META : (VERDICT_META[verdict] || VERDICT_META.conditional);
+}
+
+/* v3.59 — 약속 분리. 소프트웨어(앱·게임·AI) / 미디어(영화·애니·만화). */
+export const MEDIA_DOMAINS = ['movie', 'anime', 'manga'];
+export const SOFTWARE_DOMAINS = ['app', 'game', 'ai'];
+
+export function isMediaDomain(domain) {
+  return MEDIA_DOMAINS.includes(domain);
+}
+
+export function promiseKind(domain) {
+  return isMediaDomain(domain) ? 'media' : 'software';
+}
+
 export const TRI_LABEL = {
   get yes() { return t('tri.yes'); },
   get no() { return t('tri.no'); },
@@ -519,6 +562,8 @@ export function alternatives(item, pool, settings) {
   const arenas = new Set(item?.arenas || []);
   return (pool || [])
     .filter((other) => other.id !== item.id && (other.arenas || []).some((id) => arenas.has(id)))
+    // v3.59 — 미검수(auto_fact)는 판정이 없으므로 '추천 대체제'로 내세우지 않는다.
+    .filter((other) => isReviewed(other))
     .map((other) => {
       const evaluated = (other.tiers || []).map((tier) => ({ tier, evaluation: evaluateTier(other, tier, settings) }));
       const recommended = evaluated

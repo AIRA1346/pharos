@@ -113,6 +113,8 @@ function encCard(rec) {
   const name = displayName(rec);
   const initial = String(name || '?').trim().slice(0, 1).toUpperCase();
   const complete = isComplete(rec);
+  // v3.59 — 미검수(auto_fact)는 판정 대신 '미검수' 꼬리표만 붙인다(도감 카드는 원래 판정을 그리지 않는다).
+  const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
   return `
   <article class="enc-card" role="button" tabindex="0" data-item="${esc(rec.id)}" data-id="${esc(rec.id)}"
     data-release="${esc(rec.release_date || '')}" data-scale="${Number(rec.scale || 0)}" data-book="${rec.enc ? 1 : 0}"
@@ -125,6 +127,7 @@ function encCard(rec) {
       <p class="enc-card-sub">${esc(subLine(rec))}</p>
     </div>
     ${complete ? `<span class="enc-done-chip">${esc(t('encmode.badge.complete'))}</span>` : ''}
+    ${pending ? `<span class="enc-pending-chip" title="${esc(t('pending.encTitle'))}">${esc(t('pending.encChip'))}</span>` : ''}
   </article>`;
 }
 
