@@ -467,6 +467,11 @@ function lhSampleGoals() {
     </div>`;
 }
 
+/**
+ * 랜딩 첫 화면 — v3.57 에서 순서를 바꿨다: 히어로 → 안내문 → `목표 탐색` → 예시 목표.
+ * 예시가 버튼 위에 서면 첫 동작이 스크롤 아래로 밀려서, 버튼을 먼저 두고 예시는
+ * '그래서 뭘 받는데'를 바로 아래에서 보여 주는 층으로 내렸다.
+ */
 function lhLandingHtml() {
   return `
     <section class="lh lh--landing">
@@ -481,8 +486,8 @@ function lhLandingHtml() {
           <span class="hl">${esc(t('lh.landing.l2'))}</span>
         </h1>
         <p class="lh-landing-lede">${t('lh.landing.lede')}</p>
-        ${lhSampleGoals()}
         <button type="button" class="primary-btn lh-start" data-lh-goto="pledge">${esc(t('lh.start'))}</button>
+        ${lhSampleGoals()}
       </div>
       ${lhHistoryHtml()}
       ${lhCatalogBanner()}

@@ -3178,7 +3178,16 @@ table.data.compare-table td.cmp-cell--best { background: var(--green-soft); }
   color: var(--ink-2);
   text-wrap: pretty;
 }
-.lh-samples { display: grid; gap: 8px; justify-items: center; width: 100%; max-width: 760px; }
+.lh-samples {
+  display: grid;
+  gap: 11px;
+  justify-items: center;
+  width: 100%;
+  max-width: 760px;
+  /* 버튼 아래 예시 목표는 '한 걸음 더' 층이다 — 버튼과 확실히 떼어 놓아
+     첫 동작(목표 탐색)이 먼저 읽히고, 예시는 그다음에 눈에 들어온다. */
+  margin-top: clamp(12px, 3vh, 26px);
+}
 .lh-samples-kicker {
   margin: 0;
   font-family: var(--mono);
@@ -3260,8 +3269,8 @@ table.data.compare-table td.cmp-cell--best { background: var(--green-soft); }
 .lh-landing {
   display: grid;
   justify-items: center;
-  gap: clamp(14px, 2.4vh, 24px);
-  padding: clamp(18px, 5vh, 56px) 12px clamp(14px, 3vh, 32px);
+  gap: clamp(16px, 2.8vh, 30px);
+  padding: clamp(22px, 5.4vh, 62px) 12px clamp(20px, 3.6vh, 38px);
   text-align: center;
 }
 /* v22 — 첫 화면 중앙의 등대 심볼(골드 모노라인, 투명 PNG/WebP) */
@@ -3309,6 +3318,7 @@ html[data-theme="light"] .lh-symbol::before {
 }
 .lh-landing-title .hl { color: var(--beam); }
 .lh-start {
+  margin: clamp(4px, 1.4vh, 12px) 0 0;
   font-size: clamp(16px, 1.6vw, 18px);
   padding: 16px 34px;
   border-radius: 999px;
@@ -3745,7 +3755,7 @@ html[data-theme="light"] .lh-pledge-rune img {
   .lh-pledge-actions { flex-direction: column; gap: 4px; }
   .lh-pledge-go { width: 100%; padding: 14px 18px; }
   .lh-pledge-back { width: 100%; }
-  .lh-landing { padding: clamp(16px, 4.5vh, 40px) 4px 10px; gap: 16px; }
+  .lh-landing { padding: clamp(18px, 4.6vh, 42px) 4px 12px; gap: 20px; }
   .lh-symbol { margin-bottom: 0; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55)); }
   .lh-symbol img { height: clamp(104px, 17vh, 140px); }
   .lh-landing-title { font-size: clamp(26px, 8vw, 34px); }
@@ -4370,12 +4380,14 @@ html[data-theme="light"] .enc-done-chip {
   .m-sec { gap: 12px; }
   .m-sec-head + p, .m-sec > p { margin-top: 2px; }
 
-  /* 등대 랜딩: 안내문 → 예시 목표 → 시작 버튼 */
-  .lh-landing { gap: 18px; }
-  .lh-landing-lede { margin-top: 2px; line-height: 1.7; }
-  .lh-samples { gap: 11px; }
-  .lh-samples-list { gap: 10px; }
-  .lh-start { margin-top: 6px; padding: 16px 30px; }
+  /* 등대 랜딩: 안내문 → 목표 탐색 버튼 → 예시 목표 (v3.57 순서·여백)
+     버튼이 예시 위로 올라와 첫 화면 안에서 바로 눌 수 있게 하고,
+     글·버튼·예시 사이는 한 단계씩 벌려 숨통을 틔운다. */
+  .lh-landing { gap: 22px; }
+  .lh-landing-lede { margin-top: 2px; line-height: 1.72; }
+  .lh-start { margin-top: 8px; padding: 16px 30px; }
+  .lh-samples { margin-top: 12px; gap: 12px; }
+  .lh-samples-list { gap: 11px; }
 
   /* 등대 서약: 조항 → 체크 → 버튼 */
   .lh-pledge { gap: 18px; }
