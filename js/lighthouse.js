@@ -255,6 +255,13 @@ export function lhDraw() {
     toast(t('lh.toast.noMatch'));
     return;
   }
+
+  // 1. 이미 완료한 작품(항해 일지)은 재추천에서 제외 (풀이 모두 소진되었을 때만 해제)
+  const completedIds = new Set((state.lh.history || []).map((h) => h.item_id).filter(Boolean));
+  const uncompleted = pool.filter((row) => !completedIds.has(row.entry.id));
+  if (uncompleted.length > 0) pool = uncompleted;
+
+  // 2. 직전에 추천받은 작품 1개 제외
   if (pool.length > 1 && state.lh.lastItemId) {
     const fresh = pool.filter((row) => row.entry.id !== state.lh.lastItemId);
     if (fresh.length) pool = fresh;
