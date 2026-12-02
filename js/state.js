@@ -112,6 +112,9 @@ export const state = {
     history: [],
     skips: 0,
     lastItemId: null,
+    /** v3.65 — 등대 10클릭 이스터에그. true 면 명작 큐레이션 대신 전체 도감에서 뽑는다(세션 메모리). */
+    easter: false,
+    markClicks: 0,
     /** 항해 서약 체크 — 저장하지 않는다. 목표 탐색을 누를 때마다 새로 서약한다. */
     pledgeAccepted: false,
   },

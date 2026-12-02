@@ -3337,6 +3337,81 @@ html[data-theme="light"] .lh-symbol {
 html[data-theme="light"] .lh-symbol::before {
   background: radial-gradient(ellipse at 50% 58%, rgba(143, 90, 13, 0.1), transparent 68%);
 }
+
+/* v3.65 — 등대 10클릭 이스터에그: 대항해 모드(전체 도감 랜덤).
+   평소에는 조용한 등대 그림이고, 10번째 클릭에 황금 후광과 배지가 켜진다. */
+.lh-symbol[data-lh-mark] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+.lh-symbol[data-lh-mark]:focus-visible {
+  outline: 2px solid var(--beam);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+.lh-symbol.is-poked { animation: lh-poke 0.42s ease; }
+@keyframes lh-poke {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-3px) scale(1.015); }
+}
+.lh--easter .lh-symbol::before {
+  background: radial-gradient(ellipse at 50% 58%, rgba(255, 205, 108, 0.5), rgba(255, 205, 108, 0.14) 44%, transparent 72%);
+  filter: blur(14px);
+}
+.lh--easter .lh-symbol { filter: drop-shadow(0 0 18px rgba(255, 198, 92, 0.5)) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5)); }
+.lh--easter .lh-symbol img { animation: lh-beacon 3.6s ease-in-out infinite; }
+@keyframes lh-beacon {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16) drop-shadow(0 0 10px rgba(255, 212, 128, 0.75)); }
+}
+html[data-theme="light"] .lh--easter .lh-symbol { filter: drop-shadow(0 0 12px rgba(176, 118, 20, 0.32)) drop-shadow(0 8px 16px rgba(20, 32, 44, 0.16)); }
+html[data-theme="light"] .lh--easter .lh-symbol::before { background: radial-gradient(ellipse at 50% 58%, rgba(176, 118, 20, 0.18), transparent 70%); }
+.lh-easter-badge,
+.lh-easter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 205, 108, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 193, 78, 0.12);
+  color: var(--beam-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+html[data-theme="light"] .lh-easter-badge,
+html[data-theme="light"] .lh-easter-chip { color: #8a5a08; border-color: rgba(143, 90, 13, 0.45); background: rgba(244, 183, 94, 0.18); }
+.lh-easter-note {
+  max-width: 620px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 205, 108, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 193, 78, 0.07);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.lh-easter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  max-width: 900px;
+  margin: 0 auto 12px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 205, 108, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 193, 78, 0.08);
+}
+.lh-easter-banner p { margin: 0; color: var(--ink-2); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .lh-landing-kicker {
   margin: 0;
   font-family: var(--mono);

@@ -7,8 +7,9 @@
 
 import * as engine from './engine.js';
 import { t, getLang } from './i18n.js';
-import { $, LS, displayName, esc, iconHtml, locale, num, readStore, recordById, state, writeStore } from './state.js';
+import { $, LS, displayName, esc, iconHtml, indexReady, indexRecords, locale, num, readStore, recordById, state, writeStore } from './state.js';
 import { showDetail } from './detail.js';
+import { loadSearchIndex } from './data.js';
 import { syncUrl, toast } from './app.js';
 
 const LH_TIERS = [1, 2, 3];
@@ -19,13 +20,34 @@ const LH_CATEGORIES = ['game', 'anime', 'movie', 'manga', 'all'];
 
 const LH_MEDIA = ['anime', 'movie', 'manga'];
 
+/** v3.65 — 등대 그림 10번 클릭 이스터에그: 명작 모드 ↔ 대항해 모드(전체 도감 랜덤). */
+const LH_EASTER_CLICKS = 10;
+
+const LH_WORK_DOMAINS = ['game', 'anime', 'movie', 'manga'];
+
+/** 인덱스의 게임 플랫폼 표기(PC·모바일)를 등대 필터와 같은 이름으로 좁힌다. */
+const lhGamePlatforms = (rec) => (Array.isArray(rec?.platforms) ? rec.platforms.filter((p) => p === 'pc' || p === 'mobile') : []);
+
 /** 서약·분야 화면의 단계 표식 — 조건 단계(1~3)와 숫자를 섞지 않으려고 문자열로 둔다. */
 export const LH_PLEDGE = 'pledge';
 
 export const LH_CATEGORY = 'category';
 
 const lhText = (row, field) =>
-  String((getLang() === 'en' ? row?.[`${field}_en`] : row?.[`${field}_ko`]) ?? '');
+  row?.easter ? lhEasterText(row, field)
+    : String((getLang() === 'en' ? row?.[`${field}_en`] : row?.[`${field}_ko`]) ?? '');
+
+/** 대항해 모드에서 만든 목표는 데이터에 문장이 없다 — 화면 언어로 그때그때 만든다. */
+function lhEasterText(quest, field) {
+  const rec = recordById(quest.entryId);
+  const name = rec ? displayName(rec) : quest.entryId;
+  const meta = lhTierMeta(quest.tier);
+  if (field === 'title') return t('lh.easter.quest.title', { name });
+  if (field === 'desc') return t('lh.easter.quest.desc', { name, tier: lhText(meta, 'window') });
+  if (field === 'tip') return t('lh.easter.quest.tip');
+  if (field === 'est_time') return lhText(meta, 'window');
+  return '';
+}
 
 const lhCategoryMeta = (id) => (state.lh.data?.categories || []).find((row) => row.id === id) || null;
 
@@ -82,11 +104,42 @@ function lhEntries(category = 'all') {
   return out;
 }
 
-const lhEntryById = (id) => lhEntries('all').find((entry) => entry.id === id) || null;
+const lhEntryById = (id) =>
+  lhEntries('all').find((entry) => entry.id === id)
+  || (state.lh.easter ? lhEasterEntry(recordById(id)) : null);
+
+/**
+ * 대항해 모드 — 큐레이션 목록에 없는 작품도 결과 카드와 상세 이동이 되도록 최소 엔트리를 만든다.
+ * 카테고리·무료 여부·플랫폼은 검색 인덱스 레코드에서 그대로 읽는다.
+ */
+function lhEasterEntry(rec) {
+  if (!rec || !LH_WORK_DOMAINS.includes(rec.domain)) return null;
+  const platforms = lhGamePlatforms(rec);
+  return {
+    id: rec.id,
+    category: rec.domain,
+    free_to_play: rec.domain === 'game' ? Boolean(rec.free) : null,
+    platforms: platforms.length ? platforms : (rec.domain === 'game' ? ['pc'] : []),
+    quests: [],
+    badge: rec.verdict === 'recommend' ? 'recommend' : 'caution',
+    why: '',
+    condition: '',
+    easter: true,
+  };
+}
+
+/** 대항해 모드의 목표 — 데이터 문장 대신 화면 언어로 만드는 표식(easter)만 둔다. */
+const lhEasterQuest = (entry, tier, difficulty) => ({
+  tier: Number(tier),
+  difficulty,
+  easter: true,
+  entryId: entry.id,
+});
 
 /** 목표는 (작품, 단계, 난이도)로 특정된다 — 같은 작품이 같은 단계에 다른 난이도의 목표를 가질 수 있다. */
 const lhQuestOf = (entry, tier, difficulty) =>
-  (entry?.quests || []).find((quest) => quest.tier === Number(tier) && quest.difficulty === difficulty) || null;
+  (entry?.quests || []).find((quest) => quest.tier === Number(tier) && quest.difficulty === difficulty)
+  || (entry?.easter ? lhEasterQuest(entry, tier, difficulty) : null);
 
 function lhLoadState() {
   const raw = readStore(LS.lighthouse, null);
@@ -109,9 +162,11 @@ function lhLoadState() {
         title_en: row.title_en || '',
         completed_at: row.completed_at || null,
       }))
-      .slice(-100);
+      .slice(-500);
   }
   if (Number.isFinite(Number(raw.skips))) state.lh.skips = Math.max(0, Number(raw.skips));
+  // 대항해 모드에서 뽑은 목표가 잠겨 있으면, 새로고침해도 그 모드로 그린다.
+  if (raw.current?.mode === 'easter') state.lh.easter = true;
   const last = typeof raw.last_item_id === 'string' ? raw.last_item_id : raw.last_game_id;
   if (typeof last === 'string') state.lh.lastItemId = last;
   const current = raw.current;
@@ -126,6 +181,7 @@ function lhLoadState() {
       category: LH_CATEGORIES.includes(current.category) && current.category !== 'all' ? current.category : 'game',
       tier: Number(current.tier),
       difficulty: LH_DIFFICULTIES.includes(current.difficulty) ? current.difficulty : null,
+      mode: current.mode === 'easter' ? 'easter' : undefined,
       issued_at: current.issued_at || null,
       filters: {
         category: LH_CATEGORIES.includes(current.filters?.category) ? current.filters.category : null,
@@ -158,7 +214,17 @@ export async function loadLighthouse() {
     if (!Array.isArray(data.games) || !data.games.length) throw new Error('empty');
     state.lh.data = data;
     lhLoadState();
-    lhPruneCurrent();
+    if (state.lh.easter) {
+      // 대항해 모드로 잠긴 목표는 전체 도감 인덱스가 있어야 그릴 수 있다 — 받은 뒤 다시 확인한다.
+      loadSearchIndex(state.core)
+        .then(() => {
+          lhPruneCurrent();
+          if (state.route.view === 'home') renderLighthouse();
+        })
+        .catch(() => {});
+    } else {
+      lhPruneCurrent();
+    }
   } catch (err) {
     state.lh.data = null;
     state.lh.loadError = err?.message || String(err);
@@ -169,6 +235,8 @@ export async function loadLighthouse() {
 function lhPruneCurrent() {
   const current = state.lh.current;
   if (!current) return;
+  // 대항해 모드는 인덱스(전체 도감)를 받은 뒤에 확인한다 — 그전에는 지우지 않는다.
+  if (current.mode === 'easter' && !indexReady()) return;
   const entry = lhEntryById(current.item_id);
   if (!entry || !lhQuestOf(entry, current.tier, current.difficulty)) {
     state.lh.current = null;
@@ -204,6 +272,65 @@ function lhPoolQuests() {
     }
   }
   return pool;
+}
+
+/** 전체 도감 종수 — 대항해 모드 문구·추첨 풀의 크기. */
+const lhTotalItems = () => Number(state.core?.summary?.counts?.items || 0);
+
+/** 명작 모드의 큐레이션 작품 수(데이터 counts). */
+const lhCuratedItems = () => Number(state.lh.data?.counts?.items || 0);
+
+/** 대항해 모드 후보 — 전체 도감에서 분야·게임 플랫폼/가격 조건만 거르고, 클리어한 작품은 뒤로 미룬다. */
+function lhEasterCandidates() {
+  if (!indexReady()) return [];
+  const { category, platform, price } = state.lh.filters;
+  const domains = category && category !== 'all' ? [category] : LH_WORK_DOMAINS;
+  let pool = indexRecords().filter((rec) => rec?.id && domains.includes(rec.domain));
+  if (category === 'game') {
+    pool = pool.filter((rec) => {
+      if (price === 'free' && !rec.free) return false;
+      if (platform !== 'all' && !lhGamePlatforms(rec).includes(platform)) return false;
+      return true;
+    });
+  }
+  // 1) 이미 완료한 작품(항해 일지)은 재추천에서 제외 — 전부 소진되었을 때만 다시 포함한다.
+  const completed = new Set((state.lh.history || []).map((h) => h.item_id).filter(Boolean));
+  const uncompleted = pool.filter((rec) => !completed.has(rec.id));
+  if (uncompleted.length) pool = uncompleted;
+  // 2) 직전에 추천받은 작품 1개 제외
+  if (pool.length > 1 && state.lh.lastItemId) {
+    const fresh = pool.filter((rec) => rec.id !== state.lh.lastItemId);
+    if (fresh.length) pool = fresh;
+  }
+  return pool;
+}
+
+/** 등대 데이터 대신 검색 인덱스(전체 도감)를 한 번 받아 둔다 — 이스터에그를 켤 때만. */
+function lhEnsureEasterIndex() {
+  if (indexReady()) return;
+  loadSearchIndex(state.core)
+    .then(() => {
+      if (state.route.view === 'home' && state.lh.easter) renderLighthouse();
+    })
+    .catch(() => {});
+}
+
+/**
+ * 등대 그림 두드리기 — 10번째 클릭에서 명작 모드 ↔ 대항해 모드를 바꾼다.
+ * 3번째부터는 작은 반동(is-poked)으로만 반응하고, 10번에 도달해야 모드가 바뀐다.
+ */
+export function lhPokeMark() {
+  if (state.lh.current) return;
+  state.lh.markClicks += 1;
+  if (state.lh.markClicks < LH_EASTER_CLICKS) {
+    if (state.lh.markClicks >= 3) document.querySelector('.lh-symbol')?.classList.add('is-poked');
+    return;
+  }
+  state.lh.markClicks = 0;
+  state.lh.easter = !state.lh.easter;
+  if (state.lh.easter) lhEnsureEasterIndex();
+  renderLighthouse();
+  toast(t(state.lh.easter ? 'lh.easter.onToast' : 'lh.easter.offToast'), t('lh.easter.badge'));
 }
 
 export function lhSetStep(step) {
@@ -244,12 +371,13 @@ export function lhPick(group, value) {
   renderLighthouse();
 }
 
-export function lhDraw() {
+export async function lhDraw() {
   if (!state.lh.data) {
     toast(t('lh.toast.noData'));
     return;
   }
   if (state.lh.current) return;
+  if (state.lh.easter) return lhDrawEaster();
   let pool = lhPoolQuests();
   if (!pool.length) {
     toast(t('lh.toast.noMatch'));
@@ -283,6 +411,53 @@ export function lhDraw() {
   toast(t('lh.toast.drawn'), lhText(quest, 'title'));
 }
 
+/**
+ * 대항해 모드 추첨 — 등대 큐레이션(targets)이 아니라 전체 도감(검색 인덱스)에서 고른다.
+ * 게임 조건(플랫폼·가격)은 인덱스에 실린 플랫폼·무료 표기로 거르고, 카드 표시를 위해
+ * 그 비교군 파일 하나만 받아 전체 레코드로 보강한다(한 번 받으면 state.store 가 캐시).
+ */
+async function lhDrawEaster() {
+  if (!indexReady()) {
+    try {
+      await loadSearchIndex(state.core);
+    } catch {
+      toast(t('lh.toast.noData'));
+      return;
+    }
+    renderLighthouse();
+  }
+  const pool = lhEasterCandidates();
+  if (!pool.length) {
+    toast(t('lh.toast.noMatch'));
+    return;
+  }
+  const cand = pool[Math.floor(Math.random() * pool.length)];
+  const arenaId = (cand.arenas || [])[0];
+  if (arenaId && state.store && !state.store.loaded(arenaId)) {
+    try {
+      await state.store.load(arenaId);
+    } catch {
+      /* 비교군 파일을 못 받아도 인덱스 레코드로 계속 그린다. */
+    }
+  }
+  const { tier, difficulty } = state.lh.filters;
+  state.lh.current = {
+    item_id: cand.id,
+    category: cand.domain,
+    tier: Number(tier),
+    difficulty: LH_DIFFICULTIES.includes(difficulty) ? difficulty : 'all',
+    issued_at: new Date().toISOString(),
+    mode: 'easter',
+    filters: { ...state.lh.filters },
+  };
+  state.lh.lastItemId = cand.id;
+  state.lh.step = lhStepTotal() + 1;
+  lhSaveState();
+  syncUrl('replace');
+  renderLighthouse();
+  toast(t('lh.toast.drawn'), t('lh.easter.badge'));
+}
+
 export function lhComplete() {
   const current = state.lh.current;
   if (!current) return;
@@ -299,11 +474,11 @@ export function lhComplete() {
     category: entry.category,
     tier: current.tier,
     difficulty: quest.difficulty,
-    title_ko: quest.title_ko,
-    title_en: quest.title_en,
+    title_ko: quest.easter ? '대항해 · 전체 도감 랜덤' : quest.title_ko,
+    title_en: quest.easter ? 'Voyage · all-catalog draw' : quest.title_en,
     completed_at: new Date().toISOString(),
   });
-  state.lh.history = state.lh.history.slice(-100);
+  state.lh.history = state.lh.history.slice(-500);
   state.lh.current = null;
   state.lh.step = 0;
   lhSaveState();
@@ -490,19 +665,22 @@ function lhSampleGoals() {
  * '그래서 뭘 받는데'를 바로 아래에서 보여 주는 층으로 내렸다.
  */
 function lhLandingHtml() {
+  const easter = state.lh.easter;
   return `
-    <section class="lh lh--landing">
+    <section class="lh lh--landing${easter ? ' lh--easter' : ''}">
       <div class="lh-landing">
-        <picture class="lh-symbol">
+        <picture class="lh-symbol" data-lh-mark role="button" tabindex="0" aria-label="${esc(t('lh.easter.markAria'))}">
           <source srcset="./assets/brand/pharos-lighthouse.webp" type="image/webp" />
           <img src="./assets/brand/pharos-lighthouse.png" alt="" width="406" height="560" aria-hidden="true" decoding="async" fetchpriority="high" />
         </picture>
+        ${easter ? `<span class="lh-easter-badge">${esc(t('lh.easter.badge'))}</span>` : ''}
         <p class="lh-landing-kicker">${esc(t('lh.kicker'))}</p>
         <h1 class="lh-landing-title">
-          <span>${esc(t('lh.landing.l1'))}</span>
-          <span class="hl">${esc(t('lh.landing.l2'))}</span>
+          <span>${esc(t(easter ? 'lh.easter.l1' : 'lh.landing.l1'))}</span>
+          <span class="hl">${esc(t(easter ? 'lh.easter.l2' : 'lh.landing.l2'))}</span>
         </h1>
-        <p class="lh-landing-lede">${t('lh.landing.lede')}</p>
+        <p class="lh-landing-lede">${t('lh.landing.lede', { m: num(lhCuratedItems()), n: num(lhTotalItems()) })}</p>
+        ${easter ? `<p class="lh-easter-note">${esc(t('lh.easter.note', { m: num(lhCuratedItems()), n: num(lhTotalItems()) }))}<br />${esc(t('lh.easter.backNote'))}</p>` : ''}
         <button type="button" class="primary-btn lh-start" data-lh-goto="pledge">${esc(t('lh.start'))}</button>
         ${lhSampleGoals()}
       </div>
@@ -622,8 +800,10 @@ function lhTierPanelHtml() {
 function lhDifficultyPanelHtml() {
   const { difficulty, category } = state.lh.filters;
   const isGame = category === 'game';
-  const pool = lhPoolQuests();
-  const count = pool.length;
+  const easter = state.lh.easter;
+  const ready = !easter || indexReady();
+  // 대항해 모드는 전체 도감 후보 수를, 명작 모드는 큐레이션 목표 수를 보여 준다.
+  const count = easter ? (ready ? lhEasterCandidates().length : -1) : lhPoolQuests().length;
   const qKey = isGame ? 'lh.q.difficulty' : 'lh.q.mood';
   const subs = isGame
     ? ['lh.opt.diffAllSub', 'lh.opt.diffChillSub', 'lh.opt.diffNormalSub', 'lh.opt.diffHardSub']
@@ -645,14 +825,15 @@ function lhDifficultyPanelHtml() {
         )
         .join('')}
     </div>
-    <p class="lh-count${count ? '' : ' is-empty'}" aria-live="polite">${esc(count ? t('lh.count', { n: count }) : t('lh.countZero'))}</p>
-    <button type="button" class="primary-btn lh-draw" data-lh-draw${count ? '' : ' disabled'}>${esc(t('lh.draw'))}</button>
-    ${count ? '' : `<p class="lh-hint">${esc(t(isGame ? 'lh.countZeroHint' : 'lh.countZeroHintMedia'))}</p>`}`;
+    <p class="lh-count${count === 0 ? ' is-empty' : ''}" aria-live="polite">${esc(count === -1 ? t('lh.easter.loading') : count ? t(easter ? 'lh.easter.count' : 'lh.count', { n: count }) : t('lh.countZero'))}</p>
+    <button type="button" class="primary-btn lh-draw" data-lh-draw${count === 0 ? ' disabled' : ''}>${esc(t('lh.draw'))}</button>
+    ${count === 0 ? `<p class="lh-hint">${esc(t(isGame ? 'lh.countZeroHint' : 'lh.countZeroHintMedia'))}</p>` : ''}`;
 }
 
 function lhSummaryText() {
   const { category, platform, price, tier } = state.lh.filters;
   const parts = [];
+  if (state.lh.easter) parts.push(t('lh.easter.badge'));
   if (category === 'game') {
     parts.push(platform === 'all' ? t('lh.opt.all') : platform === 'pc' ? 'PC' : t('lh.opt.mobile'));
     parts.push(price === 'free' ? t('lh.price.free') : t('lh.opt.priceAll'));
@@ -693,6 +874,9 @@ function lhResultHtml() {
   if (!current) return '';
   const entry = lhEntryById(current.item_id);
   const rec = recordById(current.item_id);
+  if ((!entry || !rec) && current.mode === 'easter' && !indexReady()) {
+    return `<section class="lh lh--wizard"><div class="lh-empty"><span class="lh-empty-glyph" aria-hidden="true">🌊</span><h1>${esc(t('lh.easter.loading'))}</h1></div></section>`;
+  }
   if (!entry || !rec) return '';
   const quest = lhQuestOf(entry, current.tier, current.difficulty);
   if (!quest) return '';
@@ -706,10 +890,14 @@ function lhResultHtml() {
   // v3.63 B안 — 카탈로그 판정이 거름·조건부인 작품은 등대 카드에서 '주의' 배지로 보이고,
   // 그 아래에 조건 문장을 항상 붙인다(판정 자체는 도감·검색에서 🔴 그대로).
   const caution = entry.badge === 'caution';
+  // v3.65 — 대항해 모드: 큐레이션 밖 작품은 '왜 이 작품인가' 대신 전체 도감 추첨 사실을 밝힌다.
+  const easter = Boolean(entry.easter);
+  const whyText = easter ? t('lh.easter.why') : entry.why;
+  const conditionText = easter ? (caution ? t('lh.easter.condition') : '') : entry.condition;
   const verdictChip = pending
     ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
     : caution
-      ? `<span class="lh-chip lh-chip--caution" title="${esc(t('lh.caution.title'))}">⚠️ ${esc(t('lh.caution.badge'))}</span>`
+      ? `<span class="lh-chip lh-chip--caution" title="${esc(easter ? t('lh.easter.condition') : t('lh.caution.title'))}">⚠️ ${esc(t('lh.caution.badge'))}</span>`
       : rec.verdict === 'recommend'
         ? `<span class="verdict verdict--ok"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>`
         : `<span class="lh-chip lh-chip--check" title="${esc(t('lh.review.condTitle'))}">🟡 ${esc(t('lh.review.check'))}</span>`;
@@ -722,6 +910,7 @@ function lhResultHtml() {
   const catLabel = state.cat.categoryLabel(rec.category);
   return `
     <section class="lh lh--result">
+      ${easter ? `<div class="lh-easter-banner"><span class="lh-easter-chip">${esc(t('lh.easter.badge'))}</span><p>${esc(t('lh.easter.resultNote', { n: num(lhTotalItems()) }))}</p></div>` : ''}
       <p class="lh-result-kicker">${esc(t('lh.inprogress'))}</p>
       <article class="lh-card" data-lh-game="${esc(entry.id)}" data-lh-item="${esc(entry.id)}" data-lh-category-view="${esc(entry.category)}" data-lh-difficulty="${esc(quest.difficulty)}">
         <div class="lh-card-top">
@@ -737,8 +926,8 @@ function lhResultHtml() {
             </div>
             <h1 class="lh-game-name">${esc(displayName(rec))}</h1>
             <p class="lh-game-meta">${esc(catLabel)}${rec.developer ? ` · ${esc(rec.developer)}` : ''}</p>
-            ${entry.why ? `<p class="lh-why"><span>${esc(t('lh.why.label'))}</span> ${esc(entry.why)}</p>` : ''}
-            ${entry.condition ? `<p class="lh-caution${caution ? ' is-on' : ''}"><span>${esc(t('lh.caution.label'))}</span> ${esc(entry.condition)}</p>` : ''}
+            ${whyText ? `<p class="lh-why"><span>${esc(t('lh.why.label'))}</span> ${esc(whyText)}</p>` : ''}
+            ${conditionText ? `<p class="lh-caution${caution ? ' is-on' : ''}"><span>${esc(t('lh.caution.label'))}</span> ${esc(conditionText)}</p>` : ''}
           </div>
         </div>
         ${lhQuestHtml(entry, quest)}

@@ -21,7 +21,7 @@ import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, 
 import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
-import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick, lhSetStep, lhSkipComplete, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
+import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick, lhPokeMark, lhSetStep, lhSkipComplete, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
 
 document.getElementById('bootNote')?.remove();
 
@@ -1153,6 +1153,13 @@ async function onClick(event) {
   if (!target.closest?.('#helpMenu')) closeHelpMenu();
 
   // 등대 — 위저드 단계 이동·분야 선택·조건 선택·추첨·완료·광고 슬롯·상세 열기
+  // v3.65 — 등대 그림 10번 클릭 이스터에그(명작 모드 ↔ 대항해 모드)
+  const lhMark = target.closest('[data-lh-mark]');
+  if (lhMark) {
+    event.preventDefault();
+    lhPokeMark();
+    return;
+  }
   const lhGoto = target.closest('[data-lh-goto]');
   if (lhGoto) {
     const to = lhGoto.dataset.lhGoto;
@@ -1376,6 +1383,12 @@ function onKeydown(event) {
     if (!$('lhAdBackdrop')?.hidden) return trapFocus(event, $('lhAdModal'));
     if (!$('modalBackdrop')?.hidden) return trapFocus(event, $('modal'));
     if (!$('methodBackdrop')?.hidden) return trapFocus(event, $('methodModal'));
+  }
+  const mark = event.target.closest?.('[data-lh-mark]');
+  if (mark && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    lhPokeMark();
+    return;
   }
   const card = event.target.closest?.('[data-item]');
   if (card && (event.key === 'Enter' || event.key === ' ')) {
