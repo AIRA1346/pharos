@@ -33,19 +33,28 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 - **② 정렬식** — `순위 = 유사도 × 0.60 + 판정 점수(0~100) × 0.40`. 결이 먼저고 점수가 보정한다.
   화면 06번 줄에는 각 대안 옆에 **`결 74`** 칩이 붙고, 마우스를 올리면 왜 가까운지(공통 장르·공통 취향 태그·도감 관련작·같은 과금 구조)가 뜬다.
   후보 자격은 그대로다 — 같은 비교군·**검수 완료(verified)만**·추천 판정 티어 보유(v3.59 규칙). 미검수 항목 상세에는 이 섹션 자체가 없다.
-- **③ 대표 사례(로컬 실측)** — `hollow-knight`: Ori and the Will of the Wisps(결 74) · Celeste(65) · Nine Sols(63) — 3D 수집형 플랫포머는 목록에서 빠졌다.
-  `evernote`: Notion(결 73) · Obsidian(62) · 데일리오(47) — 도감이 직접 적은 관련작 두 건이 앞에 섰다.
-  `stardew-valley`: Space Haven(결 100) · Going Medieval(92) · Oxygen Not Included(74) — 같은 비교군이 '도시 건설·경영'이라 농장 시뮬레이션 대안은 데이터에 없다(한계로 남긴다).
-  `steins-gate`: 비교군 86종이 전부 장르 `어드벤처` 하나뿐이라 어떤 후보든 장르·가격·플랫폼이 같아 결이 100에 붙는다 — 이때는 점수 40%가 순서를 가른다.
-- **④ 공유 카드(`og:image`)** — `scripts/make_og_image.py`가 골드 등대 심볼·다크 네이비 톤으로 **1200×630 PNG**(`web/assets/brand/og-image.png`, 123KB)를 만든다.
+- **③ 대표 사례(로컬·라이브 실측)** — `hollow-knight`: Ori and the Will of the Wisps(결 74·89.3) · Celeste(결 65·90.5) · Nine Sols(결 63·90.5) — 점수 91.2로 앞서던 A Hat in Time(3D 수집형 플랫포머)은 목록에서 빠졌다.
+  `evernote`: Notion(결 73) · Obsidian(결 62) · 데일리오(결 47) — 도감이 직접 적은 관련작 두 건이 앞에 섰다(이전 1위는 점수 89.0의 컬러노트).
+  `stardew-valley`: Space Haven(결 100) · Going Medieval(결 92) · Oxygen Not Included(결 74) — 같은 비교군이 '도시 건설·경영'이라 농장 시뮬레이션 대안 자체가 데이터에 없다(남은 한계).
+  `steins-gate`: 비교군 86종이 전부 장르 `어드벤처` 하나뿐이라 어떤 후보든 장르·가격·플랫폼이 같아 결이 100에 붙는다 — 이때는 점수 40%가 순서를 가른다(현재 The Walking Dead 87.8 · 84.8 · Batman 84.4 순).
+- **④ 모바일 그리드 수정** — 상세 모달 본문(`.modal-body`)과 섹션(`.m-sec`)이 `display: grid`의 한 칸이 내용의 최대 폭까지 늘어나는 구조라,
+  결 칩이 붙은 뒤 390px에서 사전·대안 섹션이 415px로 넘쳤다. 두 그리드를 `minmax(0, 1fr)`로 묶어 섹션이 화면 폭에 머물게 했고,
+  390px에서는 대안 줄의 티어 이름을 숨겼다(이름은 말줄임). 390·KO/EN 모두 문서 가로 넘침 0px.
+- **⑤ 공유 카드(`og:image`)** — `scripts/make_og_image.py`가 골드 등대 심볼·다크 네이비 톤으로 **1200×630 PNG**(`web/assets/brand/og-image.png`, 123KB)를 만든다.
   워드마크 PHAROS 파로스, 약속 문장, `등대 · 추천 · 도감`·`14,920종 독립 수록`·`검수 11,341종` 칩, 주소를 담았다.
   `index.html`에 `og:title`·`og:description`·`og:image`(절대 URL)·`og:url`·`og:site_name`·`og:locale`·`og:image:width/height/alt`,
   `twitter:card=summary_large_image`·`twitter:title`·`twitter:description`·`twitter:image`·`twitter:image:alt`, `link rel=canonical`을 넣었다.
-- **⑤ 공유 요약 복사(v3.59~v3.60 정합)** — `engine.summaryText`가 미검수(`auto_fact`)면 판정 이모지 대신 **`미검수 — 판정 보류`**와 `참고 점수`를 쓰고,
+- **⑥ 공유 요약 복사(v3.59~v3.60 정합)** — `engine.summaryText`가 미검수(`auto_fact`)면 판정 이모지 대신 **`미검수 — 판정 보류`**와 `참고 점수`를 쓰고,
   v3.60에서 한국어로 바뀐 **한 줄 소개**를 요약 두 번째 줄에 넣는다. 검수 완료 항목의 판정 표기는 그대로다.
-- **⑥ 계약·검증 도구** — `x-pharos.app_version = v3.61`. 새 스모크 `scripts/smoke_v61.py`는 4개 사례의 06번 정렬·결 칩·
-  후보 자격(verified·추천)·미검수 상세 섹션 부재·`og` 메타·이미지 200과 1200×630·공유 요약을 함께 본다.
+- **⑦ 계약·검증 도구** — `x-pharos.app_version = v3.61`. 새 스모크 `scripts/smoke_v61.py`는 4개 사례의 06번 정렬·결 칩·
+  후보 자격(verified·추천)·미검수 상세 섹션 부재·`og` 메타·이미지 200과 1200×630·공유 요약을 함께 본다(로컬 56/56 · 라이브 57/57).
   `smoke_v60.py`의 앱 버전 고정 검사는 v3.59와 같이 "v3.60 이상"으로 완화해 이후 판에서도 회귀 검사로 남긴다.
+- **검증(로컬)** — `validate.py` PASS(14,920건 스키마 100% 충족 · 의미 규칙 위반 0 · 음성 테스트 37/37 · 약속 분리 6도메인/9,078티어 ·
+  아이콘 14,920/14,920 · 영문 14,920/14,920 · web/ 사본 일치 · 등대 139종/271퀘스트 · 사전 2,464건/관련작 444개),
+  `check_en_leaks.py --all` 한글 유출 0(항목 14,920 · 등대 271), 스모크 12종 PASS(v21 120/120 · v22 69/69 · v23 66/66 · v26 20/20 · v28 101/101 ·
+  v30 41/41 · v31 69/69 · v35 46/46 · v38 87/87 · v52 35/35 · v58 34/34 · v59 63/63 · v60 15/15), **v3.61 전용 56/56**.
+- **검증(라이브)** — `AIRA1346/pharos` main `ed60c20` 푸시 → GitHub Pages `built`. `smoke_v61.py --live` 57/57,
+  `https://aira1346.github.io/pharos/assets/brand/og-image.png` HTTP 200 `image/png`, `js/engine.js` 에 `similarityBetween` 서빙 확인.
 
 ## v3.60 — 한 줄 소개 한국어 교체 (영어 원문·스토어 복붙 → 사실 한 줄) (2026-12-01)
 
