@@ -224,10 +224,9 @@ export function lhSetStep(step) {
 export function lhPick(group, value) {
   if (state.lh.current) return;
   if (group === 'category') {
-    // 분야 카드를 고르면 바로 첫 조건 화면으로 — 흐름이 분야마다 다르기 때문이다.
+    // 분야 카드는 선택만 한다 — 다음 화면으로 넘기는 것은 아래 '다음' 버튼의 몫이다.
     if (!LH_CATEGORIES.includes(value)) return;
     state.lh.filters.category = value;
-    state.lh.step = 1;
   } else if (group === 'tier') {
     const tier = Number(value);
     if (LH_TIERS.includes(tier)) state.lh.filters.tier = tier;
@@ -572,6 +571,7 @@ function lhCategoryHtml() {
       </div>
       <div class="lh-wizard-nav">
         <button type="button" class="text-btn" data-lh-goto="0">${esc(t('lh.home'))}</button>
+        <button type="button" class="primary-btn" data-lh-goto="1"${active ? '' : ' disabled'}>${esc(t('lh.next'))}</button>
       </div>
     </section>`;
 }
