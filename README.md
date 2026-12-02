@@ -37,9 +37,9 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
   `evernote`: Notion(결 73) · Obsidian(결 62) · 데일리오(결 47) — 도감이 직접 적은 관련작 두 건이 앞에 섰다(이전 1위는 점수 89.0의 컬러노트).
   `stardew-valley`: Space Haven(결 100) · Going Medieval(결 92) · Oxygen Not Included(결 74) — 같은 비교군이 '도시 건설·경영'이라 농장 시뮬레이션 대안 자체가 데이터에 없다(남은 한계).
   `steins-gate`: 비교군 86종이 전부 장르 `어드벤처` 하나뿐이라 어떤 후보든 장르·가격·플랫폼이 같아 결이 100에 붙는다 — 이때는 점수 40%가 순서를 가른다(현재 The Walking Dead 87.8 · 84.8 · Batman 84.4 순).
-- **④ 모바일 그리드 수정** — 상세 모달 본문(`.modal-body`)과 섹션(`.m-sec`)이 `display: grid`의 한 칸이 내용의 최대 폭까지 늘어나는 구조라,
-  결 칩이 붙은 뒤 390px에서 사전·대안 섹션이 415px로 넘쳤다. 두 그리드를 `minmax(0, 1fr)`로 묶어 섹션이 화면 폭에 머물게 했고,
-  390px에서는 대안 줄의 티어 이름을 숨겼다(이름은 말줄임). 390·KO/EN 모두 문서 가로 넘침 0px.
+- **④ 모바일 그리드 수정** — 상세 모달 본문(`.modal-body`)·섹션(`.m-sec`)·대안 목록(`.alt-list`)이 `display: grid`의 한 칸이 내용의 최대 폭까지 늘어나는 구조라,
+  결 칩이 붙은 뒤 390px에서 사전·대안 섹션이 415px로 넘쳤다. 세 그리드를 `minmax(0, 1fr)`로 묶어 섹션이 화면 폭에 머물게 했고,
+  390px에서는 대안 줄의 티어 이름과 `보기 →`를 숨겼다(이름은 말줄임). KO/EN 390 모두 문서 가로 넘침 0px·줄 넘침 0.
 - **⑤ 공유 카드(`og:image`)** — `scripts/make_og_image.py`가 골드 등대 심볼·다크 네이비 톤으로 **1200×630 PNG**(`web/assets/brand/og-image.png`, 123KB)를 만든다.
   워드마크 PHAROS 파로스, 약속 문장, `등대 · 추천 · 도감`·`14,920종 독립 수록`·`검수 11,341종` 칩, 주소를 담았다.
   `index.html`에 `og:title`·`og:description`·`og:image`(절대 URL)·`og:url`·`og:site_name`·`og:locale`·`og:image:width/height/alt`,
