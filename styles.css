@@ -3112,6 +3112,16 @@ table.data.compare-table td.cmp-cell--best { background: var(--green-soft); }
 /* 등대 검수작 배지 — 목표 카드에서 '무엇이 검수됐는지' 먼저 보이게 한다. */
 .lh-chip--review { border-color: var(--beam); background: var(--beam-soft); color: var(--beam); font-weight: 600; }
 .lh-chip--check { border-color: var(--line-strong); background: var(--card-2); color: var(--ink-2); cursor: help; }
+/* v3.63 B안 — 거름·조건부 작품의 '주의' 배지와 조건 문장. 등대 카드에서만 쓰는 예외 표기. */
+.lh-chip--caution { border-color: #c98a3a; background: rgba(201, 138, 58, 0.12); color: #a86f26; font-weight: 700; cursor: help; }
+.lh-why { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.lh-why span { display: inline-block; margin-right: 6px; font-weight: 700; color: var(--beam); }
+.lh-caution { margin: 2px 0 0; padding: 6px 10px; border-left: 3px solid #c98a3a; border-radius: 4px;
+  background: rgba(201, 138, 58, 0.08); font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.lh-caution span { display: inline-block; margin-right: 6px; font-weight: 700; color: #a86f26; }
+[data-theme="dark"] .lh-chip--caution { color: #e6b070; }
+[data-theme="dark"] .lh-caution span { color: #e6b070; }
+
 .lh-game-name { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .lh-game-meta { margin: 0; font-size: 12px; color: var(--muted); }
 

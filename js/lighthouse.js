@@ -58,13 +58,25 @@ function lhEntries(category = 'all') {
         free_to_play: !!game.free_to_play,
         platforms: game.platforms || [],
         quests: game.quests || [],
+        badge: game.lighthouse_badge || 'recommend',
+        why: lhText(game, 'why'),
+        condition: lhText(game, 'condition'),
       });
     }
   }
   for (const key of LH_MEDIA) {
     if (category !== 'all' && category !== key) continue;
     for (const row of data.media?.[key] || []) {
-      out.push({ id: row.item_id, category: key, free_to_play: null, platforms: [], quests: row.quests || [] });
+      out.push({
+        id: row.item_id,
+        category: key,
+        free_to_play: null,
+        platforms: [],
+        quests: row.quests || [],
+        badge: row.lighthouse_badge || 'recommend',
+        why: lhText(row, 'why'),
+        condition: lhText(row, 'condition'),
+      });
     }
   }
   return out;
@@ -437,17 +449,16 @@ function lhHistoryHtml() {
 
 /** 랜딩의 예시 목표 — 데이터에서 실제 퀘스트를 골라 '무엇을 받는지' 먼저 보여 준다. */
 function lhSampleGoals() {
-  const picks = [
-    ['sekiro', 2, 'hardcore'],
-    ['elden-ring', 3, 'hardcore'],
-    ['parasite', 1, 'hardcore'],
-  ];
+  // 랜딩 예시는 데이터에서 고른다 — 등대 구성이 바뀌어도 예시가 비지 않는다(v3.63).
+  const preferred = ['sekiro', 'parasite', 'frieren', 'hollow-knight'];
   const rows = [];
-  for (const [id, tier, difficulty] of picks) {
+  const seen = new Set();
+  for (const id of preferred) {
     const entry = lhEntryById(id);
-    const quest = entry ? lhQuestOf(entry, tier, difficulty) : null;
+    const quest = entry?.quests?.[0] || null;
     const rec = recordById(id);
-    if (!entry || !quest || !rec) continue;
+    if (!entry || !quest || !rec || seen.has(entry.category)) continue;
+    seen.add(entry.category);
     rows.push({ entry, quest, rec });
   }
   if (!rows.length) return '';
@@ -685,11 +696,16 @@ function lhResultHtml() {
   // 카드의 주인공은 '구매 판정'이 아니라 '검수된 목표' — 추천만 그대로 보이고, 조건이 붙는 작품은
   // 거름/조건부 배지를 그대로 붙이지 않고 '조건 확인'으로 안내한다(상세에 사유가 있다).
   // v3.59 — 미검수 항목은 판정 대신 '미검수'를 붙인다.
+  // v3.63 B안 — 카탈로그 판정이 거름·조건부인 작품은 등대 카드에서 '주의' 배지로 보이고,
+  // 그 아래에 조건 문장을 항상 붙인다(판정 자체는 도감·검색에서 🔴 그대로).
+  const caution = entry.badge === 'caution';
   const verdictChip = pending
     ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-    : rec.verdict === 'recommend'
-      ? `<span class="verdict verdict--ok"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>`
-      : `<span class="lh-chip lh-chip--check" title="${esc(t('lh.review.condTitle'))}">${rec.verdict === 'avoid' ? '🔴' : '🟡'} ${esc(t('lh.review.check'))}</span>`;
+    : caution
+      ? `<span class="lh-chip lh-chip--caution" title="${esc(t('lh.caution.title'))}">⚠️ ${esc(t('lh.caution.badge'))}</span>`
+      : rec.verdict === 'recommend'
+        ? `<span class="verdict verdict--ok"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${esc(verdict.label)}</span>`
+        : `<span class="lh-chip lh-chip--check" title="${esc(t('lh.review.condTitle'))}">🟡 ${esc(t('lh.review.check'))}</span>`;
   const statusChip = isGame
     ? (entry.free_to_play ? t('lh.badge.free') : t('lh.badge.paid'))
     : lhMediaStatusChip(rec);
@@ -714,6 +730,8 @@ function lhResultHtml() {
             </div>
             <h1 class="lh-game-name">${esc(displayName(rec))}</h1>
             <p class="lh-game-meta">${esc(catLabel)}${rec.developer ? ` · ${esc(rec.developer)}` : ''}</p>
+            ${entry.why ? `<p class="lh-why"><span>${esc(t('lh.why.label'))}</span> ${esc(entry.why)}</p>` : ''}
+            ${entry.condition ? `<p class="lh-caution${caution ? ' is-on' : ''}"><span>${esc(t('lh.caution.label'))}</span> ${esc(entry.condition)}</p>` : ''}
           </div>
         </div>
         ${lhQuestHtml(entry, quest)}
