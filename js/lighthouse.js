@@ -329,8 +329,9 @@ export function lhPokeMark() {
   state.lh.markClicks = 0;
   state.lh.easter = !state.lh.easter;
   if (state.lh.easter) lhEnsureEasterIndex();
+  // 화면 전체가 바뀌고 배지·안내가 함께 서므로 토스트는 띄우지 않는다
+  // (토스트가 '목표 탐색' 버튼을 가리는 문제 — v3.65 캡처 확인).
   renderLighthouse();
-  toast(t(state.lh.easter ? 'lh.easter.onToast' : 'lh.easter.offToast'), t('lh.easter.badge'));
 }
 
 export function lhSetStep(step) {
