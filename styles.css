@@ -2196,7 +2196,7 @@ body.drawer-open { overflow: hidden; }
 .opinion-card h4 { margin: 0 0 8px; font-size: 13px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .opinion-card .list { margin: 0; }
 
-.alt-list { display: grid; gap: 6px; }
+.alt-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .alt-row {
   display: flex;
   align-items: center;
@@ -2807,8 +2807,8 @@ table.data.compare-table thead th.compare-rowlabel { z-index: 6; background: var
   .chip-x { padding: 5px 6px; }
   .card-more { padding: 6px 0; }
   .alt-row { min-height: 44px; }
-  /* v3.61 — 폭 390에서 이름·결·점수·판정·보기를 모두 넣으면 넘친다. 티어 이름은 데스크톱에서만 보인다. */
-  .alt-tier { display: none; }
+  /* v3.61 — 폭 390에서 이름·결·점수·판정·보기를 모두 넣으면 넘친다. 티어 이름과 '보기 →'는 데스크톱에서만 보인다. */
+  .alt-tier, .alt-more { display: none; }
   .alt-row { gap: 7px; padding: 9px 10px; }
   .search-row { min-height: 44px; }
 
