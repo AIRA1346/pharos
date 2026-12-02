@@ -202,8 +202,10 @@ export function renderEncResults() {
 
   const count = $('encCount');
   if (count) {
-    const total = num(state.core?.summary?.counts?.items ?? indexRecords().length);
+    const allTotal = state.core?.summary?.counts?.items ?? indexRecords().length;
     const searching = Boolean(state.enc.q.trim());
+    const domainTotal = state.route.domain ? (domainCounts()[state.route.domain] ?? allTotal) : allTotal;
+    const total = num(searching ? allTotal : domainTotal);
     // 검색어가 있으면 분야 칩을 넘어 전체에서 찾으므로, 분야를 고른 상태에서는 범위를 밝힌다.
     const base =
       searching && state.route.domain
@@ -231,8 +233,11 @@ export function renderEncResults() {
 export function renderEncyclopedia() {
   const records = indexRecords();
   const counts = state.core.index?.counts || state.core.summary?.counts || {};
-  const books = records.filter((rec) => rec.enc).length;
   const domain = state.route.domain ? state.cat.domain(state.route.domain) : null;
+  const scoped = domain ? records.filter((rec) => rec.domain === domain.id) : records;
+  const itemCount = domain ? scoped.length : (counts.items ?? records.length);
+  const books = scoped.filter((rec) => rec.enc).length;
+  const arenaCount = domain ? state.cat.arenasOf(domain.id).length : counts.arenas;
   const last = state.core.summary?.last_assessed || records.map((rec) => rec.assessed_at).filter(Boolean).sort().pop();
 
   const filterCell = (key) =>
@@ -241,9 +246,9 @@ export function renderEncyclopedia() {
     } /><span>${esc(t(`encmode.filter.${key}`))}</span></label>`;
 
   const meta = [
-    t('encmode.meta.items', { n: num(counts.items) }),
+    t('encmode.meta.items', { n: num(itemCount) }),
     t('encmode.meta.books', { n: num(books) }),
-    t('encmode.meta.arena', { n: counts.arenas }),
+    t('encmode.meta.arena', { n: arenaCount }),
     last ? t('encmode.meta.last', { date: last }) : '',
   ]
     .filter(Boolean)

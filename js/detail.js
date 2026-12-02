@@ -17,8 +17,9 @@ export async function openDetail(id) {
   if (!arena) return;
   // 📖 도감 모드 — 목록을 그대로 둔 채 상세만 덮는다(모드를 옮기지 않는다).
   if (state.route.view === 'encyclopedia') {
+    const mode = state.route.item ? 'replace' : 'push';
     state.route = { ...state.route, item: id };
-    syncUrl('replace');
+    syncUrl(mode);
     await showDetail(id, rec.arenas[0]);
     return;
   }
@@ -30,8 +31,9 @@ export async function openDetail(id) {
     item: id,
   };
   if (state.route.domain === arena.domain && state.route.arena === arena.id) {
+    const mode = state.route.item ? 'replace' : 'push';
     state.route = { ...state.route, item: id };
-    syncUrl('replace');
+    syncUrl(mode);
     await showDetail(id);
     return;
   }
