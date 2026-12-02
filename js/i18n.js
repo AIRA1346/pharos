@@ -1495,8 +1495,8 @@ const M = {
   'lh.landing.l1': ['지금 해볼 만한 명작', 'One masterpiece.'],
   'lh.landing.l2': ['목표 하나를 비춥니다', 'One real goal.'],
   'lh.landing.lede': [
-    '별점이 아니라 조건으로 검증한 명작 221종에서, 오늘 해볼 목표 하나를 골라 줍니다. 살 만한지 궁금하면 14,921종을 같은 조건으로 거른 비교·도감도 바로 옆에 있습니다.',
-    'From 221 masterpieces verified by conditions rather than star ratings, the lighthouse picks one goal to do today. Wondering what is actually worth buying? The same filters cover 14,921 entries next door.',
+    '별점이 아니라 조건으로 검증한 명작 221종에서, 오늘 해볼 목표 하나를 골라 줍니다. 살 만한지 궁금하면 14,920종을 같은 조건으로 거른 비교·도감도 바로 옆에 있습니다.',
+    'From 221 masterpieces verified by conditions rather than star ratings, the lighthouse picks one goal to do today. Wondering what is actually worth buying? The same filters cover 14,920 entries next door.',
   ],
   'lh.samples.kicker': ['이런 목표를 비춥니다', 'Goals like these'],
   'lh.samples.aria': ['받게 되는 목표 예시', 'Examples of the goals you get'],
