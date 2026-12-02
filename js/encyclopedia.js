@@ -16,6 +16,7 @@
  */
 
 import { t } from './i18n.js';
+import { icon } from './icons.js';
 import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js';
 import { searchRecords } from './data.js';
 
@@ -266,7 +267,7 @@ export function renderEncyclopedia() {
 
     <div class="enc-toolbar">
       <div class="search enc-search">
-        <span class="search-ico" aria-hidden="true">⌕</span>
+        <span class="search-ico" aria-hidden="true">${icon('search')}</span>
         <input type="search" id="encSearch" autocomplete="off" spellcheck="false"
                enterkeyhint="search" value="${esc(state.enc.q)}"
                placeholder="${esc(t('encmode.searchPlaceholder'))}" aria-label="${esc(t('encmode.searchAria'))}" />

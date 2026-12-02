@@ -22,6 +22,7 @@ import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaRes
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
 import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick, lhPokeMark, lhSetStep, lhSkipComplete, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
+import { hydrateIcons, setIcon } from './icons.js';
 
 document.getElementById('bootNote')?.remove();
 
@@ -79,6 +80,7 @@ async function init() {
   state.lang = initLang();
   initTheme();
   applyStaticI18n();
+  hydrateIcons();
   applyDocumentLang();
   bindEvents();
   showSkeleton(6);
@@ -997,7 +999,7 @@ function toggleBookmark(id) {
       const on = state.bookmarks.includes(id);
       el.classList.toggle('is-on', on);
       el.setAttribute('aria-pressed', String(on));
-      el.textContent = on ? '★' : '☆';
+      setIcon(el, on ? 'bookmark-check' : 'bookmark');
     } else if (el.tagName === 'BUTTON') {
       const on = state.bookmarks.includes(id);
       el.classList.toggle('is-on', on);

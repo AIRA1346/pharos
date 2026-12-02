@@ -54,7 +54,7 @@
   <div class="topbar-side">
     <span class="dataset-chip" id="datasetChip" title="데이터·스키마 버전" data-i18n-title="dataset.title" data-i18n="dataset.loading">불러오는 중…</span>
     <button type="button" class="ghost-btn" id="themeToggle" aria-pressed="true" data-i18n-aria-label="nav.theme.toggle">
-      <span class="ghost-ico" aria-hidden="true">◐</span><span id="themeLabel">다크</span>
+      <span class="ghost-ico" aria-hidden="true" data-icon="sun-moon"></span><span id="themeLabel">다크</span>
     </button>
     <div class="lang-toggle" id="langToggle" role="group" aria-label="언어" data-i18n-aria-label="nav.lang">
       <button type="button" data-lang="ko" aria-pressed="false" lang="ko">KO</button>
@@ -63,21 +63,21 @@
     <!-- v3.56 — 보관함·방법론·내 기준 미세조정을 `?` 하나로 묶고, 누르면 아래로 작은 팝업이 내려온다. -->
     <div class="help-menu" id="helpMenu">
       <button type="button" class="ghost-btn help-btn" id="helpBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="helpPopover" aria-label="보관함 · 방법론 · 내 기준 미세조정" data-i18n-aria-label="nav.help.toggle">
-        <span class="help-mark" aria-hidden="true">?</span>
+        <span class="help-mark" aria-hidden="true" data-icon="circle-question-mark"></span>
         <span class="help-dot" id="helpDot" aria-hidden="true" hidden></span>
       </button>
       <div class="help-pop" id="helpPopover" role="menu" aria-label="파로스 안내와 도구" data-i18n-aria-label="nav.help.menu" hidden>
         <button type="button" class="help-item" id="bookmarkBtn" role="menuitem" aria-controls="bookmarkSection">
-          <span class="help-ico" aria-hidden="true">☆</span>
+          <span class="help-ico" aria-hidden="true" data-icon="bookmark"></span>
           <span class="help-label" data-i18n="nav.bookmarks">보관함</span>
           <span class="count-pill" id="bookmarkCount">0</span>
         </button>
         <button type="button" class="help-item" id="methodBtn" role="menuitem">
-          <span class="help-ico" aria-hidden="true">?</span>
+          <span class="help-ico" aria-hidden="true" data-icon="circle-question-mark"></span>
           <span class="help-label" data-i18n="nav.method">방법론</span>
         </button>
         <button type="button" class="help-item" id="tuneBtn" role="menuitem" aria-expanded="false" aria-controls="tuneDrawer">
-          <span class="help-ico" aria-hidden="true">⚙</span>
+          <span class="help-ico" aria-hidden="true" data-icon="sliders-horizontal"></span>
           <span class="help-label" data-i18n="nav.tune">내 기준 미세조정</span>
         </button>
       </div>
@@ -113,7 +113,7 @@
       <p class="mini-label" data-i18n="tune.mine">내 기준</p>
       <h2 data-i18n="tune.title">미세조정</h2>
     </div>
-    <button type="button" class="icon-btn" id="tuneClose" aria-label="미세조정 닫기" data-i18n-aria-label="tune.close">✕</button>
+    <button type="button" class="icon-btn" id="tuneClose" aria-label="미세조정 닫기" data-i18n-aria-label="tune.close"><span data-icon="x"></span></button>
   </div>
   <div class="drawer-body" id="tuneBody"></div>
 </aside>
@@ -128,7 +128,7 @@
         <p class="modal-dev" id="modalDev"></p>
       </div>
       <div class="modal-actions" id="modalActions">
-        <button type="button" class="icon-btn" id="modalClose" aria-label="상세 닫기" data-i18n-aria-label="modal.detailClose">✕</button>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="상세 닫기" data-i18n-aria-label="modal.detailClose"><span data-icon="x"></span></button>
       </div>
     </div>
     <div class="modal-body" id="modalBody"></div>
@@ -144,7 +144,7 @@
         <p class="modal-dev" data-i18n="method.sub">가중치·필터·근거 등급·판정 규칙을 그대로 공개합니다.</p>
       </div>
       <div class="modal-actions">
-        <button type="button" class="icon-btn" id="methodClose" aria-label="방법론 닫기" data-i18n-aria-label="method.close">✕</button>
+        <button type="button" class="icon-btn" id="methodClose" aria-label="방법론 닫기" data-i18n-aria-label="method.close"><span data-icon="x"></span></button>
       </div>
     </div>
     <div class="modal-body" id="methodBody"></div>
@@ -159,7 +159,7 @@
         <h2 id="lhAdTitle" data-i18n="lh.ad.title">광고 보고 건너뛰기</h2>
       </div>
       <div class="modal-actions">
-        <button type="button" class="icon-btn" id="lhAdClose" aria-label="광고 닫기" data-i18n-aria-label="lh.ad.close">✕</button>
+        <button type="button" class="icon-btn" id="lhAdClose" aria-label="광고 닫기" data-i18n-aria-label="lh.ad.close"><span data-icon="x"></span></button>
       </div>
     </div>
     <div class="modal-body">

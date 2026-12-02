@@ -11,12 +11,13 @@ import { searchIntent, searchRecords } from './data.js';
 import { t, labeled, days } from './i18n.js';
 import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js';
 import { ensureIndex } from './app.js';
+import { icon } from './icons.js';
 import { openDetail } from './detail.js';
 import { navigate, render, renderSeq, syncUrl, toast } from './app.js';
 
-/* v3.56 — 등대 탭 아이콘. 첫 화면 등대 히어로(금색 라인 드로잉)와 같은 결의 라인 SVG를
-   탭 크기(약 17px)로 줄여 쓴다. 색은 currentColor 라서 비활성=뮤트, 활성=금색으로 따라간다. */
-const LH_TAB_ICON = `<svg class="mode-ico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.4v1.6M9.2 7.2 12 3.4l2.8 3.8M9.9 7.2v3.4h4.2V7.2M8.6 10.6h6.8M9.9 10.6 8.2 20.4h7.6l-1.7-9.8M6.8 20.4h10.4M9.4 13.6h5.2M8.8 17h6.4M9.9 8.6 6.2 7.6M14.1 8.6l3.7-1"/></svg>`;
+/* v3.56 — 등대 탭 아이콘. v3.67 부터 세 축(등대·추천·도감)의 아이콘을 js/icons.js 한 곳에서
+   같은 규격(24×24 · stroke 1.9 · currentColor)으로 관리한다. */
+const LH_TAB_ICON = icon('lighthouse', 'mode-ico');
 
 export function renderDomainTabs() {
   const wrap = $('domainTabs');
@@ -25,8 +26,8 @@ export function renderDomainTabs() {
   const active = view === 'lighthouse' ? 'lighthouse' : view === 'encyclopedia' ? 'encyclopedia' : 'recommend';
   const modes = [
     { key: 'lighthouse', label: t('nav.lighthouse'), action: 'lighthouse', icon: LH_TAB_ICON },
-    { key: 'recommend', label: t('nav.recommend'), action: 'recommend' },
-    { key: 'encyclopedia', label: t('nav.encyclopedia'), action: 'encyclopedia' },
+    { key: 'recommend', label: t('nav.recommend'), action: 'recommend', icon: icon('compass', 'mode-ico') },
+    { key: 'encyclopedia', label: t('nav.encyclopedia'), action: 'encyclopedia', icon: icon('book-open', 'mode-ico') },
   ];
   wrap.innerHTML = modes
     .map(
@@ -177,7 +178,7 @@ export function renderDatasetChip() {
  */
 function unifiedSearchFormHtml(extraClass = '') {
   return `<form class="home-search${extraClass}" id="homeSearchForm" role="search" autocomplete="off">
-        <span class="search-ico" aria-hidden="true">⌕</span>
+        <span class="search-ico" aria-hidden="true">${icon('search')}</span>
         <input type="search" id="homeSearch" placeholder="${esc(t('home.search.placeholder'))}"
                aria-label="${esc(t('home.search.aria'))}" value="${esc(state.query)}" />
         <button type="submit" class="primary-btn">${esc(t('home.search.btn'))}</button>
@@ -228,7 +229,7 @@ export function renderHome() {
         ${lastAssessed ? `<span>${esc(t('home.meta.lastAssessed', { date: lastAssessed }))}</span>` : ''}
         <span class="hero-meta-actions">
           <button type="button" class="text-btn" data-action="open-method">${esc(t('home.meta.method'))}</button>
-          <button type="button" class="text-btn" data-action="open-tune">${esc(t('home.meta.tune', { preset: presetLabel() }))}</button>
+          <button type="button" class="text-btn" data-action="open-tune">${icon('sliders-horizontal')} ${esc(t('home.meta.tune', { preset: presetLabel() }))}</button>
         </span>
       </div>
     </div>
@@ -261,7 +262,7 @@ export function renderHome() {
 
     <section class="home-block" id="bookmarkSection">
       <div class="section-head">
-        <h2>${esc(t('home.bookmarksTitle'))}</h2>
+        <h2>${icon('bookmark')} ${esc(t('home.bookmarksTitle'))}</h2>
         <span class="section-hint" id="bookmarkHint">${esc(t('home.bookmarkHint', { n: state.bookmarks.length }))}</span>
       </div>
       <div class="bookmark-list">
@@ -595,13 +596,13 @@ export async function renderArena(seq) {
         ${promiseMedia
           ? `<span class="chip chip--promise" title="${esc(t('promise.media.chipTitle'))}">${esc(t('promise.media.chip'))}</span>`
           : `<span class="chip chip--muted">${esc(pack?.label ? t('arena.filterPack', { pack: pack.label }) : t('arena.filterPackCore'))}</span>`}
-        <button type="button" class="ghost-btn ghost-btn--tune" data-action="open-tune">⚙ ${esc(t('arena.tuneLead'))} <b id="tuneSummary">${esc(presetLabel())}</b></button>
+        <button type="button" class="ghost-btn ghost-btn--tune" data-action="open-tune">${icon('sliders-horizontal')} ${esc(t('arena.tuneLead'))} <b id="tuneSummary">${esc(presetLabel())}</b></button>
         <button type="button" class="ghost-btn ghost-btn--copy" data-copy-link title="${esc(t('arena.copyLinkTitle'))}">${esc(t('arena.copyLink'))}</button>
       </div>
     </header>
     <div class="toolbar">
       <label class="search toolbar-search">
-        <span class="search-ico" aria-hidden="true">⌕</span>
+        <span class="search-ico" aria-hidden="true">${icon('search')}</span>
         <input type="search" id="arenaSearch" placeholder="${esc(t('arena.searchPlaceholder'))}" autocomplete="off" value="${esc(state.query)}" aria-label="${esc(t('arena.searchAria'))}" />
       </label>
       <div class="select-row">
@@ -865,7 +866,7 @@ function cardHtml(view) {
 
     <div class="card-tools">
       ${selectable ? `<label class="compare-check" title="${esc(t('card.compareTitle'))}"><input type="checkbox" data-compare="${esc(item.id)}" ${checked ? 'checked' : ''}/><span>${esc(t('card.compare'))}</span></label>` : ''}
-      <button type="button" class="icon-btn icon-btn--sm ${bookmarked ? 'is-on' : ''}" data-bookmark="${esc(item.id)}" aria-pressed="${bookmarked}" aria-label="${esc(bookmarked ? t('card.bookmarkRemove', { name: item.name }) : t('card.bookmarkAdd', { name: item.name }))}">${bookmarked ? '★' : '☆'}</button>
+      <button type="button" class="icon-btn icon-btn--sm ${bookmarked ? 'is-on' : ''}" data-bookmark="${esc(item.id)}" aria-pressed="${bookmarked}" aria-label="${esc(bookmarked ? t('card.bookmarkRemove', { name: item.name }) : t('card.bookmarkAdd', { name: item.name }))}">${icon(bookmarked ? 'bookmark-check' : 'bookmark')}</button>
       <span class="card-more">${esc(t('card.more'))}</span>
     </div>
   </article>`;
@@ -886,7 +887,7 @@ export function renderCompareBar() {
   $('compareList').innerHTML = ids
     .map((id) => `<span class="compare-chip">${esc(recordById(id)?.name || id)}<button type="button" class="chip-x" data-compare="${esc(id)}" aria-label="${esc(
       t('compareBar.remove', { name: recordById(id)?.name || id }),
-    )}">✕</button></span>`)
+    )}">${icon('x')}</button></span>`)
     .join('');
   $('compareOpen').disabled = ids.length < 2;
   $('compareOpen').textContent = ids.length < 2 ? t('compareBar.openOne') : t('compareBar.open');

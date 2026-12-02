@@ -9,6 +9,7 @@ import { t, labeled, days } from './i18n.js';
 import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, isWorkDomain, num, pct, recordById, safeUrl, settings, state } from './state.js';
 import { computeViews, freshnessChip, maintenanceChip, reviewTierChip, ring, storeStarsLabel, storeStarsText } from './catalog.js';
 import { render, syncUrl } from './app.js';
+import { icon } from './icons.js';
 
 export async function openDetail(id) {
   const rec = recordById(id);
@@ -85,8 +86,8 @@ export async function showDetail(id, arenaOverride = null) {
     <button type="button" class="ghost-btn" data-copy-link title="${esc(t('modal.copyLinkTitle'))}">${esc(t('modal.copyLink'))}</button>
     <button type="button" class="ghost-btn" data-share="${esc(item.id)}">${esc(t('modal.share'))}</button>
     <a class="ghost-btn" href="${correctionUrl(item)}" target="_blank" rel="noopener noreferrer">${esc(t('modal.correction'))}</a>
-    <button type="button" class="icon-btn ${bookmarked ? 'is-on' : ''}" data-bookmark="${esc(item.id)}" aria-pressed="${bookmarked}" title="${esc(saveLabel)}" aria-label="${esc(saveLabel)}">${bookmarked ? '★' : '☆'}</button>
-    <button type="button" class="icon-btn" id="modalClose" aria-label="${esc(t('modal.detailClose'))}">✕</button>`;
+    <button type="button" class="icon-btn ${bookmarked ? 'is-on' : ''}" data-bookmark="${esc(item.id)}" aria-pressed="${bookmarked}" title="${esc(saveLabel)}" aria-label="${esc(saveLabel)}">${icon(bookmarked ? 'bookmark-check' : 'bookmark')}</button>
+    <button type="button" class="icon-btn" id="modalClose" aria-label="${esc(t('modal.detailClose'))}">${icon('x')}</button>`;
 
   const tierNotice = pending
     ? `<div class="callout callout--pending" role="note">${t('reviewTier.notice')}</div>`
