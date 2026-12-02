@@ -552,34 +552,258 @@ export function freshness(item, contract, now = new Date()) {
   };
 }
 
+/* --------------------------------------------------------------------------
+   v3.61 — '같은 자리의 대안' 유사도
+
+   같은 비교군(arena) 안에서도 점수만 높은 작품이 위로 올라와 맥락이 어긋나는 경우가 있었다.
+   여기서는 데이터에 실제로 적힌 결(장르·취향 태그·키워드·과금/가격 구조·플랫폼)을 겹쳐 보고,
+   도감이 사람 손으로 적어 둔 관련작(encyclopedia.related)을 가장 강한 신호로 쓴다.
+   겹침은 그 비교군 안에서 흔한 장르일수록 약하게(역문서빈도 IDF) 센다 — '인디'가 겹치는 것보다
+   '메트로배니아'가 겹치는 쪽이 결이 가깝다.
+   -------------------------------------------------------------------------- */
+
+/** 도감 관련작의 관계별 무게 — 대안 > 같은 계열 > 후속/전작 > 각색. */
+const RELATION_WEIGHT = { alternative: 1, series: 0.8, sequel: 0.6, prequel: 0.6, adaptation: 0.5 };
+
+/** 가격대 눈금(원) — 같은 띠에 있으면 과금 구조가 비슷하다고 본다. */
+const PRICE_BANDS = [0, 5000, 15000, 30000, 60000, 120000];
+
+/** 유사도 성분별 무게 — curated 는 사람이 적은 관련작, verified 는 검수 완료 우선. */
+export const SIMILARITY_WEIGHTS = {
+  curated: 0.24,
+  genre: 0.23,
+  tag: 0.12,
+  keyword: 0.03,
+  arena: 0.03,
+  category: 0.02,
+  money: 0.14,
+  platform: 0.08,
+  verified: 0.03,
+  primary: 0.08,
+};
+
+/** 최종 순위 = 유사도 × 0.60 + 판정 점수(0~100) × 0.40 — 결이 먼저, 점수가 보정. */
+export const SIMILARITY_RANK_WEIGHT = 0.6;
+export const SIMILARITY_SCORE_WEIGHT = 0.4;
+
+const SIM_PAREN = /\([^)]*\)|\[[^\]]*\]/g;
+const SIM_PUNCT = /[^0-9a-z가-힣]+/g;
+
+function normToken(raw) {
+  return String(raw || '').toLowerCase().replace(SIM_PUNCT, '');
+}
+
+/** 장르·태그 문자열 → 비교용 토큰 — '지식 관리'와 '지식관리(PKM)'가 '지식관리'로 만난다. */
+function tokenSet(values) {
+  const out = new Set();
+  for (const raw of values || []) {
+    const clean = String(raw || '').replace(SIM_PAREN, ' ').trim();
+    if (!clean) continue;
+    const phrase = normToken(clean);
+    if (phrase) out.add(phrase);
+    for (const part of clean.split(/\s+/)) {
+      const token = normToken(part);
+      if (token.length > 1) out.add(token);
+    }
+  }
+  return out;
+}
+
+/** 겹치는 토큰을 화면에 보일 원래 이름으로 되돌린다 — '인디'가 아니라 '2D 플랫포머'처럼 읽히게. */
+function sharedLabels(listA, listB, limit = 3) {
+  const labels = [];
+  const seen = new Set();
+  const tokensB = tokenSet(listB);
+  for (const raw of listA || []) {
+    const tokens = tokenSet([raw]);
+    const hit = [...tokens].some((token) => tokensB.has(token));
+    const label = String(raw || '').replace(SIM_PAREN, ' ').trim();
+    if (!hit || !label || seen.has(label)) continue;
+    seen.add(label);
+    labels.push(label);
+    if (labels.length >= limit) break;
+  }
+  return labels;
+}
+
+function idfOf(token, df, total) {
+  return Math.log(1 + total / Math.max(df.get(token) || 1, 1));
+}
+
+/** IDF 가중 Jaccard — 흔한 장르의 겹침은 약하게, 드문 장르의 겹침은 세게 센다. */
+function weightedJaccard(a, b, df, total) {
+  if (!a.size || !b.size) return null;
+  const union = new Set([...a, ...b]);
+  let num = 0;
+  let den = 0;
+  for (const token of union) {
+    const weight = idfOf(token, df, total);
+    den += weight;
+    if (a.has(token) && b.has(token)) num += weight;
+  }
+  return den > 0 ? num / den : 0;
+}
+
+function bump(map, token) {
+  map.set(token, (map.get(token) || 0) + 1);
+}
+
+/** 비교군 하나의 토큰 문서빈도 — 이 안에서 흔한 장르를 가려내는 데 쓴다. */
+function buildSimilaritySpace(pool) {
+  const genreDf = new Map();
+  const tagDf = new Map();
+  for (const row of pool || []) {
+    for (const token of tokenSet(row.genres)) bump(genreDf, token);
+    for (const token of tokenSet(row.taste_tags)) bump(tagDf, token);
+  }
+  return { total: (pool || []).length, genreDf, tagDf };
+}
+
+function priceBandOf(item) {
+  const amounts = (item.tiers || [])
+    .map((tier) => tier?.price)
+    .filter((price) => price && price.currency === 'KRW' && typeof price.amount === 'number')
+    .map((price) => price.amount);
+  if (!amounts.length) return null;
+  const low = Math.min(...amounts);
+  let band = 0;
+  PRICE_BANDS.forEach((edge, index) => {
+    if (low >= edge) band = index;
+  });
+  return band;
+}
+
+function moneyShapeOf(item) {
+  const mon = item.monetization || {};
+  return {
+    iap: mon.iap?.present === 'yes',
+    sub: mon.subscription?.present === 'yes',
+    ads: mon.ads?.in_app_exposure || 'unknown',
+    kinds: new Set((item.tiers || []).map((tier) => tier.kind).filter(Boolean)),
+  };
+}
+
+function jaccardSets(a, b) {
+  if (!a.size && !b.size) return 1;
+  const union = new Set([...a, ...b]);
+  let shared = 0;
+  for (const value of union) if (a.has(value) && b.has(value)) shared += 1;
+  return union.size ? shared / union.size : 1;
+}
+
+function curatedScoreOf(item, other) {
+  let best = null;
+  for (const [source, target] of [[item, other], [other, item]]) {
+    for (const row of source?.encyclopedia?.related || []) {
+      if (row?.id !== target.id) continue;
+      const weight = RELATION_WEIGHT[row.relation] ?? 0.4;
+      best = best === null ? weight : Math.max(best, weight);
+    }
+  }
+  return best;
+}
+
 /**
- * 같은 비교군 안의 대체제 — 거름·조건부 항목 상세 하단에 붙인다.
+ * 두 항목의 결이 얼마나 가까운가 (0~1) — 같은 비교군 안에서만 쓴다.
+ * 반환: { score, parts, shared } — shared 는 화면에 '왜 가까운지' 적을 공통 항목.
+ */
+export function similarityBetween(item, other, space) {
+  const total = space.total || 1;
+  const parts = {};
+  parts.curated = curatedScoreOf(item, other);
+  parts.genre = weightedJaccard(tokenSet(item.genres), tokenSet(other.genres), space.genreDf, total);
+  parts.tag = weightedJaccard(tokenSet(item.taste_tags), tokenSet(other.taste_tags), space.tagDf, total);
+  parts.keyword = weightedJaccard(
+    tokenSet([...(item.keywords || []), ...(item.aliases || [])]),
+    tokenSet([...(other.keywords || []), ...(other.aliases || [])]),
+    new Map(),
+    1,
+  );
+  const arenasA = new Set(item.arenas || []);
+  const arenasB = new Set(other.arenas || []);
+  parts.arena = arenasA.size || arenasB.size ? jaccardSets(arenasA, arenasB) : null;
+  parts.category = item.category === other.category ? 1 : 0;
+
+  const moneyA = moneyShapeOf(item);
+  const moneyB = moneyShapeOf(other);
+  const kindSim = jaccardSets(moneyA.kinds, moneyB.kinds);
+  const bandA = priceBandOf(item);
+  const bandB = priceBandOf(other);
+  const priceSim = bandA === null || bandB === null ? 1 : Math.max(0, 1 - Math.abs(bandA - bandB) / 5);
+  const flagKeys = ['iap', 'sub', 'ads'];
+  const flagSim = flagKeys.filter((key) => moneyA[key] === moneyB[key]).length / flagKeys.length;
+  parts.money = kindSim * 0.5 + priceSim * 0.3 + flagSim * 0.2;
+
+  // 플랫폼 — 후보가 '내가 쓰는 플랫폼'을 덮는지를 중요하게 본다. 더 많은 플랫폼을 지원한다고
+  // 결이 멀어지지 않도록(예: Linux·macOS를 더 지원하는 VN) 포함도(containment)를 함께 쓴다.
+  const platformsA = new Set(item.platforms || []);
+  const platformsB = new Set(other.platforms || []);
+  let covered = 0;
+  for (const platform of platformsA) if (platformsB.has(platform)) covered += 1;
+  const containment = platformsA.size ? covered / platformsA.size : 1;
+  parts.platform = jaccardSets(platformsA, platformsB) * 0.4 + containment * 0.6;
+  parts.verified = reviewTierOf(item) === reviewTierOf(other) ? 1 : 0;
+  // 첫 장르는 데이터에서 그 항목을 정의하는 장르다 — '노트'가 겹치는 편악 앱과 '생산성'만 겹치는 앱을 가른다.
+  const firstA = normToken(String((item.genres || [])[0] || '').replace(SIM_PAREN, ''));
+  const firstB = normToken(String((other.genres || [])[0] || '').replace(SIM_PAREN, ''));
+  parts.primary = firstA && firstB && firstA === firstB ? 1 : 0;
+
+  let num = 0;
+  let den = 0;
+  for (const [key, weight] of Object.entries(SIMILARITY_WEIGHTS)) {
+    const value = parts[key];
+    if (value === null || value === undefined) continue;
+    num += value * weight;
+    den += weight;
+  }
+  const genres = sharedLabels(item.genres, other.genres);
+  const tags = (item.taste_tags || []).filter((tag) => (other.taste_tags || []).includes(tag));
+  return { score: den > 0 ? num / den : 0, parts, shared: { genres, tags } };
+}
+
+/**
+ * 같은 비교군 안의 대체제 — 거름·조건부 항목 상세 하단과 추천 항목의 '같은 자리의 대안'에 붙인다.
  * 다른 비교군·도메인으로는 건너뛰지 않고, 추천 판정인 티어가 하나라도 있는 항목만 돌려준다.
  * 티어가 여러 개면(예: PC 1회 구매 + 모바일 무료) 추천 판정인 티어 중 점수가 가장 높은 것을 쓴다 —
  * 최소 비용 경로(recommended_path)가 조건부인 경우에도 그 항목을 대체제로 보여주기 위해서다.
+ *
+ * v3.61 — 정렬은 판정 점수 하나가 아니라 유사도(결)를 앞세우고 점수로 보정한다.
+ * v3.59 — 미검수(auto_fact)는 판정이 없으므로 후보에서 빠진다(검수 완료가 항상 우선).
  */
 export function alternatives(item, pool, settings) {
   const arenas = new Set(item?.arenas || []);
+  const space = buildSimilaritySpace(pool || []);
   return (pool || [])
     .filter((other) => other.id !== item.id && (other.arenas || []).some((id) => arenas.has(id)))
-    // v3.59 — 미검수(auto_fact)는 판정이 없으므로 '추천 대체제'로 내세우지 않는다.
     .filter((other) => isReviewed(other))
     .map((other) => {
       const evaluated = (other.tiers || []).map((tier) => ({ tier, evaluation: evaluateTier(other, tier, settings) }));
       const recommended = evaluated
         .filter((row) => row.evaluation.verdict === 'recommend')
         .sort((a, b) => (b.evaluation.score ?? -1) - (a.evaluation.score ?? -1))[0];
-      if (recommended) return { item: other, tier: recommended.tier, evaluation: recommended.evaluation };
-      const fallbackTier = recommendedTier(other) || (other.tiers || [])[0];
-      const fallbackRow = evaluated.find((row) => row.tier === fallbackTier);
+      const picked = recommended || {
+        tier: recommendedTier(other) || (other.tiers || [])[0],
+        evaluation: null,
+      };
+      const fallbackRow = evaluated.find((row) => row.tier === picked.tier);
+      const sim = similarityBetween(item, other, space);
       return {
         item: other,
-        tier: fallbackTier,
-        evaluation: fallbackRow ? fallbackRow.evaluation : evaluateTier(other, fallbackTier, settings),
+        tier: picked.tier,
+        evaluation: picked.evaluation || (fallbackRow ? fallbackRow.evaluation : evaluateTier(other, picked.tier, settings)),
+        similarity: sim.score,
+        similarityParts: sim.parts,
+        shared: sim.shared,
       };
     })
     .filter((row) => row.evaluation.verdict === 'recommend')
-    .sort((a, b) => (b.evaluation.score ?? -1) - (a.evaluation.score ?? -1));
+    .map((row) => ({
+      ...row,
+      rank: row.similarity * SIMILARITY_RANK_WEIGHT +
+        ((row.evaluation.score ?? 0) / 100) * SIMILARITY_SCORE_WEIGHT,
+    }))
+    .sort((a, b) => b.rank - a.rank || b.similarity - a.similarity ||
+      (b.evaluation.score ?? -1) - (a.evaluation.score ?? -1));
 }
 
 /** 비교 표에 쓸 하드 필터 적중 목록(유효 상태 기준, 거름으로 잡힌 것). */
@@ -604,15 +828,21 @@ export function monetizationImpactOf(evaluation) {
 
 /** 공유·복사용 한 줄 요약 텍스트. */
 export function summaryText(item, tier, evaluation, options = {}) {
+  // v3.59 — 미검수(auto_fact)에는 판정을 붙이지 않는다. 공유 요약도 같은 경계를 지킨다.
+  const pending = isPending(item);
   const verdict = VERDICT_META[evaluation.verdict] || VERDICT_META.conditional;
   const parts = [
-    `${item.name} — ${verdict.emoji} ${verdict.label}`,
-    t('summary.score', { score: evaluation.score != null ? evaluation.score.toFixed(1) : '—' }),
+    `${item.name} — ${pending ? t('summary.pending') : `${verdict.emoji} ${verdict.label}`}`,
+    item.one_liner ? item.one_liner : '',
+    pending
+      ? t('summary.pendingScore', { score: evaluation.score != null ? evaluation.score.toFixed(1) : '—' })
+      : t('summary.score', { score: evaluation.score != null ? evaluation.score.toFixed(1) : '—' }),
     tier?.label ? t('summary.tier', { tier: tier.label }) : '',
     (evaluation.axisStates || [])
       .filter((axis) => !axis.profileScoped)
       .map((axis) => `${axis.label} ${axis.score ?? '—'}`)
       .join(' · '),
+    pending ? '' : '',
     (evaluation.optionalFails || []).length
       ? t('summary.optional', { list: evaluation.optionalFails.map((f) => f.label).join(', ') })
       : '',

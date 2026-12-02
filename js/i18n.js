@@ -553,6 +553,8 @@ const M = {
   'fresh.unknown': ['평가일 미확인', 'Assessment date unknown'],
   'filter.noVerdict': ['이 티어에는 판정이 없습니다.', 'No filter verdict recorded for this tier.'],
   'summary.score': ['가중 점수 {score}', 'Weighted score {score}'],
+  'summary.pending': ['미검수 — 판정 보류', 'Unverified — verdict withheld'],
+  'summary.pendingScore': ['참고 점수 {score} (판정 아님)', 'Reference score {score} (not a verdict)'],
   'summary.tier': ['대표 티어 {tier}', 'Flagship tier {tier}'],
   'summary.optional': ['선택 과금: {list} (무과금 플레이 가능)', 'Optional spend: {list} (playable free)'],
   'summary.filters': ['걸린 필터: {list}', 'Filters hit: {list}'],
@@ -669,10 +671,17 @@ const M = {
   /* 06 대체제 */
   'alt.scope': ['{arena} 안에서만', '{arena} only'],
   'alt.note': [
-    '다른 분야로 건너뛰지 않습니다. 같은 자리를 두고 겨루는 대체제 중 지금 내 기준에서 추천 판정인 항목만 점수 순으로 보여줍니다.',
-    'No jumping across fields. Among true alternatives for the same slot, only the ones recommended under your current criteria, by score.',
+    '다른 분야로 건너뛰지 않습니다. 같은 자리를 두고 겨루는 대체제 중 지금 내 기준에서 추천 판정인 항목만 보여줍니다. 순서는 결 — 장르·취향 태그·과금 구조·플랫폼이 겹치는 정도 — 를 먼저 보고, 그다음 판정 점수로 보정합니다. 도감이 사람 손으로 적은 관련작은 가장 강한 신호로 씁니다.',
+    'No jumping across fields. Among true alternatives for the same slot, only the ones recommended under your current criteria. Ordering puts fit first — shared genres, taste tags, pricing structure and platforms — then adjusts by verdict score. Hand-curated related works are the strongest signal.',
   ],
   'alt.see': ['보기 →', 'Open →'],
+  'alt.sim': ['결 {score}', 'Fit {score}'],
+  'alt.simTitle': ['같은 비교군 안 유사도 {score}/100 — {why}', 'Similarity inside the arena {score}/100 — {why}'],
+  'alt.whyGenres': ['공통 장르 {list}', 'shared genres {list}'],
+  'alt.whyTags': ['공통 취향 태그 {list}', 'shared taste tags {list}'],
+  'alt.whyCurated': ['도감이 직접 적은 관련작', 'curated related work in the encyclopedia'],
+  'alt.whyMoney': ['같은 과금·가격 구조', 'same pricing structure'],
+  'alt.whySameArena': ['같은 비교군', 'same arena'],
 
   /* 07 리뷰 */
   'reviews.minSample': ['최소 표본 {n}건 {state}', 'Minimum sample {n} {state}'],

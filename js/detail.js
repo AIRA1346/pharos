@@ -726,6 +726,20 @@ function sourceChips(ids, item) {
 }
 
 /* --- 06 대체제 --- */
+function similarityTitle(entry) {
+  const bits = [];
+  if (entry.shared?.genres?.length) bits.push(t('alt.whyGenres', { list: entry.shared.genres.join(' · ') }));
+  if (entry.shared?.tags?.length) {
+    bits.push(t('alt.whyTags', { list: entry.shared.tags.map((tag) => labeled('tag', tag, tag)).join(' · ') }));
+  }
+  if ((entry.similarityParts?.curated ?? 0) >= 0.5) bits.push(t('alt.whyCurated'));
+  if ((entry.similarityParts?.money ?? 0) >= 0.9) bits.push(t('alt.whyMoney'));
+  return t('alt.simTitle', {
+    score: Math.round((entry.similarity || 0) * 100),
+    why: bits.length ? bits.join(' — ') : t('alt.whySameArena'),
+  });
+}
+
 function sectionAlternatives(view) {
   const item = view.item;
   // v3.59 — 미검수 항목에는 판정이 없으므로 '대체제'를 권하지 않는다(검수 후 조건부·거름이면 다시 보인다).
@@ -741,18 +755,20 @@ function sectionAlternatives(view) {
     <p class="m-sec-note">${esc(t('alt.note'))}</p>
     <div class="alt-list">
       ${alts
-        .map(
-          ({ item: alt, tier, evaluation }) => `
+        .map((entry) => {
+          const { item: alt, tier, evaluation, similarity } = entry;
+          return `
         <button type="button" class="alt-row" data-action="item" data-item="${esc(alt.id)}">
           <span class="alt-name">${iconHtml(alt, 'small')}<span class="search-row-text">${esc(alt.name)}</span></span>
           <span class="alt-tier">${esc(tier?.label || '')}</span>
+          <span class="alt-sim" title="${esc(similarityTitle(entry))}">${esc(t('alt.sim', { score: Math.round((similarity || 0) * 100) }))}</span>
           <span class="alt-score">${evaluation.score?.toFixed(1) ?? '—'}</span>
           <span class="verdict verdict--${engine.VERDICT_META[evaluation.verdict].tone}">${engine.VERDICT_META[evaluation.verdict].emoji} ${
             engine.VERDICT_META[evaluation.verdict].label
           }</span>
           <span class="alt-more">${esc(t('alt.see'))}</span>
-        </button>`,
-        )
+        </button>`;
+        })
         .join('')}
     </div>
   </section>`;
