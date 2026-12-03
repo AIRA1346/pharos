@@ -30,11 +30,12 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
   `?` 메뉴에 **`제보·요청`** 항목(말풍선 아이콘, 새 탭)을 넣어 유형을 직접 고르는 기본 폼을 연다.
   방법론 F(독립성) 아래에는 **정정 제보 · 작품 추가 요청 · 기능·UI 의견 / 버그 제보** 세 링크를 유형별 프리필로 나란히 두었다.
   폼 자체는 한국어이므로 유형 값은 화면 언어와 무관하게 한국어 옵션 문구 그대로 보낸다(EN 화면에서도 `Report a correction` 라벨 + 같은 프리필).
-- **③ `pharos.akashalibrary.com` (DNS 준비 전이라 파일은 잠시 빼 둠)** — index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 를 새 주소로 바꿨다.
+- **③ `pharos.akashalibrary.com` (DNS 준비 전 — CNAME 은 빼 두고, 메타 URL 4곳도 옛 주소로 임시 복구)** — index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 를 새 주소로 바꿨다가, DNS 가 아직 파킹(`207.207.210.23/36/50` · 모든 경로 302 → `akashalibrary-com.l.ink`)이라 공유 카드·검색 결과가 죽은 주소를 가리키지 않도록 **네 곳 모두 `https://aira1346.github.io/pharos/` 로 임시 복구**해 두었다.
   공유 복사·딥링크는 원래 `location.origin` 기반이라 손대지 않았고, `data/` 안의 `pharos-record` 출처 URL(자체 기록)도 그대로 둔다.
   `CNAME` 파일(`pharos.akashalibrary.com`)을 v3.69 커밋에 넣었더니 **GitHub Pages 가 저장소 파일만 보고 커스텀 도메인을 스스로 켰고**(`cname` = pharos.akashalibrary.com · `https_enforced` true→false),
   그 순간 `aira1346.github.io/pharos/` 가 전 경로 `301 → http://pharos.akashalibrary.com/` 로 넘어가 **DNS 가 없는 동안 라이브가 내려갔다**. 그래서 같은 날 후속 커밋에서 `CNAME` 을 빼 되돌렸다(파일 내용은 `projects/pharos/CNAME.pending` 에 보관).
-  새 주소로 옮기는 순서 — ① Cloudflare DNS 에 `pharos` CNAME → `aira1346.github.io`(프록시 끔) ② `CNAME.pending` 을 `CNAME` 으로 되살려 푸시 ③ Pages 가 도메인을 검증하면 `https_enforced` 다시 켜기 ④ `curl -I` 로 `https://pharos.akashalibrary.com/` 200 확인.
+  새 주소로 옮기는 순서 — ① Cloudflare DNS 에 `pharos` CNAME → `aira1346.github.io`(프록시 끔) ② **한 커밋으로** `CNAME.pending` 을 `CNAME` 으로 되살리고 index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 네 곳을 `https://pharos.akashalibrary.com/`(이미지는 `…/assets/brand/og-image.png`)으로 되돌리기 — 둘을 따로 하면 그 사이 라이브가 죽거나 공유 카드가 엉뚱한 주소를 가리킨다 ③ Pages 가 도메인을 검증하면 `https_enforced` 다시 켜기 ④ `curl -I` 로 `https://pharos.akashalibrary.com/` 200 · `curl -s` 로 `og:image` 가 새 주소인지 확인.
+  임시 복구 상태의 계약은 `smoke_v61`(og:image·og:url = `https://aira1346.github.io/pharos/`)과 `smoke_v69`(메타 4곳 같은 주소 · `CNAME` 미게시 · `CNAME.pending` 보관)가 지킨다. 주소를 되돌릴 때는 두 스크립트의 `SITE`/`base` 상수를 같은 커밋에서 함께 바꾼다.
 - **④ 검증** — `schema/validate.py` PASS(19,618종 · 음성 테스트 37/37 · web/ 사본 일치) ·
   `check_en_leaks.py --all` 한글 잔존 0건 · 신규 `smoke_v69` 40/40(프리필 쿼리·EN·모바일·CNAME 서빙) ·
   v60 15/15 · v61 56/56(도메인 단언을 새 주소로 갱신) · v62 25/25 · v63 22/22 · v64 29/29 · v65 39/39 · v66 14/14 · 콘솔 오류 0건.
