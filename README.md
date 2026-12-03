@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v3.68 (UI/UX 2·3단계 — View Transitions·한국어 조판·포커스 링 · 등대·도감·상세 여백 · 19,618종 · KO/EN · 기준표 v1.2.0 · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v3.69 (제보·요청 창구를 구글 폼으로 · pharos.akashalibrary.com CNAME · 19,618종 · KO/EN · 기준표 v1.2.0 · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 점수·신호·판정은 전부 브라우저에서 `schema/item.schema.json` 의
@@ -15,6 +15,30 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v3.69 — 제보·요청 창구를 구글 폼으로 · 커스텀 도메인 pharos.akashalibrary.com (2026-12-03)
+
+**판정 오류를 알리려면 GitHub 계정과 이슈 작성법이 필요했다. 이제 로그인 없이 열리는 구글 폼 하나로 모으고,
+공식 주소를 `pharos.akashalibrary.com` 으로 옮길 준비를 마쳤다.**
+
+- **① 정정 제보 = 구글 폼(로그인 불필요)** — v3.68 까지 상세 모달의 `정정 제보` 는 `github.com/AIRA1346/pharos` 의 이슈 작성 페이지(`correction.yml`)를 열었다.
+  GitHub 계정이 없거나 이슈 양식을 모르는 사람은 그 창구를 쓸 수 없었다. 이제 `js/feedback.js` 가
+  게시된 구글 폼(`docs.google.com/forms/d/e/1FAIpQLSfhX0kjzgJsAkPQCtD4ivcZ48zpsrx-aiSFjKC8m8dID7wvpg`)에
+  `usp=pp_url` 로 **유형(`entry.693599656`) = 정보/판정 정정 제보** · **작품 이름 · ID(`entry.969410051`) = `{이름} ({id})`** 를 미리 채워 연다.
+  폼 설정은 응답자 = 링크가 있는 모든 사용자(이메일 주소 수집 없음, 응답 1회 제한 없음)다.
+- **② 일반 의견·작품 추가 요청** — 상세 06 의견 섹션의 정정 안내도 같은 폼을 가리키고,
+  `?` 메뉴에 **`제보·요청`** 항목(말풍선 아이콘, 새 탭)을 넣어 유형을 직접 고르는 기본 폼을 연다.
+  방법론 F(독립성) 아래에는 **정정 제보 · 작품 추가 요청 · 기능·UI 의견 / 버그 제보** 세 링크를 유형별 프리필로 나란히 두었다.
+  폼 자체는 한국어이므로 유형 값은 화면 언어와 무관하게 한국어 옵션 문구 그대로 보낸다(EN 화면에서도 `Report a correction` 라벨 + 같은 프리필).
+- **③ `pharos.akashalibrary.com`** — `CNAME` 파일을 추가하고 index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 를 새 주소로 바꿨다.
+  공유 복사·딥링크는 원래 `location.origin` 기반이라 손대지 않았다. `data/` 안의 `pharos-record` 출처 URL(자체 기록)도 그대로 둔다.
+  **Cloudflare DNS 의 `pharos` CNAME 레코드는 사용자가 직접 넣을 예정**이라, 그 전까지는 `aira1346.github.io/pharos/` 가 계속 서빙되고
+  GitHub Pages 의 `cname` 도 비어 있다(DNS 전에 켜면 GitHub 이 도메인 검증에 실패한다).
+- **④ 검증** — `schema/validate.py` PASS(19,618종 · 음성 테스트 37/37 · web/ 사본 일치) ·
+  `check_en_leaks.py --all` 한글 잔존 0건 · 신규 `smoke_v69` 40/40(프리필 쿼리·EN·모바일·CNAME 서빙) ·
+  v60 15/15 · v61 56/56(도메인 단언을 새 주소로 갱신) · v62 25/25 · v63 22/22 · v64 29/29 · v65 39/39 · v66 14/14 · 콘솔 오류 0건.
+  게시 폼을 실제로 열어 **라디오 `정보/판정 정정 제보` 선택 · `Hollow Knight (hollow-knight)` 입력**을 눈으로 확인했고,
+  나머지 두 유형도 각각 선택되는 것을 확인해 스크린샷을 남겼다(`live/v69-form-prefill-correction.png`).
 
 ## v3.68 — UI/UX 2·3단계: View Transitions·한국어 조판·포커스 링 + 등대·도감·상세 여백 (2026-12-03)
 

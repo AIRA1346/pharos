@@ -4794,6 +4794,9 @@ html[data-theme="light"] .enc-done-chip {
 }
 .help-item:hover { background: var(--card-2); color: var(--ink); }
 .help-item:focus-visible { outline: 2px solid var(--beam); outline-offset: -2px; color: var(--ink); }
+/* v3.69 — 제보·요청 항목은 새 탭 링크(<a>)다. 전역 `a:hover` 밑줄을 끄고 외부 표시만 오른쪽에 둔다. */
+.help-item--link, .help-item--link:hover { text-decoration: none; }
+.help-ext { flex: none; color: var(--muted); font-size: 11px; line-height: 1; }
 .help-ico {
   flex: none;
   display: grid;

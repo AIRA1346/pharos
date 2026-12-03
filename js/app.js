@@ -23,6 +23,7 @@ import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclope
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
 import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick, lhPokeMark, lhSetStep, lhSkipComplete, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
 import { hydrateIcons, setIcon } from './icons.js';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js';
 import { startViewTransition, viewTransitionsReady } from './vt.js';
 
 document.getElementById('bootNote')?.remove();
@@ -82,6 +83,8 @@ async function init() {
   initTheme();
   applyStaticI18n();
   hydrateIcons();
+  // v3.69 — 제보·요청 링크의 주소는 js/feedback.js 하나에서 온다(위치를 옮겨도 링크가 따라간다).
+  if ($('feedbackBtn')) $('feedbackBtn').href = openFormUrl();
   applyDocumentLang();
   bindEvents();
   showSkeleton(6);
@@ -963,6 +966,11 @@ function buildMethodBody() {
       <div class="callout callout--ok">
         ${t('method.f.body')}
       </div>
+      <p class="m-sec-note">${t('method.f.links', {
+        correction: formUrl({ type: FORM_TYPE.correction }),
+        request: formUrl({ type: FORM_TYPE.request }),
+        opinion: formUrl({ type: FORM_TYPE.opinion }),
+      })}</p>
     </section>
 
     <section class="m-sec">
@@ -1107,6 +1115,8 @@ function bindEvents() {
   document.addEventListener('change', onChange);
   $('themeToggle')?.addEventListener('click', toggleTheme);
   $('helpBtn')?.addEventListener('click', () => toggleHelpMenu());
+  // v3.69 — 제보·요청은 구글 폼(로그인 불필요)으로 연다. 새 탭이라 팝업은 닫아 둔다.
+  $('feedbackBtn')?.addEventListener('click', () => closeHelpMenu());
   $('tuneBtn')?.addEventListener('click', () => {
     closeHelpMenu();
     if ($('tuneDrawer').hidden) openTune();

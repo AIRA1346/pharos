@@ -21,6 +21,8 @@ const LUCIDE_PATHS = {
   'circle-question-mark': `<circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/>`,
   /* 내 기준 미세조정 */
   'sliders-horizontal': `<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>`,
+  /* 제보·요청 (v3.69) — 말풍선 */
+  'message-circle': `<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>`,
   /* 추천 */
   compass: `<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>`,
   /* 도감 */

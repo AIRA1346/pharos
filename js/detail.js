@@ -10,6 +10,7 @@ import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, isWorkDomai
 import { computeViews, freshnessChip, maintenanceChip, reviewTierChip, ring, storeStarsLabel, storeStarsText } from './catalog.js';
 import { render, syncUrl } from './app.js';
 import { icon } from './icons.js';
+import { correctionFormUrl } from './feedback.js';
 import { iconOf, startViewTransition } from './vt.js';
 
 /**
@@ -166,16 +167,8 @@ function hideDetail(silent = false) {
 }
 
 function correctionUrl(item) {
-  const title = encodeURIComponent(t('correction.title', { name: item.name, id: item.id }));
-  const body = encodeURIComponent(
-    t('correction.body', {
-      name: item.name,
-      id: item.id,
-      arenas: (item.arenas || []).join(', '),
-      date: item.assessed_at,
-    }),
-  );
-  return `https://github.com/AIRA1346/pharos/issues/new?template=correction.yml&title=${title}&body=${body}`;
+  // v3.69 — GitHub 이슈 작성 페이지 대신 구글 폼. 유형과 `작품 이름 · ID` 를 미리 채운다.
+  return correctionFormUrl(item);
 }
 
 /* --- 📖 기본 정보 · 사전 --- */

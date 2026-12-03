@@ -35,6 +35,11 @@ const M = {
   'nav.bookmarks': ['보관함', 'Saved'],
   'nav.method': ['방법론', 'Method'],
   'nav.tune': ['내 기준 미세조정', 'Tune my criteria'],
+  'nav.feedback': ['제보·요청', 'Feedback & requests'],
+  'nav.feedback.title': [
+    '정정 제보 · 작품 추가 요청 · 기능·UI 의견 / 버그 제보 — 구글 폼으로 열립니다(로그인 불필요)',
+    'Corrections, item requests and UI opinions or bug reports — opens a Google Form, no sign-in needed',
+  ],
   'nav.help.toggle': ['보관함 · 방법론 · 내 기준 미세조정', 'Saved, method and criteria'],
   'nav.help.menu': ['파로스 안내와 도구', 'Pharos help and tools'],
   'nav.theme.dark': ['다크', 'Dark'],
@@ -102,11 +107,8 @@ const M = {
   'tiers.weakEvidence': ['근거 약함', 'weak evidence'],
   'bookmark.on': ['보관됨', 'Saved'],
   'bookmark.off': ['보관', 'Save'],
-  'correction.title': ['[정정] {name} ({id})', '[Correction] {name} ({id})'],
-  'correction.body': [
-    '대상 항목: {name} ({id})\n비교군: {arenas}\n평가일: {date}\n\n정정할 내용:\n\n근거 URL:\n\n',
-    'Entry: {name} ({id})\nArena: {arenas}\nAssessed: {date}\n\nWhat needs correcting:\n\nEvidence URL:\n\n',
-  ],
+  /* v3.69 — GitHub 이슈 작성 페이지를 쓰던 정정 제보 문구(제목·본문 템플릿)는 구글 폼으로 바꾸면서 지웠다.
+     상세의 `정정 제보` 는 js/feedback.js 가 유형과 `작품 이름 · ID` 를 미리 채운 링크를 만든다. */
   'home.domainAll': ['전체', 'All'],
   'home.genreEmpty': ['이 도메인에는 아직 비교군이 없습니다.', 'No arenas in this domain yet.'],
   'home.gapTitle': ['별점은 높은데 거름 판정', 'High stars, filtered out'],
@@ -1050,6 +1052,11 @@ const M = {
   'method.f.body': [
     '<b>파로스는 어필리에이트 링크·유료 광고·협찬 배치를 쓰지 않습니다.</b> 순위·판정·점수는 어떤 대가와도 무관하며, 스토어 이미지도 복제하지 않고 텍스트·수치·공식 링크만 씁니다. 판정이 틀렸거나 낡았다면 누구나 근거와 함께 정정을 제보할 수 있습니다.',
     '<b>Pharos uses no affiliate links, paid advertising or sponsored placements.</b> Rankings, verdicts and scores are independent of any payment; store imagery is not copied — only text, numbers and official links. Anyone can report a correction with evidence if a verdict is wrong or stale.',
+  ],
+  /* v3.69 — 창구는 구글 폼 하나. 유형별로 미리 골라 둔 링크를 나란히 둔다(로그인·계정 불필요). */
+  'method.f.links': [
+    '<b>의견·제보</b> — <a href="{correction}" target="_blank" rel="noopener noreferrer">정정 제보</a> · <a href="{request}" target="_blank" rel="noopener noreferrer">작품 추가 요청</a> · <a href="{opinion}" target="_blank" rel="noopener noreferrer">기능·UI 의견 / 버그 제보</a>. 모두 구글 폼으로 열리며 로그인이나 GitHub 계정은 필요 없습니다.',
+    '<b>Feedback</b> — <a href="{correction}" target="_blank" rel="noopener noreferrer">report a correction</a> · <a href="{request}" target="_blank" rel="noopener noreferrer">request an item</a> · <a href="{opinion}" target="_blank" rel="noopener noreferrer">UI opinion or bug report</a>. Each opens a Google Form; no sign-in or GitHub account needed.',
   ],
   'method.g.title': ['용어 도움말', 'Glossary'],
   'method.g.evidence': ['근거 등급', 'Evidence grade'],
