@@ -5296,3 +5296,10 @@ textarea:focus-visible {
 @media (max-width: 420px) {
   .modal-actions .ghost-btn { padding: 8px 8px; }
 }
+
+/* 상세 머리 액션 줄: 개발사·장르 줄이 길면 flex 기본값(shrink 1) 때문에 액션 묶음이
+   줄어들어 북마크만 다음 줄로 떨어졌다(Hades 실측). 액션 줄은 줄지 않게 고정하고,
+   긴 메타 줄은 제목 쪽에서 접히게 한다. 모바일은 액션 줄이 자기 줄을 쓰므로 그대로. */
+@media (min-width: 721px) {
+  .modal-head .modal-actions { flex: 0 0 auto; }
+}
