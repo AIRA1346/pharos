@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v3.69 (제보·요청 창구를 구글 폼으로 · pharos.akashalibrary.com CNAME · 19,618종 · KO/EN · 기준표 v1.2.0 · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v3.69 (제보·요청 창구를 구글 폼으로 · pharos.akashalibrary.com 주소 전환 준비 · 19,618종 · KO/EN · 기준표 v1.2.0 · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 점수·신호·판정은 전부 브라우저에서 `schema/item.schema.json` 의
@@ -16,7 +16,7 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
 
-## v3.69 — 제보·요청 창구를 구글 폼으로 · 커스텀 도메인 pharos.akashalibrary.com (2026-12-03)
+## v3.69 — 제보·요청 창구를 구글 폼으로 · 새 주소 pharos.akashalibrary.com 전환 준비 (2026-12-03)
 
 **판정 오류를 알리려면 GitHub 계정과 이슈 작성법이 필요했다. 이제 로그인 없이 열리는 구글 폼 하나로 모으고,
 공식 주소를 `pharos.akashalibrary.com` 으로 옮길 준비를 마쳤다.**
@@ -30,10 +30,11 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
   `?` 메뉴에 **`제보·요청`** 항목(말풍선 아이콘, 새 탭)을 넣어 유형을 직접 고르는 기본 폼을 연다.
   방법론 F(독립성) 아래에는 **정정 제보 · 작품 추가 요청 · 기능·UI 의견 / 버그 제보** 세 링크를 유형별 프리필로 나란히 두었다.
   폼 자체는 한국어이므로 유형 값은 화면 언어와 무관하게 한국어 옵션 문구 그대로 보낸다(EN 화면에서도 `Report a correction` 라벨 + 같은 프리필).
-- **③ `pharos.akashalibrary.com`** — `CNAME` 파일을 추가하고 index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 를 새 주소로 바꿨다.
-  공유 복사·딥링크는 원래 `location.origin` 기반이라 손대지 않았다. `data/` 안의 `pharos-record` 출처 URL(자체 기록)도 그대로 둔다.
-  **Cloudflare DNS 의 `pharos` CNAME 레코드는 사용자가 직접 넣을 예정**이라, 그 전까지는 `aira1346.github.io/pharos/` 가 계속 서빙되고
-  GitHub Pages 의 `cname` 도 비어 있다(DNS 전에 켜면 GitHub 이 도메인 검증에 실패한다).
+- **③ `pharos.akashalibrary.com` (DNS 준비 전이라 파일은 잠시 빼 둠)** — index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 를 새 주소로 바꿨다.
+  공유 복사·딥링크는 원래 `location.origin` 기반이라 손대지 않았고, `data/` 안의 `pharos-record` 출처 URL(자체 기록)도 그대로 둔다.
+  `CNAME` 파일(`pharos.akashalibrary.com`)을 v3.69 커밋에 넣었더니 **GitHub Pages 가 저장소 파일만 보고 커스텀 도메인을 스스로 켰고**(`cname` = pharos.akashalibrary.com · `https_enforced` true→false),
+  그 순간 `aira1346.github.io/pharos/` 가 전 경로 `301 → http://pharos.akashalibrary.com/` 로 넘어가 **DNS 가 없는 동안 라이브가 내려갔다**. 그래서 같은 날 후속 커밋에서 `CNAME` 을 빼 되돌렸다(파일 내용은 `projects/pharos/CNAME.pending` 에 보관).
+  새 주소로 옮기는 순서 — ① Cloudflare DNS 에 `pharos` CNAME → `aira1346.github.io`(프록시 끔) ② `CNAME.pending` 을 `CNAME` 으로 되살려 푸시 ③ Pages 가 도메인을 검증하면 `https_enforced` 다시 켜기 ④ `curl -I` 로 `https://pharos.akashalibrary.com/` 200 확인.
 - **④ 검증** — `schema/validate.py` PASS(19,618종 · 음성 테스트 37/37 · web/ 사본 일치) ·
   `check_en_leaks.py --all` 한글 잔존 0건 · 신규 `smoke_v69` 40/40(프리필 쿼리·EN·모바일·CNAME 서빙) ·
   v60 15/15 · v61 56/56(도메인 단언을 새 주소로 갱신) · v62 25/25 · v63 22/22 · v64 29/29 · v65 39/39 · v66 14/14 · 콘솔 오류 0건.
