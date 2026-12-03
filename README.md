@@ -37,8 +37,9 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
   새 주소로 옮기는 순서 — ① Cloudflare DNS 에 `pharos` CNAME → `aira1346.github.io`(프록시 끔) ② **한 커밋으로** `CNAME.pending` 을 `CNAME` 으로 되살리고 index.html 의 `canonical` · `og:url` · `og:image` · `twitter:image` 네 곳을 `https://pharos.akashalibrary.com/`(이미지는 `…/assets/brand/og-image.png`)으로 되돌리기 — 둘을 따로 하면 그 사이 라이브가 죽거나 공유 카드가 엉뚱한 주소를 가리킨다 ③ Pages 가 도메인을 검증하면 `https_enforced` 다시 켜기 ④ `curl -I` 로 `https://pharos.akashalibrary.com/` 200 · `curl -s` 로 `og:image` 가 새 주소인지 확인.
   임시 복구 상태의 계약은 `smoke_v61`(og:image·og:url = `https://aira1346.github.io/pharos/`)과 `smoke_v69`(메타 4곳 같은 주소 · `CNAME` 미게시 · `CNAME.pending` 보관)가 지킨다. 주소를 되돌릴 때는 두 스크립트의 `SITE`/`base` 상수를 같은 커밋에서 함께 바꾼다.
 - **④ 검증** — `schema/validate.py` PASS(19,618종 · 음성 테스트 37/37 · web/ 사본 일치) ·
-  `check_en_leaks.py --all` 한글 잔존 0건 · 신규 `smoke_v69` 40/40(프리필 쿼리·EN·모바일·CNAME 서빙) ·
-  v60 15/15 · v61 56/56(도메인 단언을 새 주소로 갱신) · v62 25/25 · v63 22/22 · v64 29/29 · v65 39/39 · v66 14/14 · 콘솔 오류 0건.
+  `check_en_leaks.py --all` 한글 잔존 0건 · 신규 `smoke_v69` 42/42(프리필 쿼리·EN·모바일·CNAME 미게시) ·
+  v60 15/15 · v61 56/56(도메인 단언을 임시 주소로 복구) · v62 25/25 · v63 22/22 · v64 29/29 · v65 39/39 · v66 14/14 · 콘솔 오류 0건.
+  메타 URL 임시 복구(같은 날 후속2 커밋 `b5bb611`) 뒤 라이브 `https://aira1346.github.io/pharos/` 재확인 — HTTP 200 · 메타 4곳 모두 `https://aira1346.github.io/pharos/` · `og-image.png` HTTP 200 `image/png` 125KB · 페이지 안에 `akashalibrary` 0건.
   게시 폼을 실제로 열어 **라디오 `정보/판정 정정 제보` 선택 · `Hollow Knight (hollow-knight)` 입력**을 눈으로 확인했고,
   나머지 두 유형도 각각 선택되는 것을 확인해 스크린샷을 남겼다(`live/v69-form-prefill-correction.png`).
 
