@@ -336,7 +336,7 @@ const M = {
   'compare.error': ['비교할 데이터를 불러오지 못했습니다.', 'Could not load the data to compare.'],
 
   /* 정렬 */
-  'sort.score': ['점수 높은 순', 'Highest score'],
+  'sort.score': ['추천 순', 'Recommended first'],
   'sort.scoreAsc': ['점수 낮은 순', 'Lowest score'],
   'sort.risk': ['최근 평가 위험 순', 'Biggest recent drop'],
   'sort.name': ['이름순', 'Name A–Z'],

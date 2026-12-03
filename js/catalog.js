@@ -669,12 +669,42 @@ function worstGap(item) {
   return gaps.length ? Math.min(...gaps) : 0;
 }
 
+/* v3.72 — 추천 목록 순서.
+   점수 하나로만 줄을 세우면 조건부(🟡)가 추천(🟢) 사이로 끼어 올라왔다(101개 비교군 중 55곳에서
+   조건부가 더 높은 순위). 판정(🟢 → 🟡 → 🔴)을 먼저 두고, 같은 판정 안에서는 화면에 보이는
+   점수(소수 1자리) 내림차순으로 세우되 **같은 점수끼리는 근거가 강한 쪽**(A > B > C > 미확인)을
+   앞세운다. 점수가 다르면 근거 등급이 순서를 건드리지 않으므로, 보이는 점수는 언제나 흘러내린다.
+   ('점수 낮은 순'·'이름순'·'위험 순'은 그대로) */
+const VERDICT_RANK = { recommend: 0, conditional: 1, avoid: 2 };
+const GRADE_RANK = { A: 0, B: 1, C: 2, unknown: 3 };
+
+function verdictRankOf(view) {
+  return view.pending ? 3 : VERDICT_RANK[view.recordEval.verdict] ?? 3;
+}
+
+/** 카드에 보이는 점수(소수 1자리) — 이 값이 같을 때만 근거 등급이 순서를 가른다.
+   카드 글자와 같은 규칙(`toFixed(1)`)을 써서, 화면의 숫자와 정렬 키가 어긋나지 않는다. */
+function shownScore(view) {
+  const score = view.recordEval.score;
+  return typeof score === 'number' ? Number(score.toFixed(1)) : -1;
+}
+
+function gradeRankOf(view) {
+  return GRADE_RANK[engine.weakestGradeOf(view.item)] ?? GRADE_RANK.unknown;
+}
+
 function sortViews(views) {
+  const byName = (a, b) => a.item.name.localeCompare(b.item.name, locale());
+  const byScore = (a, b) =>
+    shownScore(b) - shownScore(a) ||
+    gradeRankOf(a) - gradeRankOf(b) ||
+    (b.recordEval.score ?? -1) - (a.recordEval.score ?? -1) ||
+    byName(a, b);
   const sorters = {
-    score: (a, b) => (b.recordEval.score ?? -1) - (a.recordEval.score ?? -1),
-    'score-asc': (a, b) => (a.recordEval.score ?? 999) - (b.recordEval.score ?? 999),
-    risk: (a, b) => a.worstGap - b.worstGap,
-    name: (a, b) => a.item.name.localeCompare(b.item.name, locale()),
+    score: (a, b) => verdictRankOf(a) - verdictRankOf(b) || byScore(a, b),
+    'score-asc': (a, b) => shownScore(a) - shownScore(b) || gradeRankOf(b) - gradeRankOf(a) || byName(a, b),
+    risk: (a, b) => a.worstGap - b.worstGap || byName(a, b),
+    name: byName,
   };
   return [...views].sort(sorters[state.sort] || sorters.score);
 }
