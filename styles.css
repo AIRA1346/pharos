@@ -5048,3 +5048,251 @@ html[data-theme="light"] .enc-pending-chip { background: rgba(255, 255, 255, 0.8
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   v3.68 — UI/UX 2단계: View Transitions · 한국어 조판 · 포커스 링 · P3 색역
+   ========================================================================== */
+
+/* ------------------------------------------------ 1) P3 색역 (Radix 형식)
+   sRGB 값을 먼저 두고(위 :root), P3 를 지원하는 화면에서만 골드·바다색을 조금 더 진하게 덮는다.
+   같은 색상 계열에서 sRGB 경계를 살짝 넘는 좌표라, P3 화면에서는 채도가 올라가고 sRGB 화면에서는
+   브라우저가 가장 가까운 색으로 그린다. 대비는 그대로다 — 골드 위 --on-accent 10.07:1,
+   카드 위 바다색 8.88:1(둘 다 WCAG AA 통과). 라이트 테마(--beam #8f5a0d · --sea #0a6f63)는
+   밝은 배경의 '글자색'이라 sRGB 값을 그대로 둔다. */
+@supports (color: color(display-p3 1 1 1)) {
+  :root {
+    --beam: color(display-p3 0.975 0.7 0.345);
+    --beam-2: color(display-p3 0.99 0.87 0.67);
+    --beam-soft: color(display-p3 0.975 0.7 0.345 / 0.13);
+    --sea: color(display-p3 0.36 0.79 0.705);
+    --sea-soft: color(display-p3 0.36 0.79 0.705 / 0.14);
+  }
+}
+
+/* --------------------------------------------- 2) 한국어 조판 (W3C klreq)
+   · line-break: strict — 닫는 괄호·마침표·쉼표가 줄 머리에 오지 않는다(금칙). 어절 단위로 끊는
+     word-break: keep-all 과 함께 써야 '어절은 통째로, 줄 머리 금칙은 지키는' 한국어 줄바꿈이 된다.
+   · 다크 배경(라이트-온-다크)은 밝은 획이 번져 보인다. 행간을 1.6 → 1.68~1.78 로 조금 풀고,
+     자간은 본문 -0.01em 대신 0 근처로 되돌린다 — 한글은 음수 자간에서 자모가 붙는다.
+   · 제목은 text-wrap: balance(줄 길이 균형), 여러 줄 본문은 pretty(마지막 줄 고아 방지).
+     미지원 브라우저는 이 두 줄을 무시하므로 기존 줄바꿈 그대로다. */
+body { line-break: strict; }
+
+.lede,
+.one-liner,
+.enc-summary p,
+.enc-highlights li,
+.enc-fact dd,
+.m-sec-note,
+.method-version {
+  letter-spacing: 0;
+}
+.lede { line-height: 1.74; text-wrap: pretty; }
+.one-liner { line-height: 1.62; text-wrap: pretty; }
+.enc-summary p { line-height: 1.78; text-wrap: pretty; }
+.enc-highlights li { line-height: 1.68; text-wrap: pretty; }
+.enc-fact dd { line-height: 1.55; }
+.m-sec-note { line-height: 1.7; text-wrap: pretty; }
+.method-version { line-height: 1.6; }
+
+.hero h1,
+.enc-head h1,
+.modal-titles h2,
+.lh-q,
+.lh-pledge-title,
+.m-sec-head h3 {
+  text-wrap: balance;
+}
+
+/* ------------------------------------- 3) 포커스 링 복원 (Radix 7~8단계 역할)
+   검색 입력은 outline: none + 테두리 색 변화뿐이라 키보드 사용자가 위치를 잃었다.
+   입력·선택 컨트롤에는 :focus-visible 링을 되돌린다 — 마우스 클릭에는 그리지 않는다.
+   (알약 전체가 테두리인 홈 검색은 안쪽 input 대신 바깥 알약에 한 번만 링을 건다.) */
+.search input:focus-visible,
+.enc-search input:focus-visible,
+.home-search input:focus-visible,
+.select-row select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+}
+.home-search:has(input:focus-visible) {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+}
+.home-search:has(input:focus-visible) input { outline: none; }
+
+/* --------------------------------- 4) View Transitions (지원 브라우저에서만 동작)
+   ::view-transition-* 는 전환이 일어나는 동안에만 존재한다. 이름을 넘겨받은 요소
+   (목록 카드 포스터 → 상세 모달 아이콘, pharos-morph)는 그룹이 이동·확대되고,
+   나머지 화면은 루트 크로스페이드로 넘어간다. duration 은 모달과 같은 240ms,
+   커브는 1단계에서 정한 --ease-out 을 그대로 쓴다. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-modal);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(pharos-morph) {
+  animation-duration: var(--dur-modal);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(pharos-morph),
+::view-transition-new(pharos-morph) {
+  animation-duration: 120ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   v3.68 — UI/UX 3단계: 등대·도감·상세의 화면별 레이아웃·여백 다듬기
+   --------------------------------------------------------------------------
+   이 블록은 1·2단계 규칙(Emil 모션 토큰 · 포커스 링 · P3 · 한국어 조판)을 건드리지
+   않고, 간격·호흡만 다시 잡는다. 새 전환/애니메이션을 넣지 않으므로 ease 기본값도
+   추가하지 않는다. 화면 폭별 값은 파일 끝에서 다시 정의하므로, 위쪽 미디어쿼리보다
+   이 블록이 항상 마지막에 이긴다(같은 특이도 · 뒤에 옴).
+   ========================================================================== */
+
+/* ---------------------------------------------------- 1. 등대 첫 화면 호흡 */
+
+/* 라벨(LIGHTHOUSE · 등대)은 헤드라인의 이름표다 — 일러스트와 헤드라인 사이에
+   떠 있지 않게 붙이고, 안내문은 두 줄 균형으로 끊는다. 주 행동은 한 단계 띄운다. */
+.lh-landing-kicker { margin-bottom: -10px; }
+.lh-landing-lede { max-width: 56ch; text-wrap: balance; }
+.lh-start { margin-top: clamp(10px, 1.8vh, 16px); }
+
+/* 데스크톱: 첫 화면 위쪽 여백을 줄여 예시 목표의 첫 줄이 화면 안에 걸치게 한다
+   (전에는 목표 탐색 버튼이 접히는 선에 딱 붙어 '아래에 뭐가 있나'가 안 보였다). */
+@media (min-width: 721px) {
+  .lh--landing { padding-top: clamp(6px, 2.4vh, 24px); }
+  .lh-landing { padding-top: clamp(12px, 3.2vh, 44px); gap: clamp(14px, 2.4vh, 24px); }
+  .lh-symbol { margin-bottom: 0; }
+  .lh-landing-title { gap: 6px; }
+}
+
+/* 모바일: 일러스트 위 여백만 조금 덜고, 버튼 앞뒤는 그대로 둔다(엄지 동선 유지). */
+@media (max-width: 720px) {
+  .lh-landing { padding-top: clamp(14px, 3.4vh, 34px); gap: 18px; }
+  .lh-landing-lede { margin-top: 0; }
+  .lh-start { margin-top: 10px; }
+  .lh-samples { margin-top: 10px; }
+}
+
+/* 분야 카드: 라벨 > (무엇을 묻는지) > (설명) 의 3단 위계가 색으로도 읽히게 한다.
+   전에는 설명(hint, 10.5px)이 요약(sub, 11.5px)보다 밝아 순서가 뒤집혀 보였다. */
+.lh-cat-sub { color: var(--ink-2); font-weight: 600; }
+.lh-cat-hint { color: var(--muted); }
+@media (min-width: 721px) {
+  .lh-cat { padding: 14px 16px; gap: 3px; }
+}
+@media (max-width: 720px) {
+  .lh-cat { padding: 12px 13px; gap: 3px; }
+  .lh-cat-hint { margin-top: 1px; }
+}
+
+/* 위저드: 모바일에서는 화면 세로 가운데 정렬로 진행바가 탭 아래 100px 넘게
+   떨어져 있었다 — 짧은 단계(1·2)는 위에서 시작하게 한다. 분야 선택(lh--category)은
+   원래 위에서 시작하므로 건드리지 않는다(여백이 더 붙으면 390px에서 6px 스크롤). */
+@media (max-width: 720px) {
+  .lh--step1, .lh--step2, .lh--step3 {
+    align-content: start;
+    min-height: auto;
+    padding-top: clamp(10px, 2.4vh, 22px);
+  }
+  .lh-stepper { min-height: 20px; }
+}
+
+/* 결과 카드: 모바일에서 카드 세 덩어리(머리·퀘스트·액션)의 간격을 14px 로 맞추고,
+   퀘스트 내부는 한 단계 좁혀 제목·설명·팁이 한 묶음으로 읽히게 한다. */
+@media (max-width: 720px) {
+  .lh-card { gap: 14px; padding: 15px 14px 16px; }
+  .lh-quest { gap: 10px; padding: 14px 13px; }
+  .lh-actions { gap: 8px 10px; margin-top: 2px; }
+  .lh-locked { margin-top: 0; }
+}
+
+/* ------------------------------------------------------- 2. 도감 화면 정돈 */
+
+/* 포스터 그리드: 행 사이를 조금 벌려 '다음 줄 포스터'가 앞 카드의 장르 줄에
+   붙어 보이지 않게 하고, 제목·장르 사이는 3px 로 띄운다. */
+@media (min-width: 721px) {
+  .enc-grid { gap: 18px 12px; }
+  .enc-card { gap: 8px; }
+  .enc-card-body { gap: 3px; }
+}
+@media (max-width: 720px) {
+  .enc-grid { gap: 16px 7px; }
+  .enc-card { gap: 6px; }
+  .enc-card-body { gap: 3px; }
+  /* 검색 32px · 정렬 32px 와 같은 높이로 필터 칩을 올려 한 줄의 기준선을 맞춘다. */
+  .enc-filter { height: 28px; }
+  .enc-genre { height: 27px; }
+  .enc-genres { padding: 2px 0 3px; }
+  .enc-toolbar { padding: 8px 9px; }
+}
+@media (max-width: 380px) {
+  .enc-grid { gap: 16px 6px; }
+}
+
+/* --------------------------------------------------- 3. 상세 모달 — 액션 줄 */
+
+/* 모바일 360px: 닫기(X) 자리를 비워 둔 오른쪽 58px 때문에 액션 줄이 넘쳐
+   북마크만 다음 줄로 떨어졌다(실측: 액션 줄 86px · 머리 299px). 액션 줄만
+   그 예약 폭을 되돌려 받아 한 줄에 담고, 사이는 고르게 나눈다. */
+@media (max-width: 720px) {
+  .modal-actions {
+    margin-right: -42px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .modal-actions .ghost-btn { padding: 8px 9px; }
+  .modal-actions .icon-btn { width: 40px; height: 40px; }
+}
+@media (max-width: 380px) {
+  .modal-actions .ghost-btn { font-size: 11px; padding: 8px 7px; }
+}
+
+/* ------------------------------------------------- 4. 상세 모달 — 섹션 리듬 */
+
+/* 5열 메타 카드: 6개 사실이 5+1 로 떨어져 마지막 카드 하나만 둥둥 떠 보였다
+   (실측 비율: 5열 auto-fit). 카드 한 장의 최소 폭을 200px 로 올려 4열로 만들면
+   같은 6개가 4+2, 7개가 4+3 으로 떨어져 부분 줄이 자연스러운 줄바꿈으로 읽힌다. */
+@media (min-width: 621px) {
+  .enc-facts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+
+/* 섹션 사이는 넓게, 섹션 안 머리→설명→내용은 같은 10px 로 — 리듬을 한 값으로 통일. */
+.modal-body { gap: 24px; }
+.m-sec-note { margin: 0; }
+@media (max-width: 720px) {
+  .modal-body { gap: 20px; }
+}
+
+/* 결과 카드 머리: 포스터를 카드의 첫 줄(배지 줄)에 맞춰 붙인다.
+   세로 가운데 정렬이면 추천 이유가 길어질 때 포스터가 글 한가운데 떠 보였다. */
+.lh-card-top { align-items: flex-start; }
+.lh-card-top .item-icon { margin-top: 2px; }
+
+/* 예시 목표는 '목표 탐색'이 주는 것의 미리보기 — 버튼에서 한 칸만 떨어뜨린다. */
+@media (min-width: 721px) {
+  .lh-samples { margin-top: 12px; }
+}
+
+/* 난이도 4택: 아래쪽 `.lh-choices` 규칙이 같은 특이도로 뒤에 있어 3열을 덮어썼다
+   (360px 실측: '상관없이·편안·보통' 3장 + '매우맛' 한 장이 둘째 줄에 홀로).
+   모바일에서는 2×2 로 되돌려 네 칸이 고르게 서게 한다. */
+@media (max-width: 720px) {
+  .lh-choices--diff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 420px 이하: 액션 버튼 좌우 패딩을 1px 줄여 EN 라벨('Copy share summary')까지
+   한 줄에 담기게 한다(390 EN 실측 361px → 343px, 한 줄 기준 358px). */
+@media (max-width: 420px) {
+  .modal-actions .ghost-btn { padding: 8px 8px; }
+}

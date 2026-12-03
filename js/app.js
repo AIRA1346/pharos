@@ -23,6 +23,7 @@ import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclope
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
 import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick, lhPokeMark, lhSetStep, lhSkipComplete, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
 import { hydrateIcons, setIcon } from './icons.js';
+import { startViewTransition, viewTransitionsReady } from './vt.js';
 
 document.getElementById('bootNote')?.remove();
 
@@ -438,6 +439,17 @@ export async function navigate(patch, options = {}) {
   await render({ replace: Boolean(options.replace) });
 }
 
+/**
+ * v3.68 — 3축 탭(등대 ↔ 추천 ↔ 도감) 전환은 루트 크로스페이드로 넘긴다.
+ * 검색 인덱스를 아직 받지 않은 화면(도감·비교)은 전환을 걸지 않는다 — 전환 중에는 이전 화면이
+ * 그대로 멈춰 보이므로, 데이터를 기다리는 시간이 "멈춘 화면"으로 느껴지기 때문이다.
+ */
+function renderWithTransition() {
+  const waiting = routeNeedsIndex(state.route) && !state.core.index;
+  if (waiting || !viewTransitionsReady()) return render();
+  return startViewTransition(() => render());
+}
+
 function goHome() {
   // '전체' 추천 화면 — 분야를 고르지 않은 홈(모든 분야 타입·장르·갭 리포트·보관함).
   return goRecommend(null);
@@ -448,7 +460,7 @@ function goLighthouse() {
   state.query = '';
   state.lh.step = 0;
   state.route = { view: 'lighthouse', domain: null, category: null, arena: null, item: null, compare: [] };
-  return render();
+  return renderWithTransition();
 }
 
 /**
@@ -466,7 +478,7 @@ function goRecommend(domain) {
     item: null,
     compare: [],
   };
-  return render();
+  return renderWithTransition();
 }
 
 /** 📖 도감 모드 — 분야는 필터로만 쓰고, 같은 분야를 유지한 채 모드를 넘어온다. */
@@ -475,7 +487,7 @@ function goEncyclopedia(domain = state.route.domain || DEFAULT_DOMAIN) {
   state.enc.limit = ENC_PAGE;
   const valid = domain && state.cat?.domain(domain) ? domain : null;
   state.route = { view: 'encyclopedia', domain: valid, category: null, arena: null, item: null, compare: [] };
-  return render();
+  return renderWithTransition();
 }
 
 /* ------------------------------------------------------------ 상단·경로 UI */
@@ -1324,7 +1336,7 @@ async function onClick(event) {
       return navigate({ domain: action.dataset.domain, arena: action.dataset.arena, view: 'browse' });
     if (kind === 'item') {
       event.preventDefault();
-      return openDetail(action.dataset.item);
+      return openDetail(action.dataset.item, action.closest('[data-item]') || null);
     }
     if (kind === 'open-method') return openMethod();
     if (kind === 'open-tune') return openTune();
@@ -1356,7 +1368,7 @@ async function onClick(event) {
   }
 
   const itemEl = target.closest('[data-item]');
-  if (itemEl) return openDetail(itemEl.dataset.item);
+  if (itemEl) return openDetail(itemEl.dataset.item, itemEl);
 
   if (target.closest('#modalClose')) return closeDetail();
 }
@@ -1395,7 +1407,7 @@ function onKeydown(event) {
   const card = event.target.closest?.('[data-item]');
   if (card && (event.key === 'Enter' || event.key === ' ')) {
     event.preventDefault();
-    openDetail(card.dataset.item);
+    openDetail(card.dataset.item, card);
   }
 }
 

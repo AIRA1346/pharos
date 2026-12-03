@@ -10,12 +10,27 @@ import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, isWorkDomai
 import { computeViews, freshnessChip, maintenanceChip, reviewTierChip, ring, storeStarsLabel, storeStarsText } from './catalog.js';
 import { render, syncUrl } from './app.js';
 import { icon } from './icons.js';
+import { iconOf, startViewTransition } from './vt.js';
 
-export async function openDetail(id) {
+/**
+ * 카드(또는 목록 항목)를 눌러 상세를 열 때, 그 카드의 포스터가 모달 아이콘으로 이어지게 한다.
+ * origin 은 클릭한 요소(카드) — 없으면 전환 없이 그대로 연다(딥링크·검색 1건 자동 열기 등).
+ */
+export async function openDetail(id, origin = null) {
   const rec = recordById(id);
   if (!rec) return;
   const arena = state.cat.arena(rec.arenas[0]);
   if (!arena) return;
+  // 이미 상세가 열려 있으면(대안·관련작 이동) 모프 없이 내용만 바꾼다 — 이름이 겹치면 전환이 취소된다.
+  const from = state.route.item ? null : iconOf(origin);
+  if (!from) return revealDetail(id, rec, arena);
+  return startViewTransition(() => revealDetail(id, rec, arena), {
+    morphFrom: from,
+    morphTo: () => $('modalIcon'),
+  });
+}
+
+async function revealDetail(id, rec, arena) {
   // 📖 도감 모드 — 목록을 그대로 둔 채 상세만 덮는다(모드를 옮기지 않는다).
   if (state.route.view === 'encyclopedia') {
     const mode = state.route.item ? 'replace' : 'push';
@@ -129,6 +144,17 @@ export async function showDetail(id, arenaOverride = null) {
 export function closeDetail({ silent = false } = {}) {
   const backdrop = $('modalBackdrop');
   if (!backdrop || backdrop.hidden) return;
+  if (silent) return hideDetail(true);
+  // 닫을 때는 반대로 모달 아이콘 → 목록 카드 포스터로 되돌린다(카드가 아직 화면에 있을 때만).
+  const id = state.route.item;
+  return startViewTransition(hideDetail, {
+    morphFrom: () => $('modalIcon'),
+    morphTo: () => (id ? document.querySelector(`[data-item="${id}"] .item-icon`) : null),
+  });
+}
+
+function hideDetail(silent = false) {
+  const backdrop = $('modalBackdrop');
   backdrop.hidden = true;
   document.body.style.overflow = '';
   state.route = { ...state.route, item: null };
