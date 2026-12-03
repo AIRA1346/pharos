@@ -34,12 +34,14 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
   공유 복사·딥링크는 원래 `location.origin` 기반이라 손대지 않았고, `data/` 안의 `pharos-record` 출처 URL(자체 기록)도 그대로 둔다.
   경로 — v3.69 본 커밋에서 `CNAME` 만 먼저 넣었더니 **GitHub Pages 가 저장소 파일만 보고 커스텀 도메인을 스스로 켰고**(`cname` = pharos.akashalibrary.com · `https_enforced` true→false),
   그 순간 `aira1346.github.io/pharos/` 가 전 경로 `301 → http://pharos.akashalibrary.com/` 로 넘어가 **DNS 가 아직 파킹(`207.207.210.23/36/50` · 모든 경로 302 → `akashalibrary-com.l.ink`)이던 동안 라이브가 내려갔다**. 그래서 같은 날 후속 커밋에서 `CNAME` 을 빼고 메타 URL 네 곳도 옛 주소로 임시 복구해 두었다.
-  전환 뒤 계약 — `https://aira1346.github.io/pharos/` 는 `https://pharos.akashalibrary.com/` 으로 301, 공식 주소는 HTTP 200 · `og-image.png` 200 · `https_enforced` true · 메타 4곳 모두 새 주소. `smoke_v61`(`LIVE`·`base`)과 `smoke_v69`(`SITE`/`LIVE` · `CNAME` 게시 · 옛 주소 0건 단언)를 같은 커밋에서 새 주소 기준으로 바꿨다. `smoke_v69` 에는 `--live` 로 배포본을 직접 검사하는 길을 더했다.
+  전환 뒤 계약 — `https://aira1346.github.io/pharos/` 는 새 공식 주소로 301(Enforce HTTPS 를 켜기 전이라 지금 목적지는 `http://pharos.akashalibrary.com/`), 공식 주소는 HTTPS HTTP 200 · `og-image.png` 200 · Let's Encrypt 인증서 `approved` · 메타 4곳 모두 새 주소. `smoke_v61`(`LIVE`·`base`)과 `smoke_v69`(`SITE`/`LIVE` · `CNAME` 게시 · 옛 주소 0건 단언)를 같은 커밋에서 새 주소 기준으로 바꿨다. `smoke_v69` 에는 `--live` 로 배포본을 직접 검사하는 길을 더했다.
 - **④ 검증** — `schema/validate.py` PASS(19,618종 · 음성 테스트 37/37 · web/ 사본 일치) ·
   `smoke_v69` 42/42(프리필 쿼리 · EN · 모바일 · `CNAME` 게시 · 옛 주소 0건) · v61 56/56(og:image·og:url = `https://pharos.akashalibrary.com/`, 도메인 단언을 새 주소로 갱신) · 콘솔 오류 0건.
   전환 전 라이브 `https://aira1346.github.io/pharos/` 는 HTTP 200 · 메타 4곳 모두 임시 주소 · `og-image.png` HTTP 200 `image/png` 125KB · 페이지 안에 `akashalibrary` 0건이었다(같은 날 후속2 커밋 `b5bb611`).
   게시 폼을 실제로 열어 **라디오 `정보/판정 정정 제보` 선택 · `Hollow Knight (hollow-knight)` 입력**을 눈으로 확인했고,
   나머지 두 유형도 각각 선택되는 것을 확인해 스크린샷을 남겼다(`live/v69-form-prefill-correction.png`).
+  전환 배포(커밋 `1fae274`, Pages `built`) 뒤 라이브 확인 — `https://pharos.akashalibrary.com/` HTTP 200 · `…/assets/brand/og-image.png` 200 `image/png` · 페이지 메타 4곳 모두 새 주소 · 페이지 안 `aira1346.github.io` 0건 · `https://aira1346.github.io/pharos/` 301(깊은 경로 포함) · `smoke_v69 --live` 41/41 · `live/v69-custom-domain.png`(1280×800) · `live/v69-custom-domain-mobile.png`(390×844) 캡처(`scripts/shot_v69_domain.py`, 19/19).
+- **남은 한 항목 — `https_enforced` false** — Pages API `PUT` 가 `403 Resource not accessible by integration`(연결 권한에 Pages 설정 없음)이라 인증서가 `approved` 가 된 뒤에도 자동 전환되지 않았다. 지금은 `aira1346.github.io/pharos/` 의 301 목적지가 `http://pharos.akashalibrary.com/` 이고 http 로도 200 이다. 저장소 Settings → Pages 의 **Enforce HTTPS** 를 켜면 301 목적지가 https 로 바뀌고 평문 접근이 막힌다(사용자 손이 필요한 한 번의 설정).
 
 ## v3.68 — UI/UX 2·3단계: View Transitions·한국어 조판·포커스 링 + 등대·도감·상세 여백 (2026-12-03)
 
