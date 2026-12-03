@@ -14,6 +14,9 @@ import { syncUrl, toast } from './app.js';
 
 const LH_TIERS = [1, 2, 3];
 
+/** 길이 선택지 — 다른 조건 단계와 같이 '상관없이'(all)가 첫 카드다(v3.70). */
+const LH_TIER_OPTIONS = ['all', ...LH_TIERS];
+
 const LH_DIFFICULTIES = ['all', 'chill', 'normal', 'hardcore'];
 
 const LH_CATEGORIES = ['game', 'anime', 'movie', 'manga', 'all'];
@@ -141,6 +144,13 @@ const lhQuestOf = (entry, tier, difficulty) =>
   (entry?.quests || []).find((quest) => quest.tier === Number(tier) && quest.difficulty === difficulty)
   || (entry?.easter ? lhEasterQuest(entry, tier, difficulty) : null);
 
+/** 저장된 길이 값 → 'all' | 1 | 2 | 3 (모르는 값이면 fallback). */
+function lhTierValue(value, fallback) {
+  if (value === 'all') return 'all';
+  if (LH_TIERS.includes(Number(value))) return Number(value);
+  return fallback;
+}
+
 function lhLoadState() {
   const raw = readStore(LS.lighthouse, null);
   if (!raw || typeof raw !== 'object') return;
@@ -148,7 +158,7 @@ function lhLoadState() {
   if (LH_CATEGORIES.includes(filters.category)) state.lh.filters.category = filters.category;
   if (filters.price === 'free' || filters.price === 'all') state.lh.filters.price = filters.price;
   if (['pc', 'mobile', 'all'].includes(filters.platform)) state.lh.filters.platform = filters.platform;
-  if (LH_TIERS.includes(Number(filters.tier))) state.lh.filters.tier = Number(filters.tier);
+  if (filters.tier !== undefined) state.lh.filters.tier = lhTierValue(filters.tier, state.lh.filters.tier);
   if (LH_DIFFICULTIES.includes(filters.difficulty)) state.lh.filters.difficulty = filters.difficulty;
   if (Array.isArray(raw.history)) {
     state.lh.history = raw.history
@@ -187,7 +197,7 @@ function lhLoadState() {
         category: LH_CATEGORIES.includes(current.filters?.category) ? current.filters.category : null,
         price: current.filters?.price === 'free' ? 'free' : 'all',
         platform: ['pc', 'mobile'].includes(current.filters?.platform) ? current.filters.platform : 'all',
-        tier: LH_TIERS.includes(Number(current.filters?.tier)) ? Number(current.filters.tier) : Number(current.tier),
+        tier: lhTierValue(current.filters?.tier, Number(current.tier)),
         difficulty: LH_DIFFICULTIES.includes(current.filters?.difficulty) ? current.filters.difficulty : 'all',
       },
     };
@@ -266,7 +276,7 @@ function lhPoolQuests() {
       if (platform !== 'all' && !(entry.platforms || []).includes(platform)) continue;
     }
     for (const quest of entry.quests) {
-      if (quest.tier !== Number(tier)) continue;
+      if (tier !== 'all' && quest.tier !== Number(tier)) continue;
       if (difficulty !== 'all' && quest.difficulty !== difficulty) continue;
       pool.push({ entry, quest });
     }
@@ -356,8 +366,9 @@ export function lhPick(group, value) {
     if (!LH_CATEGORIES.includes(value)) return;
     state.lh.filters.category = value;
   } else if (group === 'tier') {
-    const tier = Number(value);
-    if (LH_TIERS.includes(tier)) state.lh.filters.tier = tier;
+    if (value === 'all') state.lh.filters.tier = 'all';
+    else if (LH_TIERS.includes(Number(value))) state.lh.filters.tier = Number(value);
+    else return;
   } else if (group === 'platform' && ['all', 'pc', 'mobile'].includes(value)) {
     state.lh.filters.platform = value;
   } else if (group === 'price' && ['all', 'free'].includes(value)) {
@@ -442,10 +453,12 @@ async function lhDrawEaster() {
     }
   }
   const { tier, difficulty } = state.lh.filters;
+  // 길이를 고르지 않았으면 세 단계 중 하나를 뽑아 기록한다 — 결과 카드·항해 일지는 숫자 단계를 쓴다.
+  const drawnTier = tier === 'all' ? LH_TIERS[Math.floor(Math.random() * LH_TIERS.length)] : Number(tier);
   state.lh.current = {
     item_id: cand.id,
     category: cand.domain,
-    tier: Number(tier),
+    tier: drawnTier,
     difficulty: LH_DIFFICULTIES.includes(difficulty) ? difficulty : 'all',
     issued_at: new Date().toISOString(),
     mode: 'easter',
@@ -734,12 +747,13 @@ function lhPledgeHtml() {
     </section>`;
 }
 
-/** 분야 선택 — 🎮 게임 · 📺 애니 · 🎬 영화 · 📖 만화 · 🎲 상관없이(전체 랜덤). */
+/** 분야 선택 — 🎲 상관없이 · 🎮 게임 · 📺 애니 · 🎬 영화 · 📖 만화 (상관없이가 첫 카드). */
 function lhCategoryHtml() {
   const cats = state.lh.data?.categories || [];
   const active = state.lh.filters.category;
   return `
     <section class="lh lh--wizard lh--category">
+      <div class="lh-stepper lh-stepper--reserve" aria-hidden="true"></div>
       <div class="lh-panel">
         <h1 class="lh-q lh-cat-title" tabindex="-1">${esc(t('lh.q.category'))}</h1>
         <p class="lh-cat-lede">${esc(t('lh.category.lede'))}</p>
@@ -767,13 +781,13 @@ function lhPlatformPanelHtml() {
   return `
     <h1 class="lh-q" tabindex="-1">${esc(t('lh.q.platform'))}</h1>
     <div class="lh-choices" role="radiogroup" aria-label="${esc(t('lh.q.platform'))}">
-      ${lhChoiceButton({ group: 'platform', value: 'all', label: t('lh.opt.all'), sub: t('lh.opt.allSub'), active: platform === 'all' })}
+      ${lhChoiceButton({ group: 'platform', value: 'all', label: t('lh.any.label'), sub: t('lh.opt.allSub'), active: platform === 'all' })}
       ${lhChoiceButton({ group: 'platform', value: 'pc', label: 'PC', sub: t('lh.opt.pcSub'), active: platform === 'pc' })}
       ${lhChoiceButton({ group: 'platform', value: 'mobile', label: t('lh.opt.mobile'), sub: t('lh.opt.mobileSub'), active: platform === 'mobile' })}
     </div>
     <h2 class="lh-q lh-q--sub">${esc(t('lh.q.price'))}</h2>
     <div class="lh-choices lh-choices--seg" role="radiogroup" aria-label="${esc(t('lh.q.price'))}">
-      ${lhChoiceButton({ group: 'price', value: 'all', label: t('lh.opt.all'), sub: t('lh.opt.priceAllSub'), active: price === 'all' })}
+      ${lhChoiceButton({ group: 'price', value: 'all', label: t('lh.any.label'), sub: t('lh.opt.priceAllSub'), active: price === 'all' })}
       ${lhChoiceButton({ group: 'price', value: 'free', label: t('lh.price.free'), sub: t('lh.opt.priceFreeSub'), active: price === 'free' })}
     </div>`;
 }
@@ -784,15 +798,25 @@ function lhTierPanelHtml() {
   return `
     <h1 class="lh-q" tabindex="-1">${esc(t(qKey))}</h1>
     <div class="lh-choices lh-choices--tiers" role="radiogroup" aria-label="${esc(t(qKey))}">
-      ${LH_TIERS.map((n) => {
-        const meta = lhTierMeta(n);
+      ${LH_TIER_OPTIONS.map((option) => {
+        if (option === 'all') {
+          return lhChoiceButton({
+            group: 'tier',
+            value: 'all',
+            label: t('lh.any.label'),
+            sub: t('lh.any.tierSub'),
+            hint: t('lh.any.tierHint'),
+            active: tier === 'all',
+          });
+        }
+        const meta = lhTierMeta(option);
         return lhChoiceButton({
           group: 'tier',
-          value: String(n),
+          value: String(option),
           label: lhText(meta, 'label'),
           sub: lhText(meta, 'window'),
           hint: lhText(meta, 'hint'),
-          active: tier === n,
+          active: tier === option,
         });
       }).join('')}
     </div>`;
@@ -811,7 +835,6 @@ function lhDifficultyPanelHtml() {
     : ['lh.opt.moodAllSub', 'lh.opt.moodChillSub', 'lh.opt.moodNormalSub', 'lh.opt.moodHardSub'];
   const values = ['all', 'chill', 'normal', 'hardcore'];
   return `
-    <p class="lh-summary">${esc(lhSummaryText())}</p>
     <h1 class="lh-q" tabindex="-1">${esc(t(qKey))}</h1>
     <div class="lh-choices lh-choices--diff" role="radiogroup" aria-label="${esc(t(qKey))}">
       ${values
@@ -819,7 +842,7 @@ function lhDifficultyPanelHtml() {
           lhChoiceButton({
             group: 'difficulty',
             value,
-            label: value === 'all' ? t('lh.diff.all') : t(`lh.diff.${value}`),
+            label: value === 'all' ? t('lh.any.label') : t(`lh.diff.${value}`),
             sub: t(subs[i]),
             active: difficulty === value,
           }),
@@ -831,19 +854,23 @@ function lhDifficultyPanelHtml() {
     ${count === 0 ? `<p class="lh-hint">${esc(t(isGame ? 'lh.countZeroHint' : 'lh.countZeroHintMedia'))}</p>` : ''}`;
 }
 
-function lhSummaryText() {
+function lhSummaryText(index) {
   const { category, platform, price, tier } = state.lh.filters;
   const parts = [];
   if (state.lh.easter) parts.push(t('lh.easter.badge'));
-  if (category === 'game') {
-    parts.push(platform === 'all' ? t('lh.opt.all') : platform === 'pc' ? 'PC' : t('lh.opt.mobile'));
-    parts.push(price === 'free' ? t('lh.price.free') : t('lh.opt.priceAll'));
-  } else {
-    const meta = lhCategoryMeta(category);
-    if (meta) parts.push(lhText(meta, 'label'));
-  }
-  const tierMeta = lhTierMeta(tier);
-  if (tierMeta) parts.push(lhText(tierMeta, 'label'));
+  const catMeta = lhCategoryMeta(category);
+  if (catMeta) parts.push(lhText(catMeta, 'label'));
+  // 이미 지나온 단계만 덧붙인다 — 아직 묻지 않은 단계가 미리 적히면 앞뒤가 맞지 않는다.
+  lhFlow().forEach((kind, i) => {
+    if (i + 1 >= index) return;
+    if (kind === 'platform') {
+      parts.push(platform === 'pc' ? 'PC' : platform === 'mobile' ? t('lh.opt.mobile') : t('lh.sum.platformAll'));
+      parts.push(price === 'free' ? t('lh.price.free') : t('lh.sum.priceAll'));
+    } else if (kind === 'time') {
+      const tierMeta = lhTierMeta(tier);
+      parts.push(tier === 'all' ? t('lh.sum.tierAll') : lhText(tierMeta, 'label'));
+    }
+  });
   return parts.filter(Boolean).join(' · ');
 }
 
@@ -862,7 +889,7 @@ function lhWizardStepHtml(index) {
   return `
     <section class="lh lh--wizard lh--step${index} lh--flow-${esc(kind)}">
       ${lhStepper(index)}
-      <div class="lh-panel">${panel}</div>
+      <div class="lh-panel"><p class="lh-summary">${esc(lhSummaryText(index))}</p>${panel}</div>
       <div class="lh-wizard-nav">${back}${next}</div>
     </section>`;
 }

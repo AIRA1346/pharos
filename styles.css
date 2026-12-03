@@ -3727,7 +3727,18 @@ html[data-theme="light"] .lh-pledge-rune img {
   opacity: 0.8;
 }
 
-.lh--wizard,
+/* 위저드·결과 — 같은 폭·같은 세로 리듬. 위저드는 위에서 시작한다(align-content: start).
+   가운데 정렬이면 단계마다 내용 높이가 달라 패널 윗선이 계속 튀었다(v3.70). */
+.lh--wizard {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: calc(100vh - 230px);
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(4px, 2vh, 20px) 0;
+}
 .lh--result {
   display: grid;
   gap: 12px;
@@ -3738,6 +3749,8 @@ html[data-theme="light"] .lh-pledge-rune img {
   margin: 0 auto;
   padding: clamp(4px, 2vh, 20px) 0;
 }
+/* 분야 화면은 진행 표시 줄이 없으므로 같은 높이의 빈 줄을 두어, 다음 단계의 패널 윗선과 맞춘다. */
+.lh-stepper--reserve { min-height: 24px; }
 .lh-stepper {
   display: flex;
   align-items: center;
@@ -3807,17 +3820,22 @@ html[data-theme="light"] .lh-pledge-rune img {
   font-size: 11.5px;
   color: var(--muted);
 }
-.lh-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* 선택 카드 — 분야(.lh-cat)와 조건(.lh-choice)이 같은 카드로 읽히도록 한 규격을 쓴다.
+   세 줄 위계는 같다: 라벨(무엇) → 요약(어떤 조건) → 설명(무엇이 달라지나). */
+.lh-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .lh-choices--seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 가격은 두 답(상관없이·무료만)의 무게가 같아 한 줄에 나란히 둔다. */
+.lh-choices.lh-choices--seg > :first-child { grid-column: auto; }
 .lh-choices--tiers { grid-template-columns: minmax(0, 1fr); }
-.lh-choices--diff { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lh-choices--diff { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lh-cat,
 .lh-choice {
   display: grid;
   gap: 3px;
   align-content: start;
-  justify-items: center;
-  text-align: center;
-  padding: 15px 10px;
+  justify-items: start;
+  text-align: left;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--card);
@@ -3827,22 +3845,33 @@ html[data-theme="light"] .lh-pledge-rune img {
   min-width: 0;
   transition: border-color var(--dur-hover-out) var(--ease-out), background var(--dur-hover-out) var(--ease-out);
 }
+.lh-cat:hover,
 .lh-choice:hover { border-color: var(--line-strong); }
+.lh-cat:hover > *,
 .lh-choice:hover > *,
+.lh-cat:focus-visible > *,
 .lh-choice:focus-visible > * { transform: translateY(-1px); }
+.lh-cat > *,
 .lh-choice > * { transition: transform var(--dur-hover-in) var(--ease-out); }
+.lh-cat:focus-visible,
 .lh-choice:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
+.lh-cat.is-on,
 .lh-choice.is-on {
   border-color: var(--beam);
   background: var(--beam-soft);
   box-shadow: inset 0 0 0 1px var(--beam);
 }
-.lh-choice-label { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-.lh-choice-sub { font-size: 11.5px; color: var(--muted); }
-.lh-choice-hint { font-size: 11px; line-height: 1.4; color: var(--ink-2); }
-.lh-choices--tiers .lh-choice { justify-items: start; text-align: left; padding: 16px 18px; }
+.lh-cat-label,
+.lh-choice-label { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.lh-cat-sub,
+.lh-choice-sub { font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+.lh-cat-hint,
+.lh-choice-hint { font-size: 11px; line-height: 1.4; color: var(--muted); }
+/* '상관없이' 카드는 어느 단계에서나 첫 줄 전체 폭 — 조건을 비우는 같은 자리다. */
+.lh-cats > :first-child,
+.lh-choices > :first-child { grid-column: 1 / -1; }
 
-/* 분야 선택 — 다섯 장의 카드(게임 · 애니 · 영화 · 만화 · 전체 랜덤) */
+/* 분야 선택 — 다섯 장의 카드(상관없이 · 게임 · 애니 · 영화 · 만화) */
 .lh-cat-lede {
   margin: -6px 0 0;
   font-size: 13.5px;
@@ -3854,38 +3883,6 @@ html[data-theme="light"] .lh-pledge-rune img {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-.lh-cat {
-  display: grid;
-  gap: 4px;
-  align-content: start;
-  justify-items: start;
-  text-align: left;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-  min-width: 0;
-  transition: border-color var(--dur-hover-out) var(--ease-out), background var(--dur-hover-out) var(--ease-out);
-}
-.lh-cat:hover {
-  border-color: var(--line-strong);
-}
-.lh-cat:hover > *,
-.lh-cat:focus-visible > * { transform: translateY(-1px); }
-.lh-cat > * { transition: transform var(--dur-hover-in) var(--ease-out); }
-.lh-cat:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
-.lh-cat.is-on {
-  border-color: var(--beam);
-  background: var(--beam-soft);
-  box-shadow: inset 0 0 0 1px var(--beam);
-}
-.lh-cat-label { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-.lh-cat-sub { font-size: 11.5px; color: var(--muted); }
-.lh-cat-hint { font-size: 11px; line-height: 1.4; color: var(--ink-2); }
-.lh-cats .lh-cat:last-child { grid-column: 1 / -1; }
 
 /* 결과 카드의 분야 배지 */
 .lh-cat-badge {
@@ -3960,16 +3957,18 @@ html[data-theme="light"] .lh-pledge-rune img {
   .lh-symbol img { height: clamp(104px, 17vh, 140px); }
   .lh-landing-title { font-size: clamp(26px, 8vw, 34px); }
   .lh-start { width: 100%; max-width: 320px; padding: 15px 20px; }
-  .lh-choices--diff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lh-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .lh-cats { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .lh-cat { padding: 13px 14px; }
-  .lh-cat-label { font-size: 15px; }
-  .lh-cat-hint { font-size: 10.5px; }
-  .lh-choice { padding: 12px 6px; }
-  .lh-choice-label { font-size: 13.5px; }
+  /* 그리드 모양은 기본 규격(분야 2열 · 플랫폼 2열 · 가격 2열 · 길이 1열 · 난이도 3열)을
+     그대로 쓰고, 모바일에서는 칸 사이만 좁힌다. */
+  .lh-choices { gap: 8px; }
+  .lh-cats { gap: 8px; }
+  .lh-cat,
+  .lh-choice { padding: 12px 13px; }
+  .lh-cat-label,
+  .lh-choice-label { font-size: 15px; }
+  .lh-cat-sub,
   .lh-choice-sub { font-size: 10.5px; }
-  .lh-choice-hint { font-size: 10px; }
+  .lh-cat-hint,
+  .lh-choice-hint { font-size: 10.5px; }
   .lh-panel { padding: 18px 14px; }
   .lh-q { font-size: 20px; }
   .lh-draw { width: 100%; }
@@ -5187,28 +5186,22 @@ textarea:focus-visible {
   .lh-samples { margin-top: 10px; }
 }
 
-/* 분야 카드: 라벨 > (무엇을 묻는지) > (설명) 의 3단 위계가 색으로도 읽히게 한다.
-   전에는 설명(hint, 10.5px)이 요약(sub, 11.5px)보다 밝아 순서가 뒤집혀 보였다. */
-.lh-cat-sub { color: var(--ink-2); font-weight: 600; }
-.lh-cat-hint { color: var(--muted); }
-@media (min-width: 721px) {
-  .lh-cat { padding: 14px 16px; gap: 3px; }
-}
-@media (max-width: 720px) {
-  .lh-cat { padding: 12px 13px; gap: 3px; }
-  .lh-cat-hint { margin-top: 1px; }
-}
+/* 분야 카드의 세 줄 위계(라벨 > 요약 > 설명)는 v3.70 에서 `.lh-cat`·`.lh-choice` 공통
+   규격으로 옮겼다 — 단계마다 카드가 달라 보이지 않도록 한 곳에서 정의한다. */
 
 /* 위저드: 모바일에서는 화면 세로 가운데 정렬로 진행바가 탭 아래 100px 넘게
-   떨어져 있었다 — 짧은 단계(1·2)는 위에서 시작하게 한다. 분야 선택(lh--category)은
-   원래 위에서 시작하므로 건드리지 않는다(여백이 더 붙으면 390px에서 6px 스크롤). */
+   떨어져 있었다 — 모든 위저드 화면(분야 선택 포함)을 같은 자리에서 시작하게 한다. */
 @media (max-width: 720px) {
-  .lh--step1, .lh--step2, .lh--step3 {
+  .lh--category,
+  .lh--step1,
+  .lh--step2,
+  .lh--step3 {
     align-content: start;
     min-height: auto;
     padding-top: clamp(10px, 2.4vh, 22px);
   }
-  .lh-stepper { min-height: 20px; }
+  .lh-stepper,
+  .lh-stepper--reserve { min-height: 20px; }
 }
 
 /* 결과 카드: 모바일에서 카드 세 덩어리(머리·퀘스트·액션)의 간격을 14px 로 맞추고,
@@ -5287,12 +5280,8 @@ textarea:focus-visible {
   .lh-samples { margin-top: 12px; }
 }
 
-/* 난이도 4택: 아래쪽 `.lh-choices` 규칙이 같은 특이도로 뒤에 있어 3열을 덮어썼다
-   (360px 실측: '상관없이·편안·보통' 3장 + '매우맛' 한 장이 둘째 줄에 홀로).
-   모바일에서는 2×2 로 되돌려 네 칸이 고르게 서게 한다. */
-@media (max-width: 720px) {
-  .lh-choices--diff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* 난이도 4택은 '상관없이' 전폭 + 세 택(3열)으로 서고, 360px 에서도 마지막 한 장이
+   홀로 남지 않는다. v3.70 부터 `.lh-choices--diff` 는 `.lh-choices` 바로 뒤에서 정의된다. */
 
 /* 420px 이하: 액션 버튼 좌우 패딩을 1px 줄여 EN 라벨('Copy share summary')까지
    한 줄에 담기게 한다(390 EN 실측 361px → 343px, 한 줄 기준 358px). */

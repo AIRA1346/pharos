@@ -193,8 +193,12 @@ function parseUrl() {
     route.view = 'lighthouse';
     const category = params.get('lh_cat');
     if (['game', 'anime', 'movie', 'manga', 'all'].includes(category)) state.lh.filters.category = category;
-    const tier = Number(params.get('lh_tier'));
-    if ([1, 2, 3].includes(tier)) state.lh.filters.tier = tier;
+    const tierParam = params.get('lh_tier');
+    if (tierParam === 'all') state.lh.filters.tier = 'all';
+    else {
+      const tier = Number(tierParam);
+      if ([1, 2, 3].includes(tier)) state.lh.filters.tier = tier;
+    }
     const price = params.get('lh_price');
     if (price === 'free' || price === 'all') state.lh.filters.price = price;
     const platform = params.get('lh_platform');
@@ -310,7 +314,7 @@ function urlForRoute() {
     params.set('domain', 'lighthouse');
     const { tier, price, platform, difficulty, category } = state.lh.filters;
     if (category) params.set('lh_cat', category);
-    if (tier !== 1) params.set('lh_tier', String(tier));
+    if (tier !== 'all') params.set('lh_tier', String(tier));
     if (price !== 'all') params.set('lh_price', price);
     if (platform !== 'all') params.set('lh_platform', platform);
     if (difficulty !== 'all') params.set('lh_diff', difficulty);

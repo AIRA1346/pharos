@@ -107,7 +107,7 @@ export const state = {
   lh: {
     data: null,
     step: 0,
-    filters: { category: null, price: 'all', platform: 'all', tier: 1, difficulty: 'all' },
+    filters: { category: null, price: 'all', platform: 'all', tier: 'all', difficulty: 'all' },
     current: null,
     history: [],
     skips: 0,
