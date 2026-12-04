@@ -22318,5 +22318,428 @@
    "ai_review": "심층 검수(2026-11-30): Signal 프로토콜(Double Ratchet)과 암호 프리미티브를 Java·Swift·TypeScript 라이브러리로 제공하는 공식 구현이다. 감점: 앱이 아니라 라이브러리라 그대로 쓰려면 클라이언트·키 관리·서버를 직접 만들어야 한다."
   },
   "icon": "assets/icons/libsignal.webp"
+ },
+ {
+  "schema_version": "0.4.0",
+  "id": "element-x",
+  "name": "Element X",
+  "aliases": [],
+  "domain": "app",
+  "category": "communication",
+  "arenas": [
+   "messaging-team"
+  ],
+  "arena_notes": {
+   "messaging-team": "Element (New Vector)의 메신저 · 팀 협업 — 무료 (Element Matrix 클라이언트) · 자체 서버 운영 가능."
+  },
+  "genres": [
+   "메신저 · 팀 협업"
+  ],
+  "platforms": [
+   "android",
+   "ios",
+   "web",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "developer": "Element (New Vector)",
+  "publisher": null,
+  "release_date": null,
+  "one_liner": "Matrix 기반 오픈소스 메신저. 계정을 만들거나 직접 서버를 세워 종단간 암호화 대화를 한다.",
+  "taste_tags": [
+   "free"
+  ],
+  "keywords": [
+   "Element X",
+   "Element"
+  ],
+  "assessed_at": "2026-12-04",
+  "method": "desk_research",
+  "review_tier": "verified",
+  "maintenance_status": "active",
+  "maintenance_note": "2026-12-04 확인 — 공식 페이지와 최근 릴리스가 운영 중이다.",
+  "sources": [
+   {
+    "id": "app-element-x-src",
+    "title": "Element X 공식 페이지",
+    "url": "https://element.io/pricing",
+    "type": "official",
+    "grade": "A",
+    "accessed_at": "2026-12-04",
+    "note": "가격·플랜: 무료 (Element Matrix 클라이언트) · 자체 서버 운영 가능 (2026-12-04 확인)."
+   }
+  ],
+  "flags": {
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "앱 화면에 제3자 광고가 없다.",
+    "verification": "inferred"
+   },
+   "gacha_random_items": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "확률형 뽑기 상품이 없는 소프트웨어다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "실행 전 강제 광고가 없다.",
+    "verification": "inferred"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "C",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+    "verification": "absent"
+   },
+   "p2w": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "결제가 결과 품질을 단계로 가르는 구조가 아니다.",
+    "verification": "direct"
+   },
+   "iap_required_to_progress": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "무료로 핵심 기능을 쓸 수 있거나 1회 구매로 전부 열린다.",
+    "verification": "direct"
+   },
+   "subscription_required": {
+    "value": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "무료 또는 1회 구매 경로가 있다.",
+    "verification": "direct"
+   },
+   "account_required": {
+    "value": "yes",
+    "evidence_grade": "A",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "계정이 필요한 서비스다.",
+    "verification": "direct"
+   },
+   "stale_over_12m": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "2026-12-04 확인 — 공식 페이지가 운영 중이다.",
+    "verification": "inferred"
+   },
+   "data_collected": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "데이터 수집·학습 사용 범위를 확인하지 않았다.",
+    "verification": "direct"
+   },
+   "data_export": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "note": "내보내기 경로·형식을 확인하지 않았다."
+   }
+  },
+  "tiers": [
+   {
+    "tier_id": "free",
+    "label": "무료",
+    "kind": "free",
+    "price": {
+     "amount": 0,
+     "currency": "KRW",
+     "period": "none",
+     "display": "무료"
+    },
+    "limits": [],
+    "hard_filters": {
+     "forced_ads": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "실행 전 강제 광고가 없다.",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     },
+     "gacha_random_items": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "확률형 뽑기 상품이 없는 소프트웨어다.",
+      "source_ids": [
+       "app-element-x-src"
+      ],
+      "impact": "none"
+     },
+     "bait_ad": {
+      "status": "pass",
+      "evidence_grade": "C",
+      "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     },
+     "p2w": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "결제가 결과 품질을 단계로 가르는 구조가 아니다.",
+      "source_ids": [
+       "app-element-x-src"
+      ],
+      "impact": "none"
+     },
+     "iap_required_to_progress": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료로 핵심 기능을 쓸 수 있거나 1회 구매로 전부 열린다.",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     },
+     "stale_over_12m": {
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "2026-12-04 확인 — 공식 페이지가 운영 중이다.",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     },
+     "subscription_required": {
+      "status": "pass",
+      "evidence_grade": "A",
+      "note": "무료 또는 1회 구매 경로가 있다.",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     },
+     "account_required": {
+      "status": "fail",
+      "evidence_grade": "A",
+      "note": "계정이 필요한 서비스다.",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     },
+     "data_collection": {
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "데이터 수집·학습 사용 범위를 확인하지 않았다.",
+      "source_ids": [
+       "app-element-x-src"
+      ]
+     }
+    },
+    "verdict": "conditional",
+    "one_liner": "무료로 쓸 수 있는 범위.",
+    "recommended_path": true,
+    "notes": "무료 플랜 기준."
+   }
+  ],
+  "axes": {
+   "user_rating": {
+    "score": 65.4,
+    "signal": "yellow",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "App Store 평점 3.47/5 · 표본 177건 → 기본 69.4. v0.6.0 표본 규모 보정 -4.00 → 65.4.",
+    "source_ids": [
+     "app-element-x-src"
+    ],
+    "scale_adjustment": {
+     "rule": "v0.6.0",
+     "sample_count": 177,
+     "sample_source": "reviews",
+     "base_score": 69.4,
+     "log_delta": -4.2561,
+     "gate": 0.9400000000000006,
+     "applied": -4.0,
+     "final_score": 65.4,
+     "applied_flag": true
+    }
+   },
+   "objective": {
+    "score": 78,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "객관 78: 기능 완성도·생태계·안정성·정책 투명성을 합산 평가했다.",
+    "source_ids": [
+     "app-element-x-src"
+    ]
+   },
+   "ai_review": {
+    "score": 78,
+    "signal": "green",
+    "signal_basis": "score",
+    "evidence_grade": "B",
+    "confidence": "medium",
+    "summary": "본질 검토 78: Matrix 기반 오픈소스 메신저 — 완성도와 정직성을 공개 정보로 평가했다.",
+    "source_ids": [
+     "app-element-x-src"
+    ]
+   }
+  },
+  "verdict": {
+   "overall": "conditional",
+   "tier_of_record": "free",
+   "signals": {
+    "user_rating": "yellow",
+    "objective": "green",
+    "ai_review": "green"
+   },
+   "one_liner": "조건부 — 사용자 65.4 · 객관 78 · 검토 78 · 가중 71.7",
+   "reasons": [
+    "조건부 — 사용자 65.4 · 객관 78 · 검토 78 · 가중 71.7",
+    "Matrix 기반 오픈소스 메신저. 계정을 만들거나 직접 서버를 세워 종단간 암호화 대화를 한다.",
+    "기본 필터(강제 광고·확률형·P2W·12개월 방치) 적중 없음."
+   ],
+   "hard_filter_blocked": false,
+   "condition_notes": [
+    "세부 플랜별 한도와 데이터 수집 범위는 확인하지 않았다.",
+    "계정이 필요한 서비스다."
+   ]
+  },
+  "update_profile": {
+   "latest_update": null,
+   "cadence": "active",
+   "entries": [],
+   "maintenance_quality": "healthy",
+   "assessment": "2026-12-04 확인 — 공식 페이지가 운영 중이다."
+  },
+  "monetization": {
+   "ads": {
+    "in_app_exposure": "none",
+    "ad_types": [
+     "none"
+    ],
+    "store_declares_ads": null,
+    "inflow_ad": {
+     "present": "no",
+     "honesty": "not_assessed",
+     "evidence_grade": "C",
+     "source_ids": [
+      "app-element-x-src"
+     ],
+     "note": "미끼형 유입 광고 보도를 찾지 못했다."
+    }
+   },
+   "iap": {
+    "present": "no",
+    "random_items": "no",
+    "first_purchase_prompt": "unknown",
+    "p2w": "no",
+    "required_to_progress": "no",
+    "evidence_grade": "A",
+    "source_ids": [
+     "app-element-x-src"
+    ]
+   },
+   "subscription": {
+    "present": "no",
+    "display": "무료 (Element Matrix 클라이언트) · 자체 서버 운영 가능"
+   },
+   "summary": "무료 소프트웨어."
+  },
+  "data_quality": {
+   "overall_grade": "A/B",
+   "unverified": [
+    "세부 플랜별 한도",
+    "데이터 수집 범위"
+   ],
+   "conflicts": [],
+   "limitations": "공식 가격·소개 페이지와 스토어·GitHub 공개 값으로 작성한 기록이다. 가격과 플랜은 시점에 따라 바뀔 수 있다."
+  },
+  "score_notes": {
+   "user_rating": "v0.6.0 표본 규모 보정: 177건 → -4.00 → 65.4.",
+   "objective": "객관 78: 기능 완성도·생태계·안정성·정책 투명성 합산.",
+   "ai_review": "본질 검토 78: 메신저 · 팀 협업 안에서의 완성도와 과금 정직성."
+  },
+  "encyclopedia": {
+   "summary": "Element X는 Element (New Vector)가 만든 메신저 · 팀 협업 도구다. Matrix 기반 오픈소스 메신저. 계정을 만들거나 직접 서버를 세워 종단간 암호화 대화를 한다. 가격은 무료 (Element Matrix 클라이언트) · 자체 서버 운영 가능이다.",
+   "key_facts": [
+    {
+     "key": "지원 OS",
+     "value": "android · ios · web · windows · macos · linux"
+    },
+    {
+     "key": "한국어",
+     "value": "yes"
+    },
+    {
+     "key": "오프라인",
+     "value": "no"
+    },
+    {
+     "key": "오픈소스",
+     "value": "AGPL-3.0"
+    },
+    {
+     "key": "가격 모델",
+     "value": "무료 (Element Matrix 클라이언트) · 자체 서버 운영 가능"
+    }
+   ],
+   "highlights": [
+    "Matrix 기반 오픈소스 메신저.",
+    "가격: 무료 (Element Matrix 클라이언트) · 자체 서버 운영 가능.",
+    "지원: android · ios · web · windows · macos · linux."
+   ],
+   "official_links": [
+    {
+     "label": "공식 페이지",
+     "url": "https://element.io/pricing"
+    }
+   ]
+  },
+  "review_snapshot": {
+   "min_sample": 100,
+   "platforms": [
+    {
+     "platform": "ios",
+     "cumulative": {
+      "metric": "stars",
+      "value": 3.47,
+      "scale": "stars5",
+      "count": 177,
+      "window": "App Store 전체",
+      "evidence_grade": "A"
+     }
+    }
+   ],
+   "sample_sufficient": true,
+   "downgrade_applied": false,
+   "summary": "App Store 3.47/5 · 177건."
+  },
+  "icon": "assets/icons/element-x.webp"
  }
 ]
