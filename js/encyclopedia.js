@@ -10,7 +10,7 @@
  *   · 모바일 3열 · 데스크톱 6열 고밀도 그리드라 한 화면에 여러 작품이 함께 보인다.
  *   · 분야를 고르면 그 분야의 대분류(장르) 칩 바가, 대분류를 고르면 비교군 칩이 이어진다.
  *
- * 정렬은 인기·규모순(기본) · 사전 등재 우선 · 이름순 · 최신 출시순 네 가지이고,
+ * 정렬은 인기·규모순(기본) · 파로스 평가순 · 사전 등재 우선 · 이름순 · 최신 출시순 다섯 가지이고,
  * 필터는 사전 수록만 · 완결작 · 무료로 시작 세 가지다. 4,436장을 한 번에 그리지 않고
  * ENC_PAGE(120)장씩 '더 보기'로 이어 그린다.
  */
@@ -66,6 +66,30 @@ function collator() {
   }
 }
 
+/* v3.75 — 파로스 평가순 정렬 키. 카드에 보이는 점수와 같은 규칙(toFixed(1))을 쓰고,
+   근거 등급은 `A/B` 처럼 여러 개일 때 가장 약한 등급으로 줄을 세운다. */
+const ENC_VERDICT_RANK = { recommend: 0, conditional: 1, avoid: 2 };
+const ENC_GRADE_RANK = { A: 0, B: 1, C: 2, unknown: 3 };
+
+function pharosVerdictRank(rec) {
+  const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
+  if (pending) return 3;
+  return ENC_VERDICT_RANK[rec.verdict] ?? 3;
+}
+
+function pharosShownScore(rec) {
+  return typeof rec.score === 'number' ? Number(rec.score.toFixed(1)) : -1;
+}
+
+function gradeRankOf(value) {
+  const parts = String(value || '')
+    .split('/')
+    .map((part) => part.trim().toUpperCase())
+    .filter((part) => part in ENC_GRADE_RANK);
+  if (!parts.length) return ENC_GRADE_RANK.unknown;
+  return Math.max(...parts.map((part) => ENC_GRADE_RANK[part]));
+}
+
 export function encPool() {
   const q = state.enc.q.trim();
   const hits = q ? searchRecords(state.core?.index, state.cat, q) : null;
@@ -79,6 +103,12 @@ export function encPool() {
     newest: (a, b) => String(b.release_date || '').localeCompare(String(a.release_date || '')) || byName(a, b),
     book: (a, b) => (b.enc ? 1 : 0) - (a.enc ? 1 : 0) || byName(a, b),
     scale: (a, b) => (b.scale || 0) - (a.scale || 0) || (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
+    // v3.75 — 파로스 평가순: 판정(🟢→🟡→🔴, 미검수는 맨 뒤) → 카드에 보이는 점수 → 근거 등급.
+    pharos: (a, b) =>
+      pharosVerdictRank(a) - pharosVerdictRank(b) ||
+      pharosShownScore(b) - pharosShownScore(a) ||
+      gradeRankOf(a.evidence_grade) - gradeRankOf(b.evidence_grade) ||
+      byName(a, b),
   };
   // 검색 중에는 기본 정렬 대신 검색이 매긴 관련도 순서를 그대로 둔다.
   if (hits && state.enc.sort === ENC_DEFAULT_SORT) return rows;

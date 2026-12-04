@@ -521,6 +521,13 @@ function sectionFacts(view) {
   const iap = item.monetization?.iap || {};
   const tier = view.recordTier;
   const work = engine.isMediaDomain(item.domain);
+  // v3.75 — 가격 표시에 라벨(예: `무료`)이 그대로 겹쳐 `무료 (무료)` 처럼 두 번 나오지 않게 한다.
+  const priceDisplay = tier?.price?.display || '—';
+  const priceBits = [];
+  if (tier?.label && tier.label !== priceDisplay) priceBits.push(tier.label);
+  const kindText = tier?.kind ? (engine.KIND_LABEL[tier.kind] || '') : '';
+  if (kindText && kindText !== tier?.label && kindText !== priceDisplay) priceBits.push(kindText);
+  const priceLabel = priceBits.join(' · ');
   // 미디어는 외부 평점을 쓰지 않는다(v0.8.0) — 누적 별점 행 자체를 두지 않는다.
   const hasRating = Boolean(item.review_snapshot?.platforms?.length);
   const stars = storeStarsText(item);
@@ -529,11 +536,7 @@ function sectionFacts(view) {
     [t(isWorkDomain(item.domain) ? 'facts.creator' : 'facts.developer'), `${esc(item.developer)}<br><span class="muted">${(item.platforms || [])
       .map((p) => esc(engine.PLATFORM_LABEL[p] || p))
       .join(' · ')}${item.release_date ? ` · ${esc(t('facts.released', { date: item.release_date }))}` : ''}</span>`],
-    [t('facts.price'), `${esc(tier?.price?.display || '—')}<br><span class="muted">${esc(tier?.label || '')}${
-      tier?.kind && (engine.KIND_LABEL[tier.kind] || '') !== (tier?.label || '')
-        ? ` · ${esc(engine.KIND_LABEL[tier.kind] || tier.kind)}`
-        : ''
-    }</span>`],
+    [t('facts.price'), `${esc(priceDisplay)}${priceLabel ? `<br><span class="muted">${esc(priceLabel)}</span>` : ''}`],
     // v3.59 — 미디어는 스토어 광고·확률형 표기 대신 완결성을 사실로 적는다.
     ...(work
       ? [[t('media.critCompletion'), esc(engine.MAINTENANCE_STATUS_META[item.maintenance_status]?.label || '—')]]
@@ -685,7 +688,7 @@ function sectionAxes(view) {
       return `
       <article class="axis-card">
         <div class="axis-card-head">
-          <h4>${esc(axis.label)}${axis.profileScoped ? `<small>${esc(t('axes.profileOnly'))}</small>` : ''}</h4>
+          <h4>${esc(axis.label)}${axis.profileScoped ? ` <small>${esc(t('axes.profileOnly'))}</small>` : ''}</h4>
           <span class="axis-score axis-score--${pending ? 'pending' : esc(axis.signal)}">${axis.score ?? '—'}</span>
         </div>
         <div class="axis-meta">
@@ -727,7 +730,7 @@ function scoreNoteHtml(item) {
     ['ai_review', labeled('axis', 'ai_review', 'AI Review')],
   ].filter(([key]) => notes[key]);
   if (!rows.length) return '';
-  return `<div class="callout callout--ok"><b>${esc(t('axes.scoreNotes'))}</b>${rows
+  return `<div class="callout callout--ok"><b>${esc(t('axes.scoreNotes', { v: criteriaVersion() }))}</b>${rows
     .map(([key, label]) => `<p class="m-sec-note"><b>${esc(label)}</b> — ${esc(notes[key])}</p>`)
     .join('')}</div>`;
 }

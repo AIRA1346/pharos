@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="dark light" />
-<title>파로스 Pharos — 오늘 도전할 목표를 비추는 등대 · 게임·애니·영화·만화 선별</title>
+<meta name="theme-color" content="#050a12" />
+<title>파로스 Pharos — 오늘 도전할 목표를 비추는 등대 · 앱·게임·AI 도구·영화·애니·만화 선별</title>
 <meta name="description" content="오늘 뭐 하지? 파로스 등대는 분야(게임·애니·영화·만화·전체 랜덤)와 기간·무게감을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·작품은 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 모든 계산은 브라우저에서 실시간으로 이뤄집니다." />
 <meta property="og:title" content="파로스 Pharos — 오늘 도전할 목표를 비추는 등대" />
-<meta property="og:description" content="등대·추천·20,242종 독립 도감. 별점 대신 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화 선별 — 조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다." />
+<meta property="og:description" content="등대·추천·20,495종 독립 도감. 별점 대신 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화 선별 — 조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="파로스 Pharos" />
 <meta property="og:locale" content="ko_KR" />
@@ -16,10 +17,10 @@
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="PHAROS 파로스 — 등대·추천·20,242종 독립 도감. 별점 대신 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화" />
+<meta property="og:image:alt" content="PHAROS 파로스 — 등대·추천·20,495종 독립 도감. 별점 대신 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="파로스 Pharos — 오늘 도전할 목표를 비추는 등대" />
-<meta name="twitter:description" content="등대·추천·20,242종 독립 도감. 별점 대신 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화 선별." />
+<meta name="twitter:description" content="등대·추천·20,495종 독립 도감. 별점 대신 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화 선별." />
 <meta name="twitter:image" content="https://pharos.akashalibrary.com/assets/brand/og-image.png" />
 <meta name="twitter:image:alt" content="PHAROS 파로스 공유 카드 — 등대 심볼과 금색 워드마크" />
 <link rel="canonical" href="https://pharos.akashalibrary.com/" />
@@ -107,7 +108,7 @@
 </main>
 
 <div class="compare-bar" id="compareBar" role="region" aria-label="비교 선택" data-i18n-aria-label="compareBar.region" aria-live="polite" hidden>
-  <span class="compare-bar-label">0개 선택됨</span>
+  <span class="compare-bar-label" data-i18n="compareBar.none">0개 선택됨</span>
   <span class="compare-bar-list" id="compareList"></span>
   <button type="button" class="primary-btn" id="compareOpen" data-i18n="compareBar.open">나란히 비교하기 →</button>
   <button type="button" class="text-btn" id="compareClear" data-i18n="compareBar.clear">선택 초기화</button>
@@ -177,7 +178,7 @@
         <div class="lh-ad-count" aria-live="polite"><span id="lhAdCount">5</span><small data-i18n="lh.ad.seconds">초</small></div>
       </div>
       <div class="lh-ad-actions">
-        <button type="button" class="primary-btn" id="lhAdSkip" disabled>5초 후 건너뛰기 가능</button>
+        <button type="button" class="primary-btn" id="lhAdSkip" data-i18n="lh.ad.wait5" disabled>5초 후 건너뛰기 가능</button>
       </div>
     </div>
   </div>
@@ -186,8 +187,20 @@
 <p class="toast" id="toast" hidden role="status" aria-live="polite"></p>
 
 <noscript>
-  <p class="noscript" data-i18n="noscript">파로스는 브라우저에서 계산합니다. JavaScript를 켜야 선별 결과가 보입니다.</p>
+  <p class="noscript">파로스는 브라우저에서 계산합니다. JavaScript를 켜야 선별 결과가 보입니다.<br />
+    Pharos calculates in your browser. Turn on JavaScript to see the screening results.</p>
 </noscript>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-inner">
+    <p class="footer-brand">PHAROS <span class="footer-sub">파로스</span> · <a href="https://pharos.akashalibrary.com/">pharos.akashalibrary.com</a></p>
+    <p class="footer-privacy" data-i18n="footer.privacy">이 사이트는 쿠키·추적 도구·외부 스크립트를 쓰지 않습니다. 설정과 보관함은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 정정 제보를 눌렀을 때만 입력한 내용이 Google Forms로 전송됩니다.</p>
+    <p class="footer-links">
+      <button type="button" class="text-btn" id="footerMethodBtn" data-i18n="footer.method">방법론·기준</button>
+      <a class="text-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfhX0kjzgJsAkPQCtD4ivcZ48zpsrx-aiSFjKC8m8dID7wvpg/viewform" target="_blank" rel="noopener noreferrer" data-feedback data-i18n="footer.feedback">정정 제보·의견</a>
+    </p>
+  </div>
+</footer>
 
 <script type="module" src="./js/app.js"></script>
 </body>

@@ -936,6 +936,8 @@ function lhResultHtml() {
     ? `<span class="lh-chip">${esc(entry.platforms.map((p) => (p === 'pc' ? 'PC' : t('lh.opt.mobile'))).join(' · '))}</span>`
     : '';
   const catLabel = state.cat.categoryLabel(rec.category);
+  // v3.75 — 상세에 들어가지 않고도 바로 보관·공유할 수 있게 결과 카드 안에 두 버튼을 둔다.
+  const saved = state.bookmarks.includes(entry.id);
   return `
     <section class="lh lh--result">
       ${easter ? `<div class="lh-easter-banner"><span class="lh-easter-chip">${esc(t('lh.easter.badge'))}</span><p>${esc(t('lh.easter.resultNote', { n: num(lhTotalItems()) }))}</p></div>` : ''}
@@ -962,6 +964,8 @@ function lhResultHtml() {
         <div class="lh-actions">
           <button type="button" class="primary-btn" data-lh-complete>${esc(t('lh.complete'))}</button>
           <button type="button" class="ghost-btn" data-lh-ad>${esc(t('lh.adSkip'))}</button>
+          <button type="button" class="ghost-btn lh-save${saved ? ' is-on' : ''}" data-bookmark="${esc(entry.id)}" aria-pressed="${saved}" aria-label="${esc(t(saved ? 'lh.saveRemove' : 'lh.saveAdd', { name: displayName(rec) }))}">${esc(saved ? t('bookmark.on') : t('bookmark.off'))}</button>
+          <button type="button" class="text-btn" data-share="${esc(entry.id)}">${esc(t('lh.share'))}</button>
           <button type="button" class="text-btn" data-lh-detail="${esc(entry.id)}">${esc(isGame ? t('lh.detail') : t('lh.detailMedia'))} →</button>
         </div>
         <p class="lh-locked">${esc(t('lh.lockedNote'))}</p>

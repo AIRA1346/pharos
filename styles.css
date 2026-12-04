@@ -5294,3 +5294,57 @@ textarea:focus-visible {
 @media (min-width: 721px) {
   .modal-head .modal-actions { flex: 0 0 auto; }
 }
+
+/* ==========================================================================
+   v3.75 — 하단 최소 푸터 (개인정보·소개)
+   사이트는 쿠키·추적·외부 스크립트 없이 브라우저에서만 계산한다. 그 사실을
+   화면 어딘가에 적어 두지 않으면 방문자가 알 방법이 없어, 방법론 모달을 열지
+   않아도 보이는 한 줄을 남긴다.
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 8px auto 0;
+  padding: 18px 22px 34px;
+  border-top: 1px solid var(--line);
+}
+.footer-inner { display: grid; gap: 6px; }
+.footer-brand {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.footer-brand .footer-sub {
+  font-family: var(--sans);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.footer-brand a { color: var(--muted); text-decoration: none; }
+.footer-brand a:hover { color: var(--beam); }
+.footer-privacy {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 2px 0 0; }
+.footer-links .text-btn {
+  width: auto;
+  border: 0;
+  padding: 4px 0;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.footer-links .text-btn:hover { color: var(--beam); text-decoration-color: var(--beam); border: 0; }
+body.has-compare-bar .site-footer { padding-bottom: 120px; }
+@media (max-width: 720px) {
+  .site-footer { padding: 16px 14px 30px; }
+  body.has-compare-bar .site-footer { padding-bottom: 190px; }
+}

@@ -85,6 +85,9 @@ async function init() {
   hydrateIcons();
   // v3.69 — 제보·요청 링크의 주소는 js/feedback.js 하나에서 온다(위치를 옮겨도 링크가 따라간다).
   if ($('feedbackBtn')) $('feedbackBtn').href = openFormUrl();
+  document.querySelectorAll('[data-feedback]').forEach((el) => {
+    el.href = openFormUrl();
+  });
   applyDocumentLang();
   bindEvents();
   showSkeleton(6);
@@ -259,6 +262,9 @@ function parseUrl() {
           route.arena = arena.id;
         }
       }
+    } else {
+      // v3.75 — 없는 작품 id 로 들어오면 조용히 지우지 않고 안내한다(옛 링크·삭제된 항목).
+      route.missingItem = item;
     }
   }
 
@@ -413,6 +419,10 @@ export async function render({ replace = false } = {}) {
       state.route.view === 'lighthouse' || state.route.view === 'encyclopedia' ? rec?.arenas?.[0] : null;
     await showDetail(state.route.item, arenaOverride);
   } else closeDetail({ silent: true });
+  if (state.route.missingItem) {
+    toast(t('toast.itemMissing', { id: state.route.missingItem }));
+    delete state.route.missingItem;
+  }
   $('view').focus({ preventScroll: true });
 }
 
@@ -1053,8 +1063,10 @@ async function copyShare(id) {
   const item = pool.find((row) => row.id === id);
   if (!item) return;
   const view = computeViews([item])[0];
+  // v3.75 — 영문 화면에서 공유한 링크가 한국어로 열리지 않게 `lang` 을 함께 넣는다.
+  const langParam = state.lang === 'en' ? '&lang=en' : '';
   const text = engine.summaryText(view.item, view.recordTier, view.recordEval, {
-    url: `${location.origin}${location.pathname}?domain=${rec.domain}&arena=${rec.arenas[0]}&item=${rec.id}`,
+    url: `${location.origin}${location.pathname}?domain=${rec.domain}&arena=${rec.arenas[0]}&item=${rec.id}${langParam}`,
   });
   const ok = await writeClipboard(text);
   toast(ok ? t('toast.shareCopied') : t('toast.shareFail'), ok ? '' : text);
@@ -1132,6 +1144,8 @@ function bindEvents() {
     closeHelpMenu();
     openMethod();
   });
+  // v3.75 — 하단 푸터의 방법론 링크도 같은 모달을 연다.
+  $('footerMethodBtn')?.addEventListener('click', () => openMethod());
   $('methodClose')?.addEventListener('click', closeMethod);
   $('methodBackdrop')?.addEventListener('mousedown', (event) => {
     if (event.target === $('methodBackdrop')) closeMethod();

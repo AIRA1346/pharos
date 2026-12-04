@@ -377,6 +377,8 @@ const M = {
 
   /* 비교 바·비교 화면 */
   'compareBar.label': ['{n}개 선택됨', '{n} selected'],
+  // 비교 바를 처음 그릴 때(선택 0개) 정적 HTML 문구도 언어를 따른다.
+  'compareBar.none': ['0개 선택됨', '0 selected'],
   'compareBar.open': ['나란히 비교하기 →', 'Compare side by side →'],
   'compareBar.openOne': ['1개 더 선택', 'Pick one more'],
   'compareBar.clear': ['선택 초기화', 'Clear selection'],
@@ -497,6 +499,8 @@ const M = {
   'encmode.sort.newest': ['최신 출시순', 'Newest release'],
   'encmode.sort.book': ['사전 등재 우선', 'Profiles first'],
   'encmode.sort.scale': ['인기·규모순', 'Most reviewed'],
+  // v3.75 — 판정(🟢→🟡→🔴) → 표시 점수 → 근거 등급 순으로 줄 세우는 파로스 고유 정렬.
+  'encmode.sort.pharos': ['파로스 평가순', 'Pharos verdict order'],
   'encmode.filter.book': ['사전 수록만', 'Profiles only'],
   'encmode.filter.complete': ['완결작', 'Completed'],
   'encmode.filter.free': ['무료로 시작', 'Free to start'],
@@ -661,7 +665,7 @@ const M = {
   'axes.weightZero': ['가중치 0 · 판정 미포함', 'Weight 0 · not counted'],
   'axes.noSummary': ['서술 없음', 'No description'],
   'axes.overrideNote': ['앱 공통 점수 {base} → 이 티어 {score} (사유: {note})', 'App-wide score {base} → this tier {score} (reason: {note})'],
-  'axes.scoreNotes': ['v0.8.0 산정 메모', 'v0.8.0 scoring note'],
+  'axes.scoreNotes': ['{v} 산정 메모', '{v} scoring note'],
   'axes.mediaNote': [
     '영화·애니·만화는 외부 평점 서비스를 쓰지 않는다 — 사실은 Wikidata(CC0), 판정은 객관 축(감상 경로·기록 생존)과 파로스 작품성 축(같은 매체 안 상대 증거: 위키백과 언어판 문서 수·수상)으로 한다.',
     'Films, anime and manga use no external rating service — facts come from Wikidata (CC0), and the verdict rests on the objective axis (access routes, whether the record is alive) and the Pharos craft axis (within-medium evidence: Wikipedia language editions and awards).',
@@ -873,6 +877,11 @@ const M = {
   'toast.criteriaCopied': ['현재 기준 링크를 복사했습니다.', 'Link to the current criteria copied.'],
   'toast.copyFail': ['복사하지 못했습니다.', 'Copy failed.'],
   'toast.langChanged': ['언어를 {lang}로 바꿨습니다.', 'Language switched to {lang}.'],
+  // v3.75 — 없는 작품 id 로 들어온 옛 링크·삭제된 항목을 조용히 넘기지 않는다.
+  'toast.itemMissing': [
+    '주소의 작품({id})을 찾지 못해 등대 첫 화면으로 돌아왔습니다.',
+    'We could not find the entry in that link ({id}), so here is the Lighthouse start screen.',
+  ],
   'bookmark.remove': ['빼기', 'Remove'],
 
   /* 오류 */
@@ -886,6 +895,18 @@ const M = {
     'This page must be served over <strong>HTTP</strong>. Run <code>python3 -m http.server 8000</code> in <code>projects/pharos/web</code> and open <code>http://localhost:8000/</code>.',
   ],
   'noscript': ['파로스는 브라우저에서 계산합니다. JavaScript를 켜야 선별 결과가 보입니다.', 'Pharos calculates in your browser. Turn on JavaScript to see the screening results.'],
+
+  /* 하단 최소 푸터 — 개인정보·소개 (v3.75) */
+  'footer.privacy': [
+    '이 사이트는 쿠키·추적 도구·외부 스크립트를 쓰지 않습니다. 테마·기준·보관함·등대 진행은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 정정 제보를 눌렀을 때만 입력한 내용이 Google Forms로 전송됩니다.',
+    'No cookies, trackers or third-party scripts. Theme, criteria, saved entries and Lighthouse progress stay in this browser (localStorage) and are never sent to a server. Only when you press a correction report is what you type sent to Google Forms.',
+  ],
+  'footer.method': ['방법론·기준', 'Method & criteria'],
+  'footer.feedback': ['정정 제보·의견', 'Corrections & feedback'],
+  'lh.ad.wait5': ['5초 후 건너뛰기 가능', 'Skip in 5s'],
+  'lh.share': ['공유', 'Share'],
+  'lh.saveAdd': ['{name} 보관함 담기', 'Save {name}'],
+  'lh.saveRemove': ['{name} 보관함 빼기', 'Remove {name} from saved'],
 
   /* 페이지 메타 */
   'meta.title': [
@@ -901,8 +922,8 @@ const M = {
     'Pharos — a lighthouse for your next goal',
   ],
   'meta.ogDescription': [
-    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 3,661종을 사전처럼 찾아보는 도감은 상단 모드에서.',
-    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all entries like an encyclopedia.',
+    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 20,495종을 사전처럼 찾아보는 도감은 상단 모드에서.',
+    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all 20,495 entries like an encyclopedia.',
   ],
 
   /* 판정 규칙 전문(방법론·계산 과정) */
