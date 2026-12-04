@@ -617,7 +617,7 @@ const M = {
   'opinion.badge': ['AI·편집 검토 · 사실과 구분', 'AI and editorial review · kept apart from facts'],
   'opinion.note': [
     '아래는 기준표 {v}에 따라 AI와 편집자가 내린 <b>판단</b>입니다. 02번 사실과 섞이지 않게 따로 두었고, 판정 규칙과 계산 과정은 01번에서 그대로 공개합니다.',
-    'These are <b>judgements</b> made by AI and editors under criteria v{v}, kept apart from the facts in section 02. The verdict rules and calculation are published in full in section 01.',
+    'These are <b>judgements</b> made by AI and editors under criteria {v}, kept apart from the facts in section 02. The verdict rules and calculation are published in full in section 01.',
   ],
   'opinion.reasons': ['판정 이유', 'Why this verdict'],
   'opinion.noReasons': ['기록된 이유가 없습니다.', 'No reasons recorded.'],
