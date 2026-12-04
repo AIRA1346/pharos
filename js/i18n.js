@@ -898,8 +898,8 @@ const M = {
 
   /* 하단 최소 푸터 — 개인정보·소개 (v3.75) */
   'footer.privacy': [
-    '이 사이트는 쿠키·추적 도구·외부 스크립트를 쓰지 않습니다. 테마·기준·보관함·등대 진행은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 정정 제보를 눌렀을 때만 입력한 내용이 Google Forms로 전송됩니다.',
-    'No cookies, trackers or third-party scripts. Theme, criteria, saved entries and Lighthouse progress stay in this browser (localStorage) and are never sent to a server. Only when you press a correction report is what you type sent to Google Forms.',
+    '쿠키 없음 · 개인정보 비수집 — 익명 방문 통계(Cloudflare Web Analytics)만 씁니다. 테마·기준·보관함·등대 진행은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 정정 제보를 눌렀을 때만 입력한 내용이 Google Forms로 전송됩니다.',
+    'No cookies · No personal data collected — only anonymous visit stats (Cloudflare Web Analytics). Theme, criteria, saved entries and Lighthouse progress stay in this browser (localStorage) and are never sent to a server. Only when you press a correction report is what you type sent to Google Forms.',
   ],
   'footer.method': ['방법론·기준', 'Method & criteria'],
   'footer.feedback': ['정정 제보·의견', 'Corrections & feedback'],

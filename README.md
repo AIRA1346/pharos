@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v3.75 (공개 전 P1 5건 + P2 마무리 · 20,495종 · KO/EN · 기준표 v1.2.0 · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v3.76 (Cloudflare Web Analytics 익명 방문 통계 · 20,495종 · KO/EN · 기준표 v1.2.0 · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 점수·신호·판정은 전부 브라우저에서 `schema/item.schema.json` 의
@@ -15,6 +15,14 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v3.76 — Cloudflare Web Analytics(무쿠키 익명 방문 통계) 적용 (2026-12-05)
+
+공개 후 실제 방문 규모를 익명으로 보기 위해 **Cloudflare Web Analytics**를 붙였다. 쿠키를 쓰지 않고 개인정보를 수집하지 않는 방식이라 기존의 `localStorage` 전용 원칙과 충돌하지 않는다.
+
+- **스크립트** — `index.html`·`404.html` 의 `</body>` 앞에 `beacon.min.js`(`defer`, 토큰 `d7334aa93f3f406ba35e14bf22294be4`)를 넣었다. Cloudflare 대시보드의 JS Snippet 방식이며, 사이트는 `pharos.akashalibrary.com` 단독 호스트명으로 등록돼 있다.
+- **푸터 문구 정합(KO/EN)** — 기존 "쿠키·추적 도구·외부 스크립트를 쓰지 않습니다"는 더 이상 사실이 아니므로("외부 스크립트 없음" 부분), **"쿠키 없음 · 개인정보 비수집 — 익명 방문 통계(Cloudflare Web Analytics)만 씁니다"** / **"No cookies · No personal data collected — only anonymous visit stats (Cloudflare Web Analytics)"** 로 바꿨다. `localStorage` 저장·Google Forms 전송 조건 문장은 그대로다.
+- **검증** — `scripts/smoke_v376.py`(비콘 태그·실제 요청·푸터 KO/EN·404 비콘) 추가. `smoke_v375.py` 는 로컬 포트에서 비콘 RUM POST가 CORS로 막혀 생기는 콘솔 오류만 로컬 한정으로 걸러내도록 정합했다.
 
 ## v3.75 — 공개 전 P1 5건 + 코드로 끝낼 수 있는 P2 (2026-12-04)
 
