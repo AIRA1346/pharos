@@ -2171,22 +2171,35 @@ body.drawer-open { overflow: hidden; }
 
 .enc-summary { display: grid; gap: 6px; }
 .enc-summary p { margin: 0; font-size: 13px; line-height: 1.72; color: var(--ink-2); }
+/* v3.79 — 기본 정보 표. 카드 격자 대신 한 줄씩 읽는 표로 바꿔, 항목이 많아도
+   눈이 세로로 흐르고 같은 사실을 두 번 적지 않는다. */
 .enc-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
 }
 .enc-fact {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--card-2);
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
   min-width: 0;
 }
-.enc-fact dt { font-size: 10.5px; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 3px; }
-.enc-fact dd { margin: 0; font-size: 12.5px; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
-.enc-fact-note { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+.enc-fact:first-child { border-top: 0; }
+.enc-fact:nth-child(even) { background: var(--card-2); }
+.enc-fact dt { margin: 0; font-size: 12px; color: var(--muted); letter-spacing: 0; }
+.enc-fact dd { margin: 0; font-size: 12.8px; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere; }
+.enc-fact-note { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); }
+@media (max-width: 560px) {
+  .enc-fact { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 8px 12px; }
+}
 .enc-block { display: grid; gap: 6px; }
 .enc-block .mini-label { margin: 0; }
 .enc-highlights { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
@@ -2254,9 +2267,7 @@ body.drawer-open { overflow: hidden; }
 .enc-sources a:hover { color: var(--beam); }
 
 @media (max-width: 620px) {
-  .enc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .enc-related { grid-template-columns: 1fr; }
-  .enc-fact { padding: 8px 10px; }
 }
 
 /* ------------------------------------------------------------- 상세 모달 보강 */
@@ -5254,12 +5265,7 @@ textarea:focus-visible {
 
 /* ------------------------------------------------- 4. 상세 모달 — 섹션 리듬 */
 
-/* 5열 메타 카드: 6개 사실이 5+1 로 떨어져 마지막 카드 하나만 둥둥 떠 보였다
-   (실측 비율: 5열 auto-fit). 카드 한 장의 최소 폭을 200px 로 올려 4열로 만들면
-   같은 6개가 4+2, 7개가 4+3 으로 떨어져 부분 줄이 자연스러운 줄바꿈으로 읽힌다. */
-@media (min-width: 621px) {
-  .enc-facts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-}
+/* v3.79 — 기본 정보 표는 카드 격자가 아니라 한 줄씩 읽는 표다(위 .enc-facts). */
 
 /* 섹션 사이는 넓게, 섹션 안 머리→설명→내용은 같은 10px 로 — 리듬을 한 값으로 통일. */
 .modal-body { gap: 24px; }
@@ -5346,4 +5352,56 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
 @media (max-width: 720px) {
   .site-footer { padding: 16px 14px 30px; }
   body.has-compare-bar .site-footer { padding-bottom: 190px; }
+}
+
+/* ==========================================================================
+   v3.79 — 작품 상세 재구성
+   ① 기본 정보 → ② 파로스 평가 → ③ 근거. 어느 모드에서 열어도 같은 순서이고,
+   근거는 맨 아래에서 작고 조용하게 읽힌다.
+   ========================================================================== */
+.m-sec--profile { gap: 12px; }
+/* 사전 영역과 평가 영역은 실선 하나로, 평가와 근거는 점선으로 나눈다. */
+.m-sec--eval { border-top: 1px solid var(--line-strong); padding-top: 22px; }
+.m-sec--evidence { border-top: 1px dashed var(--line); padding-top: 18px; gap: 8px; }
+.m-sec--evidence .m-sec-head h3 {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.m-sec--evidence .calc-block { border-color: var(--line); }
+.m-sec--evidence .calc-summary { font-size: 11.5px; color: var(--ink-2); }
+
+.ev-meta { margin: -2px 0 0; font-size: 11px; color: var(--muted); }
+.ev-note { margin: 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
+.ev-note b { color: var(--ink-2); font-weight: 600; }
+
+.ev-axes { display: grid; gap: 6px; margin: 10px 0 6px; }
+.ev-axis {
+  display: grid;
+  gap: 5px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.ev-axis-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ev-axis-name { font-size: 12px; font-weight: 650; color: var(--ink-2); }
+.ev-axis-score { font-family: var(--mono); font-size: 13.5px; color: var(--beam); }
+.ev-axis-note { margin: 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
+
+.ev-sources { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.ev-sources li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 11.5px; }
+.ev-sources a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.ev-sources a:hover, .ev-sources a:focus-visible { color: var(--beam); text-decoration-color: var(--beam); }
+.ev-source-meta { font-size: 10.5px; color: var(--muted); }
+.ev-score-notes { display: grid; gap: 4px; margin-top: 10px; }
+@media (max-width: 720px) {
+  .m-sec--eval { padding-top: 18px; }
+  .m-sec--evidence { padding-top: 14px; }
 }
