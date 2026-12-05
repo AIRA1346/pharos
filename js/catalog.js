@@ -23,11 +23,15 @@ export function renderDomainTabs() {
   const wrap = $('domainTabs');
   if (!wrap) return;
   const view = state.route.view;
-  const active = view === 'lighthouse' ? 'lighthouse' : view === 'encyclopedia' ? 'encyclopedia' : 'recommend';
+  const active = view === 'lighthouse' ? 'lighthouse'
+    : view === 'encyclopedia' ? 'encyclopedia'
+      : view === 'saved' ? 'saved' : 'recommend';
   const modes = [
     { key: 'lighthouse', label: t('nav.lighthouse'), action: 'lighthouse', icon: LH_TAB_ICON },
     { key: 'recommend', label: t('nav.recommend'), action: 'recommend', icon: icon('compass', 'mode-ico') },
     { key: 'encyclopedia', label: t('nav.encyclopedia'), action: 'encyclopedia', icon: icon('book-open', 'mode-ico') },
+    // v3.78 — 보관함은 추천 아래가 아니라 네 번째 모드다.
+    { key: 'saved', label: t('nav.bookmarks'), action: 'saved', icon: icon('bookmark', 'mode-ico') },
   ];
   wrap.innerHTML = modes
     .map(
@@ -48,7 +52,7 @@ export function renderDomainFilter() {
   const wrap = $('domainFilter');
   if (!wrap) return;
   const view = state.route.view;
-  if (view === 'lighthouse' || !state.cat) {
+  if (view === 'lighthouse' || view === 'saved' || !state.cat) {
     wrap.hidden = true;
     wrap.innerHTML = '';
     return;
@@ -100,6 +104,8 @@ export function renderBreadcrumb() {
   if (route.view === 'lighthouse') {
     /* 등대는 첫 화면 — 경로 대신 화면 아래 안내를 쓴다. */
     crumbs.push({ label: t('nav.lighthouse') });
+  } else if (route.view === 'saved') {
+    crumbs.push({ label: t(route.items?.length ? 'saved.sharedCrumb' : 'nav.bookmarks') });
   } else if (route.view === 'encyclopedia') {
     crumbs.push({ label: t('nav.encyclopedia'), action: 'encyclopedia' });
     if (route.domain) {
@@ -137,7 +143,9 @@ export function renderBreadcrumb() {
     note.textContent =
       route.view === 'lighthouse'
         ? t('lh.crumbNote')
-        : route.view === 'encyclopedia'
+        : route.view === 'saved'
+          ? t(route.items?.length ? 'saved.sharedCrumbNote' : 'saved.crumbNote')
+          : route.view === 'encyclopedia'
           ? t('encmode.crumbNote')
           : arena
             ? `${shortText(arena.description, 64)}`
@@ -260,42 +268,56 @@ export function renderHome() {
       </div>
     </section>
 
-    <section class="home-block" id="bookmarkSection">
-      <div class="section-head">
-        <h2>${icon('bookmark')} ${esc(t('home.bookmarksTitle'))}</h2>
-        <span class="section-hint" id="bookmarkHint">${esc(t('home.bookmarkHint', { n: state.bookmarks.length }))}</span>
-      </div>
-      <div class="bookmark-list">
-        ${
-          bookmarkRowsHtml()
-        }
-      </div>
-    </section>
   </section>`;
 
   wireUnifiedSearch();
 }
 
 /**
- * 보관함 목록 — 첫 화면 요약에 없는 항목(예전에 보관한 작품)은 검색 인덱스가 필요하다.
- * 목록이 비어 있지 않은데 이름을 모르는 항목이 있으면, 배경에서 인덱스를 받아 한 번만 다시 그린다.
+ * v3.78 — 보관함 화면(독립 모드). 내 보관함과 공유받은 목록(?domain=saved&items=…)을 같은 모양으로 그린다.
+ * 목록에 있는데 이름을 모르는 항목은 검색 인덱스가 필요하므로, 배경에서 한 번 받아 다시 그린다.
  */
-function bookmarkRowsHtml() {
-  if (!state.bookmarks.length) return `<p class="empty">${esc(t('home.bookmarkEmpty'))}</p>`;
-  const rows = state.bookmarks.map((id) => recordById(id));
+export function renderSaved() {
+  const shared = Array.isArray(state.route.items) && state.route.items.length ? state.route.items : null;
+  const ids = shared || state.bookmarks;
+  const rows = ids.map((id) => recordById(id));
   const missing = rows.filter((rec) => !rec).length;
   if (missing && !indexReady()) {
     ensureIndex()
       .then(() => {
-        if (state.route.view === 'home' && !state.route.domain && $('bookmarkSection')) renderHome();
+        if (state.route.view === 'saved') renderSaved();
       })
       .catch(() => {});
   }
-  const known = rows.filter(Boolean).map(bookmarkRowHtml).join('');
-  const wait = missing
-    ? `<p class="search-loading"><span class="skeleton-spin" aria-hidden="true"></span>${esc(t('boot.loading'))}</p>`.repeat(1)
+  const known = rows.filter(Boolean);
+  const listHtml = known.length
+    ? known.map((rec) => bookmarkRowHtml(rec, { removable: !shared })).join('')
+    : `<div class="saved-empty">
+        <span class="saved-empty-ico" aria-hidden="true">${icon('bookmark')}</span>
+        <p>${esc(shared ? t('saved.sharedEmpty') : t('saved.empty'))}</p>
+        <button type="button" class="primary-btn" data-action="saved-browse">${esc(t('saved.browse'))}</button>
+      </div>`;
+  const waiting = missing && !indexReady()
+    ? `<p class="search-loading"><span class="skeleton-spin" aria-hidden="true"></span>${esc(t('boot.loading'))}</p>`
     : '';
-  return known + wait;
+  const title = shared ? t('saved.sharedTitle') : t('saved.title');
+  const lede = shared ? t('saved.sharedLede', { n: ids.length }) : t('saved.lede');
+  const hint = shared ? t('saved.sharedHint', { n: ids.length }) : t('saved.hint', { n: ids.length });
+  $('view').innerHTML = `
+  <section class="saved-screen">
+    <header class="saved-head">
+      <p class="eyebrow">${icon('bookmark')} ${esc(shared ? t('saved.sharedEyebrow') : t('saved.eyebrow'))}</p>
+      <h1>${esc(title)}</h1>
+      <p class="lede">${esc(lede)}</p>
+      <div class="saved-actions">
+        <button type="button" class="primary-btn" data-action="share-saved"${ids.length ? '' : ' disabled'}>${icon('share')} ${esc(t('saved.share'))}</button>
+        ${shared ? `<button type="button" class="ghost-btn" data-action="saved-keep">${esc(t('saved.keep'))}</button>` : ''}
+        <button type="button" class="text-btn" data-action="saved-browse">${esc(t('saved.browse'))}</button>
+      </div>
+      <p class="saved-hint">${esc(hint)}</p>
+    </header>
+    <div class="bookmark-list" id="savedList">${listHtml}${waiting}</div>
+  </section>`;
 }
 
 /**
@@ -432,7 +454,7 @@ function gapRowHtml(rec) {
   </article>`;
 }
 
-export function bookmarkRowHtml(rec) {
+export function bookmarkRowHtml(rec, { removable = true } = {}) {
   const pending = engine.isPending(rec);
   const verdict = engine.VERDICT_META[rec.verdict];
   const name = displayName(rec);
@@ -445,7 +467,7 @@ export function bookmarkRowHtml(rec) {
     <span class="chip chip--arena">${esc(state.cat.arenaLabel(rec.arenas[0]))}</span>
     ${statusHtml}
     <span class="bookmark-score">${rec.score ?? '—'}</span>
-    <button type="button" class="text-btn" data-bookmark="${esc(rec.id)}" aria-label="${esc(t('card.bookmarkRemove', { name }))}">${esc(t('bookmark.remove'))}</button>
+    ${removable ? `<button type="button" class="text-btn" data-bookmark="${esc(rec.id)}" aria-label="${esc(t('card.bookmarkRemove', { name }))}">${esc(t('bookmark.remove'))}</button>` : ''}
   </article>`;
 }
 

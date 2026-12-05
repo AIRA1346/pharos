@@ -18,10 +18,10 @@ import * as engine from './engine.js';
 import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
 import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
-import { bookmarkRowHtml, computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, toggleCompare } from './catalog.js';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
-import { LH_CATEGORY, LH_PLEDGE, lhCloseAd, lhComplete, lhDraw, lhOpenAd, lhPick, lhPokeMark, lhSetStep, lhSkipComplete, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
+import { LH_CATEGORY, LH_PLEDGE, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
 import { hydrateIcons, setIcon } from './icons.js';
 import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js';
 import { startViewTransition, viewTransitionsReady } from './vt.js';
@@ -68,6 +68,7 @@ function routeNeedsIndex(route) {
   if (route.view === 'encyclopedia') return true;
   if (route.view === 'compare') return true;
   if (route.view === 'home' && state.query.trim()) return true;
+  if (route.view === 'saved') return true;
   return false;
 }
 
@@ -75,7 +76,8 @@ function routeNeedsIndex(route) {
 function urlNeedsIndex() {
   const params = new URLSearchParams(location.search);
   const mode = params.get('mode') || params.get('view');
-  return Boolean(params.get('item') || params.get('compare') || params.get('q') || mode === 'encyclopedia');
+  return Boolean(params.get('item') || params.get('compare') || params.get('q')
+    || mode === 'encyclopedia' || mode === 'saved' || params.get('domain') === 'saved');
 }
 
 async function init() {
@@ -150,21 +152,32 @@ function legacyMediaTarget(params) {
 
 function parseUrl() {
   const params = new URLSearchParams(location.search);
-  const route = { view: 'home', domain: null, category: null, arena: null, item: null, compare: [] };
+  const route = { view: 'home', domain: null, category: null, arena: null, item: null, compare: [], items: null };
   const tab = params.get('tab');
   const modeParam = params.get('mode') || params.get('view');
   const domainParam = params.get('domain');
   const legacyMedia = domainParam === 'media';
   const domain = legacyMedia ? legacyMediaTarget(params) : domainParam;
   const wantsEncyclopedia = modeParam === 'encyclopedia';
-  const wantsLighthouse = !wantsEncyclopedia && (domain === 'lighthouse' || tab === 'lighthouse' || modeParam === 'lighthouse');
+  // v3.78 — 보관함은 추천 아래가 아니라 독립 모드다. 공유 링크는 ?domain=saved&items=id1,id2 로 연다.
+  const wantsSaved = !wantsEncyclopedia && (domain === 'saved' || tab === 'saved' || modeParam === 'saved');
+  const wantsLighthouse = !wantsEncyclopedia && !wantsSaved
+    && (domain === 'lighthouse' || tab === 'lighthouse' || modeParam === 'lighthouse');
   // `?domain=catalog` · `?domain=all` · `?tab=catalog` 은 '전체' 추천 화면이다.
   const explicitWhole = domain === 'catalog' || domain === 'all' || tab === 'catalog';
   const wantsCatalog = !wantsEncyclopedia && explicitWhole;
   // `?mode=recommend` 만 있으면 분야를 고르지 않은 기본 진입이다 — v3.54 부터 기본 분야(게임).
   const wantsRecommend = !wantsEncyclopedia && !explicitWhole && modeParam === 'recommend';
   resetEncState();
-  if (wantsEncyclopedia) {
+  if (wantsSaved) {
+    route.view = 'saved';
+    route.domain = null;
+    const itemsParam = params.get('items');
+    if (itemsParam) {
+      const ids = [...new Set(itemsParam.split(',').map((id) => id.trim()).filter(Boolean))].slice(0, 200);
+      route.items = ids.length ? ids : null;
+    }
+  } else if (wantsEncyclopedia) {
     // 📖 도감 — 분야는 필터일 뿐이라 비교군·대분류 없이 인덱스를 본다.
     route.view = 'encyclopedia';
     if (explicitWhole) route.domain = null;
@@ -316,7 +329,11 @@ function urlForRoute() {
   const params = new URLSearchParams();
   const route = state.route;
   params.set('lang', state.lang);
-  if (route.view === 'lighthouse') {
+  if (route.view === 'saved') {
+    params.set('domain', 'saved');
+    // 공유 링크로 연 목록은 주소에 남긴다(새로고침해도 같은 목록). 내 보관함은 주소가 짧다.
+    if (Array.isArray(route.items) && route.items.length) params.set('items', route.items.join(','));
+  } else if (route.view === 'lighthouse') {
     params.set('domain', 'lighthouse');
     const { tier, price, platform, difficulty, category } = state.lh.filters;
     if (category) params.set('lh_cat', category);
@@ -394,13 +411,17 @@ export async function render({ replace = false } = {}) {
   renderDomainFilter();
   renderBreadcrumb();
   renderCompareBar();
-  document.body.classList.toggle('is-home', !state.route.domain && state.route.view !== 'lighthouse' && state.route.view !== 'encyclopedia');
+  document.body.classList.toggle('is-home', !state.route.domain
+    && state.route.view !== 'lighthouse' && state.route.view !== 'encyclopedia' && state.route.view !== 'saved');
   document.body.classList.toggle('is-lighthouse', state.route.view === 'lighthouse');
   document.body.classList.toggle('is-encyclopedia', state.route.view === 'encyclopedia');
+  document.body.classList.toggle('is-saved', state.route.view === 'saved');
   if (state.route.view === 'lighthouse') {
     renderLighthouse();
   } else if (state.route.view === 'encyclopedia') {
     renderEncyclopedia();
+  } else if (state.route.view === 'saved') {
+    renderSaved();
   } else if (!state.route.domain) {
     renderHome();
   } else if (state.route.view === 'compare' && state.route.compare.length >= 2) {
@@ -476,7 +497,17 @@ function goHome() {
 function goLighthouse() {
   state.query = '';
   state.lh.step = 0;
-  state.route = { view: 'lighthouse', domain: null, category: null, arena: null, item: null, compare: [] };
+  state.route = { view: 'lighthouse', domain: null, category: null, arena: null, item: null, compare: [], items: null };
+  return renderWithTransition();
+}
+
+/** v3.78 — 보관함 모드. 추천 탭 아래가 아니라 독립 화면이며, 주소로 공유할 수 있다. */
+function goSaved(shared = null) {
+  state.query = '';
+  state.route = {
+    view: 'saved', domain: null, category: null, arena: null, item: null, compare: [],
+    items: Array.isArray(shared) && shared.length ? shared : null,
+  };
   return renderWithTransition();
 }
 
@@ -494,6 +525,7 @@ function goRecommend(domain) {
     arena: null,
     item: null,
     compare: [],
+    items: null,
   };
   return renderWithTransition();
 }
@@ -503,7 +535,7 @@ function goEncyclopedia(domain = state.route.domain || DEFAULT_DOMAIN) {
   state.query = '';
   state.enc.limit = ENC_PAGE;
   const valid = domain && state.cat?.domain(domain) ? domain : null;
-  state.route = { view: 'encyclopedia', domain: valid, category: null, arena: null, item: null, compare: [] };
+  state.route = { view: 'encyclopedia', domain: valid, category: null, arena: null, item: null, compare: [], items: null };
   return renderWithTransition();
 }
 
@@ -1041,16 +1073,8 @@ function toggleBookmark(id) {
       el.textContent = on ? t('bookmark.on') : t('bookmark.off');
     }
   });
-  if (state.route.view === 'home' && $('bookmarkSection')) {
-    const list = $('bookmarkSection').querySelector('.bookmark-list');
-    const hint = $('bookmarkHint');
-    if (hint) hint.textContent = t('home.bookmarkHint', { n: state.bookmarks.length });
-    if (list) {
-      list.innerHTML = state.bookmarks.length
-        ? state.bookmarks.map((bid) => recordById(bid)).filter(Boolean).map(bookmarkRowHtml).join('')
-        : `<p class="empty">${esc(t('home.bookmarkEmpty'))}</p>`;
-    }
-  }
+  // v3.78 — 보관함은 독립 화면이라, 그 화면에 있을 때는 목록·개수를 그 자리에서 다시 그린다.
+  if (state.route.view === 'saved') renderSaved();
   toast(state.bookmarks.includes(id) ? t('toast.bookmarkAdd') : t('toast.bookmarkRemove'));
 }
 
@@ -1070,6 +1094,37 @@ async function copyShare(id) {
   });
   const ok = await writeClipboard(text);
   toast(ok ? t('toast.shareCopied') : t('toast.shareFail'), ok ? '' : text);
+}
+
+/* v3.78 — 보관함 공유 링크. 담은 작품 ID 목록을 주소에 실어 클립보드로 보낸다. */
+async function copySavedLink() {
+  const shared = Array.isArray(state.route.items) && state.route.items.length ? state.route.items : null;
+  const ids = shared || state.bookmarks;
+  if (!ids.length) {
+    toast(t('saved.shareEmpty'));
+    return;
+  }
+  const langParam = state.lang === 'en' ? '&lang=en' : '';
+  const url = `${location.origin}${location.pathname}?domain=saved&items=${ids.join(',')}${langParam}`;
+  const ok = await writeClipboard(url);
+  toast(ok ? t('toast.savedCopied') : t('toast.copyFail'), ok ? '' : url);
+}
+
+/** 공유받은 목록을 내 보관함에 합친다(중복 제외). */
+function keepSharedSaved() {
+  const shared = Array.isArray(state.route.items) ? state.route.items : [];
+  if (!shared.length) return;
+  let added = 0;
+  for (const id of shared) {
+    if (!recordById(id)) continue;
+    if (state.bookmarks.includes(id)) continue;
+    state.bookmarks.push(id);
+    added += 1;
+  }
+  writeStore(LS.bookmarks, state.bookmarks);
+  renderDatasetChip();
+  renderSaved();
+  toast(added ? t('toast.savedKept', { n: added }) : t('saved.keptNone'));
 }
 
 async function copyDeepLink() {
@@ -1150,17 +1205,9 @@ function bindEvents() {
   $('methodBackdrop')?.addEventListener('mousedown', (event) => {
     if (event.target === $('methodBackdrop')) closeMethod();
   });
-  $('lhAdBackdrop')?.addEventListener('mousedown', (event) => {
-    if (event.target === $('lhAdBackdrop')) lhCloseAd();
-  });
-  $('lhAdClose')?.addEventListener('click', lhCloseAd);
-  $('lhAdSkip')?.addEventListener('click', () => {
-    if (!$('lhAdSkip').disabled) lhSkipComplete();
-  });
   $('bookmarkBtn')?.addEventListener('click', async () => {
     closeHelpMenu();
-    if (state.route.view !== 'home') await goHome();
-    $('bookmarkSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    await goSaved();
   });
   // 로고는 언제나 등대(첫 화면)로 돌아온다 — 페이지를 새로 받지 않고 화면만 바꿔 퀘스트 잠금·기록을 그대로 둔다.
   document.querySelector('.brand')?.addEventListener('click', (event) => {
@@ -1238,9 +1285,10 @@ async function onClick(event) {
     lhComplete();
     return;
   }
-  const lhAd = target.closest('[data-lh-ad]');
-  if (lhAd) {
-    lhOpenAd();
+  const lhRerollBtn = target.closest('[data-lh-reroll]');
+  if (lhRerollBtn) {
+    event.preventDefault();
+    if (!lhRerollBtn.disabled) lhReroll();
     return;
   }
   const lhDetail = target.closest('[data-lh-detail]');
@@ -1317,8 +1365,21 @@ async function onClick(event) {
       return;
     }
     if (kind === 'lighthouse') return goLighthouse();
-    if (kind === 'recommend') return goRecommend(state.route.view === 'lighthouse' ? undefined : state.route.domain || undefined);
+    if (kind === 'recommend') return goRecommend(state.route.view === 'lighthouse' || state.route.view === 'saved' ? undefined : state.route.domain || undefined);
     if (kind === 'encyclopedia') return goEncyclopedia();
+    if (kind === 'saved') return goSaved();
+    if (kind === 'share-saved') {
+      event.preventDefault();
+      return copySavedLink();
+    }
+    if (kind === 'saved-keep') {
+      event.preventDefault();
+      return keepSharedSaved();
+    }
+    if (kind === 'saved-browse') {
+      event.preventDefault();
+      return goRecommend(null);
+    }
     if (kind === 'enc-domain') return goEncyclopedia(action.dataset.domain || null);
     if (kind === 'enc-category') {
       event.preventDefault();
@@ -1403,7 +1464,6 @@ async function onClick(event) {
 
 function onKeydown(event) {
   if (event.key === 'Escape') {
-    if (!$('lhAdBackdrop')?.hidden) return lhCloseAd();
     if (!$('methodBackdrop')?.hidden) return closeMethod();
     if (!$('modalBackdrop')?.hidden) return closeDetail();
     if (!$('tuneDrawer')?.hidden) return closeTune();
@@ -1422,7 +1482,6 @@ function onKeydown(event) {
     }
   }
   if (event.key === 'Tab') {
-    if (!$('lhAdBackdrop')?.hidden) return trapFocus(event, $('lhAdModal'));
     if (!$('modalBackdrop')?.hidden) return trapFocus(event, $('modal'));
     if (!$('methodBackdrop')?.hidden) return trapFocus(event, $('methodModal'));
   }

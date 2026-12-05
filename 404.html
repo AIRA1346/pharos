@@ -124,7 +124,17 @@
         <a href="https://pharos.akashalibrary.com/">pharos.akashalibrary.com</a></p>
     </footer>
   </main>
-  <!-- Cloudflare Web Analytics — 무쿠키·개인정보 비수집 익명 방문 통계 -->
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d7334aa93f3f406ba35e14bf22294be4"}'></script>
+  <!-- Cloudflare Web Analytics — 무쿠키·개인정보 비수집 익명 방문 통계(로컬에서는 넣지 않는다) -->
+  <script>
+    (() => {
+      const host = location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host.endsWith('.local')) return;
+      const beacon = document.createElement('script');
+      beacon.defer = true;
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.dataset.cfBeacon = '{"token": "d7334aa93f3f406ba35e14bf22294be4"}';
+      document.head.appendChild(beacon);
+    })();
+  </script>
 </body>
 </html>

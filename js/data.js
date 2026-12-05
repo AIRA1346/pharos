@@ -12,6 +12,8 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
+import { factsClean } from './facts.js';
+
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
   summary: './data/index-summary.json',
@@ -163,8 +165,8 @@ function restoreJudgment(merged, base) {
 /** en 청크의 항목 오버레이를 한 항목에 적용한다. */
 export function localizeItem(item, overlays) {
   const overlay = overlays?.[item?.id];
-  if (!overlay) return item;
-  return restoreJudgment(mergeOverlay(item, overlay), item);
+  if (!overlay) return factsClean(item);
+  return factsClean(restoreJudgment(mergeOverlay(item, overlay), item));
 }
 
 /** 카탈로그 라벨·설명을 영어 공통부(en/core.json)로 바꾼 사본을 만든다. */
@@ -204,7 +206,7 @@ export function localizeCatalog(catalog, core) {
  * 항목 요약에는 이름·한 줄·대표 티어 한 줄·장르·개발사만 있으므로 비교군 청크 없이도 그려진다.
  */
 export function localizeIndex(index, catalog, en, contract = null) {
-  if (!en || !index) return index;
+  if (!en || !index) return factsClean(index);
   const core = en.core || {};
   const light = en.index?.items || {};
   const AXES_EN = { user_rating: 'User Rating', objective: 'Objective Trust', ai_review: 'AI Review' };
@@ -250,7 +252,7 @@ export function localizeIndex(index, catalog, en, contract = null) {
     if (stat.top_item && names.has(stat.top_item.id)) stat.top_item.name = names.get(stat.top_item.id);
   }
   if (copy.gap_report && core.home?.gap_report?.title) copy.gap_report.title = core.home.gap_report.title;
-  return copy;
+  return factsClean(copy);
 }
 
 /* ------------------------------------------------------------------ 로더 */
@@ -281,10 +283,11 @@ export async function loadCore(lang = 'ko') {
   if (!Array.isArray(summary?.records) || !summary?.counts) {
     throw new Error('data/index-summary.json 이 없거나 비어 있습니다(sync_web_data.py 로 생성).');
   }
+  const cleanSummary = factsClean(summary);
   return {
     catalog: localizeCatalog(catalog, enCore),
-    summary,
-    summaryMap: new Map(summary.records.map((rec) => [rec.id, rec])),
+    summary: cleanSummary,
+    summaryMap: new Map(cleanSummary.records.map((rec) => [rec.id, rec])),
     /** 검색 인덱스 — 첫 화면에서는 null 이고, 검색·도감에 들어갈 때 loadSearchIndex 가 채운다. */
     index: null,
     schema,

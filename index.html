@@ -68,7 +68,7 @@
         <span class="help-dot" id="helpDot" aria-hidden="true" hidden></span>
       </button>
       <div class="help-pop" id="helpPopover" role="menu" aria-label="파로스 안내와 도구" data-i18n-aria-label="nav.help.menu" hidden>
-        <button type="button" class="help-item" id="bookmarkBtn" role="menuitem" aria-controls="bookmarkSection">
+        <button type="button" class="help-item" id="bookmarkBtn" role="menuitem">
           <span class="help-ico" aria-hidden="true" data-icon="bookmark"></span>
           <span class="help-label" data-i18n="nav.bookmarks">보관함</span>
           <span class="count-pill" id="bookmarkCount">0</span>
@@ -159,31 +159,6 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="lhAdBackdrop" hidden>
-  <div class="modal modal--ad" id="lhAdModal" role="dialog" aria-modal="true" aria-labelledby="lhAdTitle" tabindex="-1">
-    <div class="modal-head">
-      <div class="modal-titles">
-        <p class="mini-label" data-i18n="lh.ad.label">보상형 광고 자리</p>
-        <h2 id="lhAdTitle" data-i18n="lh.ad.title">광고 보고 건너뛰기</h2>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="icon-btn" id="lhAdClose" aria-label="광고 닫기" data-i18n-aria-label="lh.ad.close"><span data-icon="x"></span></button>
-      </div>
-    </div>
-    <div class="modal-body">
-      <div class="lh-ad-slot">
-        <span class="lh-ad-tag">AD</span>
-        <p class="lh-ad-copy" data-i18n="lh.ad.mock">정식 출시 시 보상형 동영상 광고가 재생되는 자리입니다</p>
-        <p class="lh-ad-sub" data-i18n="lh.ad.sub">지금은 5초 테스트 시청으로 대체합니다. 끝나면 새 퀘스트를 뽑을 수 있습니다.</p>
-        <div class="lh-ad-count" aria-live="polite"><span id="lhAdCount">5</span><small data-i18n="lh.ad.seconds">초</small></div>
-      </div>
-      <div class="lh-ad-actions">
-        <button type="button" class="primary-btn" id="lhAdSkip" data-i18n="lh.ad.wait5" disabled>5초 후 건너뛰기 가능</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <p class="toast" id="toast" hidden role="status" aria-live="polite"></p>
 
 <noscript>
@@ -193,19 +168,30 @@
 
 <footer class="site-footer" id="siteFooter">
   <div class="footer-inner">
-    <p class="footer-brand">PHAROS <span class="footer-sub">파로스</span> · <a href="https://pharos.akashalibrary.com/">pharos.akashalibrary.com</a></p>
+    <p class="footer-brand">PHAROS <span class="footer-sub" data-i18n="brand.sub">파로스</span> · <a href="https://pharos.akashalibrary.com/">pharos.akashalibrary.com</a></p>
     <p class="footer-privacy" data-i18n="footer.privacy">쿠키 없음 · 개인정보 비수집 — 익명 방문 통계(Cloudflare Web Analytics)만 씁니다. 설정과 보관함은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 정정 제보를 눌렀을 때만 입력한 내용이 Google Forms로 전송됩니다.</p>
     <p class="footer-links">
       <button type="button" class="text-btn" id="footerMethodBtn" data-i18n="footer.method">방법론·기준</button>
       <!-- v3.77 — 검색엔진과 방문자가 비교군·작품 정적 페이지로 들어오는 경로 -->
-      <a class="text-btn" href="/compare/">비교군 색인 (101)</a>
+      <a class="text-btn" href="/compare/" data-i18n="footer.compareIndex">비교군 색인 (101)</a>
       <a class="text-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfhX0kjzgJsAkPQCtD4ivcZ48zpsrx-aiSFjKC8m8dID7wvpg/viewform" target="_blank" rel="noopener noreferrer" data-feedback data-i18n="footer.feedback">정정 제보·의견</a>
     </p>
   </div>
 </footer>
 
 <script type="module" src="./js/app.js"></script>
-<!-- Cloudflare Web Analytics — 무쿠키·개인정보 비수집 익명 방문 통계 -->
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d7334aa93f3f406ba35e14bf22294be4"}'></script>
+<!-- Cloudflare Web Analytics — 무쿠키·개인정보 비수집 익명 방문 통계.
+     로컬(http://localhost·127.0.0.1)에서 띄울 때는 CORS 오류만 남기므로 비콘을 넣지 않는다. -->
+<script>
+  (() => {
+    const host = location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host.endsWith('.local')) return;
+    const beacon = document.createElement('script');
+    beacon.defer = true;
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = '{"token": "d7334aa93f3f406ba35e14bf22294be4"}';
+    document.head.appendChild(beacon);
+  })();
+</script>
 </body>
 </html>

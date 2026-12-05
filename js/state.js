@@ -84,7 +84,7 @@ export const state = {
   core: null,
   cat: null,
   store: null,
-  route: { view: 'home', domain: null, category: null, arena: null, item: null, compare: [] },
+  route: { view: 'home', domain: null, category: null, arena: null, item: null, compare: [], items: null },
   query: '',
   sort: 'score',
   showAvoided: true,
@@ -114,6 +114,8 @@ export const state = {
     history: [],
     skips: 0,
     lastItemId: null,
+    /** v3.78 — 리롤 쿨타임 기준 시각(ms). 목표를 뽑은 시점 + 60초. localStorage 에 남긴다. */
+    rerollReadyAt: null,
     /** v3.65 — 등대 10클릭 이스터에그. true 면 명작 큐레이션 대신 전체 도감에서 뽑는다(세션 메모리). */
     easter: false,
     markClicks: 0,

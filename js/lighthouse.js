@@ -1,8 +1,9 @@
 /**
- * Pharos — 등대(Lighthouse): 랜딩 → 항해 서약 → 분야 → 조건 → 결과 카드, 잠금·리롤(모의 광고).
+ * Pharos — 등대(Lighthouse): 랜딩 → 항해 서약 → 분야 → 조건 → 결과 카드, 잠금·리롤(1분 쿨타임).
  *
- * 잠금 상태는 localStorage(pharos_lighthouse_state_v1)에 남고, 목표 데이터는
- * data/lighthouse-quests.json 을 지연 로딩한다.
+ * v3.78 — 모의 광고(5초)를 없애고, 목표를 뽑은 시점부터 1분(60초)이 지나야 새로 뽑을 수 있다.
+ * 쿨타임의 기준 시각(reroll_ready_at)은 localStorage(pharos_lighthouse_state_v1)에 저장해
+ * 새로고침해도 우회되지 않는다. 목표 데이터는 data/lighthouse-quests.json 을 지연 로딩한다.
  */
 
 import * as engine from './engine.js';
@@ -25,6 +26,9 @@ const LH_MEDIA = ['anime', 'movie', 'manga'];
 
 /** v3.65 — 등대 그림 10번 클릭 이스터에그: 명작 모드 ↔ 대항해 모드(전체 도감 랜덤). */
 const LH_EASTER_CLICKS = 10;
+
+/** v3.78 — 새 목표를 뽑을 수 있을 때까지의 쿨타임(60초). 광고를 보는 대신 기다린다. */
+export const LH_REROLL_COOLDOWN_MS = 60 * 1000;
 
 const LH_WORK_DOMAINS = ['game', 'anime', 'movie', 'manga'];
 
@@ -175,6 +179,14 @@ function lhLoadState() {
       .slice(-500);
   }
   if (Number.isFinite(Number(raw.skips))) state.lh.skips = Math.max(0, Number(raw.skips));
+  // v3.78 — 쿨타임 기준 시각. 저장된 값이 없으면 이번 목표의 발급 시각 + 60초로 계산한다.
+  // (옛 저장값에는 이 필드가 없으므로 이어서 쓰는 사용자도 쿨타임이 이어진다.)
+  const readyRaw = Number(raw.reroll_ready_at);
+  if (Number.isFinite(readyRaw) && readyRaw > 0) state.lh.rerollReadyAt = readyRaw;
+  else if (typeof raw.current?.issued_at === 'string') {
+    const issued = Date.parse(raw.current.issued_at);
+    if (Number.isFinite(issued)) state.lh.rerollReadyAt = issued + LH_REROLL_COOLDOWN_MS;
+  }
   // 대항해 모드에서 뽑은 목표가 잠겨 있으면, 새로고침해도 그 모드로 그린다.
   if (raw.current?.mode === 'easter') state.lh.easter = true;
   const last = typeof raw.last_item_id === 'string' ? raw.last_item_id : raw.last_game_id;
@@ -213,6 +225,7 @@ function lhSaveState() {
     history: state.lh.history,
     skips: state.lh.skips,
     last_item_id: state.lh.lastItemId,
+    reroll_ready_at: state.lh.rerollReadyAt,
   });
 }
 
@@ -250,6 +263,7 @@ function lhPruneCurrent() {
   const entry = lhEntryById(current.item_id);
   if (!entry || !lhQuestOf(entry, current.tier, current.difficulty)) {
     state.lh.current = null;
+    state.lh.rerollReadyAt = null;
     lhSaveState();
   }
 }
@@ -417,6 +431,7 @@ export async function lhDraw() {
   };
   state.lh.lastItemId = entry.id;
   state.lh.step = lhStepTotal() + 1;
+  state.lh.rerollReadyAt = Date.now() + LH_REROLL_COOLDOWN_MS;
   lhSaveState();
   syncUrl('replace');
   renderLighthouse();
@@ -466,6 +481,7 @@ async function lhDrawEaster() {
   };
   state.lh.lastItemId = cand.id;
   state.lh.step = lhStepTotal() + 1;
+  state.lh.rerollReadyAt = Date.now() + LH_REROLL_COOLDOWN_MS;
   lhSaveState();
   syncUrl('replace');
   renderLighthouse();
@@ -495,63 +511,75 @@ export function lhComplete() {
   state.lh.history = state.lh.history.slice(-500);
   state.lh.current = null;
   state.lh.step = 0;
+  state.lh.rerollReadyAt = null;
   lhSaveState();
   renderLighthouse();
   toast(t('lh.toast.completed', { name: recordById(entry.id)?.name || entry.id }), lhText(quest, 'title'));
 }
 
-export function lhSkipComplete() {
+/* ---------------------------------------------------------- 리롤 쿨타임(v3.78)
+   목표를 뽑은 시각부터 60초 동안은 새 목표를 뽑을 수 없다. 화면에는 남은 초가 보이고,
+   60초가 지나면 버튼이 바로 활성화된다. 기준 시각은 저장값(reroll_ready_at)을 쓴다. */
+
+/** 남은 쿨타임(초). 0이면 지금 새로 뽑을 수 있다. */
+export function lhRerollRemaining() {
+  if (!state.lh.current) return 0;
+  let ready = Number(state.lh.rerollReadyAt);
+  if (!Number.isFinite(ready) || ready <= 0) {
+    const issued = Date.parse(state.lh.current.issued_at || '');
+    ready = Number.isFinite(issued) ? issued + LH_REROLL_COOLDOWN_MS : 0;
+  }
+  return Math.max(0, Math.ceil((ready - Date.now()) / 1000));
+}
+
+let lhRerollTimer = null;
+
+function lhRerollButtonText(left) {
+  return left > 0 ? t('lh.reroll.wait', { n: left }) : t('lh.reroll.ready');
+}
+
+/** 카드의 리롤 버튼만 갱신한다 — 1초마다 화면 전체를 다시 그리지 않는다. */
+function lhTickReroll() {
+  const btn = document.querySelector('[data-lh-reroll]');
+  if (!btn) return;
+  const left = lhRerollRemaining();
+  btn.disabled = left > 0;
+  btn.setAttribute('aria-disabled', String(left > 0));
+  btn.textContent = lhRerollButtonText(left);
+  if (left > 0) btn.title = t('lh.reroll.title');
+  else btn.removeAttribute('title');
+}
+
+function lhStartRerollTick() {
+  clearInterval(lhRerollTimer);
+  lhRerollTimer = null;
   if (!state.lh.current) return;
+  lhTickReroll();
+  if (lhRerollRemaining() <= 0) return;
+  lhRerollTimer = setInterval(() => {
+    lhTickReroll();
+    if (lhRerollRemaining() <= 0) {
+      clearInterval(lhRerollTimer);
+      lhRerollTimer = null;
+    }
+  }, 1000);
+}
+
+function lhStopRerollTick() {
+  clearInterval(lhRerollTimer);
+  lhRerollTimer = null;
+}
+
+/** 쿨타임이 끝난 뒤 새 목표를 뽑는다 — 조건(분야·플랫폼·가격·길이·난이도)은 그대로 쓴다. */
+export async function lhReroll() {
+  if (!state.lh.current) return;
+  if (lhRerollRemaining() > 0) return;
   state.lh.skips += 1;
   state.lh.current = null;
   state.lh.step = 0;
+  state.lh.rerollReadyAt = null;
   lhSaveState();
-  lhCloseAd();
-  renderLighthouse();
-  toast(t('lh.toast.skipped'));
-}
-
-let lhAdTimer = null;
-
-export function lhOpenAd() {
-  if (!state.lh.current) return;
-  const backdrop = $('lhAdBackdrop');
-  if (!backdrop) return;
-  backdrop.hidden = false;
-  document.body.style.overflow = 'hidden';
-  const btn = $('lhAdSkip');
-  const count = $('lhAdCount');
-  let left = 5;
-  if (count) count.textContent = String(left);
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = t('lh.ad.wait', { n: left });
-  }
-  clearInterval(lhAdTimer);
-  lhAdTimer = setInterval(() => {
-    left -= 1;
-    if (count) count.textContent = String(Math.max(0, left));
-    if (left > 0) {
-      if (btn) btn.textContent = t('lh.ad.wait', { n: left });
-      return;
-    }
-    clearInterval(lhAdTimer);
-    lhAdTimer = null;
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = t('lh.ad.ready');
-    }
-    if (count) count.textContent = '0';
-  }, 1000);
-  $('lhAdModal')?.focus({ preventScroll: true });
-}
-
-export function lhCloseAd() {
-  clearInterval(lhAdTimer);
-  lhAdTimer = null;
-  const backdrop = $('lhAdBackdrop');
-  if (backdrop) backdrop.hidden = true;
-  document.body.style.overflow = '';
+  await lhDraw();
 }
 
 function lhChoiceButton({ group, value, label, sub, hint, active }) {
@@ -938,6 +966,8 @@ function lhResultHtml() {
   const catLabel = state.cat.categoryLabel(rec.category);
   // v3.75 — 상세에 들어가지 않고도 바로 보관·공유할 수 있게 결과 카드 안에 두 버튼을 둔다.
   const saved = state.bookmarks.includes(entry.id);
+  // v3.78 — 모의 광고 대신 1분 쿨타임. 남은 초가 있으면 버튼을 잠근다.
+  const rerollLeft = lhRerollRemaining();
   return `
     <section class="lh lh--result">
       ${easter ? `<div class="lh-easter-banner"><span class="lh-easter-chip">${esc(t('lh.easter.badge'))}</span><p>${esc(t('lh.easter.resultNote', { n: num(lhTotalItems()) }))}</p></div>` : ''}
@@ -963,7 +993,7 @@ function lhResultHtml() {
         ${lhQuestHtml(entry, quest)}
         <div class="lh-actions">
           <button type="button" class="primary-btn" data-lh-complete>${esc(t('lh.complete'))}</button>
-          <button type="button" class="ghost-btn" data-lh-ad>${esc(t('lh.adSkip'))}</button>
+          <button type="button" class="ghost-btn lh-reroll" data-lh-reroll${rerollLeft > 0 ? ' disabled aria-disabled="true"' : ''}${rerollLeft > 0 ? ` title="${esc(t('lh.reroll.title'))}"` : ''}>${esc(lhRerollButtonText(rerollLeft))}</button>
           <button type="button" class="ghost-btn lh-save${saved ? ' is-on' : ''}" data-bookmark="${esc(entry.id)}" aria-pressed="${saved}" aria-label="${esc(t(saved ? 'lh.saveRemove' : 'lh.saveAdd', { name: displayName(rec) }))}">${esc(saved ? t('bookmark.on') : t('bookmark.off'))}</button>
           <button type="button" class="text-btn" data-share="${esc(entry.id)}">${esc(t('lh.share'))}</button>
           <button type="button" class="text-btn" data-lh-detail="${esc(entry.id)}">${esc(isGame ? t('lh.detail') : t('lh.detailMedia'))} →</button>
@@ -977,6 +1007,8 @@ function lhResultHtml() {
 export function renderLighthouse() {
   const wrap = $('view');
   if (!wrap) return;
+  // 화면을 다시 그리면 이전 카드의 쿨타임 타이머를 먼저 끊는다.
+  lhStopRerollTick();
   const step = lhStep();
   if (!state.lh.data) {
     wrap.innerHTML = `<section class="lh lh--wizard"><div class="lh-empty"><span class="lh-empty-glyph" aria-hidden="true">🚨</span><h1>${esc(t('lh.toast.noData'))}</h1><p>${esc(t('lh.emptyBody'))}</p></div></section>`;
@@ -986,7 +1018,10 @@ export function renderLighthouse() {
   else if (step === LH_PLEDGE) wrap.innerHTML = lhPledgeHtml();
   else if (step === LH_CATEGORY) wrap.innerHTML = lhCategoryHtml();
   else if (step >= 1 && step <= lhStepTotal()) wrap.innerHTML = lhWizardStepHtml(step);
-  else wrap.innerHTML = lhResultHtml();
+  else {
+    wrap.innerHTML = lhResultHtml();
+    if (state.lh.current) lhStartRerollTick();
+  }
 }
 
 export async function openLighthouseDetail(id) {
