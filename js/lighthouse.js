@@ -229,6 +229,41 @@ function lhSaveState() {
   });
 }
 
+/**
+ * v3.80 — 랜딩용 요약(2KB). 1.3MB 본 데이터는 사용자가 `목표 탐색`을 누를 때 받는다.
+ *   요약은 counts(작품·퀘스트 수)와 예시 목표 4개만 담는다.
+ */
+export async function loadLighthouseSummary() {
+  try {
+    const res = await fetch('./data/lighthouse-summary.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(String(res.status));
+    const data = await res.json();
+    if (!data || typeof data !== 'object') throw new Error('empty');
+    state.lh.summary = data;
+  } catch {
+    state.lh.summary = null;
+  }
+}
+
+let lhPending = null;
+let lhWatch = false;
+
+/** 본 데이터가 아직 없으면 받는다 — 여러 번 불러도 한 번만 요청한다. */
+export function ensureLighthouseData() {
+  if (state.lh.data) return Promise.resolve(state.lh.data);
+  if (!lhPending) {
+    lhPending = loadLighthouse().finally(() => {
+      lhPending = null;
+    });
+  }
+  return lhPending.then(() => state.lh.data);
+}
+
+/** 저장된 등대 상태(이어 하던 목표·이력)만 먼저 읽는다 — 본 데이터 없이도 결과 카드가 필요한지 판단한다. */
+export function hydrateLighthouseState() {
+  lhLoadState();
+}
+
 export async function loadLighthouse() {
   try {
     const res = await fetch('./data/lighthouse-quests.json', { cache: 'no-cache' });
@@ -301,8 +336,8 @@ function lhPoolQuests() {
 /** 전체 도감 종수 — 대항해 모드 문구·추첨 풀의 크기. */
 const lhTotalItems = () => Number(state.core?.summary?.counts?.items || 0);
 
-/** 명작 모드의 큐레이션 작품 수(데이터 counts). */
-const lhCuratedItems = () => Number(state.lh.data?.counts?.items || 0);
+/** 명작 모드의 큐레이션 작품 수 — 본 데이터가 없으면 요약 파일의 counts 를 쓴다(v3.80). */
+const lhCuratedItems = () => Number(state.lh.data?.counts?.items || state.lh.summary?.counts?.items || 0);
 
 /** 대항해 모드 후보 — 전체 도감에서 분야·게임 플랫폼/가격 조건만 거르고, 클리어한 작품은 뒤로 미룬다. */
 function lhEasterCandidates() {
@@ -672,7 +707,32 @@ function lhHistoryHtml() {
 
 /** 랜딩의 예시 목표 — 데이터에서 실제 퀘스트를 골라 '무엇을 받는지' 먼저 보여 준다. */
 function lhSampleGoals() {
-  // 랜딩 예시는 데이터에서 고른다 — 등대 구성이 바뀌어도 예시가 비지 않는다(v3.63).
+  // v3.80 — 랜딩은 1.3MB 본 데이터를 받지 않고, 요약 파일이 미리 골라 둔 예시를 그린다.
+  if (!state.lh.data && Array.isArray(state.lh.summary?.samples) && state.lh.summary.samples.length) {
+    const rows = state.lh.summary.samples
+      .map((row) => ({
+        rec: recordById(row.item_id),
+        title: getLang() === 'en' ? row.title_en : row.title_ko,
+        label: getLang() === 'en' ? row.tier_label_en : row.tier_label_ko,
+      }))
+      .filter((row) => row.rec && row.title);
+    if (!rows.length) return '';
+    return `
+    <div class="lh-samples" aria-label="${esc(t('lh.samples.aria'))}">
+      <p class="lh-samples-kicker">${esc(t('lh.samples.kicker'))}</p>
+      <ul class="lh-samples-list">
+        ${rows
+          .map(
+            (row) => `<li class="lh-sample">
+              ${iconHtml(row.rec, 'small')}
+              <span class="lh-sample-text"><b>${esc(row.title)}</b><span>${esc(displayName(row.rec))}${row.label ? ` · ${esc(row.label)}` : ''}</span></span>
+            </li>`,
+          )
+          .join('')}
+      </ul>
+    </div>`;
+  }
+  // 본 데이터가 있으면 데이터에서 고른다 — 등대 구성이 바뀌어도 예시가 비지 않는다(v3.63).
   const preferred = ['sekiro', 'parasite', 'frieren', 'hollow-knight'];
   const rows = [];
   const seen = new Set();
@@ -1011,7 +1071,25 @@ export function renderLighthouse() {
   lhStopRerollTick();
   const step = lhStep();
   if (!state.lh.data) {
-    wrap.innerHTML = `<section class="lh lh--wizard"><div class="lh-empty"><span class="lh-empty-glyph" aria-hidden="true">🚨</span><h1>${esc(t('lh.toast.noData'))}</h1><p>${esc(t('lh.emptyBody'))}</p></div></section>`;
+    // 랜딩(step 0)은 요약 파일만으로 그린다. 이미 위저드 안이면(이어 하던 단계·목표) 본 데이터를
+    //   받아 오는 동안 잠깐 안내를 보이고, 도착하면 같은 화면을 다시 그린다.
+    if (step === 0) {
+      wrap.innerHTML = lhLandingHtml();
+      return;
+    }
+    // 서약 화면은 데이터가 필요 없다 — `목표 탐색`을 누르면 바로 서고, 데이터는 뒤에서 도착한다.
+    if (step === LH_PLEDGE) {
+      wrap.innerHTML = lhPledgeHtml();
+      return;
+    }
+    wrap.innerHTML = `<section class="lh lh--wizard"><div class="lh-empty"><span class="lh-empty-glyph" aria-hidden="true">🚨</span><h1>${esc(t('lh.toast.loading'))}</h1><p>${esc(t('lh.emptyBody'))}</p></div></section>`;
+    if (!lhWatch) {
+      lhWatch = true;
+      ensureLighthouseData().finally(() => {
+        lhWatch = false;
+        if (state.route.view === 'lighthouse') renderLighthouse();
+      });
+    }
     return;
   }
   if (step === 0) wrap.innerHTML = lhLandingHtml();

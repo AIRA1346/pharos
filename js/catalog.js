@@ -371,19 +371,23 @@ function pickTileHtml(rec) {
   const aria = pending
     ? t('pending.aria', { name, score })
     : t('tile.aria', { name, verdict: verdict.label, score });
+  // v3.80 — 추천 타일도 작은 정사각 아이콘 대신 대표 포스터를 위에 크게 둔다(정적 비교군 페이지와 같다).
+  const posterSrc = String(rec.icon || '').trim().replace(/^\.?\//, '') || null;
   return `
   <button type="button" class="pick-tile pick-tile--${pending ? 'pending' : verdict.tone}" data-action="item" data-item="${esc(rec.id)}"
           data-verdict="${esc(pending ? 'pending' : rec.verdict)}" data-score="${typeof rec.score === 'number' ? rec.score.toFixed(2) : ''}"
           title="${esc(name)}"
           aria-label="${esc(aria)}">
-    ${iconHtml(rec, 'pick')}
-    <span class="pick-text">
-      <span class="pick-name">${esc(shortName)}</span>
-      <span class="pick-tagline">${esc(tagline)}</span>
-    </span>
-    <span class="pick-meta">
-      ${statusBadge}
-      <span class="pick-score${pending ? ' pick-score--pending' : ''}" title="${esc(pending ? t('pending.scoreTitle') : t('tile.scoreTitle'))}">${score}</span>
+    <span class="card-poster pick-poster"${posterSrc ? ` style="--poster:url('${esc(posterSrc)}')"` : ''}>${iconHtml(rec, 'poster')}</span>
+    <span class="pick-body">
+      <span class="pick-text">
+        <span class="pick-name">${esc(shortName)}</span>
+        <span class="pick-tagline">${esc(tagline)}</span>
+      </span>
+      <span class="pick-meta">
+        ${statusBadge}
+        <span class="pick-score${pending ? ' pick-score--pending' : ''}" title="${esc(pending ? t('pending.scoreTitle') : t('tile.scoreTitle'))}">${score}</span>
+      </span>
     </span>
   </button>`;
 }
@@ -896,12 +900,16 @@ function cardHtml(view) {
     : t('card.aria', { name: item.name, verdict: verdictMeta.label, score: scoreText });
   const scoreTitle = pending ? ` title="${esc(t('pending.scoreTitle'))}"` : '';
 
+  // v3.80 — 작은 정사각 아이콘 대신 대표 포스터를 카드 머리에 크게. 정사각 이미지를 잘라 먹이지 않고
+  //   contain 으로 온전히 두고, 뒤에는 같은 이미지를 흐리게 깐다(제목·로고가 잘리지 않는다).
+  const posterSrc = String(item.icon || '').trim().replace(/^\.?\//, '') || null;
+
   return `
   <article class="card card--${tone}" role="button" tabindex="0" data-item="${esc(item.id)}" data-id="${esc(item.id)}"
            data-verdict="${esc(pending ? 'pending' : recordEval.verdict)}" data-score="${typeof recordEval.score === 'number' ? recordEval.score.toFixed(2) : ''}"
            aria-label="${esc(aria)}">
+    <div class="card-poster"${posterSrc ? ` style="--poster:url('${esc(posterSrc)}')"` : ''}>${iconHtml(item, 'poster')}</div>
     <header class="card-head">
-      ${iconHtml(item, 'card')}
       <div class="card-name-text">
         <h3>${esc(item.name)}</h3>
         <p class="card-dev">${esc(devLine)}</p>

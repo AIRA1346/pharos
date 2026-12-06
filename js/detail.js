@@ -84,8 +84,10 @@ export async function showDetail(id, arenaOverride = null) {
   $('modalChips').innerHTML = [
     `<span class="chip chip--cat">${esc(state.cat.domainLabel(item.domain))} · ${esc(state.cat.categoryLabel(item.category))}</span>`,
     maintenanceChip(item),
-    reviewTierChip(item),
   ].join('');
+  // v3.80 — 제목 아래 판정 칩 한 줄(정적 /item/ 페이지와 같은 순서). 기본 정보의 첫 화면에
+  //   점수·출시·개발·검수가 이미 있으므로 여기서는 '답'만 먼저 보여 준다.
+  $('modalVerdict').innerHTML = detailVerdictChips(item, view, verdictMeta);
 
   const bookmarked = state.bookmarks.includes(item.id);
   const saveLabel = bookmarked ? t('modal.unsave', { name: item.name }) : t('modal.save', { name: item.name });
@@ -144,6 +146,26 @@ function hideDetail(silent = false) {
     if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus({ preventScroll: true });
   }
   state.lastFocus = null;
+}
+
+/** 머리 판정 칩 — 판정 · 파로스 점수 · 요금제 · 출시 · 개발 · 검수. 값이 없으면 그 칩만 뺀다. */
+function detailVerdictChips(item, view, verdictMeta) {
+  const score = view.recordEval?.score;
+  const tier = view.recordTier;
+  const chips = [
+    `<span class="chip chip--verdict chip--verdict--${esc(verdictMeta.tone)}">${verdictMeta.emoji} ${esc(verdictMeta.label)}</span>`,
+  ];
+  if (typeof score === 'number') {
+    chips.push(`<span class="chip chip--mono">${score.toFixed(1)}<span class="chip-dim">/100</span></span>`);
+  }
+  if (tier?.label) chips.push(`<span class="chip">${esc(tier.label)}</span>`);
+  if (item.release_date) {
+    chips.push(`<span class="chip chip--mono">${esc(item.release_date)}<span class="chip-dim"> ${esc(t('detail.chip.release'))}</span></span>`);
+  }
+  const dev = String(item.developer || '').trim();
+  if (dev) chips.push(`<span class="chip">${esc(dev.length > 28 ? `${dev.slice(0, 27)}…` : dev)}</span>`);
+  chips.push(`<span class="chip">${esc(t(item.review_tier === 'verified' ? 'detail.chip.reviewed' : 'detail.chip.auto'))}</span>`);
+  return chips.join('');
 }
 
 function correctionUrl(item) {
@@ -480,6 +502,9 @@ function sectionMoney(view) {
   const range = iap.price_range || {};
   const subscription = money.subscription || {};
   const known = (value) => value != null && value !== 'unknown' && value !== 'not_assessed' && value !== '';
+  // v3.80 — '존재 아니오'처럼 어색하게 읽히던 라벨을 '유입 광고 없음' 같은 문장으로.
+  const presentWord = (value) =>
+    value === 'yes' ? t('money.presentYes') : value === 'no' ? t('money.presentNo') : engine.TRI_LABEL[value] || t('modal.na');
   const minText = engine.moneyText(range.min);
   const maxText = engine.moneyText(range.max);
   const cards = [];
@@ -495,14 +520,14 @@ function sectionMoney(view) {
     cards.push(`<article class="money-card"><h4>${esc(t('money.inflow'))}</h4><div class="money-value">${esc(
       engine.HONESTY_LABEL[ads.inflow_ad?.honesty] || t('money.notAssessed'),
     )}</div>${known(ads.inflow_ad?.present) ? `<div class="money-tags"><span class="pill">${esc(
-      t('money.inflowExists', { v: engine.TRI_LABEL[ads.inflow_ad?.present] }),
+      t('money.inflowExists', { v: presentWord(ads.inflow_ad?.present) }),
     )}</span></div>` : ''}${ads.inflow_ad?.note ? `<p class="money-note">${esc(ads.inflow_ad.note)}</p>` : ''}</article>`);
   }
   if (known(iap.random_items) || known(iap.present)) {
     cards.push(`<article class="money-card"><h4>${esc(t('money.random'))}</h4><div class="money-value">${esc(
       engine.TRI_LABEL[iap.random_items] || t('modal.na'),
     )}</div><div class="money-tags"><span class="pill">${esc(
-      t('money.iapExists', { v: engine.TRI_LABEL[iap.present] || t('modal.na') }),
+      t('money.iapExists', { v: presentWord(iap.present) }),
     )}</span></div>${iap.random_items === 'yes' ? `<p class="money-note">${esc(t('money.randomNote'))}</p>` : ''}</article>`);
   }
   if (minText || maxText || known(iap.present)) {
@@ -515,9 +540,9 @@ function sectionMoney(view) {
           : t('modal.na');
     cards.push(`<article class="money-card"><h4>${esc(t('money.price'))}</h4><div class="money-value">${esc(value)}</div>${
       known(iap.p2w) || known(iap.required_to_progress)
-        ? `<div class="money-tags">${known(iap.p2w) ? `<span class="pill ${iap.p2w === 'yes' ? 'pill--bad' : ''}">${esc(t('money.p2w', { v: engine.TRI_LABEL[iap.p2w] }))}</span>` : ''}${
+        ? `<div class="money-tags">${known(iap.p2w) ? `<span class="pill ${iap.p2w === 'yes' ? 'pill--bad' : ''}">${esc(t('money.p2w', { v: presentWord(iap.p2w) }))}</span>` : ''}${
             known(iap.required_to_progress)
-              ? `<span class="pill ${iap.required_to_progress === 'yes' ? 'pill--bad' : ''}">${esc(t('money.required', { v: engine.TRI_LABEL[iap.required_to_progress] }))}</span>`
+              ? `<span class="pill ${iap.required_to_progress === 'yes' ? 'pill--bad' : ''}">${esc(t('money.required', { v: presentWord(iap.required_to_progress) }))}</span>`
               : ''
           }</div>`
         : ''

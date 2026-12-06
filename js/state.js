@@ -108,6 +108,8 @@ export const state = {
   lastFocus: null,
   lh: {
     data: null,
+    /** v3.80 — 랜딩용 요약(counts·예시 목표). 본 데이터는 목표 탐색 시점에 받는다. */
+    summary: null,
     step: 0,
     filters: { category: null, price: 'all', platform: 'all', tier: 'all', difficulty: 'all' },
     current: null,

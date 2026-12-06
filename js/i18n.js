@@ -387,6 +387,10 @@ const M = {
   'modal.share': ['공유 요약 복사', 'Copy share summary'],
   'modal.correction': ['정정 제보', 'Report a correction'],
   'modal.save': ['{name} 보관함 담기', 'Save {name}'],
+  /* 머리 판정 칩(v3.80) — 정적 페이지와 같은 어휘 */
+  'detail.chip.release': ['출시', 'released'],
+  'detail.chip.reviewed': ['심층 검수', 'In-depth review'],
+  'detail.chip.auto': ['자동 수집', 'Auto-collected'],
   'modal.unsave': ['{name} 보관함 빼기', 'Remove {name} from saved'],
   'modal.sec1': ['파로스 평가', 'Pharos verdict'],
   'modal.sec3': ['평가 이유', 'Why this verdict'],
@@ -606,10 +610,12 @@ const M = {
   /* 08 과금 */
   'money.adsExposure': ['광고 노출', 'Ad exposure'],
   'money.inflow': ['광고 정직성', 'Ad honesty'],
-  'money.inflowExists': ['존재 {v}', 'Present {v}'],
+  'money.inflowExists': ['유입 광고 {v}', 'Teaser ad {v}'],
+  'money.presentYes': ['있음', 'yes'],
+  'money.presentNo': ['없음', 'none'],
   'money.notAssessed': ['미평가', 'Not assessed'],
   'money.random': ['확률형 아이템', 'Random items'],
-  'money.iapExists': ['IAP 존재 {v}', 'IAP present {v}'],
+  'money.iapExists': ['인앱 결제 {v}', 'In-app purchases {v}'],
   'money.randomNote': [
     '확률형 여부는 스토어 표기(‘Includes Random Items’)를 그대로 지표로 씁니다 — 등급 A.',
     'Random-item status uses the store declaration (“Includes Random Items”) as the indicator — grade A.',
@@ -619,7 +625,7 @@ const M = {
   'money.priceUnknown': ['가격대 미확인', 'Price range unconfirmed'],
   'money.noIap': ['인앱결제 없음', 'No in-app purchases'],
   'money.p2w': ['P2W {v}', 'P2W {v}'],
-  'money.required': ['진행 필수 {v}', 'Required to progress {v}'],
+  'money.required': ['진행에 결제 필요 {v}', 'Required to progress {v}'],
   'money.subscription': ['구독', 'Subscription'],
   'money.summary': ['과금 요약', 'Monetization summary'],
   'money.impactTitle': ['확률형·P2W 강도', 'Gacha / P2W strength'],
@@ -1571,6 +1577,7 @@ const M = {
   'lh.toast.completed': ['퀘스트 완료 — {name}', 'Quest complete — {name}'],
   'lh.toast.noMatch': ['이 조건에 맞는 작품이 없습니다. 조건을 바꿔 보세요.', 'No work matches these conditions. Try another combination.'],
   'lh.toast.noData': ['등대 데이터를 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the Lighthouse data. Please refresh.'],
+  'lh.toast.loading': ['등대를 밝히는 중…', 'Lighting the lighthouse…'],
 };
 
 /* --------------------------------------------------------------- 언어 상태 */

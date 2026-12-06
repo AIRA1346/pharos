@@ -21,7 +21,7 @@ import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, 
 import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
-import { LH_CATEGORY, LH_PLEDGE, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouse, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
 import { hydrateIcons, setIcon } from './icons.js';
 import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js';
 import { startViewTransition, viewTransitionsReady } from './vt.js';
@@ -103,7 +103,12 @@ async function init() {
     return;
   }
   loadPrefs();
-  await loadLighthouse();
+  // v3.80 — 랜딩은 2KB 요약만 받는다. 1.3MB 본 데이터는 `목표 탐색`을 누르거나, 이어 하던
+  //   등대 화면(목표 결과)으로 바로 들어올 때만 받는다.
+  await loadLighthouseSummary();
+  hydrateLighthouseState();
+  // 잠긴 목표가 있으면 결과 카드(step 4)로 바로 들어가므로 본 데이터가 필요하다.
+  if (state.lh.current) await ensureLighthouseData();
   buildMethodBody();
   renderDatasetChip();
   if (urlNeedsIndex()) {
@@ -1252,6 +1257,8 @@ async function onClick(event) {
   const lhGoto = target.closest('[data-lh-goto]');
   if (lhGoto) {
     const to = lhGoto.dataset.lhGoto;
+    // v3.80 — 랜딩의 `목표 탐색`을 누른 순간 본 데이터를 받기 시작한다(서약 화면은 기다리지 않는다).
+    if (to === LH_PLEDGE) ensureLighthouseData();
     lhSetStep(to === LH_PLEDGE || to === LH_CATEGORY ? to : Number(to));
     return;
   }

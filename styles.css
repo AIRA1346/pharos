@@ -921,6 +921,17 @@ html[data-theme="light"] .mark--rune { filter: drop-shadow(0 2px 6px rgba(30, 45
 }
 .card-name-text > .chip--auto { margin-top: 3px; justify-self: start; align-self: start; width: max-content; }
 
+/* v3.80 — 상세 머리의 판정 칩 한 줄(정적 페이지와 같은 순서) */
+.modal-verdict-row { margin-top: 8px; gap: 6px; }
+.modal-verdict-row .chip { font-size: 11.5px; padding: 3px 9px; }
+.chip--verdict { font-weight: 700; color: var(--ink); border-color: var(--line-strong); background: var(--card-2); }
+.chip--verdict--green { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+.chip--verdict--yellow { color: var(--yellow); border-color: var(--yellow); background: var(--yellow-soft); }
+.chip--verdict--red { color: var(--red); border-color: var(--red); background: var(--red-soft); }
+.chip--verdict--unknown, .chip--verdict--pending { color: var(--unknown); border-color: var(--line-strong); background: var(--unknown-soft); }
+.chip--mono { font-family: var(--mono); }
+.chip-dim { color: var(--muted); font-size: 10.5px; margin-left: 1px; }
+
 .card h3 {
   margin: 0;
   word-break: keep-all;
@@ -2569,11 +2580,11 @@ html[data-theme="light"] .item-icon { box-shadow: 0 1px 2px rgba(20, 32, 44, 0.0
 
 .pick-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 7px; }
 .pick-tile {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
   min-width: 0;
-  padding: 7px 9px;
+  padding: 8px 8px 9px;
   border: 1px solid var(--line);
   border-radius: 11px;
   background: var(--panel);
@@ -2583,6 +2594,11 @@ html[data-theme="light"] .item-icon { box-shadow: 0 1px 2px rgba(20, 32, 44, 0.0
   cursor: pointer;
   transition: border-color var(--dur-hover-out) var(--ease-out);
 }
+/* v3.80 — 추천 타일 머리의 대표 포스터(카드와 같은 규칙, 여백만 타일용으로). */
+.pick-tile .pick-poster { margin: 0; border-radius: 9px; aspect-ratio: 4 / 3; }
+.pick-tile .pick-poster .item-icon img { filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.5)); }
+.pick-tile .pick-poster .item-icon::before { font-size: 24px; }
+.pick-body { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
 .pick-tile:hover { border-color: var(--beam); }
 /* 히트박스(테두리)는 고정 — 안쪽 세 조각만 1px 든다. */
 .pick-tile:hover > *,
@@ -2694,6 +2710,43 @@ html[data-theme="light"] .item-icon { box-shadow: 0 1px 2px rgba(20, 32, 44, 0.0
 .item-icon--pick { width: 44px; height: 44px; border-radius: 10px; }
 .item-icon--pick::before { font-size: 17px; }
 
+/* v3.80 — 카드 머리 대표 포스터. 정사각 이미지를 온전히 보여 주고 뒤에 같은 이미지를 흐리게 깔아
+   배너처럼 채운다. 포스터 자체가 .item-icon 이라 상세로 열 때 모프도 그대로 이어진다. */
+.card-poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: -2px -2px 2px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(244, 183, 94, 0.07), transparent 62%),
+    linear-gradient(160deg, var(--card-2), var(--card));
+}
+.card-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 10, 18, 0.04) 0%, rgba(5, 10, 18, 0.42) 100%);
+}
+.card-poster .item-icon {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.card-poster .item-icon img { object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5)); }
+.card-poster .item-icon::before { font-size: 34px; }
+.card:hover .card-poster .item-icon,
+.card:focus-visible .card-poster .item-icon { transform: none; }
+
 .card-score .verdict { font-size: 10px; padding: 1px 6px; }
 
 @media (max-width: 900px) {
@@ -2705,7 +2758,12 @@ html[data-theme="light"] .item-icon { box-shadow: 0 1px 2px rgba(20, 32, 44, 0.0
 @media (max-width: 720px) {
   .hero--compact h1 { font-size: 19px; }
   .hero--compact .lede { font-size: 12.2px; }
-  .pick-row { grid-template-columns: 1fr; }
+  /* v3.80 — 모바일은 두 칸: 포스터가 커진 만큼 한 줄에 하나씩 두면 화면이 너무 길어진다.
+     이름이 배지에 밀려 잘리지 않게 이름·배지는 위아래로 쌓는다. */
+  .pick-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-body { flex-direction: column; gap: 4px; }
+  .pick-name { -webkit-line-clamp: 2; }
+  .pick-meta { display: flex; width: 100%; align-items: center; justify-content: space-between; }
   .pick-tagline { white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
   .genre-block { padding: 10px 11px; }
   .item-icon--pick { width: 40px; height: 40px; border-radius: 9px; }
@@ -4317,6 +4375,7 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 /* 카드의 주인공 — 정사각 포스터. 이미지가 없으면 이름 첫 글자 배지가 그 자리를 지킨다. */
 .item-icon--poster {
   display: grid;
+  flex: none;
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
