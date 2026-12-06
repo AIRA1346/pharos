@@ -1665,7 +1665,9 @@ function renderFatal(err) {
       <span>${esc(err?.message || err)}</span>
       <span>${t('error.fileHint')}</span>
     </div>`;
-  $('datasetChip').textContent = t('dataset.none');
+  // v3.81 — 상단 알약(#datasetChip)은 없앴다. 남아 있는 페이지에서만 안내 문구를 맞춘다.
+  const chip = $('datasetChip');
+  if (chip) chip.textContent = t('dataset.none');
 }
 
 init();
