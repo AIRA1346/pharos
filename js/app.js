@@ -17,7 +17,7 @@
 import * as engine from './engine.js';
 import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
 import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
@@ -878,8 +878,26 @@ function buildMethodBody() {
     ai_review: t('method.b.ai'),
     personal_fit: t('method.b.fit'),
   };
+  // v3.81 — 첫 화면 상단 알약을 걷어낸 자리의 정보(앱·기준·스키마 버전·수록 수·비교군)를 모달 맨 위에 모은다.
+  const counts = state.core.summary?.counts || state.core.index?.counts || { items: 0, arenas: 0 };
+  const schemaVer = `v${String(contract().schema_version || '0.4.0').replace(/^v/, '')}`;
+  const infoRows = [
+    [t('method.info.app'), appVersion()],
+    [t('method.info.criteria'), criteriaVersion()],
+    [t('method.info.schema'), schemaVer],
+    [t('method.info.items'), t('method.info.itemsValue', { n: num(counts.items) })],
+    [t('method.info.arenas'), t('method.info.arenasValue', { n: num(counts.arenas) })],
+  ];
   $('methodBody').innerHTML = `
-    <p class="method-version">${t('method.versionline', { v: criteriaVersion(), s: contract().schema_version || '0.4.0' })}</p>
+    <div class="method-version method-info">
+      ${infoRows
+        .map(
+          ([label, value]) =>
+            `<span class="method-info-cell"><span class="method-info-label">${esc(label)}</span><b>${esc(value)}</b></span>`,
+        )
+        .join('')}
+    </div>
+    <p class="method-info-note">${esc(t('method.info.note'))}</p>
     <section class="m-sec m-sec--promise">
       <div class="m-sec-head"><span class="sec-num">A0</span><h3>${esc(t('method.promise.title'))}</h3></div>
       <p class="m-sec-note">${t('method.promise.note')}</p>

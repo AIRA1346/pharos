@@ -1219,6 +1219,40 @@ html[data-theme="light"] .modal-backdrop { background: rgba(48, 42, 30, 0.4); }
   color: var(--ink-2);
 }
 .method-version b { color: var(--ink); }
+/* v3.81 — 방법론 및 정보 모달 맨 위의 정보 칸 — 앱·기준·스키마 버전, 수록 수, 비교군 수. */
+.method-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+}
+.method-info-cell {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  min-width: 0;
+}
+.method-info-label {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.method-info-cell b {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.method-info-note {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 /* 미디어 작품성 축 — 다른 섹션과 구분되게 은은한 왼쪽 선만 둔다. */
 .m-sec--media { border-left: 2px solid var(--beam); padding-left: 12px; }
 

@@ -156,21 +156,8 @@ export function renderBreadcrumb() {
 }
 
 export function renderDatasetChip() {
-  const chip = $('datasetChip');
-  if (!chip) return;
-  const idx = state.core.summary || state.core.index;
-  chip.textContent = t('dataset.chip', {
-    v: criteriaVersion(),
-    n: num(idx.counts.items),
-    a: idx.counts.arenas,
-  });
-  chip.title = t('dataset.chipTitle', {
-    v: criteriaVersion(),
-    s: contract().schema_version || '0.4.0',
-    d: idx.counts.domains,
-    c: idx.counts.categories,
-    a: idx.counts.arenas,
-  });
+  // v3.81 — 상단 알약(#datasetChip)은 없앴다. 버전·건수·비교군 정보는 방법론 및 정보 모달이 보여 준다.
+  //   남은 일은 보관함 개수 배지와 `?` 우상단 점을 맞추는 것뿐이다.
   const count = $('bookmarkCount');
   if (count) count.textContent = String(state.bookmarks.length);
   // v3.56 — `?` 버튼 우상단의 작은 점: 보관함에 하나라도 담겼을 때만.

@@ -33,14 +33,14 @@ const M = {
   // v3.67 — 세 축 모두 js/icons.js 의 라인 아이콘(등대 고유 · compass · book-open)을 쓴다.
   'nav.lighthouse': ['등대', 'Lighthouse'],
   'nav.bookmarks': ['보관함', 'Saved'],
-  'nav.method': ['방법론', 'Method'],
+  'nav.method': ['방법론 및 정보', 'Method & info'],
   'nav.tune': ['내 기준 미세조정', 'Tune my criteria'],
   'nav.feedback': ['제보·요청', 'Feedback & requests'],
   'nav.feedback.title': [
     '정정 제보 · 작품 추가 요청 · 기능·UI 의견 / 버그 제보 — 구글 폼으로 열립니다(로그인 불필요)',
     'Corrections, item requests and UI opinions or bug reports — opens a Google Form, no sign-in needed',
   ],
-  'nav.help.toggle': ['보관함 · 방법론 · 내 기준 미세조정', 'Saved, method and criteria'],
+  'nav.help.toggle': ['보관함 · 방법론 및 정보 · 내 기준 미세조정', 'Saved, method & info and criteria'],
   'nav.help.menu': ['파로스 안내와 도구', 'Pharos help and tools'],
   'nav.theme.dark': ['다크', 'Dark'],
   'nav.theme.light': ['라이트', 'Light'],
@@ -715,7 +715,7 @@ const M = {
   'tune.copy': ['이 기준 링크 복사', 'Copy a link to these criteria'],
 
   /* 방법론 모달 */
-  'method.label': ['기준·방법론', 'Criteria and method'],
+  'method.label': ['방법론 및 정보', 'Method & info'],
   'method.title': ['파로스가 점수를 매기는 법', 'How Pharos scores'],
   'method.sub': ['가중치·필터·근거 등급·판정 규칙을 그대로 공개합니다.', 'Weights, filters, evidence grades and verdict rules, published in full.'],
   'method.close': ['방법론 닫기', 'Close the method'],
@@ -756,7 +756,7 @@ const M = {
     '쿠키 없음 · 개인정보 비수집 — 익명 방문 통계(Cloudflare Web Analytics)만 씁니다. 테마·기준·보관함·등대 진행은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 정정 제보를 눌렀을 때만 입력한 내용이 Google Forms로 전송됩니다.',
     'No cookies · No personal data collected — only anonymous visit stats (Cloudflare Web Analytics). Theme, criteria, saved entries and Lighthouse progress stay in this browser (localStorage) and are never sent to a server. Only when you press a correction report is what you type sent to Google Forms.',
   ],
-  'footer.method': ['방법론·기준', 'Method & criteria'],
+  'footer.method': ['방법론 및 정보', 'Method & info'],
   'footer.compareIndex': ['비교군 색인 (101)', 'Arena index (101)'],
   'footer.feedback': ['정정 제보·의견', 'Corrections & feedback'],
   'lh.share': ['공유', 'Share'],
@@ -887,9 +887,17 @@ const M = {
     '완결성·접근성은 객관 축에만 두어 같은 사실을 두 번 깎지 않습니다. 확인하지 못한 것은 지어내지 않고 <code>unverified</code> 로 남기며, 출처는 Wikidata(등급 B)와 매칭되지 않은 작품의 파로스 자체 기록(등급 C)입니다.',
     'Completion and access live only on the objective axis, so the same fact is never deducted twice. What we could not verify is never invented — it stays <code>unverified</code> — and sources are Wikidata (grade B) or, for unmatched works, the Pharos internal record (grade C).',
   ],
-  'method.versionline': [
-    '지금 화면은 평가 기준 <b>{v}</b>(criteria.md)와 데이터 스키마 <b>v{s}</b>(item.schema.json)를 따릅니다. 규칙 문구에 적힌 v0.3·v0.5 같은 번호는 그 규칙이 처음 정해진 개정판입니다.',
-    'This screen follows criteria <b>{v}</b> (criteria.md) and data schema <b>v{s}</b> (item.schema.json). Numbers such as v0.3 or v0.5 inside rule notes mark the revision where that rule was introduced.',
+  /* v3.81 — 첫 화면 상단에 있던 `기준 v1.2.0 · 20,495건 · 비교군 101` 알약을 없애고, 그 정보를 방법론·정보 모달 맨 위에 모은다. */
+  'method.info.app': ['앱 버전', 'App version'],
+  'method.info.criteria': ['평가 기준', 'Criteria'],
+  'method.info.schema': ['데이터 스키마', 'Data schema'],
+  'method.info.items': ['수록 작품', 'Entries'],
+  'method.info.arenas': ['비교군', 'Arenas'],
+  'method.info.itemsValue': ['{n}종', '{n} entries'],
+  'method.info.arenasValue': ['{n}개', '{n} arenas'],
+  'method.info.note': [
+    '평가 기준은 criteria.md, 데이터 스키마는 item.schema.json 을 따릅니다. 규칙 문구의 v0.3·v0.5 같은 번호는 그 규칙이 처음 정해진 개정판입니다.',
+    'Criteria follow criteria.md and the data schema follows item.schema.json. Numbers such as v0.3 or v0.5 inside rule notes mark the revision where that rule was introduced.',
   ],
   'method.b2.title': ['사용자 평가의 표본 규모 검증', 'Sample-scale verification for user ratings'],
   'method.b2.note1': [
@@ -1433,7 +1441,7 @@ const M = {
     'Mark it complete and it lands in your voyage log and leaves the draw pool.'],
   'lh.samples.kicker': ['이런 목표를 비춥니다', 'Goals like these'],
   'lh.samples.aria': ['받게 되는 목표 예시', 'Examples of the goals you get'],
-  'lh.start': ['목표 탐색', 'Find a goal'],
+  'lh.start': ['명작 추천', 'Recommend a masterpiece'],
   /* 항해 서약(Pledge) — 목표 탐색 직후, 조건을 고르기 전에 한 번 서는 각서 화면 */
   'lh.pledge.aria': ['항해 서약서', 'Voyage pledge'],
   'lh.pledge.kicker': ['LIGHTHOUSE PLEDGE · 항해 서약', 'LIGHTHOUSE PLEDGE'],
