@@ -12,6 +12,9 @@
  *   바꾼다. 판정·점수·필터 상태 같은 계산 입력은 건드리지 않는다(문자열만).
  *   `schema/validate.py` 의 같은 규칙(scripts/factual_copy.py)이 이 목록과 짝을 이룬다 —
  *   한쪽만 고치면 검증이 FAIL 한다.
+ *
+ * v3.82 — 기계가 만든 어색한 표기(`아카이브 아니오` · `archived false`)도 같은 방식으로 고친다.
+ *   GitHub API 의 boolean 을 그대로 옮겨 적은 출처 메모가 화면과 정적 페이지에 그대로 보였다.
  */
 
 const REWRITES = [
@@ -29,12 +32,20 @@ const REWRITES = [
   // 영문 오버레이의 같은 표기.
   ['not reviewed yet', 'not confirmed from public sources'],
   ['pre-review auto estimate', 'earlier automatic estimate'],
+  // v3.82 — GitHub API 의 boolean 을 그대로 옮겨 적은 출처 메모.
+  ['아카이브 아니오', '아카이브 아님'],
+  ['아카이브 예', '아카이브됨'],
+  ['아카이브 false', '아카이브 아님'],
+  ['아카이브 true', '아카이브됨'],
+  ['archived false', 'not archived'],
+  ['archived true', 'archived'],
 ];
 
 /** 한 문자열의 '검수 전' 표기를 사실 표기로 바꾼다. 바뀔 것이 없으면 같은 문자열을 돌려준다. */
 export function factText(value) {
   if (typeof value !== 'string') return value;
-  if (!value.includes('검수 전') && !value.includes('not reviewed yet') && !value.includes('pre-review')) {
+  if (!value.includes('검수 전') && !value.includes('not reviewed yet') && !value.includes('pre-review')
+    && !value.includes('아카이브') && !value.includes('archived')) {
     return value;
   }
   let out = value;

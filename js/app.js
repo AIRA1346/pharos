@@ -17,8 +17,8 @@
 import * as engine from './engine.js';
 import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js';
 import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
 import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
 import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
@@ -523,6 +523,8 @@ function goRecommend(domain) {
   state.query = '';
   const wanted = domain === undefined ? DEFAULT_DOMAIN : domain;
   const valid = wanted && state.cat?.domain(wanted) ? wanted : null;
+  // v3.82 — '전체' 홈으로 들어올 때는 장르 목록을 처음 상태(12개)로 되돌린다.
+  if (!valid) state.homeGenres = HOME_GENRE_PAGE;
   state.route = {
     view: valid ? 'browse' : 'home',
     domain: valid,
@@ -1421,6 +1423,13 @@ async function onClick(event) {
       state.enc.arena = state.enc.arena === next ? null : next;
       state.enc.limit = ENC_PAGE;
       render({ replace: true });
+      return;
+    }
+    if (kind === 'genre-more') {
+      // v3.82 — 홈 장르 목록을 한 라운드(12개) 더 그린다. 화면 전체를 다시 그리지 않는다.
+      event.preventDefault();
+      state.homeGenres += HOME_GENRE_PAGE;
+      renderHomeGenres({ focus: true });
       return;
     }
     if (kind === 'enc-more') {

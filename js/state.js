@@ -64,6 +64,11 @@ export const ENC_DEFAULT_SORT = 'scale';
 export const ENC_FILTERS = ['book', 'complete', 'free'];
 export const ENC_PAGE = 120;
 
+/** v3.82 — 추천 '전체' 홈이 처음에 그리는 장르 수와 '더 보기' 한 번에 더하는 수.
+ *  101개 장르 × 4타일을 한 번에 그리면 데스크톱 세로가 3만 7천 px가 됐다. 라운드마다 분야를
+ *  번갈아 세우므로(6분야 × 2) 12개면 모든 분야가 두 장르씩 보인다. */
+export const HOME_GENRE_PAGE = 12;
+
 export const sortLabel = (key) => t(`sort.${key === 'score-asc' ? 'scoreAsc' : key}`);
 
 /* 도메인·플랫폼·필터·축 라벨은 i18n.js 의 사전에서 온다. 데이터 라벨(비교군·대분류)은
@@ -99,6 +104,8 @@ export const state = {
   },
   weights: {},
   enabledFilters: [],
+  /** v3.82 — 홈 장르 목록에서 지금까지 그린 수(더 보기). 화면 상태라 저장하지 않는다. */
+  homeGenres: HOME_GENRE_PAGE,
   strict: true,
   strictMonetization: false,
   preset: 'balanced',
@@ -175,8 +182,8 @@ document.addEventListener(
 
 export const schemaVersion = () => state.core?.schema?.['x-pharos']?.schema_version || contract().schema_version || '0.4.0';
 
-/** 지금 배포된 앱 버전(x-pharos.app_version) — 방법론 및 정보 모달이 보여 준다(v3.81). */
-export const appVersion = () => state.core?.schema?.['x-pharos']?.app_version || 'v3.81';
+/** 지금 배포된 앱 버전(x-pharos.app_version) — 방법론 및 정보 모달이 보여 준다(v3.82). */
+export const appVersion = () => state.core?.schema?.['x-pharos']?.app_version || 'v3.82';
 
 /** 지금 화면이 따르는 평가 기준표의 버전(criteria.md) — 규칙 문구가 아니라 '현재 기준' 하나로 보여 준다. */
 export const criteriaVersion = () => {

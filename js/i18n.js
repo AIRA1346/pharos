@@ -100,6 +100,9 @@ const M = {
   ],
   'home.genreHint.all': ['전체 {n}개 장르', 'All {n} genres'],
   'home.genreHint.domain': ['{domain} {n}개 장르', '{domain} · {n} genres'],
+  /* v3.82 — 홈 장르를 12개씩 나눠 그린다. 101개를 한 번에 그리면 세로가 3만 7천 px가 됐다. */
+  'home.genreMore': ['장르 더 보기', 'Show more genres'],
+  'home.genreAllShown': ['장르 {n}개를 모두 봤습니다', 'All {n} genres shown'],
   'home.domainFilterAria': ['홈 장르 도메인 필터', 'Home genre domain filter'],
   'fresh.chipTitle': ['평가일 {date} · {limit}일 초과 시 재검토', 'Assessed {date} · review after {limit} days'],
   'stars.store': ['스토어 누적 별점', 'Store lifetime rating'],

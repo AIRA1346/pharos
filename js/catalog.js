@@ -194,10 +194,77 @@ function wireUnifiedSearch() {
   renderHomeSearch();
 }
 
-export function renderHome() {
-  const summary = state.core.summary;
+/**
+ * 홈(추천 '전체')에 세울 비교군 목록.
+ * v3.82 — 카탈로그의 featured_arenas 순서는 영화가 앞에 몰려 있어, 그대로 12개만 자르면
+ *   '전체'가 영화·애니만 있는 화면처럼 보인다. 분야를 번갈아(게임→영화→애니→만화→앱→AI)
+ *   한 라운드씩 세워 처음 몇 개가 어느 한 분야에 쏠리지 않게 한다.
+ */
+function homeArenas() {
   const featured = (state.cat.catalog.home?.featured_arenas || []).map((id) => state.cat.arena(id)).filter(Boolean);
   const arenas = featured.length ? featured : state.cat.arenasOf();
+  const groups = new Map();
+  for (const arena of arenas) {
+    if (!groups.has(arena.domain)) groups.set(arena.domain, []);
+    groups.get(arena.domain).push(arena);
+  }
+  const order = orderedDomains(state.cat.catalog.domains || [])
+    .map((dom) => dom.id)
+    .filter((id) => groups.has(id));
+  for (const id of groups.keys()) if (!order.includes(id)) order.push(id);
+  const out = [];
+  for (let round = 0; out.length < arenas.length; round += 1) {
+    let added = false;
+    for (const id of order) {
+      const row = groups.get(id)[round];
+      if (row) {
+        out.push(row);
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return out;
+}
+
+/** 홈 장르 목록 — 처음에는 HOME_GENRE_PAGE 개만, '더 보기'로 한 라운드씩 늘린다. */
+function homeGenreListHtml(arenas) {
+  return arenas
+    .slice(0, Math.min(state.homeGenres, arenas.length))
+    .map((arena) => genreBlockHtml(arena, { kicker: true }))
+    .join('');
+}
+
+/** '더 보기' 줄 — 남은 장르가 있으면 버튼, 다 보였으면 한 줄 안내. */
+function homeGenreMoreHtml(total) {
+  const shown = Math.min(state.homeGenres, total);
+  const done = shown >= total;
+  return `<button type="button" class="ghost-btn genre-more-btn" id="genreMore" data-action="genre-more" ${done ? 'hidden' : ''}>${
+    esc(t('home.genreMore'))
+  }<span class="genre-more-count" id="genreMoreCount">${num(shown)} / ${num(total)}</span></button>
+    <p class="genre-more-done" id="genreDone" ${done ? '' : 'hidden'}>${esc(t('home.genreAllShown', { n: num(total) }))}</p>`;
+}
+
+/** '더 보기'를 눌렀을 때 — 목록만 다시 그리고 버튼의 숫자를 고친다(스크롤·포커스 유지). */
+export function renderHomeGenres({ focus = false } = {}) {
+  const list = $('genreList');
+  if (!list) return;
+  const arenas = homeArenas();
+  const total = arenas.length;
+  const shown = Math.min(state.homeGenres, total);
+  list.innerHTML = homeGenreListHtml(arenas);
+  const count = $('genreMoreCount');
+  if (count) count.textContent = `${num(shown)} / ${num(total)}`;
+  const more = $('genreMore');
+  const done = $('genreDone');
+  if (more) more.hidden = shown >= total;
+  if (done) done.hidden = shown < total;
+  if (focus && more && !more.hidden) more.focus({ preventScroll: true });
+}
+
+export function renderHome() {
+  const summary = state.core.summary;
+  const arenas = homeArenas();
   const gapLimit = state.cat.catalog.home?.gap_report?.limit ?? 4;
   const gapItems = (summary.gap_report.items || []).slice(0, gapLimit).map(recordById).filter(Boolean);
   const lastAssessed = summary.last_assessed;
@@ -236,7 +303,8 @@ export function renderHome() {
         <h2>${esc(t('home.genreTitle'))}</h2>
         <span class="section-hint" id="genreHint">${esc(homeGenreHint(arenas))}</span>
       </div>
-      <div class="genre-list" id="genreList">${arenas.map((arena) => genreBlockHtml(arena, { kicker: true })).join('')}</div>
+      <div class="genre-list" id="genreList">${homeGenreListHtml(arenas)}</div>
+      <div class="genre-more-row">${homeGenreMoreHtml(arenas.length)}</div>
       <p class="empty" id="genreEmpty" hidden>${esc(t('home.genreEmpty'))}</p>
     </section>
 

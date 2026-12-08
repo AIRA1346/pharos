@@ -2245,6 +2245,26 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 560px) {
   .enc-fact { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 8px 12px; }
 }
+/* v3.82 — 넓은 화면(모달 980px)에서는 기본 정보 표를 2단으로 깐다.
+   9줄짜리 표가 329px → 약 180px 로 줄어, 스크롤 전에 파로스 점수 링이 첫 화면에 들어온다.
+   줄 배경은 두 줄 묶음(4n+3·4n+4)으로 다시 칠하고, 홀수 칸(왼쪽 열)에만 세로 괘선을 둔다. */
+@media (min-width: 1024px) {
+  .enc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .enc-fact {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    padding: 7px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .enc-fact:nth-child(-n + 2) { border-top: 0; }
+  .enc-fact:nth-child(odd) { border-right: 1px solid var(--line); }
+  .enc-fact:nth-child(even) { background: transparent; }
+  .enc-fact:nth-child(4n + 3), .enc-fact:nth-child(4n + 4) { background: var(--card-2); }
+  /* 특징도 같은 2단으로 — 한 줄짜리 문장들이라 옆으로 나란히 서면 표와 리듬이 맞는다.
+     홀수 개면 마지막 한 줄이 두 열을 다 써서 빈 칸이 남지 않는다. */
+  .enc-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .enc-highlights li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .enc-block { display: grid; gap: 6px; }
 .enc-block .mini-label { margin: 0; }
 .enc-highlights { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
@@ -2563,6 +2583,17 @@ html[data-theme="light"] .item-icon { box-shadow: 0 1px 2px rgba(20, 32, 44, 0.0
 
 .genre-showcase .section-head { margin-bottom: 2px; }
 .genre-list { display: grid; gap: 10px; }
+/* v3.82 — 장르 '더 보기' 줄. 홈은 장르를 12개씩 나눠 그리고 여기서 늘린다. */
+.genre-more-row { display: grid; justify-items: center; gap: 8px; padding: 12px 0 2px; }
+.genre-more-btn { padding: 9px 20px; font-size: 12.5px; }
+.genre-more-count {
+  margin-left: 9px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.genre-more-done { margin: 0; font-size: 11.5px; color: var(--muted); }
 .genre-block {
   display: grid;
   gap: 9px;
