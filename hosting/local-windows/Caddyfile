@@ -1,0 +1,73 @@
+# 파로스(Pharos) — Windows 집 PC 로컬 서빙용 Caddyfile
+#
+# 저장소 루트가 곧 사이트 루트입니다.
+#   index.html · 404.html · js/ · data/ · assets/ · item/<slug>/ · compare/<slug>/
+#   (GitHub Pages 와 완전히 같은 파일 트리를 그대로 내보냅니다.)
+#
+# 실행 (저장소 루트에서):
+#   caddy run --config hosting/local-windows/Caddyfile
+# 또는 폴더 위치와 무관하게:
+#   powershell -ExecutionPolicy Bypass -File hosting\local-windows\start-pharos.ps1
+#
+# 포트를 바꾸려면 아래 :8080 과 docs/local-hosting.md 의 안내를 함께 고치세요.
+# 이 서버는 로컬에서만 열리고, 바깥 공개는 cloudflared 가 맡습니다.
+{
+	# 로컬 전용 설정 — 관리자 API 와 자동 HTTPS(도메인 인증서)는 쓰지 않습니다.
+	admin off
+	auto_https off
+}
+
+:8080 {
+	# 저장소 루트. 저장소 루트에서 실행하면 "." 이 곧 루트입니다.
+	# 다른 폴더에서 실행할 때는 PHAROS_ROOT 환경 변수에 저장소 경로를 넣습니다(기본값 ".").
+	root * "{$PHAROS_ROOT:.}"
+
+	encode zstd gzip
+
+	# route 안에서는 적은 순서대로 처리됩니다(헤더 덮어쓰기 순서를 지키려고 묶었습니다).
+	route {
+		# ── 사이트 파일이 아닌 것은 내보내지 않습니다 ──────────────────
+		# hosting/ · docs/ 는 이 키트와 문서, spec/ · schema/ · scripts/ 는 개발 문서·검증 코드입니다.
+		@not_public path /hosting* /docs* /.github* /spec* /schema* /scripts* /CNAME /.nojekyll
+		respond @not_public 404
+
+		# ── 캐시 ──────────────────────────────────────────────────
+		# 기본은 매번 재검증(no-cache) — git pull 로 새 파일이 와도 바로 반영됩니다.
+		header {
+			Cache-Control "no-cache"
+			X-Content-Type-Options "nosniff"
+			Referrer-Policy "strict-origin-when-cross-origin"
+		}
+		# 포스터·아이콘 등 정적 이미지: 한 달
+		header /assets/* Cache-Control "public, max-age=2592000"
+		# 앱 번들(js) · 데이터(json): 5분 — 배포 후 늦어도 5분 안에 새로 받습니다.
+		header /js/* Cache-Control "public, max-age=300"
+		header /data/* Cache-Control "public, max-age=300"
+
+		# ── 정적 파일 서빙 ────────────────────────────────────────
+		# index.html 이 있는 폴더(/item/<slug>/ · /compare/<slug>/)는
+		# GitHub Pages 처럼 동작합니다: /item/x → /item/x/ 로 308 후 index.html.
+		file_server {
+			hide .git
+		}
+	}
+
+	# ── 404 ───────────────────────────────────────────────────────
+	# 없는 주소는 사이트의 404.html 을 404 상태로 돌려줍니다.
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+		respond "{err.status_code} {err.status_text}"
+	}
+
+	# ── (3단계) 분야별 데이터 저장소를 합쳐 서빙할 때 ─────────────────
+	# 저장소를 pharos-data-music 처럼 나누면, 집 PC 의 저장소 옆 폴더에 clone 한 뒤
+	# 아래 블록을 켜서 그 폴더를 /data/music/ 로 얹습니다.
+	#   handle_path /data/music/* {
+	#       root * "{$PHAROS_ROOT:.}/../pharos-data-music"
+	#       file_server
+	#   }
+}
