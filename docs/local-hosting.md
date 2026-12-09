@@ -1,5 +1,7 @@
 # 파로스 집 PC 로컬 호스팅 가이드 (Windows)
 
+> 🤖 **집 PC에서 도는 에이전트용 지시서**: [hosting/local-windows/AGENT_HANDOFF.md](../hosting/local-windows/AGENT_HANDOFF.md) — 현재 상태와 할 일이 정리돼 있습니다. 이 문서는 사람이 읽는 배경 설명입니다.
+
 파로스를 GitHub Pages(1GB 한도)에서 **집 PC(Windows) + Cloudflare Tunnel** 로 옮기기 위한 준비 문서입니다.
 집 PC를 서버로 쓰면 페이지당 파일 수·용량 제한이 사라지고, 나중에 분야별 저장소를 나눠도
 `pharos.akashalibrary.com` 주소 하나로 계속 서비스할 수 있습니다.
