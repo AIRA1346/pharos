@@ -209,6 +209,7 @@ export function localizeIndex(index, catalog, en, contract = null) {
   if (!en || !index) return factsClean(index);
   const core = en.core || {};
   const light = en.index?.items || {};
+  const SIGNAL_EN = { 좋음: 'good', 주의: 'caution', 나쁨: 'poor', 미확인: 'unconfirmed' };
   const AXES_EN = { user_rating: 'User Rating', objective: 'Objective Trust', ai_review: 'AI Review' };
   const filterKo = new Map(
     (contract?.hard_filters || []).map((def) => [def.label, core.filter_labels?.[def.key] || def.label]),
@@ -237,12 +238,13 @@ export function localizeIndex(index, catalog, en, contract = null) {
         driver.label = filterKo.get(driver.label);
         continue;
       }
-      const mark = driver.label.match(/([🟢🟡🔴⚪])\s*(.*)$/);
-      if (mark) {
-        const axisKo = driver.label.slice(0, mark.index).trim();
-        const axisDef = (contract?.axes || []).find((def) => def.label === axisKo);
-        const axisName = axisDef ? AXES_EN[axisDef.key] : axisKo;
-        driver.label = `${axisName} ${mark[1]} ${mark[2]}`.trim();
+      // v3.83 — 이유 칩은 '축 · 신호 단어' 형식이다(이모지·숫자 없음). 축 이름만 영문으로 옮긴다.
+      const [axisKo, ...rest] = String(driver.label).split(' · ');
+      if (rest.length) {
+        const axisDef = (contract?.axes || []).find((def) => def.label === axisKo.trim());
+        const axisName = axisDef ? AXES_EN[axisDef.key] : axisKo.trim();
+        const signalEn = SIGNAL_EN[rest.join(' · ').trim()] || rest.join(' · ').trim();
+        driver.label = `${axisName} · ${signalEn}`;
       }
     }
   }

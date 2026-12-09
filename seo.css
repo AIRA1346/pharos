@@ -231,13 +231,15 @@ h3 { margin: 0; font-size: 16.5px; line-height: 1.4; letter-spacing: -0.01em; }
   padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
   border: 1px solid transparent; white-space: nowrap;
 }
-.badge--green { color: var(--green); background: var(--green-soft); border-color: rgba(75, 211, 154, 0.28); }
-.badge--yellow { color: var(--yellow); background: var(--yellow-soft); border-color: rgba(243, 198, 90, 0.28); }
-.badge--red { color: var(--red); background: var(--red-soft); border-color: rgba(244, 121, 106, 0.28); }
+/* v3.83 — 등급 배지(S·A·B·C·D). 정적 페이지의 유일한 판정 표식. */
+.badge b { font-family: var(--mono); font-size: 13px; font-weight: 800; margin-right: 4px; }
+.badge--top { color: var(--beam-2); background: linear-gradient(135deg, rgba(244, 183, 94, 0.22), rgba(244, 183, 94, 0.06)); border-color: rgba(244, 183, 94, 0.55); }
+.badge--ok { color: var(--green); background: var(--green-soft); border-color: rgba(75, 211, 154, 0.28); }
+.badge--warn { color: var(--yellow); background: var(--yellow-soft); border-color: rgba(243, 198, 90, 0.28); }
+.badge--muted { color: var(--unknown); background: var(--unknown-soft); border-color: rgba(154, 168, 184, 0.28); }
+.badge--bad { color: var(--red); background: var(--red-soft); border-color: rgba(244, 121, 106, 0.28); }
 .badge--unknown { color: var(--unknown); background: var(--unknown-soft); border-color: rgba(154, 168, 184, 0.28); }
 .badge--plain { color: var(--muted); background: var(--panel); border-color: var(--line); }
-.score { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); }
-.score small { font-size: 10.5px; color: var(--muted); font-weight: 500; margin-left: 3px; }
 
 /* ------------------------------------------------------------- 목록(한 줄) */
 .rows { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
@@ -275,8 +277,11 @@ ul.bullets li::marker { color: var(--beam); }
 .axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .axis { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card-2); padding: 10px 12px; }
 .axis .axis-label { font-size: 11.5px; color: var(--muted); letter-spacing: 0.02em; }
-.axis .axis-score { font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-.axis .axis-score .sig { font-size: 13px; margin-left: 6px; }
+.axis .axis-signal { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.axis .sig--green { color: var(--green); }
+.axis .sig--yellow { color: var(--yellow); }
+.axis .sig--red { color: var(--red); }
+.axis .sig--unknown { color: var(--unknown); }
 .axis .axis-sum { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }

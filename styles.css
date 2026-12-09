@@ -5529,3 +5529,87 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
   .m-sec--eval { padding-top: 18px; }
   .m-sec--evidence { padding-top: 14px; }
 }
+
+/* ==========================================================================
+   v3.83 — 파로스 등급 배지 (S · A · B · C · D)
+   100점 숫자·점수 링·신호등(🟢🟡🔴) 표시를 대신하는 유일한 판정 표식.
+   S=걸작·필수(beam) · A=추천(green) · B=조건부(yellow) · C=평범·보류(muted) · D=비추천(red)
+   ========================================================================== */
+.grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card-2);
+  color: var(--ink);
+  white-space: nowrap;
+  line-height: 1;
+}
+.grade b {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.grade-word { font-size: 10.5px; font-weight: 650; color: var(--ink-2); }
+
+.grade--top { border-color: var(--beam); background: linear-gradient(135deg, rgba(244, 183, 94, 0.2), rgba(244, 183, 94, 0.06)); color: var(--beam-2); }
+.grade--top .grade-word { color: var(--beam-2); }
+.grade--ok { border-color: rgba(75, 211, 154, 0.62); background: var(--green-soft); color: var(--green); }
+.grade--ok .grade-word { color: var(--green); }
+.grade--warn { border-color: rgba(243, 198, 90, 0.55); background: var(--yellow-soft); color: var(--yellow); }
+.grade--warn .grade-word { color: var(--yellow); }
+.grade--muted { border-color: var(--line-strong); background: var(--unknown-soft); color: var(--unknown); }
+.grade--muted .grade-word { color: var(--unknown); }
+.grade--bad { border-color: rgba(244, 121, 106, 0.62); background: var(--red-soft); color: var(--red); }
+.grade--bad .grade-word { color: var(--red); }
+
+.grade--sm { padding: 3px 7px; border-radius: 8px; }
+.grade--sm .grade-word { display: none; }
+.grade-inline { font-family: var(--mono); font-weight: 800; color: var(--beam); }
+.grade--lg { padding: 5px 10px 5px 8px; border-radius: 12px; }
+.grade--lg b { font-size: 20px; }
+.grade--lg .grade-word { font-size: 11px; }
+
+.grade--hero { flex-direction: column; gap: 3px; padding: 10px 16px; border-radius: 16px; text-align: center; }
+.grade--hero b { font-size: 38px; letter-spacing: 0; }
+.grade--hero .grade-word { font-size: 11.5px; }
+
+.card-grade { flex: none; display: flex; align-items: flex-start; }
+.hero-grade { display: grid; place-items: center; }
+.hero-grade-note { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+.gap-grade { display: inline-flex; align-items: center; }
+.alt-grade { margin-left: auto; display: inline-flex; }
+
+.grade-ladder-block { margin-top: 12px; }
+.grade-ladder { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.grade-step {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  background: var(--card);
+}
+.grade-step b { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.grade-step em { font-style: normal; font-size: 10px; color: var(--muted); }
+.grade-step.is-current { border-color: var(--line-strong); background: var(--card-2); color: var(--ink); }
+.grade-step.is-current b { color: var(--ink); }
+.grade-step--top.is-current { border-color: var(--beam); }
+.grade-step--ok.is-current { border-color: rgba(75, 211, 154, 0.62); }
+.grade-step--warn.is-current { border-color: rgba(243, 198, 90, 0.55); }
+.grade-step--bad.is-current { border-color: rgba(244, 121, 106, 0.62); }
+
+.filter-checks { margin-top: 12px; }
+.stat--grade .stat-label { font-family: var(--mono); font-size: 15px; font-weight: 800; }
+.stat--grade-s .stat-label { color: var(--beam); }
+.stat--grade-a .stat-label { color: var(--green); }
+.stat--grade-b .stat-label { color: var(--yellow); }
+.stat--grade-c .stat-label { color: var(--unknown); }
+.stat--grade-d .stat-label { color: var(--red); }

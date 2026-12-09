@@ -387,12 +387,10 @@ function homeGenreHint(arenas) {
 
 /**
  * 장르(비교군) 추천 목록 — 경량 인덱스만으로 그린다(비교군 파일은 내려받지 않는다).
- * 추천 🟢 을 먼저, 그다음 조건부 🟡 를 점수 순으로. 거름 🔴 은 쇼케이스에서 빼고 비교군 화면에서만 보인다.
- * 점수·판정은 '균형 기본' 가중치·기본 필터로 계산된 값이다(내 기준은 비교군 화면에서 다시 계산).
+ * v3.83 — 등급( S → A → B → C ) 먼저, 같으면 근거 등급·이름. 거름(D)은 쇼케이스에서 뺀다.
  */
 
 function arenaPickRecords(arenaId, limit = 4) {
-  const rank = { recommend: 0, conditional: 1, avoid: 2 };
   // 추천 타일은 첫 화면 요약이 정한 그대로 쓴다 — 인덱스가 도착해도 순서가 바뀌지 않고(같은 화면이 두 번 그려져도 같다),
   // 비교군을 그릴 때마다 14,920건을 다시 훑지 않아도 된다. 요약에 없는 비교군만 아래에서 인덱스로 고른다.
   const stat = state.core.summary?.arena_stats?.[arenaId];
@@ -403,36 +401,32 @@ function arenaPickRecords(arenaId, limit = 4) {
   const sorted = [...recs].sort(
     (a, b) =>
       (engine.isPending(a) ? 1 : 0) - (engine.isPending(b) ? 1 : 0) ||
-      (rank[a.verdict] ?? 9) - (rank[b.verdict] ?? 9) ||
-      (b.score ?? -1) - (a.score ?? -1) ||
+      engine.ratingRankOf(a) - engine.ratingRankOf(b) ||
       a.name.localeCompare(b.name, locale()),
   );
-  const picks = sorted.filter((rec) => rec.verdict !== 'avoid');
+  const picks = sorted.filter((rec) => rec.rating !== 'D');
   return (picks.length ? picks : sorted).slice(0, limit);
 }
 
-/** 장르 쇼케이스 타일 — 공식 아이콘 + 이름 + 상태 배지 + 가중 점수. 누르면 상세 모달이 열린다. */
+/** 장르 쇼케이스 타일 — 공식 아이콘 + 이름 + 등급 배지. 누르면 상세 모달이 열린다. */
 function pickTileHtml(rec) {
   const pending = engine.isPending(rec);
-  const verdict = engine.VERDICT_META[rec.verdict] || engine.VERDICT_META.conditional;
-  const score = typeof rec.score === 'number' ? rec.score.toFixed(1) : '—';
+  const rating = engine.ratingOf(rec);
+  const meta = engine.ratingMetaOf(rec);
   const tagline = displayTagline(rec);
   const name = displayName(rec);
   // 타일에는 한글 이름만 — 영어 원어가 괄호로 붙은 이름은 좁은 폭에서 먼저 잘린다(전체 이름은 상세·title).
   const shortName = String(name || '').replace(/\s*[(\(][^)\)]*[)\)]\s*$/, '').trim() || name;
-  const statusBadge = pending
-    ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-    : `<span class="verdict verdict--${verdict.tone}"><span class="v-emoji" aria-hidden="true">${verdict.emoji}</span>${verdict.label}</span>`;
   const aria = pending
-    ? t('pending.aria', { name, score })
-    : t('tile.aria', { name, verdict: verdict.label, score });
+    ? t('pending.aria', { name })
+    : t('rating.aria', { grade: rating, summary: meta.summary });
   // v3.80 — 추천 타일도 작은 정사각 아이콘 대신 대표 포스터를 위에 크게 둔다(정적 비교군 페이지와 같다).
   const posterSrc = String(rec.icon || '').trim().replace(/^\.?\//, '') || null;
   return `
-  <button type="button" class="pick-tile pick-tile--${pending ? 'pending' : verdict.tone}" data-action="item" data-item="${esc(rec.id)}"
-          data-verdict="${esc(pending ? 'pending' : rec.verdict)}" data-score="${typeof rec.score === 'number' ? rec.score.toFixed(2) : ''}"
+  <button type="button" class="pick-tile pick-tile--${pending ? 'pending' : meta.tone}" data-action="item" data-item="${esc(rec.id)}"
+          data-rating="${esc(pending ? 'pending' : rating)}"
           title="${esc(name)}"
-          aria-label="${esc(aria)}">
+          aria-label="${esc(`${name} — ${aria}`)}">
     <span class="card-poster pick-poster"${posterSrc ? ` style="--poster:url('${esc(posterSrc)}')"` : ''}>${iconHtml(rec, 'poster')}</span>
     <span class="pick-body">
       <span class="pick-text">
@@ -440,8 +434,7 @@ function pickTileHtml(rec) {
         <span class="pick-tagline">${esc(tagline)}</span>
       </span>
       <span class="pick-meta">
-        ${statusBadge}
-        <span class="pick-score${pending ? ' pick-score--pending' : ''}" title="${esc(pending ? t('pending.scoreTitle') : t('tile.scoreTitle'))}">${score}</span>
+        ${engine.ratingBadgeHtml(rec)}
       </span>
     </span>
   </button>`;
@@ -480,7 +473,7 @@ function gapRowHtml(rec) {
   const verdict = engine.VERDICT_META[rec.verdict];
   const statusHtml = pending
     ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>`
-    : `<span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>`;
+    : `${engine.ratingBadgeHtml(rec)}`;
   const stars = rec.gap?.stars ?? rec.store_stars?.value;
   const count = rec.store_stars?.count;
   const name = displayName(rec);
@@ -505,7 +498,7 @@ function gapRowHtml(rec) {
     <div class="gap-scale">
       <span class="gap-stars"><b>★ ${Number(stars || 0).toFixed(1)}</b><small>${count ? esc(t('home.gapCount', { n: num(count), platform: rec.store_stars?.platform || '' })) : esc(t('home.gapStoreTotal'))}</small></span>
       <span class="gap-vs">${esc(t('home.gapStars'))}</span>
-      <span class="gap-score"><b>${rec.score ?? '—'}</b><small>${esc(t('home.gapScore'))}</small></span>
+      <span class="gap-grade">${pending ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>` : engine.ratingBadgeHtml(rec, 'grade--lg')}</span>
       ${statusHtml}
     </div>
     <p class="gap-drivers">${drivers || `<span class="reason-chip">${esc(t('home.gapSignal'))}</span>`}</p>
@@ -519,13 +512,12 @@ export function bookmarkRowHtml(rec, { removable = true } = {}) {
   const name = displayName(rec);
   const statusHtml = pending
     ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-    : `<span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>`;
+    : engine.ratingBadgeHtml(rec);
   return `
   <article class="bookmark-row" data-item="${esc(rec.id)}" role="button" tabindex="0">
     <span class="bookmark-name">${iconHtml(rec, 'small')}<span class="search-row-text">${esc(name)}</span></span>
     <span class="chip chip--arena">${esc(state.cat.arenaLabel(rec.arenas[0]))}</span>
     ${statusHtml}
-    <span class="bookmark-score">${rec.score ?? '—'}</span>
     ${removable ? `<button type="button" class="text-btn" data-bookmark="${esc(rec.id)}" aria-label="${esc(t('card.bookmarkRemove', { name }))}">${esc(t('bookmark.remove'))}</button>` : ''}
   </article>`;
 }
@@ -568,10 +560,9 @@ export function renderHomeSearch() {
               .slice(0, 8)
               .map(({ record }) => {
                 const pending = engine.isPending(record);
-                const verdict = engine.VERDICT_META[record.verdict];
                 const statusHtml = pending
                   ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-                  : `<span class="verdict verdict--${verdict.tone}">${verdict.emoji} ${verdict.label}</span>`;
+                  : engine.ratingBadgeHtml(record);
                 return `<button type="button" class="search-row" data-action="item" data-item="${esc(record.id)}">
                   <span class="search-row-name">${iconHtml(record, 'small')}<span class="search-row-text">${esc(
                     displayName(record),
@@ -579,7 +570,6 @@ export function renderHomeSearch() {
                   <span class="chip chip--arena">${esc(state.cat.arenaLabel(record.arenas[0]))}</span>
                   <span class="search-row-desc">${esc(record.one_liner || '')}</span>
                   ${statusHtml}
-                  <span class="search-row-score">${record.score ?? '—'}</span>
                 </button>`;
               })
               .join('')
@@ -734,6 +724,7 @@ export function computeViews(items) {
       recordTier,
       recordEval,
       tierEvals,
+      rating: engine.ratingOf(item),
       /** v3.59 — 검수 완료(verified)만 판정을 보여 준다. auto_fact 는 '미검수'. */
       pending: engine.isPending(item),
       cheapest: engine.recommendedTier(item),
@@ -750,40 +741,26 @@ function worstGap(item) {
   return gaps.length ? Math.min(...gaps) : 0;
 }
 
-/* v3.72 — 추천 목록 순서.
-   점수 하나로만 줄을 세우면 조건부(🟡)가 추천(🟢) 사이로 끼어 올라왔다(101개 비교군 중 55곳에서
-   조건부가 더 높은 순위). 판정(🟢 → 🟡 → 🔴)을 먼저 두고, 같은 판정 안에서는 화면에 보이는
-   점수(소수 1자리) 내림차순으로 세우되 **같은 점수끼리는 근거가 강한 쪽**(A > B > C > 미확인)을
-   앞세운다. 점수가 다르면 근거 등급이 순서를 건드리지 않으므로, 보이는 점수는 언제나 흘러내린다.
-   ('점수 낮은 순'·'이름순'·'위험 순'은 그대로) */
-const VERDICT_RANK = { recommend: 0, conditional: 1, avoid: 2 };
-const GRADE_RANK = { A: 0, B: 1, C: 2, unknown: 3 };
+/* v3.83 — 추천 목록 순서.
+   화면의 판정 자리가 등급(S·A·B·C·D)으로 바뀌었으니 정렬도 등급이 먼저다.
+   등급이 같으면 근거 등급(A→B→C)이 강한 쪽, 그다음 이름. 미검수는 항상 맨 뒤.
+   ('등급 낮은 순'·'이름순'·'위험 순'은 그대로) */
+const EVIDENCE_RANK = { A: 0, B: 1, C: 2, unknown: 3 };
 
-function verdictRankOf(view) {
-  return view.pending ? 3 : VERDICT_RANK[view.recordEval.verdict] ?? 3;
+function ratingRankOf(view) {
+  return engine.ratingRankOf(view.item);
 }
 
-/** 카드에 보이는 점수(소수 1자리) — 이 값이 같을 때만 근거 등급이 순서를 가른다.
-   카드 글자와 같은 규칙(`toFixed(1)`)을 써서, 화면의 숫자와 정렬 키가 어긋나지 않는다. */
-function shownScore(view) {
-  const score = view.recordEval.score;
-  return typeof score === 'number' ? Number(score.toFixed(1)) : -1;
-}
-
-function gradeRankOf(view) {
-  return GRADE_RANK[engine.weakestGradeOf(view.item)] ?? GRADE_RANK.unknown;
+function evidenceRankOf(view) {
+  return EVIDENCE_RANK[engine.weakestGradeOf(view.item)] ?? EVIDENCE_RANK.unknown;
 }
 
 function sortViews(views) {
   const byName = (a, b) => a.item.name.localeCompare(b.item.name, locale());
-  const byScore = (a, b) =>
-    shownScore(b) - shownScore(a) ||
-    gradeRankOf(a) - gradeRankOf(b) ||
-    (b.recordEval.score ?? -1) - (a.recordEval.score ?? -1) ||
-    byName(a, b);
+  const byGrade = (a, b) => ratingRankOf(a) - ratingRankOf(b) || evidenceRankOf(a) - evidenceRankOf(b) || byName(a, b);
   const sorters = {
-    score: (a, b) => verdictRankOf(a) - verdictRankOf(b) || byScore(a, b),
-    'score-asc': (a, b) => shownScore(a) - shownScore(b) || gradeRankOf(b) - gradeRankOf(a) || byName(a, b),
+    score: byGrade,
+    'score-asc': (a, b) => ratingRankOf(b) - ratingRankOf(a) || evidenceRankOf(a) - evidenceRankOf(b) || byName(a, b),
     risk: (a, b) => a.worstGap - b.worstGap || byName(a, b),
     name: byName,
   };
@@ -801,24 +778,20 @@ export function renderArenaResults() {
   const picks = judged.filter((view) => view.recordEval.verdict !== 'avoid');
   const avoided = judged.filter((view) => view.recordEval.verdict === 'avoid');
   const counts = { recommend: 0, conditional: 0, avoid: 0 };
-  let sum = 0;
-  let n = 0;
+  const grades = { S: 0, A: 0, B: 0, C: 0, D: 0 };
   for (const view of judged) {
     counts[view.recordEval.verdict] += 1;
-    if (typeof view.recordEval.score === 'number') {
-      sum += view.recordEval.score;
-      n += 1;
-    }
+    if (view.rating) grades[view.rating] += 1;
   }
-  const avg = n ? (sum / n).toFixed(1) : '—';
 
   wrap.innerHTML = `
     <div class="arena-summary" id="arenaSummary">
-      <div class="stat stat--ok"><span class="stat-label">${esc(t('stats.recommend'))}</span><span class="stat-value">${counts.recommend}</span><span class="stat-sub">${esc(t('stats.recommendSub'))}</span></div>
-      <div class="stat stat--warn"><span class="stat-label">${esc(t('stats.conditional'))}</span><span class="stat-value">${counts.conditional}</span><span class="stat-sub">${esc(t('stats.conditionalSub'))}</span></div>
-      <div class="stat stat--bad"><span class="stat-label">${esc(t('stats.avoid'))}</span><span class="stat-value">${counts.avoid}</span><span class="stat-sub">${esc(t('stats.avoidSub'))}</span></div>
+      <div class="stat stat--grade stat--grade-s"><span class="stat-label">S</span><span class="stat-value">${grades.S}</span><span class="stat-sub">${esc(t('rating.S.summary'))}</span></div>
+      <div class="stat stat--grade stat--grade-a"><span class="stat-label">A</span><span class="stat-value">${grades.A}</span><span class="stat-sub">${esc(t('rating.A.summary'))}</span></div>
+      <div class="stat stat--grade stat--grade-b"><span class="stat-label">B</span><span class="stat-value">${grades.B}</span><span class="stat-sub">${esc(t('rating.B.summary'))}</span></div>
+      <div class="stat stat--grade stat--grade-c"><span class="stat-label">C</span><span class="stat-value">${grades.C}</span><span class="stat-sub">${esc(t('rating.C.summary'))}</span></div>
+      <div class="stat stat--grade stat--grade-d"><span class="stat-label">D</span><span class="stat-value">${grades.D}</span><span class="stat-sub">${esc(t('rating.D.summary'))}</span></div>
       ${pendingViews.length ? `<div class="stat stat--pending"><span class="stat-label">${esc(t('stats.pending'))}</span><span class="stat-value">${pendingViews.length}</span><span class="stat-sub">${esc(t('stats.pendingSub'))}</span></div>` : ''}
-      <div class="stat stat--avg"><span class="stat-label">${esc(t('stats.avg'))}</span><span class="stat-value">${avg}</span><span class="stat-sub">${esc(t('stats.avgSub', { preset: presetLabel(), n }))}</span></div>
     </div>
     <div class="section-head">
       <h2>${esc(t('arena.resultsTitle'))}</h2>
@@ -855,13 +828,7 @@ export function presetLabel() {
 /* -------------------------------------------------------------------- 카드 */
 
 export function ring(score) {
-  const circumference = 106.814;
-  const value = Math.max(0, Math.min(100, score ?? 0));
-  const dash = (value / 100) * circumference;
-  return `<svg class="ring" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <circle class="ring-track" cx="20" cy="20" r="17"></circle>
-      <circle class="ring-value" cx="20" cy="20" r="17" stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}"></circle>
-    </svg>`;
+  return '';
 }
 
 /* 발행 단계 배지 — 미검수(auto_fact) 항목에만 붙는다. 검수 완료(verified)는 배지 없음. */
@@ -936,24 +903,23 @@ function cardTagsHtml(view) {
 
 function cardHtml(view) {
   const { item, recordTier, recordEval } = view;
-  const verdictMeta = engine.VERDICT_META[recordEval.verdict];
   const pending = view.pending;
-  const tone = pending ? 'pending' : verdictMeta.tone;
-  const scoreText = typeof recordEval.score === 'number' ? recordEval.score.toFixed(1) : '—';
+  const rating = view.rating;
+  const meta = pending ? engine.PENDING_META : engine.RATING_META[rating];
+  const tone = pending ? 'pending' : meta.tone;
   const genres = (item.genres || []).slice(0, 2).join(' / ');
   const devLine = [item.developer, genres].filter(Boolean).join(' · ');
-  const summary = recordTier?.one_liner || item.verdict?.one_liner || item.one_liner || '';
-  const oneLiner = pending ? item.one_liner || summary : summary;
+  const summary = recordTier?.one_liner || item.one_liner || '';
+  const oneLiner = engine.plainSignals(pending ? item.one_liner || summary : summary);
   const selectable = state.route.arena && state.route.view !== 'compare';
   const checked = state.route.compare.includes(item.id);
   const bookmarked = state.bookmarks.includes(item.id);
   const statusHtml = pending
-    ? `<span class="verdict verdict--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-    : `<span class="verdict verdict--${verdictMeta.tone}"><span class="v-emoji" aria-hidden="true">${verdictMeta.emoji}</span>${verdictMeta.label}</span>`;
+    ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : engine.ratingBadgeHtml(item, 'grade--lg');
   const aria = pending
-    ? t('pending.aria', { name: item.name, score: scoreText })
-    : t('card.aria', { name: item.name, verdict: verdictMeta.label, score: scoreText });
-  const scoreTitle = pending ? ` title="${esc(t('pending.scoreTitle'))}"` : '';
+    ? t('pending.aria', { name: item.name })
+    : t('rating.aria', { grade: rating, summary: meta.summary });
 
   // v3.80 — 작은 정사각 아이콘 대신 대표 포스터를 카드 머리에 크게. 정사각 이미지를 잘라 먹이지 않고
   //   contain 으로 온전히 두고, 뒤에는 같은 이미지를 흐리게 깐다(제목·로고가 잘리지 않는다).
@@ -961,18 +927,16 @@ function cardHtml(view) {
 
   return `
   <article class="card card--${tone}" role="button" tabindex="0" data-item="${esc(item.id)}" data-id="${esc(item.id)}"
-           data-verdict="${esc(pending ? 'pending' : recordEval.verdict)}" data-score="${typeof recordEval.score === 'number' ? recordEval.score.toFixed(2) : ''}"
-           aria-label="${esc(aria)}">
+           data-rating="${esc(pending ? 'pending' : rating)}"
+           aria-label="${esc(`${item.name} — ${aria}`)}">
     <div class="card-poster"${posterSrc ? ` style="--poster:url('${esc(posterSrc)}')"` : ''}>${iconHtml(item, 'poster')}</div>
     <header class="card-head">
       <div class="card-name-text">
         <h3>${esc(item.name)}</h3>
         <p class="card-dev">${esc(devLine)}</p>
       </div>
-      <div class="card-score">
+      <div class="card-grade">
         ${statusHtml}
-        <span class="score-num${pending ? ' score-num--pending' : ''}"${scoreTitle}>${scoreText}</span>
-        <span class="score-cap">${esc(pending ? t('pending.scoreLabel') : t('card.weighted'))}</span>
       </div>
     </header>
 
@@ -1063,15 +1027,13 @@ export async function renderCompare(seq) {
   }
   const arena = state.cat.arena(arenaId);
   const axisLabel = (key) => labeled('axis', key, contract().axes?.find((def) => def.key === key)?.label || key);
-  const axisScore = (v, key) => v.recordEval.axisStates.find((row) => row.key === key)?.score;
   const allMedia = views.every((v) => engine.isMediaDomain(v.item.domain));
   const rows = [
     {
-      id: 'score',
-      label: t('compare.row.score'),
-      num: (v) => v.recordEval.score,
-      showDiff: true,
-      render: (v) => `<b class="cmp-score">${v.recordEval.score?.toFixed(1) ?? '—'}</b>`,
+      id: 'rating',
+      label: t('compare.row.rating'),
+      rank: (v) => engine.ratingRankOf(v.item),
+      render: (v) => (v.pending ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>` : engine.ratingBadgeHtml(v.item, 'grade--lg')),
     },
     {
       id: 'tier',
@@ -1082,13 +1044,13 @@ export async function renderCompare(seq) {
     ...['user_rating', 'objective', 'ai_review'].map((key) => ({
       id: key,
       label: t('compare.row.axis', { axis: axisLabel(key) }),
-      num: (v) => axisScore(v, key),
       render: (v) => {
         const axis = v.recordEval.axisStates.find((row) => row.key === key);
-        const meta = engine.SIGNAL_META[axis?.signal] || engine.SIGNAL_META.unknown;
         if (!axis) return '—';
-        // 미검수는 축 신호(🟢/🟡/🔴)를 판정처럼 보이지 않게 숫자만 둔다.
-        return v.pending ? `<b>${axis.score ?? '—'}</b>` : `${meta.emoji} <b>${axis.score ?? '—'}</b>`;
+        if (v.pending) return `<span class="muted">${esc(t('pending.short'))}</span>`;
+        const tone = axis.signal === 'green' ? 'ok' : axis.signal === 'yellow' ? 'warn' : axis.signal === 'red' ? 'bad' : 'muted';
+        const label = t(`signal.${axis.signal || 'unknown'}`);
+        return `<span class="pill pill--${tone}">${esc(label)}</span>`;
       },
     })),
     {
@@ -1144,6 +1106,20 @@ export async function renderCompare(seq) {
   const mediaOnly = allMedia;
   const shownRows = mediaOnly ? rows.filter((row) => row.id !== 'stars' && row.id !== 'recent') : rows;
   const bestOf = (def) => {
+    if (def.rank) {
+      let at = -1;
+      let value = 99;
+      views.forEach((v, i) => {
+        const n = def.rank(v);
+        if (typeof n === 'number' && Number.isFinite(n) && n < value) {
+          value = n;
+          at = i;
+        }
+      });
+      // 모두 같은 등급이면 '최고'로 강조하지 않는다.
+      const ranks = views.map((v) => def.rank(v)).filter((n) => typeof n === 'number' && Number.isFinite(n));
+      return ranks.length >= 2 && new Set(ranks).size > 1 ? at : -1;
+    }
     if (!def.num) return -1;
     let at = -1;
     let value = null;
@@ -1161,12 +1137,9 @@ export async function renderCompare(seq) {
     // 값이 하나뿐이면 '최고'로 강조하지 않는다(비교가 아니라 단독 표시).
     return count >= 2 ? at : -1;
   };
-  const scoreAt = bestOf(rows[0]);
-  const scoreValues = views.map((v) => v.recordEval.score).filter((n) => typeof n === 'number');
-  const topScore = scoreValues.length ? Math.max(...scoreValues) : null;
-  const lowScore = scoreValues.length ? Math.min(...scoreValues) : null;
-  const topView = scoreAt >= 0 ? views[scoreAt] : null;
-  const lowView = scoreValues.length ? views[views.findIndex((v) => v.recordEval.score === lowScore)] : null;
+  const gradesOf = views.map((v) => engine.ratingOf(v.item));
+  const topGrade = gradesOf.filter(Boolean).sort((a, b) => engine.RATING_RANK[a] - engine.RATING_RANK[b]).pop();
+  const topView = topGrade ? views.find((v) => engine.ratingOf(v.item) === topGrade) : null;
   $('view').innerHTML = `
   <section class="level">
     <header class="level-head level-head--arena">
@@ -1180,9 +1153,7 @@ export async function renderCompare(seq) {
       </div>
     </header>
     <div class="compare-summary" id="compareSummary">
-      ${topView && topScore !== null ? `<span>${t('compare.top', { name: esc(topView.item.name), score: topScore.toFixed(1) })}</span>` : ''}
-      ${lowScore !== null ? `<span>${t('compare.low', { name: esc(lowView?.item.name || ''), score: lowScore.toFixed(1) })}</span>` : ''}
-      ${topScore !== null && lowScore !== null ? `<span>${t('compare.diff', { n: (topScore - lowScore).toFixed(1) })}</span>` : ''}
+      ${topView ? `<span>${t('compare.top', { name: esc(topView.item.name), grade: topGrade })}</span>` : ''}
       <span class="compare-summary-hint">${esc(t('compare.summaryHint', { preset: presetLabel() }))}</span>
     </div>
     <p class="scroll-hint">${esc(t('compare.scrollHint'))}</p>
@@ -1191,20 +1162,16 @@ export async function renderCompare(seq) {
         <thead>
           <tr>
             <th class="compare-rowlabel" scope="col">${esc(t('compare.basis'))}</th>
-            ${views.map((v) => `<th scope="col"><span class="compare-head-name">${iconHtml(v.item, 'compare')}<span class="compare-head-text">${esc(v.item.name)}</span></span><span class="verdict verdict--${
-              v.pending ? 'pending' : engine.VERDICT_META[v.recordEval.verdict].tone
-            }"${v.pending ? ` title="${esc(engine.PENDING_META.title)}"` : ''}>${v.pending
-              ? esc(t('pending.short'))
-              : `${engine.VERDICT_META[v.recordEval.verdict].emoji} ${engine.VERDICT_META[v.recordEval.verdict].label}`}</span></th>`).join('')}
+            ${views.map((v) => `<th scope="col"><span class="compare-head-name">${iconHtml(v.item, 'compare')}<span class="compare-head-text">${esc(v.item.name)}</span></span>${v.pending ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>` : engine.ratingBadgeHtml(v.item, 'grade--sm')}</th>`).join('')}
           </tr>
         </thead>
         <tbody>
           ${shownRows
             .map((def) => {
               const best = bestOf(def);
-              return `<tr class="${def.id === 'score' ? 'cmp-row--score' : ''}"><th scope="row" class="compare-rowlabel">${esc(def.label)}</th>${views
+              return `<tr class="${def.id === 'rating' ? 'cmp-row--rating' : ''}"><th scope="row" class="compare-rowlabel">${esc(def.label)}</th>${views
                 .map((v, i) => {
-                  const isBest = Boolean(def.num) && best === i;
+                  const isBest = (Boolean(def.num) || Boolean(def.rank)) && best === i;
                   const gap =
                     def.showDiff && def.num && best >= 0 && !isBest && typeof def.num(v) === 'number' && typeof def.num(views[best]) === 'number'
                       ? def.num(views[best]) - def.num(v)

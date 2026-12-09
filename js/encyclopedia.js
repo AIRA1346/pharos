@@ -17,6 +17,7 @@
 
 import { t } from './i18n.js';
 import { icon } from './icons.js';
+import * as engine from './engine.js';
 import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js';
 import { searchRecords } from './data.js';
 
@@ -66,19 +67,14 @@ function collator() {
   }
 }
 
-/* v3.75 — 파로스 평가순 정렬 키. 카드에 보이는 점수와 같은 규칙(toFixed(1))을 쓰고,
-   근거 등급은 `A/B` 처럼 여러 개일 때 가장 약한 등급으로 줄을 세운다. */
-const ENC_VERDICT_RANK = { recommend: 0, conditional: 1, avoid: 2 };
+/* v3.83 — 파로스 평가순 정렬 키. 화면의 판정 자리가 등급(S·A·B·C·D)이 되었으니 정렬도 등급이 먼저다.
+   등급이 같으면 근거 등급(A/B/C 중 가장 약한 것)을 본다. */
 const ENC_GRADE_RANK = { A: 0, B: 1, C: 2, unknown: 3 };
 
-function pharosVerdictRank(rec) {
+function pharosRatingRank(rec) {
   const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
-  if (pending) return 3;
-  return ENC_VERDICT_RANK[rec.verdict] ?? 3;
-}
-
-function pharosShownScore(rec) {
-  return typeof rec.score === 'number' ? Number(rec.score.toFixed(1)) : -1;
+  if (pending) return 9;
+  return engine.RATING_RANK[rec.rating] ?? 9;
 }
 
 function gradeRankOf(value) {
@@ -103,10 +99,9 @@ export function encPool() {
     newest: (a, b) => String(b.release_date || '').localeCompare(String(a.release_date || '')) || byName(a, b),
     book: (a, b) => (b.enc ? 1 : 0) - (a.enc ? 1 : 0) || byName(a, b),
     scale: (a, b) => (b.scale || 0) - (a.scale || 0) || (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
-    // v3.75 — 파로스 평가순: 판정(🟢→🟡→🔴, 미검수는 맨 뒤) → 카드에 보이는 점수 → 근거 등급.
+    // v3.83 — 파로스 평가순: 등급(S→D, 미검수는 맨 뒤) → 근거 등급.
     pharos: (a, b) =>
-      pharosVerdictRank(a) - pharosVerdictRank(b) ||
-      pharosShownScore(b) - pharosShownScore(a) ||
+      pharosRatingRank(a) - pharosRatingRank(b) ||
       gradeRankOf(a.evidence_grade) - gradeRankOf(b.evidence_grade) ||
       byName(a, b),
   };

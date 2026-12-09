@@ -12,7 +12,7 @@
 import * as engine from './engine.js';
 import { t, labeled } from './i18n.js';
 import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js';
-import { computeViews, maintenanceChip, reviewTierChip, ring } from './catalog.js';
+import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js';
 import { render, syncUrl } from './app.js';
 import { icon } from './icons.js';
 import { correctionFormUrl } from './feedback.js';
@@ -64,6 +64,19 @@ async function revealDetail(id, rec, arena) {
   await render();
 }
 
+/** 모달 본문의 데이터 문장에 남은 신호등 이모지를 말로 바꾼다(화면 어디에도 신호등을 남기지 않는다). */
+function cleanSignalMarks(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const hits = [];
+  let node = walker.nextNode();
+  while (node) {
+    if (/[🟢🟡🔴⚪]/.test(node.nodeValue)) hits.push(node);
+    node = walker.nextNode();
+  }
+  for (const text of hits) text.nodeValue = engine.plainSignals(text.nodeValue);
+}
+
 export async function showDetail(id, arenaOverride = null) {
   const rec = recordById(id);
   if (!rec) return;
@@ -73,7 +86,7 @@ export async function showDetail(id, arenaOverride = null) {
   const item = pool.find((row) => row.id === id);
   if (!item) return;
   const view = computeViews([item])[0];
-  const verdictMeta = engine.VERDICT_META[view.recordEval.verdict];
+  const verdictMeta = engine.ratingMetaOf(item);
 
   state.lastFocus = document.activeElement;
   $('modalIcon').hidden = false;
@@ -116,6 +129,7 @@ export async function showDetail(id, arenaOverride = null) {
   ]
     .filter(Boolean)
     .join('');
+  cleanSignalMarks($('modalBody'));
 
   const backdrop = $('modalBackdrop');
   backdrop.hidden = false;
@@ -148,16 +162,15 @@ function hideDetail(silent = false) {
   state.lastFocus = null;
 }
 
-/** 머리 판정 칩 — 판정 · 파로스 점수 · 요금제 · 출시 · 개발 · 검수. 값이 없으면 그 칩만 뺀다. */
-function detailVerdictChips(item, view, verdictMeta) {
-  const score = view.recordEval?.score;
+/** 머리 판정 칩 — 등급 · 요금제 · 출시 · 개발 · 검수. 값이 없으면 그 칩만 뺀다. */
+function detailVerdictChips(item, view, ratingMeta) {
   const tier = view.recordTier;
+  const pending = view.pending;
   const chips = [
-    `<span class="chip chip--verdict chip--verdict--${esc(verdictMeta.tone)}">${verdictMeta.emoji} ${esc(verdictMeta.label)}</span>`,
+    pending
+      ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>`
+      : `<span class="chip chip--verdict"><b class="chip-grade">${esc(view.rating)}</b> ${esc(ratingMeta.summary)}</span>`,
   ];
-  if (typeof score === 'number') {
-    chips.push(`<span class="chip chip--mono">${score.toFixed(1)}<span class="chip-dim">/100</span></span>`);
-  }
   if (tier?.label) chips.push(`<span class="chip">${esc(tier.label)}</span>`);
   if (item.release_date) {
     chips.push(`<span class="chip chip--mono">${esc(item.release_date)}<span class="chip-dim"> ${esc(t('detail.chip.release'))}</span></span>`);
@@ -340,24 +353,23 @@ function sectionProfile(view) {
 
 /* ------------------------------------------------------------ ② 파로스 평가 */
 
-function sectionVerdict(view, verdictMeta) {
+function sectionVerdict(view, ratingMeta) {
   const e = view.recordEval;
   const pending = view.pending;
   const signals = e.axisStates
     .filter((axis) => axis.weight > 0 || pending)
-    .map(
-      (axis) =>
-        `<span class="sig-pill sig-pill--${pending ? 'pending' : esc(axis.signal)}"${pending ? ` title="${esc(t('pending.axisNote'))}"` : ''}>${
-          pending ? '' : `${esc(engine.SIGNAL_META[axis.signal]?.emoji || '')} `
-        }${esc(axis.label)} <b>${axis.score ?? '—'}</b></span>`,
-    )
+    .map((axis) => {
+      if (pending) return `<span class="sig-pill sig-pill--pending" title="${esc(t('pending.axisNote'))}">${esc(axis.label)}</span>`;
+      const tone = axis.signal === 'green' ? 'ok' : axis.signal === 'yellow' ? 'warn' : axis.signal === 'red' ? 'bad' : 'muted';
+      return `<span class="sig-pill sig-pill--${esc(axis.signal || 'unknown')}">${esc(axis.label)} <b>${esc(t(`signal.${axis.signal || 'unknown'}`))}</b></span>`;
+    })
     .join('');
   const heroStatus = pending
     ? `<span class="hero-verdict hero-verdict--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-    : `<span class="hero-verdict hero-verdict--${verdictMeta.tone}">${verdictMeta.emoji} ${verdictMeta.label}</span>`;
+    : engine.ratingBadgeHtml(view.item, 'grade--hero');
   const heroOneLiner = pending
     ? view.item.one_liner || view.recordTier?.one_liner || ''
-    : view.recordTier?.one_liner || view.item.verdict?.one_liner || view.item.one_liner;
+    : view.recordTier?.one_liner || view.item.one_liner || '';
 
   return `
   <section class="m-sec m-sec--eval" id="secVerdict">
@@ -366,18 +378,14 @@ function sectionVerdict(view, verdictMeta) {
       ${view.cheapest && view.cheapest.tier_id !== view.recordTier?.tier_id ? `<span class="pill pill--sea">${esc(t('verdict.cheapest', { tier: view.cheapest.label }))}</span>` : ''}
       ${pending ? `<span class="pill pill--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.badge'))}</span>` : ''}
     </div>
-    <div class="verdict-hero verdict-hero--${pending ? 'pending' : verdictMeta.tone}">
-      <div class="hero-score">
-        <div class="score">${ring(e.score ?? 0)}
-          <div class="score-inner"><span class="score-num">${e.score != null ? e.score.toFixed(1) : '—'}</span><span class="score-cap">${esc(
-            t(pending ? 'pending.scoreLabel' : 'card.weighted'),
-          )}</span></div>
-        </div>
+    <div class="verdict-hero verdict-hero--${pending ? 'pending' : ratingMeta.tone}">
+      <div class="hero-grade">
         ${heroStatus}
       </div>
       <div class="hero-body">
-        <p class="hero-oneliner">${esc(heroOneLiner)}</p>
+        <p class="hero-oneliner">${esc(engine.plainSignals(heroOneLiner))}</p>
         <div class="hero-signals">${signals}</div>
+        <p class="hero-grade-note">${esc(t('rating.heroNote'))}</p>
       </div>
     </div>
     ${view.fresh.stale
@@ -390,12 +398,8 @@ function sectionVerdict(view, verdictMeta) {
   </section>`;
 }
 
-/* 점수 계산·규칙 메모(사용자용 조건이 아니라 계산 근거) — 맨 아래 '근거와 출처'로 보낸다. */
+/* 점수 계산·규칙 메모(사용자용 조건이 아니라 계산 근거) — 화면에는 내보내지 않고 걸러낸다. */
 const CALC_NOTE = /판정 규칙 사유|표본 가중 평균|규모 보정|score\s*=/;
-
-function metaCalcNotes(item) {
-  return (item.verdict?.condition_notes || []).filter((note) => CALC_NOTE.test(String(note)));
-}
 
 /* --- 평가 이유 --- */
 function sectionReasons(view) {
@@ -420,20 +424,20 @@ function sectionReasons(view) {
         <h4>${esc(t(isPendingItem ? 'pending.reasonsTitle' : 'opinion.reasons'))}</h4>
         ${
           reasons.length
-            ? `<ul class="list">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`
+            ? `<ul class="list">${reasons.map((r) => `<li>${esc(engine.plainSignals(r))}</li>`).join('')}</ul>`
             : `<p class="muted">${esc(t('opinion.noReasons'))}</p>`
         }
         ${
           conditions.length
             ? `<div class="callout callout--warn"><b>${esc(t('opinion.conditions'))}</b><ul class="list list--muted">${conditions
-                .map((n) => `<li>${esc(n)}</li>`)
+                .map((n) => `<li>${esc(engine.plainSignals(n))}</li>`)
                 .join('')}</ul></div>`
             : ''
         }
       </article>
       ${aiRepeats ? '' : `<article class="opinion-card">
         <h4>${esc(t('opinion.aiSummary'))}</h4>
-        <p class="axis-summary">${esc(aiText || t('opinion.noAi'))}</p>
+        <p class="axis-summary">${esc(engine.plainSignals(aiText) || t('opinion.noAi'))}</p>
       </article>`}
       <article class="opinion-card">
         <h4>${esc(t('opinion.fit'))}</h4>
@@ -481,10 +485,7 @@ function sectionAlternatives(view) {
           <span class="alt-name">${iconHtml(alt, 'small')}<span class="search-row-text">${esc(alt.name)}</span></span>
           <span class="alt-tier">${esc(tier?.label || '')}</span>
           <span class="alt-sim" title="${esc(similarityTitle(entry))}">${esc(t('alt.sim', { score: Math.round((similarity || 0) * 100) }))}</span>
-          <span class="alt-score">${evaluation.score?.toFixed(1) ?? '—'}</span>
-          <span class="verdict verdict--${engine.VERDICT_META[evaluation.verdict].tone}">${engine.VERDICT_META[evaluation.verdict].emoji} ${
-            engine.VERDICT_META[evaluation.verdict].label
-          }</span>
+          <span class="alt-grade">${engine.ratingBadgeHtml(alt)}</span>
           <span class="alt-more">${esc(t('alt.see'))}</span>
         </button>`;
         })
@@ -615,7 +616,7 @@ function sectionTiers(view) {
         : '<span class="muted">—</span>';
       const verdictCell = pending
         ? `<span class="pill pill--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
-        : `<span class="pill pill--${meta.tone}">${meta.emoji} ${meta.label}</span>`;
+        : engine.ratingBadgeHtml(view.item);
       const filtersCell = mediaWork ? `<span class="muted">${esc(t('media.tierFilters', { v: lifeLabel }))}</span>` : failText;
       return `
       <tr>
@@ -627,7 +628,6 @@ function sectionTiers(view) {
         </td>
         <td>${esc(tier.price?.display || '—')}</td>
         <td>${verdictCell}</td>
-        <td class="num">${evaluation.score != null ? evaluation.score.toFixed(1) : '—'}</td>
         <td>${filtersCell}</td>
       </tr>`;
     })
@@ -638,7 +638,7 @@ function sectionTiers(view) {
     <div class="m-sec-head"><h3>${esc(t(pending ? 'modal.sec4.pending' : 'modal.sec4'))}</h3></div>
     <div class="table-wrap">
       <table class="data tier-table">
-        <thead><tr><th>${esc(t('tiers.name'))}</th><th>${esc(t('tiers.price'))}</th><th>${esc(t('tiers.verdict'))}</th><th>${esc(t('tiers.score'))}</th><th>${esc(mediaWork ? t('media.critTitle') : t('tiers.filters'))}</th></tr></thead>
+        <thead><tr><th>${esc(t('tiers.name'))}</th><th>${esc(t('tiers.price'))}</th><th>${esc(t('tiers.rating'))}</th><th>${esc(mediaWork ? t('media.critTitle') : t('tiers.filters'))}</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
@@ -789,11 +789,8 @@ function sectionEvidence(view) {
     <details class="calc-block">
       <summary class="calc-summary">${esc(t('evidence.calcTitle'))}</summary>
       ${axisRowsHtml(view)}
-      ${renderCalc(view, { inline: true })}
-      ${scoreNoteHtml(item)}
-      ${metaCalcNotes(item)
-        .map((note) => `<p class="ev-note">${esc(note)}</p>`)
-        .join('')}
+      ${ratingLadderHtml(view)}
+      ${filterChecksHtml(view)}
     </details>
     ${arenaNotesHtml(view.item)}
     ${
@@ -822,23 +819,20 @@ function sectionEvidence(view) {
   </section>`;
 }
 
-/** 축 3개 — 점수·신호·근거 등급·설명을 한 줄씩. */
+/** 축 3개 — 신호·근거 등급·설명을 한 줄씩. (v3.83 — 점수·가중치 표시 없음) */
 function axisRowsHtml(view) {
   const pending = view.pending;
   const rows = view.recordEval.axisStates
     .map((axis) => {
-      const meta = engine.SIGNAL_META[axis.signal] || engine.SIGNAL_META.unknown;
       const tone = pending ? 'pending' : axis.signal === 'green' ? 'ok' : axis.signal === 'yellow' ? 'warn' : axis.signal === 'red' ? 'bad' : 'muted';
       return `
       <div class="ev-axis">
         <div class="ev-axis-head">
           <span class="ev-axis-name">${esc(axis.label)}</span>
-          <span class="ev-axis-score">${axis.score ?? '—'}</span>
-          <span class="pill pill--${tone}">${pending ? esc(t('pending.scoreLabel')) : `${meta.emoji} ${esc(meta.label)}`}</span>
-          ${axis.weight > 0 ? `<span class="pill">${esc(t('evidence.weight', { v: pct(axis.weight) }))}</span>` : ''}
+          <span class="pill pill--${tone}">${pending ? esc(t('pending.scoreLabel')) : esc(t(`signal.${axis.signal || 'unknown'}`))}</span>
           <span class="pill">${esc(t('axes.evidence', { grade: engine.gradeWeakest(axis.evidenceGrade || 'unknown') }))}</span>
         </div>
-        ${axis.summary || axis.note ? `<p class="ev-axis-note">${esc(axis.summary || axis.note)}</p>` : ''}
+        ${axis.summary || axis.note ? `<p class="ev-axis-note">${esc(engine.plainSignals(axis.summary || axis.note))}</p>` : ''}
         ${(axis.sourceIds || []).length ? `<div class="tag-cloud">${sourceChips(axis.sourceIds, view.item)}</div>` : ''}
       </div>`;
     })
@@ -846,18 +840,35 @@ function axisRowsHtml(view) {
   return `<div class="ev-axes">${rows}</div>`;
 }
 
-/** v0.5.0 산정 메모 — 점수 원칙(표본 규모 검증·객관 비편향)이 어떻게 적용됐는지. */
-function scoreNoteHtml(item) {
-  const notes = item.score_notes || {};
-  const rows = [
-    ['user_rating', labeled('axis', 'user_rating', 'User Rating')],
-    ['objective', labeled('axis', 'objective', 'Objective')],
-    ['ai_review', labeled('axis', 'ai_review', 'AI Review')],
-  ].filter(([key]) => notes[key]);
-  if (!rows.length) return '';
-  return `<div class="ev-score-notes"><p class="mini-label">${esc(t('axes.scoreNotes', { v: criteriaVersion() }))}</p>${rows
-    .map(([key, label]) => `<p class="ev-note"><b>${esc(label)}</b> — ${esc(notes[key])}</p>`)
-    .join('')}</div>`;
+/** 등급 사다리 — 이 작품의 등급이 어느 칸인지 한눈에. (점수 없는 공개 기준) */
+function ratingLadderHtml(view) {
+  const current = engine.ratingOf(view.item);
+  const rows = engine.RATINGS.map((key) => {
+    const meta = engine.RATING_META[key];
+    return `<li class="grade-step grade-step--${meta.tone}${key === current ? ' is-current' : ''}">
+      <b>${key}</b><span>${esc(meta.summary)}</span>${key === current ? `<em>${esc(t('rating.current'))}</em>` : ''}
+    </li>`;
+  }).join('');
+  return `<div class="grade-ladder-block">
+    <p class="mini-label">${esc(t('rating.ladderTitle'))}</p>
+    <ol class="grade-ladder">${rows}</ol>
+    <p class="ev-note">${esc(t('rating.ladderNote'))}</p>
+  </div>`;
+}
+
+/** 필터 체크(소프트웨어만) — 등급을 가른 조건. 숫자 없이 상태만. */
+function filterChecksHtml(view) {
+  const e = view.recordEval;
+  if (isMedia(view.item)) return '';
+  const enabled = e.filterChecks.filter((check) => check.enabled);
+  if (!enabled.length) return '';
+  return `<div class="filter-checks">
+    <p class="mini-label">${esc(t('verdict.calcFilters', { tier: esc(e.tierId) }))}</p>
+    <div class="tag-cloud">${enabled.map(filterPill).join('')}</div>
+    ${e.blocking.length ? `<div class="callout callout--bad">${t('verdict.blocked', { list: e.blocking.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
+    ${e.optionalFails.length ? `<div class="callout callout--warn">${t('verdict.optionalFails', { list: e.optionalFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
+    ${e.weakFails.length ? `<div class="callout callout--warn">${t('verdict.weakFails', { list: e.weakFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
+  </div>`;
 }
 
 function sourceChips(ids, item) {
@@ -913,85 +924,7 @@ function filterPill(check) {
   }${check.status === 'fail' ? ` (${esc(engine.gradeWeakest(check.grade))})` : ''}</span>`;
 }
 
-function ruleDescription(evaluation) {
-  const rules = contract().verdict_rules || [];
-  const index = RULE_INDEX[evaluation.rule] ?? 0;
-  const shortMap = {
-    1: t('rule.short.1'),
-    '1w': t('rule.short.1w'),
-    '1c': t('rule.short.1c'),
-    2: t('rule.short.2', { n: evaluation.reds }),
-    3: t('rule.short.3'),
-    4: t('rule.short.4', { n: evaluation.yellows }),
-    5: t('rule.short.5', { score: evaluation.score?.toFixed(1), n: evaluation.yellows }),
-    6: t('rule.short.6'),
-  };
-  return { short: shortMap[evaluation.rule] || shortMap[6], raw: (rules[index] || '').replace(/^\s*\d+\.\s*/, ''), index };
-}
-
 export function calcRuleText(i) {
   const text = t(`rule.text.${i}`);
   return text.startsWith('rule.text.') ? '' : text;
-}
-
-function renderCalc(view, { inline = false } = {}) {
-  const e = view.recordEval;
-  const pending = view.pending;
-  const mediaWork = isMedia(view.item);
-  const rules = (contract().verdict_rules || []).map((rule) => rule.replace(/^\s*\d+\.\s*/, ''));
-  const activeIndex = ruleDescription(e).index;
-  const contributions = e.axisStates.filter((axis) => axis.weight > 0 && axis.score != null);
-  const maxPart = Math.max(...contributions.map((axis) => axis.weight * axis.score), 1);
-  const lines = contributions
-    .map(
-      (axis) => `
-      <div class="calc-line">
-        <span class="calc-label">${esc(axis.label)} ${pct(axis.weight)}</span>
-        <span class="calc-bar"><span style="width:${((axis.weight * axis.score) / maxPart) * 100}%"></span></span>
-        <span class="calc-val">${axis.weight.toFixed(2)} × ${axis.score} = ${(axis.weight * axis.score).toFixed(2)}</span>
-      </div>`,
-    )
-    .join('');
-  const disabled = e.filterChecks.filter((f) => !f.enabled);
-  const body = `
-      <div class="calc">
-        <p class="mini-label" style="margin:10px 0 4px">${esc(t('verdict.calcScore'))}</p>
-        ${lines || `<p class="muted">${esc(t('verdict.noScore'))}</p>`}
-        <div class="calc-total"><span>Σ(w×s) = ${e.numerator.toFixed(2)} · Σw = ${e.denominator.toFixed(2)}</span><b>${e.score != null ? e.score.toFixed(2) : '—'}</b></div>
-        ${
-          mediaWork
-            ? ''
-            : `<p class="mini-label" style="margin:12px 0 4px">${t('verdict.calcFilters', { tier: esc(e.tierId) })}</p>
-             <div class="tag-cloud">${e.filterChecks.filter((f) => f.enabled).map(filterPill).join('') || `<span class="muted">${esc(t('verdict.noFilters'))}</span>`}</div>
-             ${e.blocking.length ? `<div class="callout callout--bad">${t('verdict.blocked', { list: e.blocking.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
-             ${e.optionalFails.length ? `<div class="callout callout--warn">${t('verdict.optionalFails', { list: e.optionalFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
-             ${e.weakFails.length ? `<div class="callout callout--warn">${t('verdict.weakFails', { list: e.weakFails.map((f) => `${esc(f.label)}(${esc(engine.gradeWeakest(f.grade))})`).join(' · ') })}</div>` : ''}
-             ${disabled.length ? `<details><summary class="calc-summary">${esc(t('verdict.disabledFilters', { n: disabled.length }))}</summary><div class="tag-cloud" style="margin-top:6px">${disabled.map(filterPill).join('')}</div></details>` : ''}
-             <p class="mini-label" style="margin:12px 0 4px">${esc(t('verdict.calcRules'))}</p>
-             <ol class="rules">${rules
-               .map((rule, i) => `<li class="${i === activeIndex ? 'is-active' : ''}" title="${esc(calcRuleText(i) || rule)}">${esc(calcRuleText(i) || rule)}</li>`)
-               .join('')}</ol>
-             ${
-               pending
-                 ? `<p class="table-note">${esc(t('pending.ruleNote'))}</p>`
-                 : `<p class="table-note">${t('verdict.defaultSet', {
-                     set: esc((contract().default_enabled_filters || []).join(', ')),
-                     result: engine.defaultBlocked(view.item, view.recordTier, contract()) ? esc(t('verdict.avoid')) : esc(t('verdict.pass')),
-                     stored: esc(engine.VERDICT_META[e.storedVerdict]?.label || e.storedVerdict),
-                   })}</p>`
-             }`
-        }
-      </div>`;
-  if (inline) return body;
-  return `
-    <details class="calc-block" ${!pending && (e.verdict === 'avoid' || e.weakFails.length) ? 'open' : ''}>
-      <summary class="calc-summary">${esc(
-        t('verdict.calcOpen', {
-          w: pct(e.denominator),
-          n: mediaWork ? 1 : e.filterChecks.filter((f) => f.enabled).length,
-          mode: e.strict ? t('verdict.modeStrict') : t('verdict.modeRelaxed'),
-        }),
-      )}</summary>
-      ${body}
-    </details>`;
 }

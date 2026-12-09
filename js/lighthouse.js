@@ -999,7 +999,10 @@ function lhResultHtml() {
   const isGame = entry.category === 'game';
   const verdict = engine.VERDICT_META[rec.verdict] || engine.VERDICT_META.conditional;
   const pending = engine.isPending(rec);
-  const scoreText = typeof rec.score === 'number' ? rec.score.toFixed(1) : '—';
+  // v3.83 — 를에 점수 대신 등급 배지. 거름 판정은 등대에 오지 않는다.
+  const ratingChip = pending
+    ? `<span class="chip chip--pending" title="${esc(engine.PENDING_META.title)}">${esc(t('pending.short'))}</span>`
+    : engine.ratingBadgeHtml(rec);
   // 카드의 주인공은 '구매 판정'이 아니라 '검수된 목표' — 추천만 그대로 보이고, 조건이 붙는 작품은
   // 거름/조건부 배지를 그대로 붙이지 않고 '조건 확인'으로 안내한다(상세에 사유가 있다).
   // v3.59 — 미검수 항목은 판정 대신 '미검수'를 붙인다.
@@ -1042,12 +1045,12 @@ function lhResultHtml() {
               ${platformChip}
               <span class="lh-chip lh-chip--review" title="${esc(t('lh.review.chipTitle'))}">🏮 ${esc(t('lh.review.chip'))}</span>
               ${verdictChip}
-              <span class="lh-score"${pending ? ` title="${esc(t('pending.scoreTitle'))}"` : ''}>${esc(t('lh.score', { score: scoreText }))}</span>
+              ${ratingChip}
             </div>
             <h1 class="lh-game-name">${esc(displayName(rec))}</h1>
             <p class="lh-game-meta">${esc(catLabel)}${rec.developer ? ` · ${esc(rec.developer)}` : ''}</p>
-            ${whyText ? `<p class="lh-why"><span>${esc(t('lh.why.label'))}</span> ${esc(whyText)}</p>` : ''}
-            ${conditionText ? `<p class="lh-caution${caution ? ' is-on' : ''}"><span>${esc(t('lh.caution.label'))}</span> ${esc(conditionText)}</p>` : ''}
+            ${whyText ? `<p class="lh-why"><span>${esc(t('lh.why.label'))}</span> ${esc(engine.plainSignals(whyText))}</p>` : ''}
+            ${conditionText ? `<p class="lh-caution${caution ? ' is-on' : ''}"><span>${esc(t('lh.caution.label'))}</span> ${esc(engine.plainSignals(conditionText))}</p>` : ''}
           </div>
         </div>
         ${lhQuestHtml(entry, quest)}

@@ -20,7 +20,7 @@ import { t, labeled, initLang, applyStaticI18n } from './i18n.js';
 import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js';
 import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js';
 import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js';
-import { calcRuleText, closeDetail, openDetail, showDetail } from './detail.js';
+import { closeDetail, openDetail, showDetail } from './detail.js';
 import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js';
 import { hydrateIcons, setIcon } from './icons.js';
 import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js';
@@ -854,26 +854,9 @@ function closeTune() {
 
 function buildMethodBody() {
   const axes = contract().axes || [];
-  const rules = contract().verdict_rules || [];
   const media = contract().media_independence || null;
   const domains = state.cat.catalog.domains || [];
   const labelsOf = (promise) => domains.filter((dom) => (dom.promise || 'software') === promise).map((dom) => dom.label).join(' · ');
-  const merit = media?.merit_axis || null;
-  // v3.58 — 게시하는 작품성 공식은 계약(media_independence.merit_formula, 기준표 v1.0.0)에서 읽는다.
-  // 예전에는 v0.8.0 눈금(기저 62 + 수상/문서 가산)을 표로 그려 실제 계산(74 + 9 × z)과 달랐다.
-  const formula = media?.merit_formula || {};
-  const b3 = {
-    curve_base: formula.curve_base ?? 74,
-    curve_slope: formula.curve_slope ?? 9,
-    curve_min: formula.curve_min ?? 58,
-    curve_max: formula.curve_max ?? 95,
-    human_adjustment: formula.human_adjustment ?? 8,
-    unmatched_base: formula.unmatched_base ?? merit?.base ?? 62,
-    objective_base: formula.objective_base ?? 78,
-    objective_routes_delta: formula.objective_routes_delta ?? 4,
-    objective_ongoing_delta: formula.objective_ongoing_delta ?? -4,
-    objective_hiatus_delta: formula.objective_hiatus_delta ?? -10,
-  };
   const axisWhy = {
     user_rating: t('method.b.user'),
     objective: t('method.b.objective'),
@@ -935,6 +918,27 @@ function buildMethodBody() {
       </table></div>
     </section>
 
+    <section class="m-sec m-sec--rating">
+      <div class="m-sec-head"><span class="sec-num">B0</span><h3>${esc(t('rating.title'))}</h3></div>
+      <p class="m-sec-note">${t('rating.intro')}</p>
+      <div class="table-wrap"><table class="data rating-table">
+        <thead><tr><th>${esc(t('rating.col.grade'))}</th><th>${esc(t('rating.col.means'))}</th></tr></thead>
+        <tbody>
+          ${engine.RATINGS.map((key) => {
+            const meta = engine.RATING_META[key];
+            return `<tr><td>${engine.ratingBadgeHtml({ rating: key })}</td><td>${esc(meta.long)}</td></tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+      <ol class="rules rules--static">
+        <li>${t('rating.rule.1')}</li>
+        <li>${t('rating.rule.2')}</li>
+        <li>${t('rating.rule.3')}</li>
+        <li>${t('rating.rule.4')}</li>
+        <li>${t('rating.rule.5')}</li>
+      </ol>
+    </section>
+
     <section class="m-sec">
       <div class="m-sec-head"><span class="sec-num">B</span><h3>${esc(t('method.b.title'))}</h3></div>
       <div class="table-wrap"><table class="data">
@@ -969,32 +973,6 @@ function buildMethodBody() {
       <p class="m-sec-note">${t('method.b2.note2')}</p>
     </section>
 
-    ${merit ? `<section class="m-sec m-sec--media">
-      <div class="m-sec-head"><span class="sec-num">B3</span><h3>${esc(t('method.b3.title'))}</h3></div>
-      <p class="m-sec-note">${t('method.b3.note1')}</p>
-      <div class="table-wrap"><table class="data">
-        <thead><tr><th>${esc(t('method.b3.step'))}</th><th>${esc(t('method.b3.formula'))}</th></tr></thead>
-        <tbody>
-          <tr><td>${esc(t('method.b3.evidence'))}</td><td><code>${esc(t('method.b3.evidenceEq'))}</code></td></tr>
-          <tr><td>${esc(t('method.b3.z'))}</td><td>${esc(t('method.b3.zEq'))}</td></tr>
-          <tr><td>${esc(t('method.b3.curve'))}</td><td><code>${esc(
-            t('method.b3.curveEq', { base: b3.curve_base, slope: b3.curve_slope, min: b3.curve_min, max: b3.curve_max }),
-          )}</code></td></tr>
-          <tr><td>${esc(t('method.b3.human'))}</td><td>${esc(t('method.b3.humanVal', { n: b3.human_adjustment }))}</td></tr>
-          <tr><td>${esc(t('method.b3.unmatched'))}</td><td>${esc(t('method.b3.unmatchedVal', { base: b3.unmatched_base }))}</td></tr>
-          <tr><td>${esc(t('method.b3.objective'))}</td><td><code>${esc(
-            t('method.b3.objectiveEq', {
-              base: b3.objective_base,
-              routes: b3.objective_routes_delta,
-              ongoing: b3.objective_ongoing_delta,
-              hiatus: b3.objective_hiatus_delta,
-            }),
-          )}</code></td></tr>
-        </tbody>
-      </table></div>
-      <p class="m-sec-note">${t('method.b3.note2')}</p>
-    </section>` : ''}
-
     <section class="m-sec">
       <div class="m-sec-head"><span class="sec-num">C</span><h3>${esc(t('method.c.title'))}</h3></div>
       <div class="table-wrap"><table class="data">
@@ -1003,7 +981,7 @@ function buildMethodBody() {
           <tr><td><span class="chip chip--A">A</span></td><td>${esc(t('method.c.a'))}</td></tr>
           <tr><td><span class="chip chip--B">B</span></td><td>${esc(t('method.c.b'))}</td></tr>
           <tr><td><span class="chip chip--C">C</span></td><td>${esc(t('method.c.c'))}</td></tr>
-          <tr><td><span class="chip chip--muted">⚪</span></td><td>${esc(t('method.c.none'))}</td></tr>
+          <tr><td><span class="chip chip--muted">—</span></td><td>${esc(t('method.c.none'))}</td></tr>
         </tbody>
       </table></div>
       <p class="m-sec-note">${esc(t('method.c.note'))}</p>
@@ -1025,11 +1003,17 @@ function buildMethodBody() {
     </section>
 
     <section class="m-sec">
-      <div class="m-sec-head"><span class="sec-num">E</span><h3>${esc(t('method.e.title'))}</h3></div>
-      <ol class="rules rules--static">${rules
-        .map((rule, i) => `<li class="${i === 0 ? 'is-active' : ''}" title="${esc(calcRuleText(i) || rule)}">${esc(calcRuleText(i) || rule)}</li>`)
-        .join('')}</ol>
-      <p class="m-sec-note">${t('method.e.note')}</p>
+      <div class="m-sec-head"><span class="sec-num">E</span><h3>${esc(t('crit.title'))}</h3></div>
+      <p class="m-sec-note">${t('crit.note')}</p>
+      <div class="table-wrap"><table class="data crit-table">
+        <thead><tr><th>${esc(t('crit.field'))}</th><th>${esc(t('crit.looks'))}</th></tr></thead>
+        <tbody>
+          <tr><td><b>${esc(t('crit.game.title'))}</b></td><td>${t('crit.game.body')}</td></tr>
+          <tr><td><b>${esc(t('crit.media.title'))}</b></td><td>${t('crit.media.body')}</td></tr>
+          <tr><td><b>${esc(t('crit.app.title'))}</b></td><td>${t('crit.app.body')}</td></tr>
+          <tr><td><b>${esc(t('crit.ai.title'))}</b></td><td>${t('crit.ai.body')}</td></tr>
+        </tbody>
+      </table></div>
     </section>
 
     <section class="m-sec">

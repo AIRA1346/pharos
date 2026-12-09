@@ -19,6 +19,61 @@ export const VERDICT_META = {
   avoid: { emoji: '🔴', get label() { return t('verdictMeta.avoid'); }, tone: 'bad' },
 };
 
+/* ------------------------------------------------------------------
+   v3.83 — 파로스 등급 v2.0 (S · A · B · C · D)
+
+   화면의 판정 자리는 이 등급 배지 하나로 끝난다. 100점 숫자·점수 링·신호등 이모지(🟢🟡🔴)는
+   화면에 내보내지 않는다(데이터의 score·verdict·signal 은 계산과 필터에 그대로 쓴다).
+   등급은 아이템 데이터의 `rating` 필드에 들어 있다 — 계산은 scripts/grade_map.py,
+   정의는 docs/rating-v2.md 2절, 스크립트는 schema/validate.py compute_ratings 와 같은 규칙이다.
+   ------------------------------------------------------------------ */
+export const RATINGS = ['S', 'A', 'B', 'C', 'D'];
+export const RATING_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4 };
+
+export const RATING_META = {
+  S: { key: 'S', tone: 'top', get summary() { return t('rating.S.summary'); }, get long() { return t('rating.S.long'); } },
+  A: { key: 'A', tone: 'ok', get summary() { return t('rating.A.summary'); }, get long() { return t('rating.A.long'); } },
+  B: { key: 'B', tone: 'warn', get summary() { return t('rating.B.summary'); }, get long() { return t('rating.B.long'); } },
+  C: { key: 'C', tone: 'muted', get summary() { return t('rating.C.summary'); }, get long() { return t('rating.C.long'); } },
+  D: { key: 'D', tone: 'bad', get summary() { return t('rating.D.summary'); }, get long() { return t('rating.D.long'); } },
+};
+
+/** 아이템·레코드의 등급(S~D). 미검수이거나 값이 없으면 null. */
+export function ratingOf(item) {
+  const key = item?.rating;
+  return RATING_RANK[key] !== undefined ? key : null;
+}
+
+/** 등급 메타 — 없으면 '미검수' 상태(PENDING_META)를 돌려준다. */
+export function ratingMetaOf(item) {
+  const key = ratingOf(item);
+  return key ? RATING_META[key] : PENDING_META;
+}
+
+/** 등급 정렬용 숫자 — S=0 … D=4, 없음=9. */
+export function ratingRankOf(item) {
+  const key = ratingOf(item);
+  return key ? RATING_RANK[key] : 9;
+}
+
+/** 데이터 문장 안의 신호등 이모지를 말로 바꾼다 — 화면에 신호등을 남기지 않는다(v3.83). */
+const SIGNAL_TO_WORD = { '🟢': '좋음', '🟡': '주의', '🔴': '나쁨', '⚪': '미확인' };
+export function plainSignals(text) {
+  let out = String(text ?? '');
+  for (const [mark, word] of Object.entries(SIGNAL_TO_WORD)) out = out.split(mark).join(word);
+  // 데이터 문장에 남은 계산 흔적(가중 점수 93.8 · 등대 검수 93점)도 화면에는 숫자 없이.
+  out = out.replace(/\s*·\s*가중 점수\s*[\d.]+/g, '').replace(/가중 점수\s*[\d.]+/g, '').replace(/등대 검수\s*[\d.]+\s*점/g, '등대 검수');
+  return out.replace(/\s{2,}/g, ' ').trim();
+}
+
+/** 등급 배지 HTML — 카드·타일·검색 결과·비교 헤더가 같이 쓴다. */
+export function ratingBadgeHtml(item, extraClass = '') {
+  const key = ratingOf(item);
+  if (!key) return `<span class="chip chip--pending" title="${PENDING_META.title}">${PENDING_META.label}</span>`;
+  const meta = RATING_META[key];
+  return `<span class="grade grade--${meta.tone}${extraClass ? ` ${extraClass}` : ''}" title="${t('rating.badgeTitle', { grade: key, summary: meta.summary })}" aria-label="${t('rating.aria', { grade: key, summary: meta.summary })}"><b>${key}</b><span class="grade-word">${meta.summary}</span></span>`;
+}
+
 /* v3.59 — 검수 상태.
    verified 만 판정(🟢 추천·🟡 조건부·🔴 거름)을 붙인다.
    auto_fact(미검수)는 판정 자리에 '미검수'를 넣고, 점수는 참고값으로만 보여 준다.
@@ -47,7 +102,10 @@ export const PENDING_META = {
 };
 
 export function statusOf(item, verdict) {
-  return isPending(item) ? PENDING_META : (VERDICT_META[verdict] || VERDICT_META.conditional);
+  // v3.83 — 화면의 판정 자리는 등급 배지(S~D)다. 미검수는 상태만 미검수로 보여 준다.
+  if (isPending(item)) return PENDING_META;
+  const key = ratingOf(item);
+  return key ? RATING_META[key] : PENDING_META;
 }
 
 /* v3.59 — 약속 분리. 소프트웨어(앱·게임·AI) / 미디어(영화·애니·만화). */
@@ -826,23 +884,16 @@ export function monetizationImpactOf(evaluation) {
   return 'none';
 }
 
-/** 공유·복사용 한 줄 요약 텍스트. */
+/** 공유·복사용 한 줄 요약 텍스트. (v3.83 — 점수 대신 등급) */
 export function summaryText(item, tier, evaluation, options = {}) {
   // v3.59 — 미검수(auto_fact)에는 판정을 붙이지 않는다. 공유 요약도 같은 경계를 지킨다.
   const pending = isPending(item);
-  const verdict = VERDICT_META[evaluation.verdict] || VERDICT_META.conditional;
+  const key = ratingOf(item);
+  const meta = key ? RATING_META[key] : null;
   const parts = [
-    `${item.name} — ${pending ? t('summary.pending') : `${verdict.emoji} ${verdict.label}`}`,
+    `${item.name} — ${pending ? t('summary.pending') : t('rating.line', { grade: key, summary: meta.summary })}`,
     item.one_liner ? item.one_liner : '',
-    pending
-      ? t('summary.pendingScore', { score: evaluation.score != null ? evaluation.score.toFixed(1) : '—' })
-      : t('summary.score', { score: evaluation.score != null ? evaluation.score.toFixed(1) : '—' }),
     tier?.label ? t('summary.tier', { tier: tier.label }) : '',
-    (evaluation.axisStates || [])
-      .filter((axis) => !axis.profileScoped)
-      .map((axis) => `${axis.label} ${axis.score ?? '—'}`)
-      .join(' · '),
-    pending ? '' : '',
     (evaluation.optionalFails || []).length
       ? t('summary.optional', { list: evaluation.optionalFails.map((f) => f.label).join(', ') })
       : '',
