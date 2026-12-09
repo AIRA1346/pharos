@@ -1,4 +1,4 @@
-import { t, labeled, nfmt } from './i18n.js?v=3.86';
+import { t, labeled, nfmt } from './i18n.js?v=3.87';
 
 /**
  * Pharos 계산 엔진
@@ -258,8 +258,13 @@ export function effectiveFilterStatus(item, key, rawStatus) {
   return rawStatus;
 }
 
+/** 플래그 값 읽기(v3.87 — 게임 강제성 판정). */
+export function flagValue(item, key) {
+  return item?.flags?.[key]?.value;
+}
+
 /** 보안·OS 호환성 별도 신호(완결작 면제 시 조건부 경고로 내리는 근거). */
-export function compatRiskSignal(item) {
+function compatRiskSignal(item) {
   return item?.flags?.compat_risk?.value === 'yes';
 }
 
@@ -482,6 +487,16 @@ export function evaluateTier(item, tier, settings) {
   if (verdict === 'recommend' && compatWarning) {
     verdict = 'conditional';
     rule = '1c';
+  }
+
+  // ⑧ v3.87 게임 — 과금의 '존재'가 아니라 '강제성'으로 내린다. 필수 결제·P2W 신고·필수 구독은
+  //    거름이 아니라 '조건부'다(선택형 시즌 패스·확률형 optional 은 감점하지 않는다).
+  if (item?.domain === 'game' && verdict !== 'avoid'
+      && (flagValue(item, 'iap_required_to_progress') === 'yes'
+        || flagValue(item, 'p2w') === 'yes'
+        || flagValue(item, 'subscription_required') === 'yes')) {
+    verdict = 'conditional';
+    rule = '1g';
   }
 
   return {
