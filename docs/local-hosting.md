@@ -122,6 +122,7 @@ Get-Content C:\Pharos\pharos\hosting\local-windows\logs\update.log -Tail 5
 
 `새 커밋 없음` 또는 `업데이트 ab1234 → cd5678` 이 보이면 정상입니다.
 사이트는 git pull 직후 자동 반영됩니다(HTML 은 매번 재검증, 이미지·데이터는 최대 5분 캐시).
+JS·CSS 는 배포마다 `index.html`·`js/*.js` 의 `?v=<버전>` 쿼리로 무효화합니다 — 5단계의 캐시 주의를 보세요.
 
 등록 해제:
 
@@ -188,6 +189,16 @@ cloudflared service install <복사한 토큰>
    4단계에서 3번을 `pharos` 로 만들었다면 이미 바뀌어 있을 수 있으니 값부터 확인합니다.
 3. **캐시 정리** — Cloudflare → Caching → Purge Everything. 이후 HTML은 캐시하지 않도록
    Cache Rules 에서 `pharos.akashalibrary.com/*` 의 HTML 을 Bypass 로 두면 배포가 즉시 보입니다.
+   **JS·CSS 주의** — Cloudflare 는 캐시되는 확장자(`.js`·`.css`)의 `max-age` 를 존의
+   Browser Cache TTL(기본 4시간 = 14400)로 덮어씁니다. 오리진 Caddy 가 `no-cache` 를 줘도
+   브라우저에는 4시간이 보입니다(2026-12-09 실측: 오리진이 `no-cache` 인 `.css` 도 `max-age=14400`).
+   그래서 배포마다 `index.html` 과 `js/*.js` 의 `?v=` 를 새 버전으로 올립니다:
+   ```bash
+   sed -i "s/?v=[0-9][0-9.]*/?v=3.84/g" index.html js/*.js   # 버전만 바꿔 실행
+   ```
+   (`js/app.js` 안의 `import './engine.js?v=3.83'` 같은 내부 지정자까지 같은 값이어야
+   모듈 인스턴스가 하나로 유지됩니다. 42곳 전부입니다.)
+   이 4시간을 없애려면 Cache Rules 에서 `pharos.akashalibrary.com/*.js`·`*.css` 를 Bypass 로 둡니다.
 4. **확인** — `https://pharos.akashalibrary.com/` 이 뜨고, 응답 헤더에 `cf-ray` 가 있으며,
    Caddy 창에 요청 로그가 찍히면 집 PC가 응답하는 것입니다.
 5. **GitHub Pages 정리(선택)** — 저장소의 `CNAME` 파일은 **지우지 않습니다.**
