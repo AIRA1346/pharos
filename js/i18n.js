@@ -1593,8 +1593,8 @@ const M = {
   /* v3.83 — 파로스 등급 v2.0 (S · A · B · C · D). 100점 숫자·신호등 표시를 대신한다. */
   'rating.title': ['등급 — S · A · B · C · D', 'Grades — S · A · B · C · D'],
   'rating.intro': [
-    '판정 자리에 숫자 점수 대신 다섯 칸 등급을 둡니다. <b>같은 비교군(같은 자리의 대체재) 안에서의 서열</b>이 등급이고, 무엇을 보는지는 분야마다 다릅니다(아래 E).',
-    'Instead of a numeric score, every verdict slot carries one of five grades. The grade is the <b>position inside the same arena</b> — the set of genuine alternatives — and what is looked at differs by field (see E below).',
+    '판정 자리에 숫자 점수 대신 다섯 칸 등급을 둡니다. <b>분야 안에서의 자리</b>가 등급이고, 무엇을 보는지는 분야마다 다릅니다(아래 E). S·A 는 분야마다 정한 지분(1% · 12.5%) 안에서 근거의 깊이까지 통과한 작품에만 줍니다 — 비교군마다 S를 하나씩 주지 않습니다.',
+    'Instead of a numeric score, every verdict slot carries one of five grades. The grade is the <b>position inside its field</b>; what is looked at differs by field (see E below). S and A are limited to a share of each field (1% and 12.5%) and must pass a depth gate — no arena is guaranteed an S.',
   ],
   'rating.col.grade': ['등급', 'Grade'],
   'rating.col.means': ['무엇을 뜻하나', 'What it means'],
@@ -1614,16 +1614,16 @@ const M = {
   'rating.current': ['이 작품', 'This one'],
   'rating.ladderTitle': ['등급 사다리 — 같은 비교군 안에서의 자리', 'The grade ladder — position inside the arena'],
   'rating.ladderNote': [
-    'S는 비교군마다 최소 한 편, 추천의 상위 10%입니다. 절대 점수가 아니라 같은 자리의 대체재 사이 서열로 매긴 1차 등급이고, 분야별 정밀 재검수에서 다시 매깁니다.',
-    'S is at least one per arena — the top 10% of recommended entries. This is a first-pass grade from the order inside an arena, not an absolute score, and it will be re-graded field by field.',
+    'S는 분야 항목의 1% 이내, A는 12.5% 이내입니다. 근거의 깊이(등대 검수 · 미디어는 위키백과 문서 폭 · 소프트웨어는 표본과 근거 등급)를 통과한 작품만 S·A 후보가 되고, 비교군마다 S를 하나씩 주던 규칙은 없앴습니다.',
+    'S is capped at 1% of a field and A at 12.5%. Only works that pass the depth gate (lighthouse review · Wikipedia documentation breadth for media · sample size and evidence grade for software) can be S or A; no arena is guaranteed an S.',
   ],
   'rating.heroNote': ['등급은 같은 비교군 안에서의 자리입니다 — 숫자 대신 다섯 칸으로 보여 줍니다.', 'The grade is a position inside the same arena — five steps instead of a number.'],
   'rating.label': ['파로스 등급', 'Pharos grade'],
-  'rating.rule.1': ['<b>밴드</b> — 판정 그대로: 추천 / 조건부 / 비추천(→ D). 미검수 항목은 등급이 없습니다.', '<b>Band</b> — the verdict as it is: recommended / conditional / not recommended (→ D). Unverified entries get no grade.'],
-  'rating.rule.2': ['<b>서열</b> — 같은 비교군 안에서만 비교합니다: 초록 축 수 → 표본 규모 → 근거 등급 → 이름.', '<b>Order</b> — compared only inside the same arena: green axes → sample size → evidence grade → name.'],
-  'rating.rule.3': ['추천의 상위 10%(비교군마다 최소 1편) → <b>S</b>, 나머지 추천 → <b>A</b>.', 'Top 10% of recommended (at least one per arena) → <b>S</b>, the rest → <b>A</b>.'],
-  'rating.rule.4': ['조건부의 상위 45% → <b>B</b>, 나머지 조건부 → <b>C</b>. 비추천 → <b>D</b>.', 'Top 45% of conditional → <b>B</b>, the rest → <b>C</b>. Not recommended → <b>D</b>.'],
-  'rating.rule.5': ['이것은 <b>1차 매핑</b>입니다 — 분야별 정밀 재검수에서 절대 기준으로 다시 매기고, 그때까지 등급의 뜻은 “같은 자리에서의 서열”입니다.', 'This is a <b>first-pass mapping</b> — field-by-field review re-grades it on absolute criteria; until then a grade means “position among alternatives”.'],
+  'rating.rule.1': ['<b>밴드</b> — 판정 그대로: 추천 / 조건부 / 비추천(→ D). 아직 검수하지 않은 항목은 등급이 없습니다.', '<b>Band</b> — the verdict as it is: recommended / conditional / not recommended (→ D). Entries without a review carry no grade.'],
+  'rating.rule.2': ['<b>지분</b> — 분야 항목 수의 1%(S) · 12.5%(A) · 30%(B)까지만 줍니다. 비교군마다 S 최소 1편 규칙은 없습니다.', '<b>Share</b> — S is capped at 1% of a field, A at 12.5%, B at 30%. No arena is guaranteed an S.'],
+  'rating.rule.3': ['<b>S</b> = 추천 + 하드 필터 통과 + 깊이 게이트(등대 검수 / 미디어는 위키백과 문서 폭 영화 30·애니 14·만화 12개 언어 / 소프트웨어는 누적 표본 500 이상 & 근거 A·B)를 넘은 상위.', '<b>S</b> = recommended, passes the hard filters and the depth gate (lighthouse review / media: 30, 14 or 12 Wikipedia language editions by field / software: 500+ cumulative ratings and A–B evidence), then the top of that field.'],
+  'rating.rule.4': ['<b>A</b> = 추천에서 S를 뺀 상위(깊이 게이트 A 기준). <b>B</b> = 남은 추천 → 모자라면 조건부의 깊은 항목. <b>C</b> = 나머지. <b>D</b> = 거름.', '<b>A</b> = the rest of the recommended pool (A-level depth gate). <b>B</b> = remaining recommended, then deep conditional entries. <b>C</b> = the rest. <b>D</b> = skipped.'],
+  'rating.rule.5': ['서열은 품질(미디어=작품성 · 소프트웨어=축을 합친 값) → 근거 등급 → 표본 → 이름 순입니다. 같은 데이터면 같은 등급이 나옵니다.', 'Order is quality (craft for media, the combined axis value for software) → evidence grade → sample → name. The same data always yields the same grades.'],
 
   /* 분야별 평가 기준 (방법론 E) */
   'crit.title': ['분야별로 무엇을 보는가', 'What each field is judged on'],
