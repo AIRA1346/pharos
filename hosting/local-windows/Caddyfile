@@ -27,8 +27,11 @@
 	# route 안에서는 적은 순서대로 처리됩니다(헤더 덮어쓰기 순서를 지키려고 묶었습니다).
 	route {
 		# ── 사이트 파일이 아닌 것은 내보내지 않습니다 ──────────────────
-		# hosting/ · docs/ 는 이 키트와 문서, spec/ · schema/ · scripts/ 는 개발 문서·검증 코드입니다.
-		@not_public path /hosting* /docs* /.github* /spec* /schema* /scripts* /CNAME /.nojekyll
+		# hosting/ · docs/ 는 이 키트와 문서, spec/ · scripts/ 는 개발 문서·검증 코드입니다.
+		# schema/ 는 막지 않습니다 — 브라우저 JS 가 ./schema/item.schema.json 을 직접 fetch 해
+		# 그 x-pharos.client 계약으로 화면을 그립니다(js/data.js DATA_PATHS.schema).
+		#   data/ · js/ · assets/ · item/ · compare/ · index.html · styles.css · seo.css 도 공개 대상입니다.
+		@not_public path /hosting* /docs* /.github* /.git* /spec* /scripts* /CNAME /.nojekyll
 		respond @not_public 404
 
 		# ── 캐시 ──────────────────────────────────────────────────
