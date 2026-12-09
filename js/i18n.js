@@ -87,7 +87,7 @@ const M = {
   'home.meta.arenas': ['<b>{n}</b>비교군', '<b>{n}</b> arenas'],
   'home.meta.schema': ['기준 {v}', 'Criteria {v}'],
   'home.meta.lastAssessed': ['마지막 평가 {date}', 'Last assessed {date}'],
-  'home.meta.method': ['점수 매기는 법', 'How scoring works'],
+  'home.meta.method': ['등급 매기는 법', 'How grading works'],
   'home.meta.tune': ['내 기준 · {preset}', 'My criteria · {preset}'],
   'home.genreTitle': ['장르별 추천', 'Recommended by genre'],
   'home.genreHint.one': [
@@ -95,8 +95,8 @@ const M = {
     '{scope} · tap a genre for its arena, tap an entry for details',
   ],
   'home.genreHint.mine': [
-    '{scope} · 타일 점수·판정은 균형 기본 기준, 장르를 열면 내 기준으로 다시 계산합니다',
-    '{scope} · tile scores use the balanced default; open a genre to recalculate with your criteria',
+    '{scope} · 타일 등급·판정은 균형 기본 기준, 장르를 열면 내 기준으로 다시 계산합니다',
+    '{scope} · tile grades use the balanced default; open a genre to recalculate with your criteria',
   ],
   'home.genreHint.all': ['전체 {n}개 장르', 'All {n} genres'],
   'home.genreHint.domain': ['{domain} {n}개 장르', '{domain} · {n} genres'],
@@ -321,7 +321,7 @@ const M = {
     'No entry meets these conditions. Loosen a filter or clear the search.',
   ],
   'arena.avoidTitle': ['거름 — 왜 걸렸는지', 'Filtered out — and why'],
-  'arena.avoidHint': ['켜진 필터에 걸린 항목은 점수와 무관하게 아래로 내려갑니다.', 'Anything caught by an active filter drops here regardless of score.'],
+  'arena.avoidHint': ['켜진 필터에 걸린 항목은 등급과 무관하게 아래로 내려갑니다.', 'Anything caught by an active filter drops here regardless of grade.'],
   'arena.avoidEmpty': ['지금 설정에서 거름으로 내려간 항목이 없습니다.', 'Nothing is filtered out under the current settings.'],
 
   /* 프리셋 */
@@ -350,7 +350,7 @@ const M = {
   'compare.max': ['한 번에 최대 3개까지 비교합니다.', 'You can compare up to 3 entries at a time.'],
   'compare.title': ['{arena} — 나란히 비교', '{arena} — side by side'],
   'compare.lede': [
-    '같은 비교군 {n}개를 한 표에 놓았습니다. 점수·판정은 지금 내 기준({preset})으로 다시 계산됩니다.',
+    '같은 비교군 {n}개를 한 표에 놓았습니다. 판정은 지금 내 기준({preset})으로 다시 계산되고, 등급은 파로스가 매긴 값을 그대로 씁니다.',
     '{n} entries from the same arena in one table. Scores and verdicts are recalculated with your current criteria ({preset}).',
   ],
   'compare.back': ['← 목록으로', '← Back to list'],
@@ -435,8 +435,8 @@ const M = {
   'encmode.title': ['세상 모든 것의 도감', 'An encyclopedia of everything'],
   'encmode.titleShort': ['도감', 'Encyclopedia'],
   'encmode.lede': [
-    '점수로 줄을 세우지 않고 분야·제작·출시·사전 등재로 찾아보는 아카이브입니다. 사전에 실린 항목은 개요·핵심 제원·특징·관련작·출처까지 함께 펼쳐집니다.',
-    'An archive you browse by field, creator, release and encyclopedia entry instead of by score. Entries with a profile open to an overview, key facts, highlights, related works and sources.',
+    '등급 하나로 줄을 세우지 않고 분야·제작·출시·사전 등재로 찾아보는 아카이브입니다. 사전에 실린 항목은 개요·핵심 제원·특징·관련작·출처까지 함께 펼쳐집니다.',
+    'An archive you browse by field, creator, release and encyclopedia entry instead of by a single grade. Entries with a profile open to an overview, key facts, highlights, related works and sources.',
   ],
   'encmode.meta.items': ['{n}종 수록', '{n} entries'],
   'encmode.meta.books': ['사전 {n}종', '{n} profiles'],
@@ -470,8 +470,8 @@ const M = {
   'encmode.releaseUnknown': ['출시 미상', 'Release unknown'],
   'encmode.cardAria': ['{name} 도감 항목 열기', 'Open the {name} entry'],
   'encmode.crumbNote': [
-    '도감은 점수 순서가 아니라 분야·제작·출시·사전 등재로 찾아봅니다.',
-    'Browse by field, creator, release and profile rather than by score.',
+    '도감은 숫자 순서가 아니라 분야·제작·출시·사전 등재로 찾아봅니다.',
+    'Browse by field, creator, release and profile rather than by a single grade.',
   ],
 
   'modal.none': ['—', '—'],
@@ -489,8 +489,8 @@ const M = {
   'verdict.noFilters': ['켜진 필터 없음', 'No filters on'],
   'verdict.arenaNotes': ['비교군 메모', 'Arena note'],
   'verdict.calcOpen': [
-    '점수 계산 과정 보기',
-    'See how the score is calculated',
+    '등급과 근거 보기',
+    'See the grade and its evidence',
   ],
   'verdict.modeStrict': ['엄격', 'strict'],
   'fresh.stale': ['재검토 필요', 'Needs review'],
@@ -651,7 +651,7 @@ const M = {
   /* 10 근거 */
   'evidence.grade': ['데이터 신뢰도 {grade}', 'Data confidence {grade}'],
   'evidence.metaLine': ['근거 {grade} · {method} · {date} 확인 · 기준표 {v}', 'Evidence {grade} · {method} · checked {date} · criteria {v}'],
-  'evidence.calcTitle': ['점수 구성', 'How the score is built'],
+  'evidence.calcTitle': ['등급과 근거', 'Grade and evidence'],
   'evidence.sourcesTitle': ['출처 {n}개', 'Sources ({n})'],
   'evidence.weight': ['비중 {v}', 'weight {v}'],
   'evidence.unverified': ['확인하지 못한 값', 'Values not verified'],
@@ -824,7 +824,7 @@ const M = {
   /* 방법론 모달 본문 */
   'method.a.title': ['4단 구조 — 무엇을 같은 표에 놓는가', 'The four levels — what gets put in the same table'],
   'method.a.note': [
-    '도메인(앱·게임·AI 도구) → 대분류 → 비교군 → 항목·티어. <b>점수 평균·순위·요약은 오직 같은 비교군 안에서만</b> 계산합니다. 노트 앱과 카드 게임을 한 줄에 섞어 평균 내지 않습니다.',
+    '도메인(앱·게임·AI 도구) → 대분류 → 비교군 → 항목·티어. <b>등급·순위·요약은 오직 같은 비교군 안에서만</b> 계산합니다. 노트 앱과 카드 게임을 한 줄에 섞어 평균 내지 않습니다.',
     'Domain (apps, games, AI tools) → category → arena → item and tier. <b>Averages, rankings and summaries are computed only inside the same arena.</b> A note-taking app and a card game are never averaged on one line.',
   ],
   'method.level': ['단계', 'Level'],
@@ -962,7 +962,7 @@ const M = {
   ],
   'method.f.title': ['독립성 — 무엇을 받지 않는가', 'Independence — what we take'],
   'method.f.body': [
-    '<b>파로스는 어필리에이트 링크·유료 광고·협찬 배치를 쓰지 않습니다.</b> 순위·판정·점수는 어떤 대가와도 무관하며, 스토어 이미지도 복제하지 않고 텍스트·수치·공식 링크만 씁니다. 판정이 틀렸거나 낡았다면 누구나 근거와 함께 정정을 제보할 수 있습니다.',
+    '<b>파로스는 어필리에이트 링크·유료 광고·협찬 배치를 쓰지 않습니다.</b> 순위·판정·등급은 어떤 대가와도 무관하며, 스토어 이미지도 복제하지 않고 텍스트·수치·공식 링크만 씁니다. 판정이 틀렸거나 낡았다면 누구나 근거와 함께 정정을 제보할 수 있습니다.',
     '<b>Pharos uses no affiliate links, paid advertising or sponsored placements.</b> Rankings, verdicts and scores are independent of any payment; store imagery is not copied — only text, numbers and official links. Anyone can report a correction with evidence if a verdict is wrong or stale.',
   ],
   /* v3.69 — 창구는 구글 폼 하나. 유형별로 미리 골라 둔 링크를 나란히 둔다(로그인·계정 불필요). */
@@ -974,7 +974,7 @@ const M = {
   'method.g.evidence': ['근거 등급', 'Evidence grade'],
   'method.g.evidenceD': ['A/B/C — 값이 어디서 왔는지. C뿐이면 판정을 낮게 잡습니다.', 'A/B/C — where a value came from. Grade C alone keeps the verdict conservative.'],
   'method.g.hard': ['하드 필터', 'Hard filter'],
-  'method.g.hardD': ['점수와 무관하게 거르는 절대 조건(강제 광고·확률형 뽑기·P2W·계정 필수 등).', 'An absolute condition that filters regardless of score (forced ads, gacha pulls, P2W, mandatory accounts).'],
+  'method.g.hardD': ['등급과 무관하게 거르는 절대 조건(강제 광고·확률형 뽑기·P2W·계정 필수 등).', 'An absolute condition that filters regardless of grade (forced ads, gacha pulls, P2W, mandatory accounts).'],
   'method.g.optional': ['선택 과금(impact: optional)', 'Optional spend (impact: optional)'],
   'method.g.optionalD': ['상점에 확률형·P2W 상품이 있어도 인게임 재화·무과금으로 본편을 충분히 즐길 수 있는 상태. 기본 모드에서는 거르지 않고 「선택 과금 · 무과금 가능」 배지로 알립니다.', 'Gacha or P2W items exist, yet in-game currency or free play is enough for the main game. The default mode badges it rather than filtering it out.'],
   'method.g.core': ['핵심 과금(impact: core)', 'Core monetization (impact: core)'],
@@ -1531,7 +1531,7 @@ const M = {
   'lh.stat.done': ['내 완료', 'Done by you'],
   'lh.catalog.kicker': ['전체 카탈로그 · CATALOG', 'FULL CATALOG'],
   'lh.catalog.link': ['{n}개 앱·게임·AI 도구·작품 직접 비교해 보기', 'Compare all {n} apps, games, AI tools and works'],
-  'lh.catalog.sub': ['장르별 추천부터 3축 점수·근거까지 — 등대 뒤의 파로스 전체 데이터',
+  'lh.catalog.sub': ['장르별 추천부터 3축 근거까지 — 등대 뒤의 파로스 전체 데이터',
     'Genre picks, three-axis scores and evidence — the whole Pharos dataset'],
   'lh.filtersAria': ['등대 조건', 'Lighthouse conditions'],
   'lh.price': ['가격', 'Price'],
