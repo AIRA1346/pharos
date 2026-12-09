@@ -355,7 +355,7 @@ Kotatsu·Seal·AutoGPT·MetaGPT·HunyuanVideo)을 KO/EN 으로 직접 썼다(542
   세로 포스터 가점). 한국어판이 배우 사진·지도·조형물 같은 대표 이미지를 쓰면 영어·일본어판 포스터를 고른다.
 - **규격** — 320×320 정사각 WebP(q88). 세로 포스터는 위쪽 35% 지점에서 정사각으로 잘라 그림·제목을
   살리고(아래 크레딧만 덜어낸다), 가로로 긴 로고는 흐린 배경 위에 fit 해 문자를 자르지 않는다.
-  출처는 `assets/icons/media-posters.json` 에 id 별 문서·파일·URL·원본 크기로 남겼다.
+  출처는 `assets/icons/media-posters.json` 에 id 별 문서·파일·URL·원본 크기로 남겼다(장부는 공개 배포본에서 제외 — Caddy 404).
 - **파이프라인** — `scripts/media_posters.py` 신설. `media_ingest.py` 가 새 작품을 기록할 때 같은 순서로
   포스터를 자동 수집하고(못 구하면 자체 표지), 배치 스크립트도 같은 모듈을 부른다.
 - **검증** — `sync_web_data.py`·`schema/validate.py` PASS(아이콘 6,256/6,256) · `check_en_leaks.py --all` 0건 ·
@@ -857,19 +857,16 @@ web/
   data/game/mobile-strategy-defense.json 모바일 전략·디펜스 6건
   data/ai/ai-assistants.json           AI 어시스턴트·검색 5건
   data/ai/ai-coding-tools.json         AI 코딩 에디터·에이전트 4건
-  assets/icons/        13,685종 아이콘·포스터 webp(192×192 또는 포스터) + manifest.json(출처·확보 방법)
+  assets/icons/        20,498장 아이콘·포스터 webp(192×192 또는 320×320)
   schema/item.schema.json  배포용 스키마 사본 (v0.4.0)
-  preview-v3-home.png        홈 — 장르별 추천 타일 (1440px)
-  preview-v3-game.png        게임 도메인 — 장르별 추천 타일
-  preview-v3-arena.png       비교군 목록 — 핵심만 남긴 카드 (덱빌딩 게임)
-  preview-v3-compare.png     1:1 비교 표 (Balatro vs Slay the Spire)
-  preview-v3-mobile.png      모바일 비교군 화면 (390px)
-  preview-v3-method.png      방법론 모달
-  preview-v3-mobile-tune.png 모바일 미세조정 드로어
-  preview-v3-mobile-detail.png 모바일 상세 모달
 ```
 
 원본은 `../data`·`../schema` 이고 `web/data`·`web/schema` 는 배포용 사본입니다(아래 동기화 참고).
+
+공개 배포본에서 뺀 파일이 둘 있습니다 — 옛 화면 캡처 `preview-v2/v3-*.png`(19장·15.6MB)와
+아이콘·표지 출처 장부 `assets/icons/media-posters.json`·`assets/icons/manifest.json`(5.7MB).
+장부 원본은 워크스페이스(`projects/pharos/web/assets/icons/`)에만 두고, 배포본과 `hosting/local-windows/Caddyfile`
+양쪽에서 공개 경로로 내보내지 않습니다(404).
 
 ## 데이터 동기화 (단일 소스)
 
@@ -921,7 +918,7 @@ python3 projects/pharos/scripts/sync_web_data.py --check  # 쓰지 않고 최신
 - **공식 아이콘(v2.1)**: 57종 모두 `assets/icons/{id}.webp`(192×192) 공식 아이콘을 가집니다 — 카드 46px,
   상세 모달 54px, 1:1 비교표 32px, 홈 검색·갭 리포트·보관함 26px. 파일은 `scripts/fetch_icons.py` 가
   App Store 아트워크 → 공식 사이트 아이콘/파비콘 → 공식 브랜드 마크 순으로 내려받아 정규화하며,
-  출처는 `assets/icons/manifest.json` 에 남깁니다. 파일이 없거나 로드에 실패하면 img 가 숨고
+  출처는 `assets/icons/manifest.json` 에 남깁니다(장부는 공개 배포본에서 제외 — Caddy 404). 파일이 없거나 로드에 실패하면 img 가 숨고
   같은 자리에 이름 첫 글자 이니셜 배지가 남습니다(깨진 이미지 없음).
 
 ## 계약 ↔ 구현 대응
