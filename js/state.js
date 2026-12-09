@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js';
+import * as engine from './engine.js?v=3.83';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.83';
 
 export const LS = {
   theme: 'pharos-theme',

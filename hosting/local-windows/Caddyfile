@@ -39,6 +39,12 @@
 
 		# ── 캐시 ──────────────────────────────────────────────────
 		# 기본은 매번 재검증(no-cache) — git pull 로 새 파일이 와도 바로 반영됩니다.
+		# 이 기본값이 코드 자산까지 덮습니다: js/ · styles.css · seo.css · item/ · compare/ · html.
+		#   파일이 그대로면 ETag 304 만 오가고, 바뀌었으면 바로 새 파일이 갑니다.
+		#   (예전에 js/ 에 걸려 있던 public, max-age=300 을 걷어냈다 — 코드는 배포 즉시가 맞다.)
+		# 주의: 이 서버를 Cloudflare 프록시를 통해 내보내면 존의 Browser Cache TTL("4시간")이
+		#   .js/.css 응답의 max-age 를 14400 으로 다시 올려 버린다(2026-12-09 실측).
+		#   그래서 index.html · js 모듈 import 에는 ?v=<버전> 쿼리를 붙여 배포마다 URL 을 바꾼다.
 		header {
 			Cache-Control "no-cache"
 			X-Content-Type-Options "nosniff"
@@ -46,8 +52,8 @@
 		}
 		# 포스터·아이콘 등 정적 이미지: 한 달
 		header /assets/* Cache-Control "public, max-age=2592000"
-		# 앱 번들(js) · 데이터(json): 5분 — 배포 후 늦어도 5분 안에 새로 받습니다.
-		header /js/* Cache-Control "public, max-age=300"
+		# 데이터(json): 5분 — 배포 후 늦어도 5분 안에 새로 받습니다.
+		#   (브라우저 JS 는 fetch(url, {cache:'no-cache'}) 로 받으므로 어차피 매번 재검증합니다.)
 		header /data/* Cache-Control "public, max-age=300"
 
 		# ── 정적 파일 서빙 ────────────────────────────────────────
