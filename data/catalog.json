@@ -92,6 +92,24 @@
     "data_collection": "과도한 개인정보 요구 제외"
    },
    "promise": "media"
+  },
+  {
+   "id": "music",
+   "label": "음악",
+   "icon": "♪",
+   "description": "노래와 음반 — 감상 경로와 유통이 살아 있는가, 작품성이 어디에 있는가로 읽는다. 가사는 전문을 싣지 않고 주제·서사만 요약한다.",
+   "filter_pack": "media",
+   "default_preset": "balanced",
+   "promise": "media",
+   "filter_labels": {
+    "forced_ads": "작품 내 광고·홍보 삽입 제외",
+    "gacha_random_items": "확률형 수집 요소 제외",
+    "p2w": "과금 우위 요소 제외",
+    "stale_over_12m": "공식 유통이 끊긴 작품 제외",
+    "subscription_required": "구독 필수 작품 제외",
+    "account_required": "계정·지역 잠금 제외",
+    "data_collection": "과도한 개인정보 요구 제외"
+   }
   }
  ],
  "planned_domains": [
@@ -522,6 +540,24 @@
    "domain": "manga",
    "label": "청춘 · 생활 만화",
    "description": "스포츠와 로맨스, 일상의 감정을 그리는 만화 — 분위기와 완결 여부가 판정을 가른다."
+  },
+  {
+   "id": "music-pop",
+   "domain": "music",
+   "label": "팝 · 대중",
+   "description": "세대와 국적을 넘어 널리 들린 대중음악 — 작품성과 기록 생존으로 비교한다."
+  },
+  {
+   "id": "music-rock",
+   "domain": "music",
+   "label": "록 · 인디",
+   "description": "기타 사운드를 중심에 둔 록과 인디 — 편곡의 밀도와 장르 안 영향력으로 비교한다."
+  },
+  {
+   "id": "music-album",
+   "domain": "music",
+   "label": "음반 · 명반",
+   "description": "앨범 단위로 평가하는 작품 — 한 장의 흐름과 수록곡의 밀도로 비교한다."
   }
  ],
  "arenas": [
@@ -1332,6 +1368,42 @@
    "label": "일상 · 코미디 · 음식",
    "description": "같은 자리에서 겨루는 일상 · 코미디 · 음식 — 완결성과 교차 검증 폭, 권수로 비교한다.",
    "data_file": "manga/manga-slice.json"
+  },
+  {
+   "id": "music-pop-canon",
+   "domain": "music",
+   "category": "music-pop",
+   "form": "track",
+   "label": "팝 · 세대를 넘은 명곡",
+   "description": "세대와 국적을 넘어 남은 대중음악 대표곡 — 작품성과 기록 생존으로 비교한다.",
+   "data_file": "music/music-pop-canon.json"
+  },
+  {
+   "id": "kpop-idol",
+   "domain": "music",
+   "category": "music-pop",
+   "form": "track",
+   "label": "케이팝 · 아이돌",
+   "description": "지금 가장 많이 들리는 케이팝 — 사운드의 개성과 무대·후렴의 힘으로 비교한다.",
+   "data_file": "music/kpop-idol.json"
+  },
+  {
+   "id": "rock-classic",
+   "domain": "music",
+   "category": "music-rock",
+   "form": "track",
+   "label": "록 · 클래식 록",
+   "description": "기타·드럼·보컬로 완성한 록의 기준점 — 구성과 연주의 밀도로 비교한다.",
+   "data_file": "music/rock-classic.json"
+  },
+  {
+   "id": "album-pop",
+   "domain": "music",
+   "category": "music-album",
+   "form": "album",
+   "label": "팝 · 명반",
+   "description": "한 장으로 완성된 팝 음반 — 흐름과 수록곡의 밀도로 비교한다.",
+   "data_file": "music/album-pop.json"
   }
  ],
  "filter_packs": {
@@ -1502,7 +1574,11 @@
    "pc-mmorpg",
    "mobile-strategy-defense",
    "ai-assistants",
-   "ai-coding-tools"
+   "ai-coding-tools",
+   "music-pop-canon",
+   "kpop-idol",
+   "rock-classic",
+   "album-pop"
   ],
   "gap_report": {
    "title": "별점은 높은데 거름 판정",

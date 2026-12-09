@@ -20,8 +20,8 @@ const M = {
   'skip.link': ['본문으로 건너뛰기', 'Skip to content'],
   'brand.home': ['파로스 등대 홈', 'Pharos Lighthouse home'],
   'brand.tagline': [
-    '별점 대신, 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화 선별',
-    'Apps, games, AI tools, films, anime and manga filtered by your standards, not star ratings',
+    '별점 대신, 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화·음악 선별',
+    'Apps, games, AI tools, films, anime, manga and music filtered by your standards, not star ratings',
   ],
   'brand.sub': ['파로스', ''],
   'nav.domains': ['분야 선택', 'Choose a field'],
@@ -73,8 +73,8 @@ const M = {
   'home.title.hl': ['내 기준', 'your own standards'],
   'home.title.after': ['으로 거르는 앱·게임·AI 도구·영상 작품 선별', ', not star ratings'],
   'home.lede': [
-    '앱·게임·AI 도구는 <strong>강제 광고·확률형 뽑기·계정 필수</strong> 같은 절대 거름 조건을 먼저 적용하고, 영화·애니·만화는 작품 자체를 <strong>완결성·작품성</strong>으로 기록합니다. 비교는 언제나 같은 자리의 대체제끼리만 합니다.',
-    'For apps, games and AI tools, hard filters come first — <strong>forced ads, gacha pulls, mandatory accounts</strong>. Films, anime and manga are recorded on <strong>completion and craft</strong>. Either way, only real alternatives in the same arena are compared.',
+    '앱·게임·AI 도구는 <strong>강제 광고·확률형 뽑기·계정 필수</strong> 같은 절대 거름 조건을 먼저 적용하고, 영화·애니·만화·음악은 작품 자체를 <strong>완결성·작품성</strong>으로 기록합니다. 비교는 언제나 같은 자리의 대체제끼리만 합니다.',
+    'For apps, games and AI tools, hard filters come first — <strong>forced ads, gacha pulls, mandatory accounts</strong>. Films, anime, manga and music are recorded on <strong>completion and craft</strong>. Either way, only real alternatives in the same arena are compared.',
   ],
   'home.search.placeholder': [
     '이름·키워드로 검색 — ‘에버노트 대신’처럼 대안도 찾습니다',
@@ -209,7 +209,7 @@ const M = {
   'pending.encChip': ['미검수', 'Unverified'],
   'pending.encTitle': ['검수 대기 — 공개 API 1차 기록', 'Pending review — a first-pass API record'],
 
-  /* v3.59 — 약속 분리: 소프트웨어(앱·게임·AI)와 미디어(영화·애니·만화)는 다른 약속을 건다. */
+  /* v3.59 — 약속 분리: 소프트웨어(앱·게임·AI)와 미디어(영화·애니·만화·음악)는 다른 약속을 건다. */
   'promise.software.label': ['소프트웨어', 'Software'],
   'promise.media.label': ['미디어', 'Media'],
   'promise.software.title': ['사기 전에 조건으로 거른다', 'Filter on the terms before you pay'],
@@ -219,8 +219,8 @@ const M = {
   ],
   'promise.media.title': ['작품을 기록하고 발견한다', 'Record and discover the work'],
   'promise.media.body': [
-    '영화·애니·만화는 사기 전에 조건으로 거르지 않습니다. 작품 자체를 <b>완결성 · 작품성(수상·교차 검증) · 감상 경로</b>로 기록하고, 구독·계정·지역 같은 감상 조건은 거름이 아니라 <b>조건</b>으로 적습니다.',
-    'Films, anime and manga are not filtered on purchase terms. The work itself is recorded through <b>completion, craft (awards and cross-checks) and where you can watch or read it</b>; subscription, account and region are noted as <b>conditions</b>, not reasons to filter it out.',
+    '영화·애니·만화·음악은 사기 전에 조건으로 거르지 않습니다. 작품 자체를 <b>완결성 · 작품성(수상·교차 검증) · 감상 경로</b>로 기록하고, 구독·계정·지역 같은 감상 조건은 거름이 아니라 <b>조건</b>으로 적습니다.',
+    'Films, anime, manga and music are not filtered on purchase terms. The work itself is recorded through <b>completion, craft (awards and cross-checks) and where you can watch or read it</b>; subscription, account and region are noted as <b>conditions</b>, not reasons to filter it out.',
   ],
   'promise.software.chip': ['약속 · 조건 필터', 'Promise · term filters'],
   'promise.media.chip': ['약속 · 작품 기록·발견', 'Promise · record & discover'],
@@ -229,24 +229,24 @@ const M = {
     'Software (apps, games, AI) — terms filter before purchase: forced ads, monetisation, dormancy and real alternatives decide.',
   ],
   'promise.media.chipTitle': [
-    '미디어(영화·애니·만화) — 작품 기록·발견·완결성/작품성 기준. 구독·계정·지역은 감상 조건으로 적습니다.',
+    '미디어(영화·애니·만화·음악) — 작품 기록·발견·완결성/작품성 기준. 구독·계정·지역은 감상 조건으로 적습니다.',
     'Media (film, anime, manga) — record, discovery, completion and craft. Subscription, account and region are noted as viewing conditions.',
   ],
   'promise.media.detailNote': [
-    '영화·애니·만화는 <b>사기 전에 조건으로 거르지 않습니다</b> — 완결성·작품성·감상 경로로 읽고, 구독·계정·지역은 거름이 아니라 감상 조건으로 적습니다. 강제 광고·과금 하드 필터는 앱·게임·AI 도구(소프트웨어)의 기준입니다.',
-    'Films, anime and manga are <b>not filtered on purchase terms</b> — they are read through completion, craft and where you can watch or read them, and subscription, account or region are noted as viewing conditions rather than filters. Forced-ad and monetisation hard filters are the standard for apps, games and AI tools (software).',
+    '영화·애니·만화·음악은 <b>사기 전에 조건으로 거르지 않습니다</b> — 완결성·작품성·감상 경로로 읽고, 구독·계정·지역은 거름이 아니라 감상 조건으로 적습니다. 강제 광고·과금 하드 필터는 앱·게임·AI 도구(소프트웨어)의 기준입니다.',
+    'Films, anime, manga and music are <b>not filtered on purchase terms</b> — they are read through completion, craft and where you can watch or read them, and subscription, account or region are noted as viewing conditions rather than filters. Forced-ad and monetisation hard filters are the standard for apps, games and AI tools (software).',
   ],
   'promise.media.tuneNote': [
-    '이 분야는 작품 약속을 따릅니다. 하드 필터는 완결성(휴재·중단)만 적용하고, 나머지 소프트웨어 필터는 영화·애니·만화 판정에 쓰지 않습니다.',
-    'This field follows the works promise. Only completion (hiatus or dropped works) is applied as a filter; the other software filters are not used in the verdict for film, anime or manga.',
+    '이 분야는 작품 약속을 따릅니다. 하드 필터는 완결성(휴재·중단)만 적용하고, 나머지 소프트웨어 필터는 영화·애니·만화·음악 판정에 쓰지 않습니다.',
+    'This field follows the works promise. Only completion (hiatus or dropped works) is applied as a filter; the other software filters are not used in the verdict for film, anime, manga or music.',
   ],
   'promise.software.tuneNote': [
     '이 분야는 소프트웨어 약속을 따릅니다 — 사기 전에 조건으로 거르는 하드 필터가 판정을 가릅니다.',
     'This field follows the software promise — the term filters decide the verdict before you buy.',
   ],
   'promise.splitTitle': ['두 가지 약속', 'Two promises'],
-  'promise.splitNote': ['파로스는 앱·게임·AI 도구와 영화·애니·만화를 같은 잣대로 재지 않습니다.',
-    'Pharos does not judge apps, games and AI tools with the same yardstick as films, anime and manga.'],
+  'promise.splitNote': ['파로스는 앱·게임·AI 도구와 영화·애니·만화·음악를 같은 잣대로 재지 않습니다.',
+    'Pharos does not judge apps, games and AI tools with the same yardstick as films, anime, manga and music.'],
 
   /* v3.59 — 미디어 상세의 작품 기준(소프트웨어 하드 필터 대신) */
   'media.critTitle': ['작품 기준', 'Work criteria'],
@@ -260,15 +260,15 @@ const M = {
   'media.condUnknown': ['미확인', 'unconfirmed'],
   'media.tierFilters': ['완결성 · {v}', 'Completion · {v}'],
   'media.methodNote': [
-    'C·D·E의 하드 필터·판정 규칙은 <b>소프트웨어(앱·게임·AI 도구)</b>에 적용합니다. 영화·애니·만화는 완결성·감상 경로·작품성으로 읽고, 구독·계정·지역은 거름이 아니라 조건으로 적습니다.',
-    'The hard filters and verdict rules in C, D and E apply to <b>software (apps, games, AI tools)</b>. Film, anime and manga are read through completion, viewing routes and craft; subscription, account and region are recorded as conditions, not filters.',
+    'C·D·E의 하드 필터·판정 규칙은 <b>소프트웨어(앱·게임·AI 도구)</b>에 적용합니다. 영화·애니·만화·음악은 완결성·감상 경로·작품성으로 읽고, 구독·계정·지역은 거름이 아니라 조건으로 적습니다.',
+    'The hard filters and verdict rules in C, D and E apply to <b>software (apps, games, AI tools)</b>. Film, anime, manga and music are read through completion, viewing routes and craft; subscription, account and region are recorded as conditions, not filters.',
   ],
 
   /* 방법론 — 약속 두 가지 */
   'method.promise.title': ['약속 — 소프트웨어와 미디어는 다르게 본다', 'Two promises — software and media'],
   'method.promise.note': [
-    '파로스는 모든 것을 한 잣대로 묶지 않습니다. 앱·게임·AI 도구는 <b>사기·쓰기 전에 조건으로 거르는 기준</b>, 영화·애니·만화는 <b>작품 기록·발견·완결성/작품성 기준</b>을 약속합니다. 등급(B0)은 두 갈래에 함께 적용하고, 필터·강도(B2·C·D)는 소프트웨어에, 분야별 기준(E)은 분야마다 다르게 적용합니다.',
-    'Pharos does not put everything on one yardstick. Apps, games and AI tools get <b>terms that filter before you buy</b>; films, anime and manga get <b>record, discovery, completion and craft</b>. Grades (B0) apply to both; filters and strength (B2–D) to software; the field criteria (E) differ by field.',
+    '파로스는 모든 것을 한 잣대로 묶지 않습니다. 앱·게임·AI 도구는 <b>사기·쓰기 전에 조건으로 거르는 기준</b>, 영화·애니·만화·음악은 <b>작품 기록·발견·완결성/작품성 기준</b>을 약속합니다. 등급(B0)은 두 갈래에 함께 적용하고, 필터·강도(B2·C·D)는 소프트웨어에, 분야별 기준(E)은 분야마다 다르게 적용합니다.',
+    'Pharos does not put everything on one yardstick. Apps, games and AI tools get <b>terms that filter before you buy</b>; films, anime, manga and music get <b>record, discovery, completion and craft</b>. Grades (B0) apply to both; filters and strength (B2–D) to software; the field criteria (E) differ by field.',
   ],
   'method.promise.promise': ['약속', 'Promise'],
   'method.promise.what': ['무엇으로 보는가', 'What it judges'],
@@ -582,8 +582,8 @@ const M = {
   'axes.overrideNote': ['앱 공통 점수 {base} → 이 티어 {score} (사유: {note})', 'App-wide score {base} → this tier {score} (reason: {note})'],
   'axes.scoreNotes': ['{v} 산정 메모', '{v} scoring note'],
   'axes.mediaNote': [
-    '영화·애니·만화는 외부 평점 서비스를 쓰지 않는다 — 사실은 Wikidata(CC0), 판정은 객관 축(감상 경로·기록 생존)과 파로스 작품성 축(같은 매체 안 상대 증거: 위키백과 언어판 문서 수·수상)으로 한다.',
-    'Films, anime and manga use no external rating service — facts come from Wikidata (CC0), and the verdict rests on the objective axis (access routes, whether the record is alive) and the Pharos craft axis (within-medium evidence: Wikipedia language editions and awards).',
+    '영화·애니·만화·음악은 외부 평점 서비스를 쓰지 않는다 — 사실은 Wikidata(CC0), 판정은 객관 축(감상 경로·기록 생존)과 파로스 작품성 축(같은 매체 안 상대 증거: 위키백과 언어판 문서 수·수상)으로 한다.',
+    'Films, anime, manga and music use no external rating service — facts come from Wikidata (CC0), and the verdict rests on the objective axis (access routes, whether the record is alive) and the Pharos craft axis (within-medium evidence: Wikipedia language editions and awards).',
   ],
   'axes.mediaCraftNote': [
     '작품성은 수상 이력과 위키백과 언어판 문서 수를 그 매체 분포로 표준화해 매긴다(v3.53) — 언어판 문서·수상 기록은 매체마다 쌓이는 양이 달라 절대 눈금을 쓰면 영화가 7배 유리해지기 때문이다.',
@@ -793,12 +793,12 @@ const M = {
 
   /* 페이지 메타 */
   'meta.title': [
-    '파로스 Pharos — 오늘 도전할 목표를 비추는 등대 · 앱·게임·AI 도구·영화·애니·만화 선별',
-    'Pharos — a lighthouse for your next goal · apps, games, AI tools, films, anime and manga screened',
+    '파로스 Pharos — 오늘 도전할 목표를 비추는 등대 · 앱·게임·AI 도구·영화·애니·만화·음악 선별',
+    'Pharos — a lighthouse for your next goal · apps, games, AI tools, films, anime, manga and music screened',
   ],
   'meta.description': [
-    '오늘 뭐 하지? 파로스 등대는 가격·플랫폼·기간을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·AI 도구·영화·애니·만화는 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 모든 계산은 브라우저에서 실시간으로 이뤄집니다.',
-    'What do I play tonight? Pick price, platform and length, and the Pharos Lighthouse shines on one vetted masterwork and a real goal inside it. Apps, games, AI tools, films, anime and manga are screened by combining user ratings, objective trust metrics and AI review with your own weights, then applying hard filters — forced ads, gacha items, opaque credits. Every calculation runs live in your browser.',
+    '오늘 뭐 하지? 파로스 등대는 가격·플랫폼·기간을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·AI 도구·영화·애니·만화·음악은 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 모든 계산은 브라우저에서 실시간으로 이뤄집니다.',
+    'What do I play tonight? Pick price, platform and length, and the Pharos Lighthouse shines on one vetted masterwork and a real goal inside it. Apps, games, AI tools, films, anime, manga and music are screened by combining user ratings, objective trust metrics and AI review with your own weights, then applying hard filters — forced ads, gacha items, opaque credits. Every calculation runs live in your browser.',
   ],
   'meta.ogTitle': [
     '파로스 Pharos — 오늘 도전할 목표를 비추는 등대',
@@ -855,7 +855,7 @@ const M = {
     '<b>v0.5.0 기본 배분은 사용자 50 · 객관 25 · AI 25.</b> 대중이 실제로 검증한 평점의 무게를 높였습니다. 가중치가 0인 축(내 기준 적합)은 신호가 있어도 추천/거름 계산에 세지 않습니다 — 프로필을 켰을 때만 네 번째 축이 됩니다.',
     '<b>The v0.5.0 default split is User 50 · Objective 25 · AI 25.</b> Ratings that a crowd has actually tested carry more weight. An axis at weight 0 (personal fit) is not counted toward recommended or filtered even when it has a signal — it only becomes a fourth axis when you enable a profile.',
   ],
-  'method.b3.title': ['미디어(영화·애니·만화)의 작품성 축 — 외부 평점 없이 판정하기', 'The media merit axis — judging film, anime and manga without external ratings'],
+  'method.b3.title': ['미디어(영화·애니·만화·음악)의 작품성 축 — 외부 평점 없이 판정하기', 'The media merit axis — judging film, anime, manga and music without external ratings'],
   'method.b3.note1': [
     '미디어는 AniList·Letterboxd 같은 외부 평점 서비스의 점수·인기도·URL을 쓰지 않습니다. <b>사용자 축은 비워 둡니다</b> 판정은 <b>객관 축</b>(감상 경로·기록 생존)과 <b>작품성 축</b>으로 계산합니다. 점수가 있는 두 축만 남으므로 실효 배분은 <b>객관 50 : 작품성 50</b> 입니다.',
     'Media does not use scores, popularity or URLs from external rating services such as AniList or Letterboxd. <b>The user axis is left empty</b>; the verdict comes from the <b>objective axis</b> (access routes, record survival) and the <b>merit axis</b>. With only those two axes scored, the effective split is <b>objective 50 : merit 50</b>.',
@@ -869,8 +869,8 @@ const M = {
   ],
   'method.b3.z': ['매체 안 표준화', 'Standardization within the medium'],
   'method.b3.zEq': [
-    '같은 매체(영화·애니·만화)의 중앙값·표준편차로 z 표준화 — 언어판 문서·수상의 절대량이 매체마다 달라, 이 축은 "같은 매체 안에서 얼마나 널리 검증된 작품인가"를 재고 매체 간 비교에는 쓰지 않습니다.',
-    'Standardized to z with the median and standard deviation of the same medium (film, anime or manga) — absolute edition and award counts differ by medium, so this axis measures "how widely verified the work is inside its own medium" and is not used to compare media.',
+    '같은 매체(영화·애니·만화·음악)의 중앙값·표준편차로 z 표준화 — 언어판 문서·수상의 절대량이 매체마다 달라, 이 축은 "같은 매체 안에서 얼마나 널리 검증된 작품인가"를 재고 매체 간 비교에는 쓰지 않습니다.',
+    'Standardized to z with the median and standard deviation of the same medium (film, anime, manga or music) — absolute edition and award counts differ by medium, so this axis measures "how widely verified the work is inside its own medium" and is not used to compare media.',
   ],
   'method.b3.curve': ['공통 곡선', 'Common curve'],
   'method.b3.curveEq': ['{base} + {slope} × z (꼬리 압축, {min}~{max})', '{base} + {slope} × z (tails compressed, {min}–{max})'],
@@ -1010,6 +1010,9 @@ const M = {
   'domain.app': ['앱', 'Apps'],
   'domain.game': ['게임', 'Games'],
   'domain.ai': ['AI 도구', 'AI Tools'],
+  'domain.music': ['음악', 'Music'],
+  'category.music-pop': ['팝 · 대중', 'Pop · Mainstream'],
+  'category.music-album': ['음반 · 명반', 'Albums · Canon'],
   'category.productivity': ['생산성 · 지식관리', 'Productivity · Knowledge'],
   'category.security-utilities': ['보안 · 유틸리티', 'Security · Utilities'],
   'category.internet-privacy': ['인터넷 · 프라이버시', 'Internet · Privacy'],

@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=3.85';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.85';
+import * as engine from './engine.js?v=3.86';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.86';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -32,14 +32,14 @@ export const presetLabelOf = (id) => t(`preset.${id}`);
 export const presetHintOf = (id) => t(`preset.${id}.hint`);
 
 /* v31 — 영화·애니·만화는 제작진·감상 경로를 쓰는 '작품' 도메인이다. */
-const WORK_DOMAINS = new Set(['movie', 'anime', 'manga']);
+const WORK_DOMAINS = new Set(['movie', 'anime', 'manga', 'music']);
 
 export const isWorkDomain = (domain) => WORK_DOMAINS.has(domain);
 
 /* v3.54 — 추천·도감 분야 칩은 데이터(catalog.json) 순서와 상관없이 이 순서로 보여 준다.
    게임을 맨 앞에 두고 앱·AI 도구를 뒤로 보내며, '전체'는 화면에서 맨 뒤에 붙인다.
    순서만 화면에서 바꾸는 것이라 data/ 파일은 건드리지 않는다. */
-export const DOMAIN_ORDER = ['game', 'movie', 'anime', 'manga', 'app', 'ai'];
+export const DOMAIN_ORDER = ['game', 'music', 'movie', 'anime', 'manga', 'app', 'ai'];
 
 /** 분야를 고르지 않은 채 추천·도감에 들어올 때 기본으로 열리는 분야. */
 export const DEFAULT_DOMAIN = 'game';

@@ -1,4 +1,4 @@
-import { t, labeled, nfmt } from './i18n.js?v=3.85';
+import { t, labeled, nfmt } from './i18n.js?v=3.86';
 
 /**
  * Pharos 계산 엔진
@@ -108,8 +108,8 @@ export function statusOf(item, verdict) {
   return key ? RATING_META[key] : PENDING_META;
 }
 
-/* v3.59 — 약속 분리. 소프트웨어(앱·게임·AI) / 미디어(영화·애니·만화). */
-export const MEDIA_DOMAINS = ['movie', 'anime', 'manga'];
+/* v3.59 — 약속 분리. 소프트웨어(앱·게임·AI) / 미디어(영화·애니·만화·음악). */
+export const MEDIA_DOMAINS = ['movie', 'anime', 'manga', 'music'];
 export const SOFTWARE_DOMAINS = ['app', 'game', 'ai'];
 
 export function isMediaDomain(domain) {

@@ -1468,7 +1468,7 @@
      "items": {
       "$ref": "#/$defs/encyclopediaFact"
      },
-     "description": "도메인별 핵심 제원 — 게임=플랫폼·한국어·플레이 방식·모드·가격, 앱=지원 OS·한국어·오프라인·오픈소스·가격 모델, AI=모델·제공 방식·로컬 실행·라이선스, 미디어=제작사·감독·분량·방영/출간·원작. 확인하지 못한 값은 넣지 않는다."
+     "description": "도메인별 핵심 제원 — 게임=플랫폼·한국어·플레이 방식·모드·가격, 앱=지원 OS·한국어·오프라인·오픈소스·가격 모델, AI=모델·제공 방식·로컬 실행·라이선스, 미디어=제작사·감독·분량·방영/출간·원작, 음악=아티스트·형태·발매·길이·크레딧·레이블·감상 경로·가사(전문 미수록). 확인하지 못한 값은 넣지 않는다."
     },
     "highlights": {
      "type": "array",
@@ -1586,7 +1586,7 @@
  },
  "x-pharos": {
   "schema_version": "0.4.0",
-  "app_version": "v3.85",
+  "app_version": "v3.86",
   "criteria_version": "v2.2.0",
   "criteria_doc": "docs/rating-v2.md",
   "client": {
@@ -1622,30 +1622,37 @@
      "domains": [
       "movie",
       "anime",
-      "manga"
+      "manga",
+      "music"
      ],
-     "promise": "작품을 기록하고 발견한다 — 작품 자체를 완결성·작품성(수상·교차 검증)·감상 경로로 읽고, 구독·계정·지역 같은 감상 조건은 거름이 아니라 조건으로 적는다.",
-     "promise_en": "Record and discover the work itself: completion, craft (awards and cross-checks) and where you can watch or read it. Subscription, account or region requirements are recorded as conditions, not used to filter the work out.",
+     "promise": "작품을 기록하고 발견한다 — 작품 자체를 완결성·작품성(수상·교차 검증)·감상 경로로 읽고, 구독·계정·지역 같은 감상 조건은 거름이 아니라 조건으로 적는다. 음악은 가사 전문을 싣지 않고 주제·서사만 요약한다.",
+     "promise_en": "Record and discover the work itself: completion, craft (awards and cross-checks) and where you can watch or read it. Subscription, account or region requirements are recorded as conditions, not used to filter the work out. For music, no lyrics are reproduced — only a summary of its subject and story.",
      "filters": [
       "stale_over_12m"
      ]
     }
    },
    "media_independence": {
-    "version": "v1.0.0",
+    "version": "v1.1.0",
     "domains": [
      "movie",
      "anime",
-     "manga"
+     "manga",
+     "music"
     ],
     "user_axis": "empty",
-    "note": "미디어는 외부 평점 서비스(점수·인기도·URL)를 쓰지 않는다. 사용자 축은 비우고(score=null), 판정은 객관 축(완결성·접근 경로·작품 수명)과 작품성 축(수상·수상 후보·교차 검증 폭)으로 한다.",
+    "note": "미디어는 외부 평점 서비스(점수·인기도·URL)를 쓰지 않는다. 사용자 축은 비우고(score=null), 판정은 객관 축(완결성·접근 경로·작품 수명)과 작품성 축(수상·수상 후보·교차 검증 폭)으로 한다. 음악(v3.86)은 가사 전문·부분 인용을 0줄로 두고 주제·서사 요약과 가사의 역할 1줄만 싣는다.",
     "fact_source": {
      "id": "wikidata",
      "label": "Wikidata",
      "license": "CC0",
      "url": "https://www.wikidata.org",
      "grade": "B",
+     "extra_hosts": [
+      "ko.wikipedia.org",
+      "en.wikipedia.org"
+     ],
+     "extra_hosts_note": "v3.86 — 음악은 크레딧·길이·발매 표기를 위키백과 인포박스로 확인한다. 평점·순위·가사 DB는 여전히 금지다.",
      "unmatched": {
       "id": "pharos-record",
       "label": "파로스 자체 기록",
@@ -1708,14 +1715,30 @@
      "human_adjustment": 8,
      "unmatched_base": 62,
      "objective_base": 78,
+     "music_rubric": {
+      "note": "v3.86 — 음악은 자동 작품성 공식 대신 사람 검수 5기준(각 20점·합 100)을 쓴다. 수상·문서 수는 객관 축 보조 신호로만 쓰고, 작품성은 '그 자리에서 무엇을 했는가'로 매긴다.",
+      "criteria": [
+       "사운드·믹싱",
+       "편곡·구성",
+       "보컬·연주",
+       "가사·서사",
+       "장르 내 영향력·독창성"
+      ],
+      "doc_gate": "음악 S·A 의 깊이 게이트는 위키백과 언어판 문서 수(40/8)로 두고, S 하한은 작품성 94다."
+     },
      "objective_routes_delta": 4,
      "objective_ongoing_delta": -4,
      "objective_hiatus_delta": -10
     },
     "forbidden_hosts": [
      "anilist.co",
-     "letterboxd.com"
-    ]
+     "letterboxd.com",
+     "genius.com",
+     "musixmatch.com",
+     "azlyrics.com",
+     "lyrics.com"
+    ],
+    "forbidden_hosts_note": "v3.86 — 가사 DB(Genius·Musixmatch·AZLyrics·Lyrics.com)는 읽지도 긁지도 않는다. 가사 원문은 어떤 필드에도 싣지 않는다."
    },
    "domain_ids": [
     "app",
@@ -1723,7 +1746,8 @@
     "ai",
     "movie",
     "anime",
-    "manga"
+    "manga",
+    "music"
    ],
    "catalog": {
     "file": "data/catalog.json",
@@ -1953,6 +1977,16 @@
       "원작",
       "평점"
      ],
+     "music": [
+      "아티스트",
+      "형태",
+      "발매",
+      "길이",
+      "크레딧",
+      "레이블",
+      "감상 경로",
+      "가사"
+     ],
      "manga": [
       "제작",
       "분량",
@@ -2111,10 +2145,31 @@
     "7. 완결작 면제(exempt)에 flags.compat_risk.value == 'yes' 가 붙으면 위 결과가 recommend 여도 conditional('완결작 · 호환성 주의')로 내린다."
    ],
    "ratings": {
-    "version": "v2.2.0",
+    "version": "v2.3.0",
     "field": "rating",
     "doc": "docs/rating-v2.md",
-    "note": "v3.85 — S에 절대 하한을 둔다. 지분 상한(1%)만으로는 비교군이 얕은 분야에서 평범한 항목이 S로 올라오고, 소프트웨어는 가중 점수(Steam 긍정률 50%)가 인기 순에 가까워 '필수작'과 어긋난다. S는 분야별 하한(미디어 작품성 94 · 게임 본질 검토 92 · 앱 가중 91.5 · AI 가중 89)을 함께 넘어야 한다.",
+    "arena_scope": {
+    "note": "v3.86 — 항목 500종 미만인 초기 분야(현재 음악)는 분야 전체 지분(1%·12.5%·30%) 대신 비교군(20종 이상) 단위로 상한을 걸고, 절대 하한(작품성)을 함께 본다. 500종을 넘으면 자동으로 분야 단위 상한으로 돌아간다.",
+    "domains": [
+     "music"
+    ],
+    "max_domain_items": 500,
+    "min_arena_items": 20,
+    "s": {
+     "max_per_arena": 1,
+     "craft_floor": 94
+    },
+    "a": {
+     "max_per_arena": 3,
+     "craft_floor": 88,
+     "share": 0.125
+    },
+    "b": {
+     "max_per_arena": 6,
+     "share": 0.3
+    }
+   },
+   "note": "v3.85 — S에 절대 하한을 둔다. 지분 상한(1%)만으로는 비교군이 얕은 분야에서 평범한 항목이 S로 올라오고, 소프트웨어는 가중 점수(Steam 긍정률 50%)가 인기 순에 가까워 '필수작'과 어긋난다. S는 분야별 하한(미디어 작품성 94 · 게임 본질 검토 92 · 앱 가중 91.5 · AI 가중 89)을 함께 넘어야 한다.",
     "levels": [
      {
       "key": "S",
@@ -2158,7 +2213,8 @@
      "3. S = 추천 밴드 + 하드 필터 통과 + 깊이 게이트 + 분야별 검수 하한(미디어 작품성 94 / 게임 본질 검토 92 / 앱 가중 91.5 / AI 가중 89)을 넘은 상위를 지분 1%까지. 하한을 못 넘으면 그 분야 S는 비어 있을 수 있다.",
      "4. A = 추천 밴드에서 S를 뺀 상위(깊이 게이트 A 기준) — 미디어는 문서 폭 12 / 4 / 3개 언어, 소프트웨어는 표본 50 이상 또는 근거 A·B.",
      "5. B = 남은 추천 밴드 → 모자라면 조건부 밴드의 깊은 항목으로 채운다. C = 나머지(평범하거나 근거가 얇다). D = 거름.",
-     "6. v3.85(2026-12-10) S등급 208종을 한 편씩 심층 검수해 하한을 확정했다 — S 208 → 134종(0.65%)."
+     "6. v3.85(2026-12-10) S등급 208종을 한 편씩 심층 검수해 하한을 확정했다 — S 208 → 134종(0.65%).",
+     "7. v3.86 — 항목 500종 미만인 초기 분야(현재 음악)는 분야 지분 대신 비교군(20종 이상) 단위로 상한을 건다: S는 작품성 94 이상·깊이 S 게이트를 함께 넘은 최대 1종(하한 미달이면 0종), A는 작품성 88 이상 또는 비교군 상위 12.5%인 최대 3종, B는 최대 6종(30%). 500종을 넘으면 자동으로 분야 단위 상한으로 돌아간다."
     ],
     "display": "카드·타일·검색 결과·상세·비교·정적 페이지의 판정 자리에 등급 배지(S~D)하나를 둔다. 숫자 점수·점수 링·소수 평점·신호등 이모지는 화면에 내보내지 않는다. 필터 적중·근거 약함·유지보수 같은 주의 사항은 등급 옆 칩으로 남긴다."
    },
