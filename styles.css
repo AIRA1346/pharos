@@ -4257,7 +4257,10 @@ html[data-theme="light"] .lh-pledge-rune img {
   display: flex;
   align-items: center;
   gap: 4px;
-  overflow-x: auto;
+  /* v3.91 — 넘칠 때 가로 스크롤로 숨기는 대신 둘째 줄로 접는다(칩이 화면 밖으로 나가
+     눌리지 않던 문제). 한 줄에 들어가는 폭에서는 그대로 한 줄이다. */
+  flex-wrap: wrap;
+  overflow-x: visible;
   scrollbar-width: none;
   /* 스크롤해도 뒤 콘텐츠가 비쳐 보이지 않게 — 반투명 그라데이션 대신 배경색으로 막는다. */
   background: var(--bg);
@@ -5816,10 +5819,29 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
 .chip--archive { color: var(--sea); background: var(--sea-soft); border: 1px solid var(--sea); font-weight: 700; }
 .m-sec--archive .archive-line { font-size: 15px; line-height: 1.6; margin: 4px 0 8px; }
 
-/* v3.90 — 분야 9개(+전체)를 390px 한 줄에. 넘치면 가로 스크롤(높이 33px 유지). */
+/* v3.91 — 9분야 + `전체`(10칩)가 360px 에서도 가로 스크롤 없이 한 줄에 다 보이게 좁힌다.
+   v3.90 의 nowrap + 가로 스크롤은 오른쪽 끝 `전체` 칩을 화면 밖으로 밀어(실측 360px 에서
+   칩 오른쪽 390px) 스크롤하지 않으면 눌리지 않았다. 이제 넘치면 잘리는 대신 둘째 줄로 접히고,
+   360px 이상에서는 한 줄에 들어간다. 높이 26px(터치 목표 24px 이상)는 그대로 둔다. */
 @media (max-width: 720px) {
-  .domain-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px 10px 4px; gap: 3px; }
-  .domain-bar::-webkit-scrollbar { display: none; }
-  .domain-bar .domain-chip { flex: 0 0 auto; height: 26px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
-  html[lang="en"] .domain-bar .domain-chip { padding: 0 5px; font-size: 9.5px; }
+  .domain-bar {
+    flex-wrap: wrap;            /* 359px 이하에서만 둘째 줄로 조용히 접힌다 — 넘쳐도 잘리지 않는다 */
+    overflow-x: visible;
+    padding: 3px 8px 4px;
+    gap: 2px;
+    row-gap: 3px;
+    justify-content: flex-start;
+  }
+  .domain-bar .domain-chip { flex: 0 0 auto; height: 26px; padding: 0 5px; font-size: 10px; gap: 3px; letter-spacing: -0.01em; touch-action: manipulation; }
+  /* EN 라벨(Games·Music·Film·Anime·Manga·Books·Apps·AI Tools·All)은 더 길다 — 반 칸 더 줄인다.
+     390px 에서는 한 줄, 360px 에서만 둘째 줄로 접힌다. */
+  html[lang="en"] .domain-bar { gap: 1px; }
+  html[lang="en"] .domain-bar .domain-chip { padding: 0 4px; font-size: 9.5px; letter-spacing: -0.015em; }
+}
+
+/* v3.91 — 721~900px 대역: 위 규칙(칩 11.5px·좌우 9px)으로는 10칩이 765px 라 721px 화면에서
+   오른쪽 `전체` 칩이 화면 밖으로 나갔다. 이 대역만 반 칸 좌혀 한 줄에 담는다. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .domain-bar { padding: 3px 14px 4px; gap: 3px; }
+  .domain-bar .domain-chip { padding: 0 7px; font-size: 11px; }
 }
