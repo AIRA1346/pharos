@@ -15,11 +15,11 @@
  * ENC_PAGE(120)장씩 '더 보기'로 이어 그린다.
  */
 
-import { t } from './i18n.js?v=3.87';
-import { icon } from './icons.js?v=3.87';
-import * as engine from './engine.js?v=3.87';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.87';
-import { searchRecords } from './data.js?v=3.87';
+import { t } from './i18n.js?v=3.88';
+import { icon } from './icons.js?v=3.88';
+import * as engine from './engine.js?v=3.88';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.88';
+import { searchRecords } from './data.js?v=3.88';
 
 /* ------------------------------------------------------------------ 상태 */
 

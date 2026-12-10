@@ -9,14 +9,14 @@
  * 이 파일은 조립만 한다. 계산은 engine.js, 문구는 i18n.js, 상태는 state.js.
  */
 
-import * as engine from './engine.js?v=3.87';
-import { t, labeled } from './i18n.js?v=3.87';
-import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=3.87';
-import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=3.87';
-import { render, syncUrl } from './app.js?v=3.87';
-import { icon } from './icons.js?v=3.87';
-import { correctionFormUrl } from './feedback.js?v=3.87';
-import { iconOf, startViewTransition } from './vt.js?v=3.87';
+import * as engine from './engine.js?v=3.88';
+import { t, labeled } from './i18n.js?v=3.88';
+import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=3.88';
+import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=3.88';
+import { render, syncUrl } from './app.js?v=3.88';
+import { icon } from './icons.js?v=3.88';
+import { correctionFormUrl } from './feedback.js?v=3.88';
+import { iconOf, startViewTransition } from './vt.js?v=3.88';
 
 /**
  * 카드(또는 목록 항목)를 눌러 상세를 열 때, 그 카드의 포스터가 모달 아이콘으로 이어지게 한다.
