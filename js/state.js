@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=3.89';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.89';
+import * as engine from './engine.js?v=3.90';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.90';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -39,7 +39,8 @@ export const isWorkDomain = (domain) => WORK_DOMAINS.has(domain);
 /* v3.54 — 추천·도감 분야 칩은 데이터(catalog.json) 순서와 상관없이 이 순서로 보여 준다.
    게임을 맨 앞에 두고 앱·AI 도구를 뒤로 보내며, '전체'는 화면에서 맨 뒤에 붙인다.
    순서만 화면에서 바꾸는 것이라 data/ 파일은 건드리지 않는다. */
-export const DOMAIN_ORDER = ['game', 'music', 'movie', 'anime', 'manga', 'app', 'ai'];
+// v3.90 — 창작물 7 + 도구 2. 드라마는 영화 뒤, 도서는 음악 뒤에 둔다(사용자 확정 순서).
+export const DOMAIN_ORDER = ['game', 'movie', 'drama', 'anime', 'manga', 'music', 'book', 'app', 'ai'];
 
 /** 분야를 고르지 않은 채 추천·도감에 들어올 때 기본으로 열리는 분야. */
 export const DEFAULT_DOMAIN = 'game';
@@ -99,6 +100,8 @@ export const state = {
     sort: 'book',
     filters: { book: false, complete: false, free: false },
     category: null,
+    /** v3.90 — 9분야 표준 장르 칩의 선택 상태(칩 id). 대분류 대신 이 칩으로 거른다. */
+    genre: null,
     /** v3.89 — 장르 칩을 두 번 누른 '제외' 상태(그 장르만 빼고 분야 전체를 본다). */
     exclude: null,
     arena: null,

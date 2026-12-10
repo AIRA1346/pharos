@@ -12,7 +12,7 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
-import { factsClean } from './facts.js?v=3.89';
+import { factsClean } from './facts.js?v=3.90';
 
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
@@ -21,6 +21,8 @@ export const DATA_PATHS = {
   schema: './schema/item.schema.json',
   enCore: './data/en/core.json',
   enIndex: './data/en/index.json',
+  // v3.90 — 9분야 표준 장르 칩(별칭 포함). 도감의 장르 박스가 항목 태그를 이 칩으로 묶는다.
+  chips: './data/genre-chips.json',
 };
 
 async function fetchJson(url) {
@@ -271,11 +273,12 @@ async function loadEnglishCore() {
  */
 export async function loadCore(lang = 'ko') {
   const wantsEn = lang === 'en';
-  const [catalog, summary, schema, enCore] = await Promise.all([
+  const [catalog, summary, schema, enCore, chips] = await Promise.all([
     fetchJson(DATA_PATHS.catalog),
     fetchJson(DATA_PATHS.summary),
     fetchJson(DATA_PATHS.schema),
     wantsEn ? loadEnglishCore() : Promise.resolve(null),
+    fetchJson(DATA_PATHS.chips).catch(() => null),
   ]);
   const contract = schema?.['x-pharos']?.client;
   if (!contract) throw new Error('스키마에 x-pharos.client 계산 계약이 없습니다.');
@@ -294,6 +297,7 @@ export async function loadCore(lang = 'ko') {
     index: null,
     schema,
     contract,
+    chips,
     en: enCore ? { core: enCore, index: null } : null,
     raw: { catalog, summary },
   };

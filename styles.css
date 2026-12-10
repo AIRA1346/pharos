@@ -5796,3 +5796,27 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
   .enc-genre-hint { font-size: 10px; }
   .enc-meta-foot { font-size: 10px; }
 }
+
+/* v3.90 — 분야가 9개(+전체)로 늘어 390px 에서 칩이 두 줄로 접혔다.
+   한 줄을 유지하고, 넘칠 때만 가로 스크롤로 넘긴다(높이 33px 유지). */
+@media (max-width: 720px) {
+  .domain-filter { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .domain-filter::-webkit-scrollbar { display: none; }
+  .domain-filter .domain-chip { flex: 0 0 auto; padding: 6px 8px; font-size: 11.5px; }
+}
+@media (max-width: 400px) {
+  .domain-filter .domain-chip { padding: 6px 6px; font-size: 11px; gap: 3px; }
+  html[lang="en"] .domain-filter .domain-chip { padding: 6px 5px; font-size: 10px; }
+}
+
+/* v3.90 — 음악 아카이브 칩(등급 없음)과 아카이브 절. */
+.chip--archive { color: var(--sea); background: var(--sea-soft); border: 1px solid var(--sea); font-weight: 700; }
+.m-sec--archive .archive-line { font-size: 15px; line-height: 1.6; margin: 4px 0 8px; }
+
+/* v3.90 — 분야 9개(+전체)를 390px 한 줄에. 넘치면 가로 스크롤(높이 33px 유지). */
+@media (max-width: 720px) {
+  .domain-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px 10px 4px; gap: 3px; }
+  .domain-bar::-webkit-scrollbar { display: none; }
+  .domain-bar .domain-chip { flex: 0 0 auto; height: 26px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
+  html[lang="en"] .domain-bar .domain-chip { padding: 0 5px; font-size: 9.5px; }
+}

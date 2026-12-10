@@ -14,17 +14,17 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=3.89';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=3.89';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=3.89';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=3.89';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=3.89';
-import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=3.89';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=3.89';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=3.89';
-import { hydrateIcons, setIcon } from './icons.js?v=3.89';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=3.89';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=3.89';
+import * as engine from './engine.js?v=3.90';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=3.90';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=3.90';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=3.90';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=3.90';
+import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=3.90';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=3.90';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=3.90';
+import { hydrateIcons, setIcon } from './icons.js?v=3.90';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=3.90';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=3.90';
 
 document.getElementById('bootNote')?.remove();
 
@@ -201,6 +201,12 @@ function parseUrl() {
       free: filters.includes('free'),
     };
     // 도감의 2단 칩 — 분야 안의 대분류(장르)와 비교군. 주소에 남겨 새로고침·공유에도 유지한다.
+    // v3.90 — 표준 장르 칩(칩 id). 같은 분야의 칩일 때만 받는다.
+    const encGenre = params.get('genre');
+    state.enc.genre =
+      encGenre && route.domain && (state.core?.chips?.domains?.[route.domain]?.chips || []).some((c) => c.id === encGenre)
+        ? encGenre
+        : null;
     const encCategory = params.get('category');
     state.enc.category =
       encCategory && route.domain && state.cat.category(encCategory)?.domain === route.domain ? encCategory : null;
@@ -360,6 +366,7 @@ function urlForRoute() {
     if (state.enc.sort !== ENC_DEFAULT_SORT) params.set('sort', state.enc.sort);
     const on = ENC_FILTERS.filter((key) => state.enc.filters[key]);
     if (on.length) params.set('filter', on.join(','));
+    if (state.enc.genre) params.set('genre', state.enc.genre);
     if (state.enc.category) params.set('category', state.enc.category);
     if (state.enc.exclude) params.set('exclude', state.enc.exclude);
     if (state.enc.arena) params.set('arena', state.enc.arena);
@@ -931,6 +938,7 @@ function buildMethodBody() {
     <section class="m-sec m-sec--rating">
       <div class="m-sec-head"><span class="sec-num">B0</span><h3>${esc(t('rating.title'))}</h3></div>
       <p class="m-sec-note">${t('rating.intro')}</p>
+      <p class="m-sec-note">${t('rating.note.ungraded')}</p>
       <div class="table-wrap"><table class="data rating-table">
         <thead><tr><th>${esc(t('rating.col.grade'))}</th><th>${esc(t('rating.col.means'))}</th></tr></thead>
         <tbody>
@@ -1404,6 +1412,22 @@ async function onClick(event) {
       return goRecommend(null);
     }
     if (kind === 'enc-domain') return goEncyclopedia(action.dataset.domain || null);
+    if (kind === 'enc-genre') {
+      event.preventDefault();
+      const next = action.dataset.genre || null;
+      state.enc.genre = state.enc.genre === next ? null : next;
+      state.enc.limit = ENC_PAGE;
+      render({ replace: true });
+      return;
+    }
+    if (kind === 'enc-clear-scope') {
+      event.preventDefault();
+      state.enc.category = null;
+      state.enc.arena = null;
+      state.enc.limit = ENC_PAGE;
+      render({ replace: true });
+      return;
+    }
     if (kind === 'enc-category') {
       event.preventDefault();
       const next = action.dataset.category || null;

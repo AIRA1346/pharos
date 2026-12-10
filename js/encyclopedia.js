@@ -20,11 +20,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=3.89';
-import { icon } from './icons.js?v=3.89';
-import * as engine from './engine.js?v=3.89';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.89';
-import { searchRecords } from './data.js?v=3.89';
+import { t } from './i18n.js?v=3.90';
+import { icon } from './icons.js?v=3.90';
+import * as engine from './engine.js?v=3.90';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.90';
+import { searchRecords } from './data.js?v=3.90';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -33,6 +33,7 @@ export function resetEncState() {
   state.enc.sort = ENC_DEFAULT_SORT;
   state.enc.filters = { book: false, complete: false, free: false };
   state.enc.category = null;
+  state.enc.genre = null;
   state.enc.exclude = null;
   state.enc.arena = null;
   state.enc.limit = ENC_PAGE;
@@ -60,6 +61,7 @@ const passesEncFilters = (rec) => {
 /** 분야·장르·비교군 칸 안에서 훑는 기본 목록(검색어가 없을 때). */
 function inScope(rec) {
   if (state.route.domain && rec.domain !== state.route.domain) return false;
+  if (state.enc.genre && !chipIdsOf(rec).includes(state.enc.genre)) return false;
   if (state.enc.category && rec.category !== state.enc.category) return false;
   // v3.89 — 장르를 두 번 누른 '제외' 상태: 그 장르만 빼고 분야 전체를 본다.
   if (state.enc.exclude && rec.category === state.enc.exclude) return false;
@@ -136,8 +138,55 @@ const posterSrc = (icon) => {
   return raw ? `./${raw}` : null;
 };
 
-/** 카드 보조 한 줄 — 장르 1~2개, 없으면 출시연도. 텍스트를 더 얹지 않는다. */
+/* v3.90 — 9분야 표준 장르 칩. 항목의 원래 태그(긴 비교군·장르명)를 taxonomy 별칭표로
+   짧은 칩(12~20개)에 묶어 카드·장르 박스에 쓴다. 데이터는 건드리지 않고 화면에서 묶는다. */
+const normTag = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+let chipTable = null;
+
+function chipData() {
+  return state.core?.chips || null;
+}
+
+function chipTableOf(domain) {
+  const data = chipData();
+  if (!data?.domains?.[domain]) return null;
+  if (!chipTable) chipTable = new Map();
+  if (chipTable.has(domain)) return chipTable.get(domain);
+  const chips = data.domains[domain].chips || [];
+  const byAlias = new Map();
+  const byId = new Map();
+  for (const chip of chips) {
+    byId.set(chip.id, chip);
+    for (const alias of chip.aliases || [chip.label]) byAlias.set(normTag(alias), chip.id);
+  }
+  const table = { chips, byAlias, byId };
+  chipTable.set(domain, table);
+  return table;
+}
+
+/** 레코드의 장르 태그 → 표준 칩 id 목록(칩 순서). 별칭에 없는 태그는 버린다. */
+export function chipIdsOf(rec) {
+  const table = chipTableOf(rec?.domain);
+  if (!table) return [];
+  const ids = new Set();
+  for (const tag of rec.genres || []) {
+    const id = table.byAlias.get(normTag(tag));
+    if (id) ids.add(id);
+  }
+  return [...ids].sort((a, b) => (table.byId.get(a)?.order ?? 99) - (table.byId.get(b)?.order ?? 99));
+}
+
+export function chipLabel(domain, id) {
+  const table = chipTableOf(domain);
+  const chip = table?.byId.get(id);
+  if (!chip) return '';
+  return state.lang === 'en' ? chip.label_en || chip.label : chip.label;
+}
+
+/** 카드 보조 한 줄 — 표준 칩 1~2개, 없으면 원래 장르, 그것도 없으면 출시연도. */
 function subLine(rec) {
+  const ids = chipIdsOf(rec).slice(0, 2).map((id) => chipLabel(rec.domain, id)).filter(Boolean);
+  if (ids.length) return ids.join(' · ');
   const genres = (rec.genres || []).slice(0, 2).join(' · ');
   return genres || yearOf(rec);
 }
@@ -172,7 +221,7 @@ const chipText = (label) => String(label || '').replace(/\s*·\s*/g, '·');
 
 /** 장르 칩 한 알 — 선택(is-on) · 제외(is-off) · 해제 세 상태를 가진다. */
 function genreChip(key, label, count, { all = false, sm = false } = {}) {
-  const selected = all ? !state.enc.category : state.enc.category === key;
+  const selected = all ? !state.enc.genre : state.enc.genre === key;
   const excluded = !all && state.enc.exclude === key;
   const cls = `enc-genre${sm ? ' enc-genre--sm' : ''}${selected ? ' is-on' : ''}${excluded ? ' is-off' : ''}`;
   const title = excluded
@@ -192,51 +241,44 @@ function genreChip(key, label, count, { all = false, sm = false } = {}) {
 function genreBox(records) {
   const domain = state.route.domain;
   if (!domain) return '';
-  const cats = state.cat.categoriesOf(domain);
-  if (!cats.length) return '';
+  const table = chipTableOf(domain);
+  if (!table || !table.chips.length) return '';
 
   const inDomain = records.filter((rec) => rec.domain === domain);
-  const catCount = new Map();
-  for (const rec of inDomain) catCount.set(rec.category, (catCount.get(rec.category) || 0) + 1);
-  const excludedCount = state.enc.exclude ? catCount.get(state.enc.exclude) || 0 : 0;
+  const counts = new Map();
+  for (const rec of inDomain) for (const id of chipIdsOf(rec)) counts.set(id, (counts.get(id) || 0) + 1);
 
   const rows = [
     '<div class="enc-genre-box">',
-    // 레이블과 규칙 힌트를 같은 줄에 둔다 — 세로 한 줄을 아끼고, 힌트는 오른쪽에 조용히 붙인다.
     '<div class="enc-genre-head">',
     `<span class="enc-genre-label">${esc(t('encmode.genreLabel'))}</span>`,
     `<span class="enc-genre-hint">${esc(t('encmode.genreHint'))}</span>`,
     '</div>',
     `<nav class="enc-genres" id="encGenres" aria-label="${esc(t('encmode.genreAria'))}">`,
-    genreChip('', t('encmode.genreAll'), inDomain.length - excludedCount, { all: true }),
-    ...cats.map((cat) => genreChip(cat.id, cat.label, catCount.get(cat.id) || 0)),
+    genreChip('', t('encmode.genreAll'), inDomain.length, { all: true }),
+    ...table.chips
+      .filter((chip) => counts.get(chip.id))
+      .map((chip) => chipChip(chip, counts.get(chip.id) || 0)),
     '</nav>',
   ];
 
-  if (state.enc.category) {
-    const arenas = state.cat.arenasOf(domain, state.enc.category);
-    const arenaCount = new Map();
-    for (const rec of inDomain) {
-      if (rec.category !== state.enc.category) continue;
-      for (const id of rec.arenas || []) arenaCount.set(id, (arenaCount.get(id) || 0) + 1);
-    }
-    if (arenas.length > 1) {
-      const on = (id) => (id ? state.enc.arena === id : !state.enc.arena);
-      const arenaChip = (id, label, count) =>
-        `<button type="button" class="enc-genre enc-genre--sm${on(id) ? ' is-on' : ''}" data-action="enc-arena"
-          data-arena="${esc(id || '')}" aria-pressed="${on(id) ? 'true' : 'false'}"><span>${esc(
-          chipText(label),
-        )}</span>${count == null ? '' : `<b>${num(count)}</b>`}</button>`;
-      rows.push(`<p class="enc-genre-label enc-genre-label--sub">${esc(t('encmode.arenaLabel'))}</p>`);
-      rows.push(`<nav class="enc-genres enc-genres--sub" id="encArenas" aria-label="${esc(t('encmode.arenaAria'))}">`);
-      rows.push(arenaChip(null, t('encmode.genreAll'), null));
-      for (const arena of arenas) rows.push(arenaChip(arena.id, arena.label, arenaCount.get(arena.id) || 0));
-      rows.push('</nav>');
-    }
+  // 대분류·비교군으로 들어온 링크(홈 장르 블록 등)는 한 줄로만 알리고 지울 수 있게 한다.
+  const active = [];
+  if (state.enc.category) active.push(state.cat.categoryLabel(state.enc.category));
+  if (state.enc.arena) active.push(state.cat.arenaLabel(state.enc.arena));
+  if (active.length) {
+    rows.push(`<p class="enc-active">${esc(t('encmode.activeFilter', { label: active.join(' · ') }))} <button type="button" class="enc-active-clear" data-action="enc-clear-scope">${esc(t('encmode.clearScope'))}</button></p>`);
   }
 
   rows.push('</div>');
   return rows.join('');
+}
+
+/** 표준 장르 칩 한 알 — 누르면 그 칩만, 다시 누르면 해제. */
+function chipChip(chip, count) {
+  const selected = state.enc.genre === chip.id;
+  return `<button type="button" class="enc-genre${selected ? ' is-on' : ''}" data-action="enc-genre" data-genre="${esc(chip.id)}"
+    aria-pressed="${selected ? 'true' : 'false'}"><span>${esc(state.lang === 'en' ? chip.label_en || chip.label : chip.label)}</span><b>${num(count)}</b></button>`;
 }
 
 /* ------------------------------------------------------------- 결과 그리기 */

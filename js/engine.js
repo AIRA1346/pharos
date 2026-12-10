@@ -1,4 +1,4 @@
-import { t, labeled, nfmt } from './i18n.js?v=3.89';
+import { t, labeled, nfmt } from './i18n.js?v=3.90';
 
 /**
  * Pharos 계산 엔진
@@ -38,8 +38,16 @@ export const RATING_META = {
   D: { key: 'D', tone: 'bad', get summary() { return t('rating.D.summary'); }, get long() { return t('rating.D.long'); } },
 };
 
-/** 아이템·레코드의 등급(S~D). 미검수이거나 값이 없으면 null. */
+/* v3.90 — 등급을 매기지 않는 분야. 음악은 순수 아카이브·사전·큐레이션이다(사용자 확정).
+   데이터에도 rating 이 없고, 카드·상세·검색·정렬 어디에도 S~D 를 그리지 않는다. */
+export const UNGRADED_DOMAINS = ['music'];
+export function isUngraded(item) {
+  return UNGRADED_DOMAINS.includes(item?.domain);
+}
+
+/** 아이템·레코드의 등급(S~D). 등급 없는 분야·미검수이거나 값이 없으면 null. */
 export function ratingOf(item) {
+  if (isUngraded(item)) return null;
   const key = item?.rating;
   return RATING_RANK[key] !== undefined ? key : null;
 }
@@ -68,6 +76,9 @@ export function plainSignals(text) {
 
 /** 등급 배지 HTML — 카드·타일·검색 결과·비교 헤더가 같이 쓴다. */
 export function ratingBadgeHtml(item, extraClass = '') {
+  if (isUngraded(item)) {
+    return `<span class="chip chip--archive" title="${t('rating.archiveTitle')}" aria-label="${t('rating.archiveTitle')}">${t('rating.archiveChip')}</span>`;
+  }
   const key = ratingOf(item);
   if (!key) return `<span class="chip chip--pending" title="${PENDING_META.title}">${PENDING_META.label}</span>`;
   const meta = RATING_META[key];
@@ -109,7 +120,7 @@ export function statusOf(item, verdict) {
 }
 
 /* v3.59 — 약속 분리. 소프트웨어(앱·게임·AI) / 미디어(영화·애니·만화·음악). */
-export const MEDIA_DOMAINS = ['movie', 'anime', 'manga', 'music'];
+export const MEDIA_DOMAINS = ['movie', 'anime', 'manga', 'music', 'drama', 'book'];
 export const SOFTWARE_DOMAINS = ['app', 'game', 'ai'];
 
 export function isMediaDomain(domain) {

@@ -9,14 +9,14 @@
  * 이 파일은 조립만 한다. 계산은 engine.js, 문구는 i18n.js, 상태는 state.js.
  */
 
-import * as engine from './engine.js?v=3.89';
-import { t, labeled } from './i18n.js?v=3.89';
-import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=3.89';
-import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=3.89';
-import { render, syncUrl } from './app.js?v=3.89';
-import { icon } from './icons.js?v=3.89';
-import { correctionFormUrl } from './feedback.js?v=3.89';
-import { iconOf, startViewTransition } from './vt.js?v=3.89';
+import * as engine from './engine.js?v=3.90';
+import { t, labeled } from './i18n.js?v=3.90';
+import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=3.90';
+import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=3.90';
+import { render, syncUrl } from './app.js?v=3.90';
+import { icon } from './icons.js?v=3.90';
+import { correctionFormUrl } from './feedback.js?v=3.90';
+import { iconOf, startViewTransition } from './vt.js?v=3.90';
 
 /**
  * 카드(또는 목록 항목)를 눌러 상세를 열 때, 그 카드의 포스터가 모달 아이콘으로 이어지게 한다.
@@ -112,10 +112,12 @@ export async function showDetail(id, arenaOverride = null) {
     <button type="button" class="icon-btn" id="modalClose" aria-label="${esc(t('modal.detailClose'))}">${icon('x')}</button>`;
 
   // v3.79 — 모드와 상관없이 언제나 같은 순서: 기본 정보 → 파로스 평가 → 근거.
+  // v3.90 — 음악은 등급을 매기지 않는다. 평가(작품성·판정) 절을 빼고 아카이브 안내 한 줄만 둔다.
+  const archive = engine.isUngraded(view.item);
   const sections = [
     sectionProfile(view),
-    sectionVerdict(view, verdictMeta),
-    sectionReasons(view),
+    archive ? sectionArchive(view) : sectionVerdict(view, verdictMeta),
+    archive ? '' : sectionReasons(view),
     sectionAlternatives(view),
     sectionMoney(view),
     sectionTiers(view),
@@ -166,10 +168,13 @@ function hideDetail(silent = false) {
 function detailVerdictChips(item, view, ratingMeta) {
   const tier = view.recordTier;
   const pending = view.pending;
+  const ungraded = engine.isUngraded(item);
   const chips = [
-    pending
-      ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>`
-      : `<span class="chip chip--verdict"><b class="chip-grade">${esc(view.rating)}</b> ${esc(ratingMeta.summary)}</span>`,
+    ungraded
+      ? `<span class="chip chip--archive">${esc(t('rating.archiveChip'))}</span>`
+      : pending
+        ? `<span class="chip chip--pending">${esc(t('pending.short'))}</span>`
+        : `<span class="chip chip--verdict"><b class="chip-grade">${esc(view.rating)}</b> ${esc(ratingMeta.summary)}</span>`,
   ];
   if (tier?.label) chips.push(`<span class="chip">${esc(tier.label)}</span>`);
   if (item.release_date) {
@@ -840,8 +845,20 @@ function axisRowsHtml(view) {
   return `<div class="ev-axes">${rows}</div>`;
 }
 
+/** v3.90 — 등급 없는 분야(음악)의 안내 절. 작품성 점수·판정 대신 기록의 성격을 밝힌다. */
+function sectionArchive(view) {
+  const note = t('rating.archiveNote');
+  const line = view.item.one_liner || view.recordTier?.one_liner || '';
+  return `<section class="m-sec m-sec--archive" id="secArchive">
+    <div class="m-sec-head"><h3>${esc(t('modal.sec1'))}</h3><span class="chip chip--archive">${esc(t('rating.archiveChip'))}</span></div>
+    ${line ? `<p class="archive-line">${esc(line)}</p>` : ''}
+    <p class="m-sec-note">${esc(note)}</p>
+  </section>`;
+}
+
 /** 등급 사다리 — 이 작품의 등급이 어느 칸인지 한눈에. (점수 없는 공개 기준) */
 function ratingLadderHtml(view) {
+  if (engine.isUngraded(view.item)) return '';
   const current = engine.ratingOf(view.item);
   const rows = engine.RATINGS.map((key) => {
     const meta = engine.RATING_META[key];
