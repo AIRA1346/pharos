@@ -184,6 +184,12 @@ export function chipLabel(domain, id) {
 }
 
 /** 카드 보조 한 줄 — 표준 칩 1~2개, 없으면 원래 장르, 그것도 없으면 출시연도. */
+function shortMonogram(name) {
+  // 괄호 표지((소설)·(드라마))는 빼고, 14자까지는 이름 전체를 카드에 적는다 — 한 글자 배지보다 읽힌다.
+  const base = String(name || '?').replace(/\s*\([^)]*\)\s*$/, '').trim() || '?';
+  return base.length > 14 ? `${base.slice(0, 13)}…` : base;
+}
+
 function subLine(rec) {
   const ids = chipIdsOf(rec).slice(0, 2).map((id) => chipLabel(rec.domain, id)).filter(Boolean);
   if (ids.length) return ids.join(' · ');
@@ -194,7 +200,9 @@ function subLine(rec) {
 function encCard(rec) {
   const src = posterSrc(rec.icon);
   const name = displayName(rec);
-  const initial = String(name || '?').trim().slice(0, 1).toUpperCase();
+  // v3.90 — 이미지가 없는 카드는 한 글자 대신 짧은 이름표를 쓴다(드라마·도서처럼 포스터가 드문 분야에서
+  //   빈 카드가 늘어서지 않게). 첫 낱말을 6자까지.
+  const initial = shortMonogram(name);
   const complete = isComplete(rec);
   // v3.59 — 미검수(auto_fact)는 판정 대신 '미검수' 꼬리표만 붙인다(도감 카드는 원래 판정을 그리지 않는다).
   const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
