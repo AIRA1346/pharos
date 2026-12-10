@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=3.88';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.88';
+import * as engine from './engine.js?v=3.89';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=3.89';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -99,6 +99,8 @@ export const state = {
     sort: 'book',
     filters: { book: false, complete: false, free: false },
     category: null,
+    /** v3.89 — 장르 칩을 두 번 누른 '제외' 상태(그 장르만 빼고 분야 전체를 본다). */
+    exclude: null,
     arena: null,
     limit: ENC_PAGE,
   },

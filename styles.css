@@ -5613,3 +5613,185 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
 .stat--grade-b .stat-label { color: var(--yellow); }
 .stat--grade-c .stat-label { color: var(--unknown); }
 .stat--grade-d .stat-label { color: var(--red); }
+
+/* ==========================================================================
+   v3.89 — 상단·도감 콤팩트 개편 (2026-12-10)
+   --------------------------------------------------------------------------
+   지적: ① 모바일 첫 화면에서 상단(브랜드 줄·세 축 탭·분야 바)이 190px 를 차지했고,
+        ② '도감 → 게임'을 이미 골랐는데 'ENCYCLOPEDIA · 도감 / 게임 도감' 제목과
+           통계 줄이 그 아래에 또 서 있었으며,
+        ③ 장르 칩은 가로 1줄 스크롤에 숨어 오른쪽으로 밀어야 겨우 보였다.
+   처방: ① 헤더·모드 탭·분야 바를 한 단계씩 낮춘다(터치 목표 26~34px 유지).
+        ② 중복 제목·통계 줄을 걷는다 — 제목은 스크린리더용으로만, 통계는 페이지 맨 아래로.
+        ③ 장르 칩은 테두리 박스 안에서 줄바꿈으로 모두 펼친다(가로 스크롤 없음).
+           같은 칩을 두 번 누르면 '제외' — 아래 한 줄 힌트가 그 규칙을 알린다.
+        ④ 검색·정렬·필터·건수를 낮춰 첫 화면에서 포스터 카드가 먼저 보이게 한다.
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------- 넓은 화면 */
+@media (min-width: 721px) {
+  .topbar { padding: 6px 20px 4px; gap: 10px; }
+  .mark { width: 30px; height: 30px; }
+  .brand { gap: 8px; }
+  .wordmark { font-size: 17px; letter-spacing: 0.24em; gap: 7px; }
+  .wordmark-sub { font-size: 10.5px; }
+  .topbar-side { gap: 5px; }
+  .ghost-btn { padding: 4px 9px; font-size: 11.5px; }
+  .ghost-btn .ico { width: 14px; height: 14px; }
+  .lang-toggle button { min-height: 24px; padding: 3px 9px; font-size: 11px; }
+  .topbar .help-btn { width: 30px; height: 30px; }
+  .topbar .help-btn .ico { width: 16px; height: 16px; }
+
+  /* 세 축 모드 탭 — 한 단계 낮추되 클릭 영역은 32px 위로 유지한다. */
+  .mode-tabs { gap: 2px; padding: 2px; border-radius: 12px; }
+  .mode-tabs button { padding: 5px 14px; font-size: 13px; gap: 5px; }
+  .mode-tabs .mode-ico { width: 17px; height: 17px; }
+
+  /* 분야 바 — 개수(count)는 남기고 높이만 낮춘다. */
+  .domain-bar { padding: 3px 22px 4px; gap: 4px; }
+  .domain-bar .domain-chip { height: 26px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
+  .domain-bar .domain-chip b { font-size: 9.5px; }
+
+  body.is-encyclopedia .view { padding-top: 2px; gap: 8px; }
+
+  /* 검색·정렬·필터 — 한 줄 높이를 32→30, 필터 알약을 28→26 으로. */
+  .enc-toolbar { padding: 5px 8px; top: 34px; gap: 6px; border-radius: 11px; }
+  .enc-search input { height: 30px; font-size: 12.5px; }
+  .enc-toolbar .select-row select { height: 30px; padding: 0 7px; font-size: 11.5px; }
+  .enc-filter { height: 26px; padding: 0 8px; font-size: 11px; }
+  .enc-count { font-size: 10.5px; }
+}
+
+/* 721~1439px — 모드 탭이 둘째 줄로 내려가는 대역. 줄 사이 여백을 줄여 한 덩어리로 붙인다. */
+@media (min-width: 721px) and (max-width: 1439px) {
+  .topbar { row-gap: 6px; padding-bottom: 5px; }
+  .topbar > .domain-tabs { margin-top: 0; }
+}
+
+/* --------------------------------------------------------------- 좁은 폭 */
+@media (max-width: 720px) {
+  /* 1줄: 브랜드 · 테마 · KO/EN · `?` — 28px 높이로 낮춘다. */
+  .topbar { padding: 5px 12px 3px; gap: 4px 6px; }
+  .brand { gap: 7px; }
+  .mark { width: 26px; height: 26px; }
+  .wordmark { font-size: 14px; letter-spacing: 0.16em; gap: 6px; }
+  .wordmark-sub { font-size: 9.5px; letter-spacing: 0.08em; }
+  #themeToggle { min-height: 28px; padding: 3px 8px; }
+  .lang-toggle { padding: 2px; }
+  .lang-toggle button { min-height: 28px; padding: 3px 7px; font-size: 10.5px; }
+  .topbar .help-btn { width: 28px; height: 28px; }
+
+  /* 2줄: 세 축 모드 탭 — 48px → 34px. 글자·아이콘도 한 단계 작게. */
+  #domainTabs { margin-top: 1px; }
+  .mode-tabs { gap: 3px; padding: 3px; border-radius: 12px; }
+  .mode-tabs button { min-height: 34px; padding: 5px 2px; font-size: 12.5px; gap: 4px; }
+  .mode-tabs .mode-ico { width: 15px; height: 15px; }
+  html[lang="en"] .mode-tabs button { font-size: 10px; }
+
+  /* 3줄: 분야 바 — 칩을 26px 로 낮추고, 390px 에서 한 줄에 다 들어가게 여백을 줄인다.
+     넘칠 때만(360px 이하) 조용히 둘째 줄로 접힌다 — 가로 스크롤은 만들지 않는다. */
+  .domain-bar { padding: 3px 12px 4px; gap: 3px; row-gap: 3px; flex-wrap: wrap; }
+  .domain-bar .domain-chip { height: 26px; padding: 0 7px; font-size: 11px; gap: 3px; }
+  /* EN 라벨(Games·Music·Film·Anime·Manga·Apps·AI Tools·All)은 길어 한 줄에 아슬아슬하다 — 반 칸 더 줄인다. */
+  html[lang="en"] .domain-bar { gap: 2px; }
+  html[lang="en"] .domain-bar .domain-chip { padding: 0 5px; font-size: 10px; letter-spacing: -0.01em; }
+
+  /* 검색·정렬·필터 — 두 줄 64px 안쪽으로. */
+  .enc-toolbar { padding: 5px 7px; gap: 5px; border-radius: 10px; }
+  .enc-search { flex: 1 1 50%; }
+  .enc-search input { height: 30px; font-size: 12.5px; }
+  .enc-toolbar .select-row { min-width: 0; }
+  .enc-toolbar .select-row select { height: 30px; padding: 0 4px; font-size: 11.5px; }
+  .enc-filters { gap: 4px; row-gap: 4px; }
+  .enc-filter { height: 24px; padding: 0 7px; font-size: 10.5px; gap: 4px; }
+  .enc-filter input { width: 11px; height: 11px; }
+  .enc-count { font-size: 10.5px; }
+  .enc-mode { gap: 8px; }
+}
+
+/* ------------------------------------------------------- 장르 펼침 박스 */
+.enc-genre-box {
+  padding: 8px 10px 7px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.enc-genre-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.enc-genre-label {
+  display: block;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.enc-genre-label--sub { margin: 7px 0 5px; color: var(--muted); font-weight: 650; }
+/* 가로 스크롤 폐지 — 모든 칩이 줄바꿈으로 한눈에 보인다. */
+.enc-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow: visible;
+  padding: 0;
+}
+.enc-genre { height: 26px; padding: 0 10px; font-size: 11.5px; }
+.enc-genre b { font-size: 9.5px; }
+.enc-genres--sub { padding-top: 0; gap: 4px; }
+.enc-genre--sm { height: 24px; padding: 0 9px; font-size: 11px; }
+/* 두 번 눌러 '제외'한 장르 — 점선 테두리 + 취소선으로 선택(금색)과 구분한다. */
+.enc-genre.is-off { color: var(--muted); border-style: dashed; border-color: var(--line-strong); background: transparent; }
+.enc-genre.is-off span { text-decoration: line-through; }
+.enc-genre.is-off b { color: var(--muted); }
+.enc-genre.is-off:hover { color: var(--ink-2); }
+.enc-genre-hint {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* 통계 줄 — 상단 황금 위치에서 페이지 맨 아래로 내렸다(조용한 각주). */
+.enc-meta-foot {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  opacity: 0.82;
+  word-break: keep-all;
+}
+
+@media (max-width: 720px) {
+  .enc-genre-box { padding: 7px 9px 6px; border-radius: 11px; }
+  .enc-genre-label { font-size: 10.5px; margin-bottom: 5px; }
+  /* 좁은 화면에서는 칩을 최대한 낮고 좁게 — 개수(b)는 감춰 라벨만 남긴다(데스크톱은 그대로). */
+  .enc-genre { height: 23px; padding: 0 7px; font-size: 10.5px; gap: 3px; letter-spacing: -0.01em; }
+  .enc-genre b { display: none; }
+  .enc-genre--sm { height: 22px; padding: 0 6px; font-size: 10px; }
+  .enc-genres { gap: 3px; row-gap: 3px; }
+  .enc-genre-head { margin-bottom: 5px; gap: 6px; }
+  .enc-genre-label { font-size: 10.5px; }
+  .enc-genre-hint { font-size: 9.5px; }
+  .enc-meta-foot { font-size: 10px; }
+}

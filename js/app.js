@@ -14,17 +14,17 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=3.88';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=3.88';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=3.88';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=3.88';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=3.88';
-import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=3.88';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=3.88';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=3.88';
-import { hydrateIcons, setIcon } from './icons.js?v=3.88';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=3.88';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=3.88';
+import * as engine from './engine.js?v=3.89';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=3.89';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=3.89';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=3.89';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=3.89';
+import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=3.89';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=3.89';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=3.89';
+import { hydrateIcons, setIcon } from './icons.js?v=3.89';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=3.89';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=3.89';
 
 document.getElementById('bootNote')?.remove();
 
@@ -204,6 +204,12 @@ function parseUrl() {
     const encCategory = params.get('category');
     state.enc.category =
       encCategory && route.domain && state.cat.category(encCategory)?.domain === route.domain ? encCategory : null;
+    // v3.89 — 두 번 눌러 뺀 장르(`exclude`). 같은 분야의 대분류일 때만 받는다.
+    const encExclude = params.get('exclude');
+    state.enc.exclude =
+      !state.enc.category && encExclude && route.domain && state.cat.category(encExclude)?.domain === route.domain
+        ? encExclude
+        : null;
     const encArena = params.get('arena');
     state.enc.arena =
       encArena && state.enc.category && (state.cat.arenasOf(route.domain, state.enc.category) || []).some((a) => a.id === encArena)
@@ -355,6 +361,7 @@ function urlForRoute() {
     const on = ENC_FILTERS.filter((key) => state.enc.filters[key]);
     if (on.length) params.set('filter', on.join(','));
     if (state.enc.category) params.set('category', state.enc.category);
+    if (state.enc.exclude) params.set('exclude', state.enc.exclude);
     if (state.enc.arena) params.set('arena', state.enc.arena);
   } else if (route.view === 'home' && !route.domain) {
     params.set('domain', 'catalog');
@@ -541,6 +548,9 @@ function goRecommend(domain) {
 function goEncyclopedia(domain = state.route.domain || DEFAULT_DOMAIN) {
   state.query = '';
   state.enc.limit = ENC_PAGE;
+  state.enc.category = null;
+  state.enc.exclude = null;
+  state.enc.arena = null;
   const valid = domain && state.cat?.domain(domain) ? domain : null;
   state.route = { view: 'encyclopedia', domain: valid, category: null, arena: null, item: null, compare: [], items: null };
   return renderWithTransition();
@@ -1349,6 +1359,7 @@ async function onClick(event) {
       if ((state.route.domain || null) === domain) return;
       state.enc.limit = ENC_PAGE;
       state.enc.category = null;
+      state.enc.exclude = null;
       state.enc.arena = null;
       state.route = { ...state.route, domain, item: null };
       render({ replace: true });
@@ -1396,7 +1407,20 @@ async function onClick(event) {
     if (kind === 'enc-category') {
       event.preventDefault();
       const next = action.dataset.category || null;
-      state.enc.category = state.enc.category === next ? null : next;
+      // v3.89 — 한 번: 그 장르만 → 두 번: 그 장르만 빼고(제외) → 세 번: 해제(전체).
+      //   '전체' 칩은 어느 상태에서도 한 번에 둘 다 푼다.
+      if (!next) {
+        state.enc.category = null;
+        state.enc.exclude = null;
+      } else if (state.enc.exclude === next) {
+        state.enc.exclude = null;
+      } else if (state.enc.category === next) {
+        state.enc.category = null;
+        state.enc.exclude = next;
+      } else {
+        state.enc.category = next;
+        state.enc.exclude = null;
+      }
       state.enc.arena = null;
       state.enc.limit = ENC_PAGE;
       render({ replace: true });

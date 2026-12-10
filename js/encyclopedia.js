@@ -13,13 +13,18 @@
  * 정렬은 인기·규모순(기본) · 파로스 평가순 · 사전 등재 우선 · 이름순 · 최신 출시순 다섯 가지이고,
  * 필터는 사전 수록만 · 완결작 · 무료로 시작 세 가지다. 4,436장을 한 번에 그리지 않고
  * ENC_PAGE(120)장씩 '더 보기'로 이어 그린다.
+ *
+ * v3.89 — 첫 화면의 군더더기를 걷었다.
+ *   · 'ENCYCLOPEDIA · 도감 / 게임 도감' 이중 제목과 통계 줄을 없앴다(제목은 스크린리더용, 통계는 페이지 끝).
+ *   · 장르·비교군 칩을 가로 1줄 스크롤에서 테두리 박스 안의 줄바꿈 그리드로 바꿔 한눈에 보이게 했다.
+ *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=3.88';
-import { icon } from './icons.js?v=3.88';
-import * as engine from './engine.js?v=3.88';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.88';
-import { searchRecords } from './data.js?v=3.88';
+import { t } from './i18n.js?v=3.89';
+import { icon } from './icons.js?v=3.89';
+import * as engine from './engine.js?v=3.89';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.89';
+import { searchRecords } from './data.js?v=3.89';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -28,6 +33,7 @@ export function resetEncState() {
   state.enc.sort = ENC_DEFAULT_SORT;
   state.enc.filters = { book: false, complete: false, free: false };
   state.enc.category = null;
+  state.enc.exclude = null;
   state.enc.arena = null;
   state.enc.limit = ENC_PAGE;
 }
@@ -55,6 +61,8 @@ const passesEncFilters = (rec) => {
 function inScope(rec) {
   if (state.route.domain && rec.domain !== state.route.domain) return false;
   if (state.enc.category && rec.category !== state.enc.category) return false;
+  // v3.89 — 장르를 두 번 누른 '제외' 상태: 그 장르만 빼고 분야 전체를 본다.
+  if (state.enc.exclude && rec.category === state.enc.exclude) return false;
   if (state.enc.arena && !(rec.arenas || []).includes(state.enc.arena)) return false;
   return passesEncFilters(rec);
 }
@@ -159,12 +167,29 @@ function encCard(rec) {
 
 /* -------------------------------------------------------- 장르·비교군 칩 */
 
+/* v3.89 — 장르 칩 한 알의 라벨은 `전략 · 카드` → `전략·카드` 로 띄어쓰기를 빼 폭을 줄인다(목록 라벨·툴팁은 원문 그대로). */
+const chipText = (label) => String(label || '').replace(/\s*·\s*/g, '·');
+
+/** 장르 칩 한 알 — 선택(is-on) · 제외(is-off) · 해제 세 상태를 가진다. */
+function genreChip(key, label, count, { all = false, sm = false } = {}) {
+  const selected = all ? !state.enc.category : state.enc.category === key;
+  const excluded = !all && state.enc.exclude === key;
+  const cls = `enc-genre${sm ? ' enc-genre--sm' : ''}${selected ? ' is-on' : ''}${excluded ? ' is-off' : ''}`;
+  const title = excluded
+    ? t('encmode.genreChipOff', { label })
+    : t('encmode.genreChipOn', { label });
+  return `<button type="button" class="${cls}" data-action="enc-category" data-category="${esc(key || '')}"
+    aria-pressed="${selected || excluded ? 'true' : 'false'}" title="${esc(title)}"
+    ><span>${esc(chipText(label))}</span><b>${num(count)}</b></button>`;
+}
+
 /**
- * 분야를 골랐을 때만 나오는 2단 칩 바.
- * 1단은 그 분야의 대분류(장르), 대분류를 고르면 2단으로 그 안의 비교군이 이어진다.
- * '전체' 칩은 상위 단계를 푸는 역할이라 항상 맨 앞에 둔다.
+ * v3.89 — 장르 칩을 가로 1줄 스크롤에서 '한눈에 펼쳐지는 박스'로 바꿨다.
+ * · 테두리 박스 안에서 '장르' 레이블 아래로 칩이 줄바꿈되어 모두 보인다(가로 스크롤 없음).
+ * · 같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외' 상태, 세 번이면 해제된다(아래 한 줄 힌트).
+ * · 대분류를 고르면 그 아래에 '비교군' 줄이 같은 박스 안에 이어진다.
  */
-function genreBar(records) {
+function genreBox(records) {
   const domain = state.route.domain;
   if (!domain) return '';
   const cats = state.cat.categoriesOf(domain);
@@ -173,17 +198,18 @@ function genreBar(records) {
   const inDomain = records.filter((rec) => rec.domain === domain);
   const catCount = new Map();
   for (const rec of inDomain) catCount.set(rec.category, (catCount.get(rec.category) || 0) + 1);
-  const shape = (key, label, count) => {
-    const on = key ? state.enc.category === key : !state.enc.category;
-    return `<button type="button" class="enc-genre${on ? ' is-on' : ''}" data-action="enc-category"
-      data-category="${esc(key || '')}" aria-pressed="${on ? 'true' : 'false'}"><span>${esc(label)}</span><b>${num(
-      count,
-    )}</b></button>`;
-  };
+  const excludedCount = state.enc.exclude ? catCount.get(state.enc.exclude) || 0 : 0;
+
   const rows = [
+    '<div class="enc-genre-box">',
+    // 레이블과 규칙 힌트를 같은 줄에 둔다 — 세로 한 줄을 아끼고, 힌트는 오른쪽에 조용히 붙인다.
+    '<div class="enc-genre-head">',
+    `<span class="enc-genre-label">${esc(t('encmode.genreLabel'))}</span>`,
+    `<span class="enc-genre-hint">${esc(t('encmode.genreHint'))}</span>`,
+    '</div>',
     `<nav class="enc-genres" id="encGenres" aria-label="${esc(t('encmode.genreAria'))}">`,
-    shape('', t('encmode.genreAll'), inDomain.length),
-    ...cats.map((cat) => shape(cat.id, cat.label, catCount.get(cat.id) || 0)),
+    genreChip('', t('encmode.genreAll'), inDomain.length - excludedCount, { all: true }),
+    ...cats.map((cat) => genreChip(cat.id, cat.label, catCount.get(cat.id) || 0)),
     '</nav>',
   ];
 
@@ -196,22 +222,20 @@ function genreBar(records) {
     }
     if (arenas.length > 1) {
       const on = (id) => (id ? state.enc.arena === id : !state.enc.arena);
+      const arenaChip = (id, label, count) =>
+        `<button type="button" class="enc-genre enc-genre--sm${on(id) ? ' is-on' : ''}" data-action="enc-arena"
+          data-arena="${esc(id || '')}" aria-pressed="${on(id) ? 'true' : 'false'}"><span>${esc(
+          chipText(label),
+        )}</span>${count == null ? '' : `<b>${num(count)}</b>`}</button>`;
+      rows.push(`<p class="enc-genre-label enc-genre-label--sub">${esc(t('encmode.arenaLabel'))}</p>`);
       rows.push(`<nav class="enc-genres enc-genres--sub" id="encArenas" aria-label="${esc(t('encmode.arenaAria'))}">`);
-      rows.push(
-        `<button type="button" class="enc-genre enc-genre--sm${on(null) ? ' is-on' : ''}" data-action="enc-arena"
-          data-arena="" aria-pressed="${on(null) ? 'true' : 'false'}"><span>${esc(t('encmode.genreAll'))}</span></button>`,
-      );
-      for (const arena of arenas) {
-        rows.push(
-          `<button type="button" class="enc-genre enc-genre--sm${on(arena.id) ? ' is-on' : ''}" data-action="enc-arena"
-            data-arena="${esc(arena.id)}" aria-pressed="${on(arena.id) ? 'true' : 'false'}"><span>${esc(
-            arena.label,
-          )}</span><b>${num(arenaCount.get(arena.id) || 0)}</b></button>`,
-        );
-      }
+      rows.push(arenaChip(null, t('encmode.genreAll'), null));
+      for (const arena of arenas) rows.push(arenaChip(arena.id, arena.label, arenaCount.get(arena.id) || 0));
       rows.push('</nav>');
     }
   }
+
+  rows.push('</div>');
   return rows.join('');
 }
 
@@ -280,15 +304,13 @@ export function renderEncyclopedia() {
     .filter(Boolean)
     .join(' · ');
 
+  // v3.89 — 화면 제목은 접근성·공유용으로만 남기고(시각적으로 숨김), 눈에 보이는 중복 제목·통계 줄은 걷어냈다.
+  //   상단 모드 바가 이미 '도감', 분야 바가 이미 '게임'을 말하고 있고, 통계는 페이지 맨 아래로 내렸다.
+  const heading = domain ? `${domain.label} ${t('encmode.titleShort')}` : t('encmode.title');
+
   $('view').innerHTML = `
   <section class="level enc-mode">
-    <header class="enc-head">
-      <div class="enc-head-main">
-        <p class="eyebrow">${esc(t('encmode.eyebrow'))}</p>
-        <h1>${domain ? `${esc(domain.label)}<span class="enc-h1-sub">${esc(t('encmode.titleShort'))}</span>` : esc(t('encmode.title'))}</h1>
-      </div>
-      <p class="enc-head-meta">${esc(meta)}</p>
-    </header>
+    <h1 class="sr-only">${esc(heading)}</h1>
 
     <div class="enc-toolbar">
       <div class="search enc-search">
@@ -311,7 +333,7 @@ export function renderEncyclopedia() {
       <span class="enc-count" id="encCount"></span>
     </div>
 
-    ${genreBar(records)}
+    ${genreBox(records)}
 
     <div class="enc-grid" id="encGrid"></div>
     <p class="empty" id="encEmpty" hidden>${esc(t('encmode.empty'))}</p>
@@ -319,6 +341,7 @@ export function renderEncyclopedia() {
       <button type="button" class="ghost-btn enc-more" id="encMore" data-action="enc-more"></button>
       <p class="enc-done" id="encDone" hidden></p>
     </div>
+    <p class="enc-meta-foot" id="encMeta">${esc(meta)}</p>
   </section>`;
 
   renderEncResults();
