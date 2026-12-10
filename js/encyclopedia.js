@@ -14,17 +14,20 @@
  * 필터는 사전 수록만 · 완결작 · 무료로 시작 세 가지다. 4,436장을 한 번에 그리지 않고
  * ENC_PAGE(120)장씩 '더 보기'로 이어 그린다.
  *
+ * v3.94 — 도감 카드 포스터 우상단에 등급 한 글자(S·A·B·C·D) 배지를 붙였다. 등급이 없는 항목
+ *   (음악 아카이브·미검수 auto_fact)에는 배지를 그리지 않는다.
+ *
  * v3.89 — 첫 화면의 군더더기를 걷었다.
  *   · 'ENCYCLOPEDIA · 도감 / 게임 도감' 이중 제목과 통계 줄을 없앴다(제목은 스크린리더용, 통계는 페이지 끝).
  *   · 장르·비교군 칩을 가로 1줄 스크롤에서 테두리 박스 안의 줄바꿈 그리드로 바꿔 한눈에 보이게 했다.
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=3.93';
-import { icon } from './icons.js?v=3.93';
-import * as engine from './engine.js?v=3.93';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.93';
-import { searchRecords } from './data.js?v=3.93';
+import { t } from './i18n.js?v=3.94';
+import { icon } from './icons.js?v=3.94';
+import * as engine from './engine.js?v=3.94';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.94';
+import { searchRecords } from './data.js?v=3.94';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -208,6 +211,11 @@ function encCard(rec) {
   const complete = isComplete(rec);
   // v3.59 — 미검수(auto_fact)는 판정 대신 '미검수' 꼬리표만 붙인다(도감 카드는 원래 판정을 그리지 않는다).
   const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
+  // v3.94 — 포스터 우상단에 등급 한 글자(S~D). 등급이 없는 항목(음악·미검수 auto_fact)은 배지를 그리지 않는다.
+  const grade = engine.ratingOf(rec);
+  const gradeBadge = grade
+    ? `<span class="enc-grade enc-grade--${engine.RATING_META[grade].tone}" title="${esc(t('rating.badgeTitle', { grade, summary: engine.RATING_META[grade].summary }))}" aria-hidden="true">${grade}</span>`
+    : '';
   return `
   <article class="enc-card" role="button" tabindex="0" data-item="${esc(rec.id)}" data-id="${esc(rec.id)}"
     data-release="${esc(rec.release_date || '')}" data-scale="${Number(rec.scale || 0)}" data-book="${rec.enc ? 1 : 0}"
@@ -219,6 +227,7 @@ function encCard(rec) {
       <h3 class="enc-card-title" title="${esc(name)}">${esc(name)}</h3>
       <p class="enc-card-sub">${esc(subLine(rec))}</p>
     </div>
+    ${gradeBadge}
     ${complete ? `<span class="enc-done-chip">${esc(t('encmode.badge.complete'))}</span>` : ''}
     ${pending ? `<span class="enc-pending-chip" title="${esc(t('pending.encTitle'))}">${esc(t('pending.encChip'))}</span>` : ''}
   </article>`;

@@ -4486,6 +4486,46 @@ html[data-theme="light"] .enc-done-chip {
   color: #1b2431;
 }
 
+/* v3.94 — 포스터 우상단 등급 한 글자(S·A·B·C·D). 상세·추천의 등급 색(--grade 톤)을 그대로 쓰되,
+   포스터를 가리지 않게 17px 짧은 배지로 만들었다. 완료 칩은 좌상단, 미검수 칩은 우하단이라 겹치지 않는다.
+   등급이 없는 항목(음악·미검수)에는 이 배지 자체를 그리지 않는다. */
+.enc-grade {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  background: rgba(8, 10, 14, 0.72);
+  color: #e9f1fb;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.enc-grade--top { color: var(--beam); border-color: rgba(244, 183, 94, 0.6); }
+.enc-grade--ok { color: var(--green); border-color: rgba(75, 211, 154, 0.55); }
+.enc-grade--warn { color: var(--yellow); border-color: rgba(243, 198, 90, 0.5); }
+.enc-grade--muted { color: #c3cfdc; border-color: rgba(255, 255, 255, 0.24); }
+.enc-grade--bad { color: var(--red); border-color: rgba(244, 121, 106, 0.55); }
+html[data-theme="light"] .enc-grade {
+  border-color: rgba(20, 32, 44, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 3px rgba(20, 32, 44, 0.16);
+}
+html[data-theme="light"] .enc-grade--top { border-color: rgba(143, 90, 13, 0.45); }
+html[data-theme="light"] .enc-grade--ok { border-color: rgba(15, 106, 72, 0.42); }
+html[data-theme="light"] .enc-grade--warn { border-color: rgba(125, 88, 4, 0.42); }
+html[data-theme="light"] .enc-grade--muted { color: #5f6e7d; border-color: rgba(20, 32, 44, 0.24); }
+html[data-theme="light"] .enc-grade--bad { border-color: rgba(168, 57, 42, 0.42); }
+
 .enc-card-body { display: grid; gap: 2px; min-width: 0; }
 .enc-card-title {
   margin: 0;
@@ -4591,6 +4631,7 @@ html[data-theme="light"] .enc-done-chip {
   .item-icon--poster { border-radius: 8px; }
   .item-icon--poster::before { font-size: 20px; }
   .enc-done-chip { top: 4px; left: 4px; padding: 0 4px; font-size: 9px; }
+  .enc-grade { top: 4px; right: 4px; min-width: 15px; height: 15px; font-size: 9px; border-radius: 4px; }
   .enc-card-title { font-size: 12px; line-height: 1.32; min-height: calc(2 * 1.32em); }
   .enc-card-sub { font-size: 10.5px; }
 }

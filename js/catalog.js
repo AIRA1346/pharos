@@ -6,14 +6,14 @@
  * DOM 으로 조립한다. 상세 모달은 detail.js 가 연다.
  */
 
-import * as engine from './engine.js?v=3.93';
-import { searchIntent, searchRecords } from './data.js?v=3.93';
-import { t, labeled, days } from './i18n.js?v=3.93';
-import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=3.93';
-import { ensureIndex } from './app.js?v=3.93';
-import { icon } from './icons.js?v=3.93';
-import { openDetail } from './detail.js?v=3.93';
-import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=3.93';
+import * as engine from './engine.js?v=3.94';
+import { searchIntent, searchRecords } from './data.js?v=3.94';
+import { t, labeled, days } from './i18n.js?v=3.94';
+import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=3.94';
+import { ensureIndex } from './app.js?v=3.94';
+import { icon } from './icons.js?v=3.94';
+import { openDetail } from './detail.js?v=3.94';
+import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=3.94';
 
 /* v3.56 — 등대 탭 아이콘. v3.67 부터 세 축(등대·추천·도감)의 아이콘을 js/icons.js 한 곳에서
    같은 규격(24×24 · stroke 1.9 · currentColor)으로 관리한다. */
