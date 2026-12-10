@@ -12,7 +12,7 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
-import { factsClean } from './facts.js?v=3.92';
+import { factsClean } from './facts.js?v=3.93';
 
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
