@@ -12,7 +12,7 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
-import { factsClean } from './facts.js?v=3.91';
+import { factsClean } from './facts.js?v=3.92';
 
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
@@ -23,6 +23,8 @@ export const DATA_PATHS = {
   enIndex: './data/en/index.json',
   // v3.90 — 9분야 표준 장르 칩(별칭 포함). 도감의 장르 박스가 항목 태그를 이 칩으로 묶는다.
   chips: './data/genre-chips.json',
+  // v3.92 — 음악 사전(music-archive) 경량 색인. search-index.json 에는 넣지 않고 따로 받아 합친다.
+  archiveIndex: './data/music/archive/index.json',
 };
 
 async function fetchJson(url) {
@@ -309,16 +311,71 @@ export async function loadCore(lang = 'ko') {
  */
 let indexPromise = null;
 
+/* v3.92 — 음악 사전 색인 연동.
+
+   MusicBrainz(CC0)로 자동 수록한 4,000곡대 음악 사전은 search-index.json 에 넣지 않는다(첫 화면 16MB 유지).
+   대신 data/music/archive/index.json(배열 레코드 150B/곡)을 검색 인덱스와 함께 한 번만 받아
+   메모리의 레코드 목록에 합친다. 그래서 음악 탭을 열거나 통합 검색을 할 때 — 즉 검색 인덱스가
+   필요한 모든 자리에서 — 사전 곡이 같은 목록으로 검색·도감·장르 칩에 잡힌다.
+   상세 화면은 비교군 파일(data/music/archive/mb-*.json)을 그때 지연 로딩한다(기존 arenaStore). */
+const ARCHIVE_CATEGORY = 'music-archive';
+
+function mergeArchiveIndex(index, archive) {
+  const rows = archive?.items;
+  if (!index || !Array.isArray(rows) || !rows.length) return 0;
+  const items = index.items || (index.items = []);
+  const known = new Set(items.map((rec) => rec.id));
+  let added = 0;
+  for (const row of rows) {
+    const [id, name, artist, arena, year, genres, cover, length] = row || [];
+    if (!id || known.has(id)) continue;
+    known.add(id);
+    items.push({
+      id,
+      name,
+      domain: 'music',
+      category: ARCHIVE_CATEGORY,
+      arenas: [arena],
+      developer: artist || '',
+      genres: Array.isArray(genres) ? genres : [],
+      one_liner: '',
+      tagline: '',
+      // 미검수(auto_fact) — 등급도 판정도 붙이지 않는다. 값은 인덱스 규격과 호환되도록만 둔다.
+      verdict: 'conditional',
+      stored_verdict: 'conditional',
+      tier_of_record: 'listen',
+      score: null,
+      maintenance_status: 'feature_complete',
+      review_tier: 'auto_fact',
+      evidence_grade: 'C',
+      user_rating: null,
+      year: year ?? null,
+      cover: cover ? 1 : 0,
+      length: length ?? null,
+      archive: 1,
+    });
+    added += 1;
+  }
+  if (added) {
+    items.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    if (index.counts) index.counts.items = items.length;
+  }
+  return added;
+}
+
 export function loadSearchIndex(core) {
   if (core?.index) return Promise.resolve(core.index);
   if (indexPromise) return indexPromise;
   indexPromise = Promise.all([
     fetchJson(DATA_PATHS.searchIndex),
     core?.en?.core ? fetchJson(DATA_PATHS.enIndex).catch(() => null) : Promise.resolve(null),
+    fetchJson(DATA_PATHS.archiveIndex).catch(() => null),
   ])
-    .then(([index, enIndex]) => {
+    .then(([index, enIndex, archive]) => {
       const en = core?.en?.core ? { core: core.en.core, index: enIndex } : null;
       const localized = localizeIndex(index, core.raw.catalog, en, core.contract);
+      const archiveCount = mergeArchiveIndex(localized, archive);
+      if (archiveCount && core) core.archiveCount = archiveCount;
       if (core) {
         core.index = localized;
         if (en) core.en = { ...core.en, index: enIndex };

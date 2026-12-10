@@ -9,14 +9,14 @@
  * 이 파일은 조립만 한다. 계산은 engine.js, 문구는 i18n.js, 상태는 state.js.
  */
 
-import * as engine from './engine.js?v=3.91';
-import { t, labeled } from './i18n.js?v=3.91';
-import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=3.91';
-import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=3.91';
-import { render, syncUrl } from './app.js?v=3.91';
-import { icon } from './icons.js?v=3.91';
-import { correctionFormUrl } from './feedback.js?v=3.91';
-import { iconOf, startViewTransition } from './vt.js?v=3.91';
+import * as engine from './engine.js?v=3.92';
+import { t, labeled } from './i18n.js?v=3.92';
+import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=3.92';
+import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=3.92';
+import { render, syncUrl } from './app.js?v=3.92';
+import { icon } from './icons.js?v=3.92';
+import { correctionFormUrl } from './feedback.js?v=3.92';
+import { iconOf, startViewTransition } from './vt.js?v=3.92';
 
 /**
  * 카드(또는 목록 항목)를 눌러 상세를 열 때, 그 카드의 포스터가 모달 아이콘으로 이어지게 한다.
@@ -126,7 +126,8 @@ export async function showDetail(id, arenaOverride = null) {
     sectionEvidence(view),
   ];
   $('modalBody').innerHTML = [
-    view.pending ? `<div class="callout callout--pending" role="note">${t('reviewTier.notice')}</div>` : '',
+    // v3.92 — 음악처럼 등급을 매기지 않는 분야는 '점수는 참고값' 안내가 성립하지 않는다(아카이브 절이 설명).
+    view.pending && !archive ? `<div class="callout callout--pending" role="note">${t('reviewTier.notice')}</div>` : '',
     ...sections,
   ]
     .filter(Boolean)

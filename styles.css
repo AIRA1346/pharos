@@ -5845,3 +5845,18 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
   .domain-bar { padding: 3px 14px 4px; gap: 3px; }
   .domain-bar .domain-chip { padding: 0 7px; font-size: 11px; }
 }
+
+/* ==========================================================================
+   v3.92 — 음악 사전(자동 수록) 카드 보정
+   1) 미검수 칩이 카드 아래 장르 줄의 오른쪽 끝을 덮던 문제 — 포스터 오른쪽 위로 옮긴다.
+      (완결 칩은 왼쪽 위, 미검수 칩은 오른쪽 위 — 둘 다 포스터 안쪽 모서리다.)
+   2) 텍스트 커버(아이콘 없는 카드의 이름표)는 글자 수에 따라 크기를 낮춰
+      긴 곡 제목이 세 줄로 넘치거나 잘리지 않게 한다.
+   ========================================================================== */
+.enc-pending-chip { top: 5px; right: 5px; bottom: auto; }
+.item-icon--poster[data-len="mid"]::before {
+  font-size: 11.5px; line-height: 1.35; padding: 9px; letter-spacing: 0;
+}
+.item-icon--poster[data-len="long"]::before {
+  font-size: 10px; line-height: 1.3; padding: 7px; letter-spacing: 0;
+}

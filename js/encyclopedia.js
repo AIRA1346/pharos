@@ -20,11 +20,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=3.91';
-import { icon } from './icons.js?v=3.91';
-import * as engine from './engine.js?v=3.91';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.91';
-import { searchRecords } from './data.js?v=3.91';
+import { t } from './i18n.js?v=3.92';
+import { icon } from './icons.js?v=3.92';
+import * as engine from './engine.js?v=3.92';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.92';
+import { searchRecords } from './data.js?v=3.92';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -106,7 +106,7 @@ export function encPool() {
   const byName = (a, b) => cmp.compare(a.name, b.name);
   const sorters = {
     name: byName,
-    newest: (a, b) => String(b.release_date || '').localeCompare(String(a.release_date || '')) || byName(a, b),
+    newest: (a, b) => String(b.release_date || b.year || '').localeCompare(String(a.release_date || a.year || '')) || byName(a, b),
     book: (a, b) => (b.enc ? 1 : 0) - (a.enc ? 1 : 0) || byName(a, b),
     scale: (a, b) => (b.scale || 0) - (a.scale || 0) || (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
     // v3.83 — 파로스 평가순: 등급(S→D, 미검수는 맨 뒤) → 근거 등급.
@@ -203,6 +203,8 @@ function encCard(rec) {
   // v3.90 — 이미지가 없는 카드는 한 글자 대신 짧은 이름표를 쓴다(드라마·도서처럼 포스터가 드문 분야에서
   //   빈 카드가 늘어서지 않게). 첫 낱말을 6자까지.
   const initial = shortMonogram(name);
+  // v3.92 — 이름표 길이에 따라 글자 크기를 낮춘다(긴 곡 제목이 포스터를 넘치지 않게).
+  const initialLen = initial.length > 10 ? 'long' : initial.length > 6 ? 'mid' : 'short';
   const complete = isComplete(rec);
   // v3.59 — 미검수(auto_fact)는 판정 대신 '미검수' 꼬리표만 붙인다(도감 카드는 원래 판정을 그리지 않는다).
   const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
@@ -210,7 +212,7 @@ function encCard(rec) {
   <article class="enc-card" role="button" tabindex="0" data-item="${esc(rec.id)}" data-id="${esc(rec.id)}"
     data-release="${esc(rec.release_date || '')}" data-scale="${Number(rec.scale || 0)}" data-book="${rec.enc ? 1 : 0}"
     aria-label="${esc(t('encmode.cardAria', { name }))}">
-    <span class="item-icon item-icon--poster" data-initial="${esc(initial)}" aria-hidden="true">${
+    <span class="item-icon item-icon--poster" data-initial="${esc(initial)}" data-len="${initialLen}" aria-hidden="true">${
       src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''
     }</span>
     <div class="enc-card-body">
