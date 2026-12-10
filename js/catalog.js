@@ -444,7 +444,30 @@ function pickTileHtml(rec) {
 function genreBlockHtml(arena, options = {}) {
   const stat = (state.core.index?.arena_stats || state.core.summary?.arena_stats || {})[arena.id];
   const picks = arenaPickRecords(arena.id, options.limit ?? 4);
-  if (!picks.length) return '';
+  if (!picks.length) {
+    // v3.92 — 음악 사전(music-archive)처럼 등급 없이 자동 수록한 서가는 추천 타일이 없다.
+    //   그냥 빈 칸으로 사라지면 추천 화면에서 그 서가가 없는 것처럼 보이므로,
+    //   "몇 곡이 있는지 + 도감으로 가는 길" 한 줄만 그린다.
+    const count = stat?.count || 0;
+    if (!count) return '';
+    const cat = state.cat.category(arena.category);
+    const kicker = options.kicker
+      ? `${state.cat.domainLabel(arena.domain)} · ${cat?.label || arena.category}`
+      : cat?.label || arena.category;
+    const href = `?mode=encyclopedia&domain=${encodeURIComponent(arena.domain)}&category=${encodeURIComponent(arena.category)}&lang=${state.lang}`;
+    return `
+  <article class="genre-block genre-block--archive" data-arena="${esc(arena.id)}">
+    <header class="genre-head">
+      <span class="genre-title">
+        <span class="genre-kicker">${esc(kicker)}</span>
+        <span class="genre-name">${esc(arena.label)}</span>
+      </span>
+      <span class="genre-stat">${esc(t('genre.entries', { n: count }))} · <span class="muted">${esc(t('genre.pending', { n: count }))}</span></span>
+      <a class="genre-more" href="${esc(href)}">${esc(t('genre.archiveMore', { n: count }))}</a>
+    </header>
+    <p class="panel-hint">${esc(t('genre.archiveNote'))}</p>
+  </article>`;
+  }
   const cat = state.cat.category(arena.category);
   const kicker = options.kicker
     ? `${state.cat.domainLabel(arena.domain)} · ${cat?.label || arena.category}`

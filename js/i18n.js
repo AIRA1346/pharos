@@ -149,6 +149,12 @@ const M = {
   'genre.recommended': ['추천 {n}', '{n} recommended'],
   'genre.pending': ['미검수 {n}', '{n} unverified'],
   'genre.more': ['전체 {n}종 비교 →', 'Compare all {n} →'],
+  // v3.92 — 등급 없이 자동 수록한 서가(음악 사전)는 추천 타일 대신 도감으로 이어진다.
+  'genre.archiveMore': ['도감에서 {n}곡 보기 →', 'Browse {n} songs in the encyclopedia →'],
+  'genre.archiveNote': [
+    '등급을 매기지 않는 자동 수록 서가입니다 — 곡 목록과 장르는 도감에서 봅니다.',
+    'An automatically catalogued shelf with no grades — browse the songs and genres in the encyclopedia.',
+  ],
   'tile.aria': ['{name} 상세 보기 — {rating}', '{name} details — {rating}'],
   'tile.scoreTitle': ['가중 점수(균형 기본 기준)', 'Weighted score (balanced default)'],
   'card.weighted': ['파로스 점수', 'Pharos score'],
