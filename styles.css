@@ -5785,13 +5785,14 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
 @media (max-width: 720px) {
   .enc-genre-box { padding: 7px 9px 6px; border-radius: 11px; }
   .enc-genre-label { font-size: 10.5px; margin-bottom: 5px; }
-  /* 좁은 화면에서는 칩을 최대한 낮고 좁게 — 개수(b)는 감춰 라벨만 남긴다(데스크톱은 그대로). */
-  .enc-genre { height: 23px; padding: 0 7px; font-size: 10.5px; gap: 3px; letter-spacing: -0.01em; }
+  /* 좁은 화면에서는 칩을 최대한 낮고 좁게 — 개수(b)는 감춰 라벨만 남긴다(데스크톱은 그대로).
+     높이는 24px 아래로 내리지 않는다(WCAG 2.2 AA 2.5.8 터치 목표). */
+  .enc-genre { height: 24px; padding: 0 7px; font-size: 10.5px; gap: 3px; letter-spacing: -0.01em; }
   .enc-genre b { display: none; }
-  .enc-genre--sm { height: 22px; padding: 0 6px; font-size: 10px; }
-  .enc-genres { gap: 3px; row-gap: 3px; }
+  .enc-genre--sm { height: 24px; padding: 0 7px; font-size: 10px; }
+  .enc-genres { gap: 4px; row-gap: 4px; }
   .enc-genre-head { margin-bottom: 5px; gap: 6px; }
   .enc-genre-label { font-size: 10.5px; }
-  .enc-genre-hint { font-size: 9.5px; }
+  .enc-genre-hint { font-size: 10px; }
   .enc-meta-foot { font-size: 10px; }
 }
