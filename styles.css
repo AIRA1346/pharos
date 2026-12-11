@@ -4486,45 +4486,59 @@ html[data-theme="light"] .enc-done-chip {
   color: #1b2431;
 }
 
-/* v3.94 — 포스터 우상단 등급 한 글자(S·A·B·C·D). 상세·추천의 등급 색(--grade 톤)을 그대로 쓰되,
-   포스터를 가리지 않게 17px 짧은 배지로 만들었다. 완료 칩은 좌상단, 미검수 칩은 우하단이라 겹치지 않는다.
+/* v3.95 — 포스터 우상단 등급 배지를 '솔리드 둥근 사각'으로 바꿨다(사용자 선택 1번).
+   v3.94 는 반투명 검정(rgba(8,10,14,.72)) + backdrop-filter 위에 등급색 글자만 얹었는데,
+   모바일 다크 모드에서 그 배경이 흰 판으로 떠 버렸다(2026-12-11 스크린샷: 채움 ≈ 흰색 70%,
+   글자색은 --beam 그대로 — 알파는 남기고 배경색만 뒤집힌 모양). 그래서 견고하게 다시 짰다.
+     ① 배경은 불투명 단색 — 아래에 무엇이 깔려 있든 배지 색이 그대로 보인다.
+     ② 그 단색을 background-color 가 아니라 background-image(같은 색 두 정지점)로 칠한다.
+        브라우저의 다크 모드 자동 보정이 건드리는 건 background-color 이기 때문이다.
+     ③ backdrop-filter 를 쓰지 않는다 — 레이어 합성이 기기마다 다르게 그려지던 원인이다.
+     ④ 글자색은 테마 변수 대신 고정 잉크색 — 라이트/다크 어느 쪽에서도 채움과 대비가 같다.
+     ⑤ forced-color-adjust: none — 강제 색상 모드에서도 등급색을 유지한다.
+   크기는 모바일 20px(시인성), 데스크톱 22px. 완료 칩은 좌상단, 미검수 칩은 우하단이라 겹치지 않고,
    등급이 없는 항목(음악·미검수)에는 이 배지 자체를 그리지 않는다. */
 .enc-grade {
+  --enc-grade-fill: #9aa8b8;
+  --enc-grade-ink: #18222e;
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 6px;
+  right: 6px;
   display: grid;
   place-items: center;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 3px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 5px;
-  background: rgba(8, 10, 14, 0.72);
-  color: #e9f1fb;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 7px;
+  background-color: transparent;
+  background-image: linear-gradient(var(--enc-grade-fill), var(--enc-grade-fill));
+  color: var(--enc-grade-ink);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  forced-color-adjust: none;
   pointer-events: none;
 }
-.enc-grade--top { color: var(--beam); border-color: rgba(244, 183, 94, 0.6); }
-.enc-grade--ok { color: var(--green); border-color: rgba(75, 211, 154, 0.55); }
-.enc-grade--warn { color: var(--yellow); border-color: rgba(243, 198, 90, 0.5); }
-.enc-grade--muted { color: #c3cfdc; border-color: rgba(255, 255, 255, 0.24); }
-.enc-grade--bad { color: var(--red); border-color: rgba(244, 121, 106, 0.55); }
+/* 등급 색은 상세·추천의 토큰을 그대로 옮겼다(S --beam 금색 · A --green · B --yellow · C 회색 · D --red).
+   B 는 S(금색)와 채움만으로 구분되도록 같은 노랑 계열의 밝은 버터색을 쓴다. */
+.enc-grade--top { --enc-grade-fill: #f4b75e; --enc-grade-ink: #241603; }
+.enc-grade--ok { --enc-grade-fill: #4bd39a; --enc-grade-ink: #04291b; }
+.enc-grade--warn { --enc-grade-fill: #f7dd8c; --enc-grade-ink: #2a2104; }
+.enc-grade--muted { --enc-grade-fill: #9aa8b8; --enc-grade-ink: #18222e; }
+.enc-grade--bad { --enc-grade-fill: #f4796a; --enc-grade-ink: #2b0b06; }
 html[data-theme="light"] .enc-grade {
-  border-color: rgba(20, 32, 44, 0.2);
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 1px 3px rgba(20, 32, 44, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(20, 32, 44, 0.18),
+    0 2px 5px rgba(20, 32, 44, 0.22);
 }
-html[data-theme="light"] .enc-grade--top { border-color: rgba(143, 90, 13, 0.45); }
-html[data-theme="light"] .enc-grade--ok { border-color: rgba(15, 106, 72, 0.42); }
-html[data-theme="light"] .enc-grade--warn { border-color: rgba(125, 88, 4, 0.42); }
-html[data-theme="light"] .enc-grade--muted { color: #5f6e7d; border-color: rgba(20, 32, 44, 0.24); }
-html[data-theme="light"] .enc-grade--bad { border-color: rgba(168, 57, 42, 0.42); }
 
 .enc-card-body { display: grid; gap: 2px; min-width: 0; }
 .enc-card-title {
@@ -4631,7 +4645,7 @@ html[data-theme="light"] .enc-grade--bad { border-color: rgba(168, 57, 42, 0.42)
   .item-icon--poster { border-radius: 8px; }
   .item-icon--poster::before { font-size: 20px; }
   .enc-done-chip { top: 4px; left: 4px; padding: 0 4px; font-size: 9px; }
-  .enc-grade { top: 4px; right: 4px; min-width: 15px; height: 15px; font-size: 9px; border-radius: 4px; }
+  .enc-grade { top: 5px; right: 5px; min-width: 20px; height: 20px; padding: 0 4px; font-size: 11.5px; border-radius: 6px; }
   .enc-card-title { font-size: 12px; line-height: 1.32; min-height: calc(2 * 1.32em); }
   .enc-card-sub { font-size: 10.5px; }
 }

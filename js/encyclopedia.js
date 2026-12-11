@@ -23,11 +23,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=3.94';
-import { icon } from './icons.js?v=3.94';
-import * as engine from './engine.js?v=3.94';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.94';
-import { searchRecords } from './data.js?v=3.94';
+import { t } from './i18n.js?v=3.95';
+import { icon } from './icons.js?v=3.95';
+import * as engine from './engine.js?v=3.95';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.95';
+import { searchRecords } from './data.js?v=3.95';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -212,6 +212,7 @@ function encCard(rec) {
   // v3.59 — 미검수(auto_fact)는 판정 대신 '미검수' 꼬리표만 붙인다(도감 카드는 원래 판정을 그리지 않는다).
   const pending = Boolean(rec.review_tier) && rec.review_tier !== 'verified';
   // v3.94 — 포스터 우상단에 등급 한 글자(S~D). 등급이 없는 항목(음악·미검수 auto_fact)은 배지를 그리지 않는다.
+  // v3.95 — 마크업은 그대로 두고 CSS 만 '솔리드 둥근 사각'으로 바꿨다(배경은 .enc-grade 의 background-image).
   const grade = engine.ratingOf(rec);
   const gradeBadge = grade
     ? `<span class="enc-grade enc-grade--${engine.RATING_META[grade].tone}" title="${esc(t('rating.badgeTitle', { grade, summary: engine.RATING_META[grade].summary }))}" aria-hidden="true">${grade}</span>`
