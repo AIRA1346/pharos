@@ -1586,7 +1586,7 @@
  },
  "x-pharos": {
   "schema_version": "0.4.0",
-  "app_version": "v3.96",
+  "app_version": "v3.97",
   "criteria_version": "v2.5.0",
   "criteria_doc": "docs/rating-v2.md",
   "client": {
@@ -1635,7 +1635,7 @@
     }
    },
    "media_independence": {
-    "version": "v1.2.0",
+    "version": "v1.3.0",
     "domains": [
      "movie",
      "anime",
@@ -1645,7 +1645,7 @@
      "book"
     ],
     "user_axis": "empty",
-    "note": "미디어는 외부 평점 서비스(점수·인기도·URL)를 쓰지 않는다. 사용자 축은 비우고(score=null), 판정은 객관 축(완결성·접근 경로·작품 수명)과 작품성 축(수상·수상 후보·교차 검증 폭)으로 한다. 음악(v3.86)은 가사 전문·부분 인용을 0줄로 두고 주제·서사 요약과 가사의 역할 1줄만 싣는다. v3.90 — 드라마·도서도 같은 약속이다. 사실은 Wikidata(CC0)와 위키백과에서만 읽고, Goodreads·예스24·알라딘·교보문고·MyDramaList·Douban 같은 서점·평점 사이트는 쓰지 않는다.",
+    "note": "미디어는 외부 평점 서비스(점수·인기도·URL)를 쓰지 않는다. 사용자 축은 비우고(score=null), 판정은 객관 축(완결성·접근 경로·작품 수명)과 작품성 축(수상·수상 후보·교차 검증 폭)으로 한다. 음악(v3.86)은 가사 전문·부분 인용을 0줄로 두고 주제·서사 요약과 가사의 역할 1줄만 싣는다. v3.90 — 드라마·도서도 같은 약속이다. 사실은 Wikidata(CC0)·위키백과와 v3.97 부터 도서 서지에 한해 Open Library(공개 서지)에서 읽고, Goodreads·예스24·알라딘·교보문고·MyDramaList·Douban 같은 서점·평점 사이트는 쓰지 않는다. 표지·커버 이미지는 평점 자료가 아니라 작품을 알아보게 하는 그림이며, 쓰는 곳과 근거는 media_independence.cover_images 에 적는다.",
     "fact_source": {
      "id": "wikidata",
      "label": "Wikidata",
@@ -1656,9 +1656,34 @@
       "ko.wikipedia.org",
       "en.wikipedia.org",
       "musicbrainz.org",
-      "coverartarchive.org"
+      "coverartarchive.org",
+      "openlibrary.org"
      ],
-     "extra_hosts_note": "v3.86 — 음악은 크레딧·길이·발매 표기를 위키백과 인포박스로 확인한다. v3.92 — 음악 사전(music-archive)은 MusicBrainz(CC0)와 커버 아트 아카이브(이미지 존재 여부만)를 쓴다. 평점·순위·가사 DB는 여전히 금지다.",
+     "extra_hosts_note": "v3.86 — 음악은 크레딧·길이·발매 표기를 위키백과 인포박스로 확인한다. v3.92 — 음악 사전(music-archive)은 MusicBrainz(CC0)를 쓴다. v3.97 — 도서 서지는 Open Library(공개 서지 API)에서 읽고, 책 표지도 Open Library 표지 저장소에서 받는다. 커버 아트 아카이브는 v3.97 부터 '이미지 존재 여부'만이 아니라 앨범 커버 그림 자체를 받아 쓴다(아래 cover_images). 평점·순위·가사 DB는 여전히 금지다.",
+     "cover_images": {
+      "version": "v1.0.0",
+      "note": "표지·커버는 판정 자료가 아니라 알아보기용 이미지다. 원본 URL·규격·수집일은 assets/icons/manifest.json 에 파일 단위로 남기고, 원본 출처는 항목의 sources 에도 함께 적는다.",
+      "sources": [
+       {
+        "host": "covers.openlibrary.org",
+        "what": "책 표지",
+        "basis": "Open Library Covers Repository(Internet Archive) — CoverID 로 한 번만 받은 817장(2026-12-12). 공개 페이지의 표지는 출처 표기를 권장하므로 항목마다 Open Library 서지 링크를 sources 에 남긴다.",
+        "size": "200×290 webp"
+       },
+       {
+        "host": "coverartarchive.org",
+        "what": "앨범 커버",
+        "basis": "Cover Art Archive(MusicBrainz·Internet Archive 공동) — release-group front-500. 이 아카이브는 이미지에 라이선스를 부여하지 않고 '각자 책임 아래 사용'으로 공개하며, 권리자가 요청하면 Internet Archive 가 내린다.",
+        "size": "320×320 webp"
+       }
+      ],
+      "rights": "표지·커버의 권리는 각 출판사·음반사·권리자에게 있다. 파로스는 작품을 알아보게 하는 용도로만 크기를 줄여 쓰고, 판매·재배포·인쇄물에 쓰지 않는다. 권리자의 삭제 요청이 오면 해당 파일·manifest 항목·항목의 icon 필드를 함께 지우고 카드는 이름 이니셜 배지로 돌아간다.",
+      "not_used": [
+       "알라딘·교보문고·예스24 표지(약관·저작권)",
+       "AniList·MyAnimeList·Letterboxd·TMDB 포스터",
+       "Goodreads 표지"
+      ]
+     },
      "unmatched": {
       "id": "pharos-record",
       "label": "파로스 자체 기록",

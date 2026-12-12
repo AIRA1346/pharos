@@ -595,8 +595,8 @@ const M = {
   'axes.overrideNote': ['앱 공통 점수 {base} → 이 티어 {score} (사유: {note})', 'App-wide score {base} → this tier {score} (reason: {note})'],
   'axes.scoreNotes': ['{v} 산정 메모', '{v} scoring note'],
   'axes.mediaNote': [
-    '영화·애니·만화·음악·드라마·도서은 외부 평점 서비스를 쓰지 않는다 — 사실은 Wikidata(CC0), 판정은 객관 축(감상 경로·기록 생존)과 파로스 작품성 축(같은 매체 안 상대 증거: 위키백과 언어판 문서 수·수상)으로 한다.',
-    'Films, anime, manga and music use no external rating service — facts come from Wikidata (CC0), and the verdict rests on the objective axis (access routes, whether the record is alive) and the Pharos craft axis (within-medium evidence: Wikipedia language editions and awards).',
+    '영화·애니·만화·음악·드라마·도서은 외부 평점 서비스를 쓰지 않는다 — 사실은 Wikidata(CC0)·Open Library(공개 서지)·MusicBrainz(CC0)에서 읽고, 판정은 객관 축(감상 경로·기록 생존)과 파로스 작품성 축(같은 매체 안 상대 증거: 위키백과 언어판 문서 수·수상)으로 한다.',
+    'Films, anime, manga and music use no external rating service — facts come from Wikidata (CC0), Open Library (open bibliographic data) and MusicBrainz (CC0), and the verdict rests on the objective axis (access routes, whether the record is alive) and the Pharos craft axis (within-medium evidence: Wikipedia language editions and awards).',
   ],
   'axes.mediaCraftNote': [
     '작품성은 수상 이력과 위키백과 언어판 문서 수를 그 매체 분포로 표준화해 매긴다(v3.53) — 언어판 문서·수상 기록은 매체마다 쌓이는 양이 달라 절대 눈금을 쓰면 영화가 7배 유리해지기 때문이다.',
@@ -773,7 +773,7 @@ const M = {
     'No cookies · No personal data collected — only anonymous visit stats (Cloudflare Web Analytics). Theme, criteria, saved entries and Lighthouse progress stay in this browser (localStorage) and are never sent to a server. Only when you press a correction report is what you type sent to Google Forms.',
   ],
   'footer.method': ['방법론 및 정보', 'Method & info'],
-  'footer.compareIndex': ['비교군 색인 (101)', 'Arena index (101)'],
+  'footer.compareIndex': ['비교군 색인 (126)', 'Arena index (126)'],
   'footer.feedback': ['정정 제보·의견', 'Corrections & feedback'],
   'lh.share': ['공유', 'Share'],
 
