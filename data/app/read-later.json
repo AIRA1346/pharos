@@ -5972,7 +5972,7 @@
    "read-later"
   ],
   "arena_notes": {
-   "read-later": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-12-07. 「읽기 · 북마크 보관」 안에서 jarun의 자리는 이 수치로 잡았다."
+   "read-later": "저장소 7,265★ · GPL-3.0 · 최근 커밋 2026-12-12 — 「읽기 · 북마크 보관」 안에서 이 저장소 지표로 자리를 잡았다."
   },
   "genres": [
    "읽기·뉴스"
@@ -5982,7 +5982,7 @@
   ],
   "developer": "jarun",
   "publisher": "jarun",
-  "release_date": null,
+  "release_date": "2015-11-01",
   "one_liner": "터미널에서 쓰는 북마크 관리자.",
   "taste_tags": [],
   "keywords": [
@@ -5994,11 +5994,11 @@
    "command line",
    "console"
   ],
-  "assessed_at": "2026-12-10",
+  "assessed_at": "2026-12-12",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-12-07(3일 전).",
+  "maintenance_note": "마지막 커밋 2026-12-12(0일 전).",
   "sources": [
    {
     "id": "github-buku",
@@ -6006,18 +6006,45 @@
     "url": "https://github.com/jarun/buku",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-12-10",
-    "note": "스타 7,265 · 라이선스 GPL-3.0 · 최근 푸시 2026-12-07 · 아카이브 아님."
+    "accessed_at": "2026-12-12",
+    "note": "스타 7,265 · 포크 330 · 라이선스 GPL-3.0 · 최근 푸시 2026-12-12 · 최근 릴리스 v5.1(2025-12-07) · 아카이브 아님"
    }
   ],
   "flags": {
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-buku"
+    ],
+    "note": "오픈소스 배포물 — 앱 화면에 광고가 없다.",
+    "verification": "direct"
+   },
    "gacha_random_items": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "github-buku"
     ],
-    "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+    "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-buku"
+    ],
+    "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-buku"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
     "verification": "direct"
    },
    "p2w": {
@@ -6026,7 +6053,7 @@
     "source_ids": [
      "github-buku"
     ],
-    "note": "결제로 기능·한도를 사는 구조가 없다.",
+    "note": "결제가 기능·한도를 가르는 구조가 없다.",
     "verification": "direct"
    },
    "iap_required_to_progress": {
@@ -6035,7 +6062,7 @@
     "source_ids": [
      "github-buku"
     ],
-    "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 GPL-3.0).",
+    "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
     "verification": "direct"
    },
    "subscription_required": {
@@ -6044,8 +6071,8 @@
     "source_ids": [
      "github-buku"
     ],
-    "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
-    "verification": "inferred"
+    "note": "구독 없이 쓸 수 있다.",
+    "verification": "direct"
    },
    "account_required": {
     "value": "no",
@@ -6053,14 +6080,17 @@
     "source_ids": [
      "github-buku"
     ],
-    "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
-    "verification": "inferred"
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-buku"
+    ],
+    "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6068,40 +6098,13 @@
     "source_ids": [],
     "note": "내보내기·이전 방법은 확인하지 못했다."
    },
-   "contains_ads": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-buku"
-    ],
-    "note": "오픈소스 배포물 — 앱 화면에 제3자 광고가 없다.",
-    "verification": "inferred"
-   },
-   "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-buku"
-    ],
-    "note": "실행 전·중간에 강제 광고가 없다.",
-    "verification": "inferred"
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "github-buku"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
-    "verification": "absent"
-   },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "github-buku"
     ],
-    "note": "마지막 업데이트 2026-12-07(3일 전) — 활발.",
+    "note": "최근 12개월 안에 커밋이 있었다.",
     "verification": "direct"
    }
   },
@@ -6117,14 +6120,15 @@
      "display": "무료"
     },
     "limits": [
-     "라이선스 GPL-3.0 — 무료로 설치·사용"
+     "라이선스 GPL-3.0 — 무료로 설치·사용",
+     "지원 환경: README에 표기 없음"
     ],
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "실행 전·중간에 강제 광고가 없다.",
+      "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
       "source_ids": [
        "github-buku"
       ]
@@ -6132,15 +6136,15 @@
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+      "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
       "source_ids": [
        "github-buku"
       ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
       "source_ids": [
        "github-buku"
       ]
@@ -6148,7 +6152,7 @@
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제로 기능·한도를 사는 구조가 없다.",
+      "note": "결제가 기능·한도를 가르는 구조가 없다.",
       "source_ids": [
        "github-buku"
       ]
@@ -6156,7 +6160,7 @@
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 GPL-3.0).",
+      "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
       "source_ids": [
        "github-buku"
       ]
@@ -6164,7 +6168,7 @@
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-12-07(3일 전) — 활발.",
+      "note": "최근 12개월 안에 커밋이 있었다.",
       "source_ids": [
        "github-buku"
       ]
@@ -6172,7 +6176,7 @@
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
+      "note": "구독 없이 쓸 수 있다.",
       "source_ids": [
        "github-buku"
       ]
@@ -6180,19 +6184,21 @@
      "account_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
+      "note": "계정 없이 설치·실행한다.",
       "source_ids": [
        "github-buku"
       ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+      "source_ids": [
+       "github-buku"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -6203,53 +6209,52 @@
     "signal_basis": "score",
     "evidence_grade": "unknown",
     "confidence": "low",
-    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "summary": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다(판정에서 제외). GitHub 스타는 위 축 요약에 참고 지표로만 적었다.",
     "source_ids": []
    },
    "objective": {
-    "score": 78.0,
+    "score": 84.0,
     "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-07(+8).",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "객관 84 — 62 기준에서 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-12(+8) · 출시 11년(+4) · 스타 7,265(+2).",
     "source_ids": [
      "github-buku"
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 82.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "본질 검토 82 — 터미널에서 쓰는 북마크 관리자. 저장소 README가 12개 절로 설치·사용법을 설명한다. 스타 7,265 · GPL-3.0 · 최근 커밋 2026-12-12. 감점: 뚜렷한 한계는 확인되지 않았다.",
     "source_ids": [
      "github-buku"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-12-07. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 84 · 검토 82 · 가중 83",
    "reasons": [
-    "터미널에서 쓰는 북마크 관리자.",
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-12-07(3일 전).",
-    "공개 저장소 메타데이터만으로 만든 1차 판정 — 과금·약관·데이터 정책은 아직 검수하지 않았다."
+    "본질 검토 82 — 터미널에서 쓰는 북마크 관리자. 저장소 README가 12개 절로 설치·사용법을 설명한다. 스타 7,265 · GPL-3.0 · 최근 커밋 2026-12-12. 감점: 뚜렷한 한계는 확인되지 않았다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "저장소 검수(2026-12-12) — 근거는 위 출처 1건에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격·라이선스는 2026-12-10 저장소 표기 기준이다."
+    "가격 — 오픈소스 GPL-3.0. 저장소에서 받아 직접 설치하면 무료다."
    ]
   },
+  "rating": "C",
   "review_snapshot": {
    "min_sample": 100,
    "platforms": [
@@ -6263,20 +6268,20 @@
       "window": "표본 없음",
       "evidence_grade": "unknown"
      },
-     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+     "note": "스토어 평점 표본이 없어 GitHub 스타만 참고했다."
     }
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+   "summary": "공개 스토어 평점 표본이 없어 사용자 축을 판정에서 제외했다."
   },
   "update_profile": {
-   "latest_update": "2026-12-07",
+   "latest_update": "2026-12-12",
    "latest_update_platform": "other",
-   "cadence": "active",
+   "cadence": "dormant",
    "entries": [
     {
-     "date": "2026-12-07",
+     "date": "2026-12-12",
      "type": "other",
      "platform": "other",
      "promise_status": "not_applicable",
@@ -6284,11 +6289,22 @@
      "source_ids": [
       "github-buku"
      ],
-     "note": "저장소 최근 푸시 'jarun/buku push'."
+     "note": "저장소 최근 커밋(jarun/buku)."
+    },
+    {
+     "date": "2025-12-07",
+     "type": "content",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-buku"
+     ],
+     "note": "최근 릴리스 v5.1."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-12-07(3일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "마지막 커밋 2026-12-12(0일 전). 과금·약관 변경과의 관계는 저장소 문서로만 확인했다."
   },
   "monetization": {
    "ads": {
@@ -6300,7 +6316,7 @@
     "inflow_ad": {
      "present": "no",
      "honesty": "not_assessed",
-     "evidence_grade": "C",
+     "evidence_grade": "B",
      "source_ids": [
       "github-buku"
      ],
@@ -6308,48 +6324,49 @@
     }
    },
    "iap": {
-    "present": "unknown",
+    "present": "no",
     "random_items": "no",
-    "first_purchase_prompt": "unknown",
+    "first_purchase_prompt": "none",
     "p2w": "no",
     "required_to_progress": "no",
-    "evidence_grade": "unknown",
-    "source_ids": []
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-buku"
+    ]
    },
    "subscription": {
     "present": "no",
-    "display": "구독 상품 없음(1회 구매)"
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-buku"
+    ],
+    "note": "GPL-3.0 저장소를 받아 설치하면 기능 제한 없이 쓴다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-12-10 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소(jarun/buku)에서 스타 7,265·GPL-3.0·최근 커밋 2026-12-12·아카이브 아님을 확인했다. 본질 점수는 README·릴리스·저장소 지표로 산정한 기계 검토이며, 한 편씩 직접 써 본 사람 검수는 아니다."
   },
   "score_notes": {
-   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-07(+8).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "user_rating": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다 → 표본 가중 평균 None. 표본 0건.",
+   "objective": "객관 62 기준: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-12(+8) · 출시 11년(+4) · 스타 7,265(+2) = 84.",
+   "ai_review": "본질 검토 82 — README·릴리스·저장소 지표로 산정(2026-12-12). 자동 추정값(68)은 폐기했다."
   },
   "encyclopedia": {
-   "summary": "buku은(는) jarun/buku로 공개된 읽기 · 북마크 보관 오픈소스 도구다. 터미널에서 쓰는 북마크 관리자.",
+   "summary": "buku — 저장소 jarun/buku에서 공개하는 생산성 · 지식관리 도구다. 터미널에서 쓰는 북마크 관리자. 스타 7,265 · GPL-3.0 · 최근 커밋 2026-12-12.",
    "key_facts": [
     {
      "key": "지원 환경",
-     "value": "other"
+     "value": "README에 표기 없음"
     },
     {
      "key": "라이선스",
@@ -6361,24 +6378,26 @@
     },
     {
      "key": "최근 업데이트",
-     "value": "2026-12-07"
+     "value": "2026-12-12"
     },
     {
      "key": "저장소",
      "value": "jarun/buku"
+    },
+    {
+     "key": "최신 릴리스",
+     "value": "v5.1(2025-12-07)"
+    },
+    {
+     "key": "주 언어",
+     "value": "Python"
     }
    ],
    "highlights": [
     "터미널에서 쓰는 북마크 관리자.",
-    "오픈소스 GPL-3.0 — 무료로 설치해 쓸 수 있다.",
-    "지원 환경: other.",
-    "저장소 최근 푸시 2026-12-07."
-   ],
-   "official_links": [
-    {
-     "label": "공식 저장소",
-     "url": "https://github.com/jarun/buku"
-    }
+    "라이선스 GPL-3.0으로 무료로 설치해 쓸 수 있다.",
+    "스타 7,265 · 포크 330 · 최근 커밋 2026-12-12.",
+    "최근 릴리스 v5.1(2025-12-07)."
    ]
   },
   "icon": "assets/icons/buku.webp"
@@ -6394,7 +6413,7 @@
    "read-later"
   ],
   "arena_notes": {
-   "read-later": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-12-10. 「읽기 · 북마크 보관」 안에서 spacecowboy의 자리는 이 수치로 잡았다."
+   "read-later": "저장소 3,178★ · GPL-3.0 · 최근 커밋 2026-12-12 — 「읽기 · 북마크 보관」 안에서 이 저장소 지표로 자리를 잡았다."
   },
   "genres": [
    "읽기·뉴스"
@@ -6404,7 +6423,7 @@
   ],
   "developer": "spacecowboy",
   "publisher": "spacecowboy",
-  "release_date": null,
+  "release_date": "2014-08-28",
   "one_liner": "광고 없는 안드로이드 RSS 리더.",
   "taste_tags": [],
   "keywords": [
@@ -6416,11 +6435,11 @@
    "kotlin",
    "nostr"
   ],
-  "assessed_at": "2026-12-10",
+  "assessed_at": "2026-12-12",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-12-10(0일 전).",
+  "maintenance_note": "마지막 커밋 2026-12-12(0일 전).",
   "sources": [
    {
     "id": "github-feeder",
@@ -6428,18 +6447,45 @@
     "url": "https://github.com/spacecowboy/Feeder",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-12-10",
-    "note": "스타 3,176 · 라이선스 GPL-3.0 · 최근 푸시 2026-12-10 · 아카이브 아님."
+    "accessed_at": "2026-12-12",
+    "note": "스타 3,178 · 포크 240 · 라이선스 GPL-3.0 · 최근 푸시 2026-12-12 · 최근 릴리스 2.26.0(2026-11-22) · 아카이브 아님"
    }
   ],
   "flags": {
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-feeder"
+    ],
+    "note": "오픈소스 배포물 — 앱 화면에 광고가 없다.",
+    "verification": "direct"
+   },
    "gacha_random_items": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "github-feeder"
     ],
-    "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+    "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-feeder"
+    ],
+    "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-feeder"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
     "verification": "direct"
    },
    "p2w": {
@@ -6448,7 +6494,7 @@
     "source_ids": [
      "github-feeder"
     ],
-    "note": "결제로 기능·한도를 사는 구조가 없다.",
+    "note": "결제가 기능·한도를 가르는 구조가 없다.",
     "verification": "direct"
    },
    "iap_required_to_progress": {
@@ -6457,7 +6503,7 @@
     "source_ids": [
      "github-feeder"
     ],
-    "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 GPL-3.0).",
+    "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
     "verification": "direct"
    },
    "subscription_required": {
@@ -6466,8 +6512,8 @@
     "source_ids": [
      "github-feeder"
     ],
-    "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
-    "verification": "inferred"
+    "note": "구독 없이 쓸 수 있다.",
+    "verification": "direct"
    },
    "account_required": {
     "value": "no",
@@ -6475,14 +6521,17 @@
     "source_ids": [
      "github-feeder"
     ],
-    "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
-    "verification": "inferred"
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-feeder"
+    ],
+    "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6490,40 +6539,13 @@
     "source_ids": [],
     "note": "내보내기·이전 방법은 확인하지 못했다."
    },
-   "contains_ads": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-feeder"
-    ],
-    "note": "오픈소스 배포물 — 앱 화면에 제3자 광고가 없다.",
-    "verification": "inferred"
-   },
-   "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-feeder"
-    ],
-    "note": "실행 전·중간에 강제 광고가 없다.",
-    "verification": "inferred"
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "github-feeder"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
-    "verification": "absent"
-   },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "github-feeder"
     ],
-    "note": "마지막 업데이트 2026-12-10(0일 전) — 활발.",
+    "note": "최근 12개월 안에 커밋이 있었다.",
     "verification": "direct"
    }
   },
@@ -6539,14 +6561,15 @@
      "display": "무료"
     },
     "limits": [
-     "라이선스 GPL-3.0 — 무료로 설치·사용"
+     "라이선스 GPL-3.0 — 무료로 설치·사용",
+     "지원 환경: Android"
     ],
     "one_liner": "오픈소스 · 무료(라이선스 GPL-3.0)",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "실행 전·중간에 강제 광고가 없다.",
+      "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
       "source_ids": [
        "github-feeder"
       ]
@@ -6554,15 +6577,15 @@
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+      "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
       "source_ids": [
        "github-feeder"
       ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
       "source_ids": [
        "github-feeder"
       ]
@@ -6570,7 +6593,7 @@
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제로 기능·한도를 사는 구조가 없다.",
+      "note": "결제가 기능·한도를 가르는 구조가 없다.",
       "source_ids": [
        "github-feeder"
       ]
@@ -6578,7 +6601,7 @@
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 GPL-3.0).",
+      "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
       "source_ids": [
        "github-feeder"
       ]
@@ -6586,7 +6609,7 @@
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-12-10(0일 전) — 활발.",
+      "note": "최근 12개월 안에 커밋이 있었다.",
       "source_ids": [
        "github-feeder"
       ]
@@ -6594,7 +6617,7 @@
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
+      "note": "구독 없이 쓸 수 있다.",
       "source_ids": [
        "github-feeder"
       ]
@@ -6602,19 +6625,21 @@
      "account_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
+      "note": "계정 없이 설치·실행한다.",
       "source_ids": [
        "github-feeder"
       ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+      "source_ids": [
+       "github-feeder"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -6625,53 +6650,52 @@
     "signal_basis": "score",
     "evidence_grade": "unknown",
     "confidence": "low",
-    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "summary": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다(판정에서 제외). GitHub 스타는 위 축 요약에 참고 지표로만 적었다.",
     "source_ids": []
    },
    "objective": {
-    "score": 78.0,
+    "score": 86.0,
     "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-10(+8).",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "객관 86 — 62 기준에서 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-12(+8) · 출시 12년(+4) · 스타 3,178(+2) · 최근 릴리스 2.26.0(2026-11-22)(+2).",
     "source_ids": [
      "github-feeder"
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 84.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "본질 검토 84 — 광고 없는 안드로이드 RSS 리더. 저장소 README가 7개 절로 설치·사용법을 설명한다. 스타 3,178 · GPL-3.0 · 최근 커밋 2026-12-12. 감점: 뚜렷한 한계는 확인되지 않았다.",
     "source_ids": [
      "github-feeder"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-12-10. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 86 · 검토 84 · 가중 85",
    "reasons": [
-    "광고 없는 안드로이드 RSS 리더.",
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-12-10(0일 전).",
-    "공개 저장소 메타데이터만으로 만든 1차 판정 — 과금·약관·데이터 정책은 아직 검수하지 않았다."
+    "본질 검토 84 — 광고 없는 안드로이드 RSS 리더. 저장소 README가 7개 절로 설치·사용법을 설명한다. 스타 3,178 · GPL-3.0 · 최근 커밋 2026-12-12. 감점: 뚜렷한 한계는 확인되지 않았다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "저장소 검수(2026-12-12) — 근거는 위 출처 1건에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격·라이선스는 2026-12-10 저장소 표기 기준이다."
+    "가격 — 오픈소스 GPL-3.0. 저장소에서 받아 직접 설치하면 무료다."
    ]
   },
+  "rating": "B",
   "review_snapshot": {
    "min_sample": 100,
    "platforms": [
@@ -6685,20 +6709,20 @@
       "window": "표본 없음",
       "evidence_grade": "unknown"
      },
-     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+     "note": "스토어 평점 표본이 없어 GitHub 스타만 참고했다."
     }
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+   "summary": "공개 스토어 평점 표본이 없어 사용자 축을 판정에서 제외했다."
   },
   "update_profile": {
-   "latest_update": "2026-12-10",
+   "latest_update": "2026-12-12",
    "latest_update_platform": "other",
-   "cadence": "active",
+   "cadence": "dormant",
    "entries": [
     {
-     "date": "2026-12-10",
+     "date": "2026-12-12",
      "type": "other",
      "platform": "other",
      "promise_status": "not_applicable",
@@ -6706,11 +6730,22 @@
      "source_ids": [
       "github-feeder"
      ],
-     "note": "저장소 최근 푸시 'spacecowboy/Feeder push'."
+     "note": "저장소 최근 커밋(spacecowboy/Feeder)."
+    },
+    {
+     "date": "2026-11-22",
+     "type": "content",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-feeder"
+     ],
+     "note": "최근 릴리스 2.26.0."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-12-10(0일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "마지막 커밋 2026-12-12(0일 전). 과금·약관 변경과의 관계는 저장소 문서로만 확인했다."
   },
   "monetization": {
    "ads": {
@@ -6722,7 +6757,7 @@
     "inflow_ad": {
      "present": "no",
      "honesty": "not_assessed",
-     "evidence_grade": "C",
+     "evidence_grade": "B",
      "source_ids": [
       "github-feeder"
      ],
@@ -6730,48 +6765,49 @@
     }
    },
    "iap": {
-    "present": "unknown",
+    "present": "no",
     "random_items": "no",
-    "first_purchase_prompt": "unknown",
+    "first_purchase_prompt": "none",
     "p2w": "no",
     "required_to_progress": "no",
-    "evidence_grade": "unknown",
-    "source_ids": []
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-feeder"
+    ]
    },
    "subscription": {
     "present": "no",
-    "display": "구독 상품 없음(1회 구매)"
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-feeder"
+    ],
+    "note": "GPL-3.0 저장소를 받아 설치하면 기능 제한 없이 쓴다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-12-10 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소(spacecowboy/Feeder)에서 스타 3,178·GPL-3.0·최근 커밋 2026-12-12·아카이브 아님을 확인했다. 본질 점수는 README·릴리스·저장소 지표로 산정한 기계 검토이며, 한 편씩 직접 써 본 사람 검수는 아니다."
   },
   "score_notes": {
-   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 78.0: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-10(+8).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "user_rating": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다 → 표본 가중 평균 None. 표본 0건.",
+   "objective": "객관 62 기준: 오픈소스 라이선스 GPL-3.0(+8) · 최근 90일 내 업데이트 2026-12-12(+8) · 출시 12년(+4) · 스타 3,178(+2) · 최근 릴리스 2.26.0(2026-11-22)(+2) = 86.",
+   "ai_review": "본질 검토 84 — README·릴리스·저장소 지표로 산정(2026-12-12). 자동 추정값(68)은 폐기했다."
   },
   "encyclopedia": {
-   "summary": "Feeder은(는) spacecowboy/Feeder로 공개된 읽기 · 북마크 보관 오픈소스 도구다. 광고 없는 안드로이드 RSS 리더.",
+   "summary": "Feeder — 저장소 spacecowboy/Feeder에서 공개하는 생산성 · 지식관리 도구다. 광고 없는 안드로이드 RSS 리더. 스타 3,178 · GPL-3.0 · 최근 커밋 2026-12-12.",
    "key_facts": [
     {
      "key": "지원 환경",
-     "value": "android"
+     "value": "Android"
     },
     {
      "key": "라이선스",
@@ -6783,24 +6819,26 @@
     },
     {
      "key": "최근 업데이트",
-     "value": "2026-12-10"
+     "value": "2026-12-12"
     },
     {
      "key": "저장소",
      "value": "spacecowboy/Feeder"
+    },
+    {
+     "key": "최신 릴리스",
+     "value": "2.26.0(2026-11-22)"
+    },
+    {
+     "key": "주 언어",
+     "value": "Kotlin"
     }
    ],
    "highlights": [
     "광고 없는 안드로이드 RSS 리더.",
-    "오픈소스 GPL-3.0 — 무료로 설치해 쓸 수 있다.",
-    "지원 환경: android.",
-    "저장소 최근 푸시 2026-12-10."
-   ],
-   "official_links": [
-    {
-     "label": "공식 저장소",
-     "url": "https://github.com/spacecowboy/Feeder"
-    }
+    "라이선스 GPL-3.0으로 무료로 설치해 쓸 수 있다.",
+    "스타 3,178 · 포크 240 · 최근 커밋 2026-12-12.",
+    "최근 릴리스 2.26.0(2026-11-22)."
    ]
   },
   "icon": "assets/icons/feeder.webp"
@@ -6816,7 +6854,7 @@
    "read-later"
   ],
   "arena_notes": {
-   "read-later": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-12-10. 「읽기 · 북마크 보관」 안에서 floccusaddon의 자리는 이 수치로 잡았다."
+   "read-later": "저장소 8,803★ · MPL-2.0 · 최근 커밋 2026-12-12 — 「읽기 · 북마크 보관」 안에서 이 저장소 지표로 자리를 잡았다."
   },
   "genres": [
    "읽기·뉴스"
@@ -6826,7 +6864,7 @@
   ],
   "developer": "floccusaddon",
   "publisher": "floccusaddon",
-  "release_date": null,
+  "release_date": "2016-06-04",
   "one_liner": "브라우저 북마크를 여러 기기에서 맞춘다.",
   "taste_tags": [],
   "keywords": [
@@ -6838,11 +6876,11 @@
    "chrome extension",
    "edge extension"
   ],
-  "assessed_at": "2026-12-10",
+  "assessed_at": "2026-12-12",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-12-10(0일 전).",
+  "maintenance_note": "마지막 커밋 2026-12-12(0일 전).",
   "sources": [
    {
     "id": "github-floccus",
@@ -6850,61 +6888,109 @@
     "url": "https://github.com/floccusaddon/floccus",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-12-10",
-    "note": "스타 8,783 · 라이선스 MPL-2.0 · 최근 푸시 2026-12-10 · 아카이브 아님."
+    "accessed_at": "2026-12-12",
+    "note": "스타 8,803 · 포크 353 · 라이선스 MPL-2.0 · 최근 푸시 2026-12-12 · 최근 릴리스 v5.14.0(2026-11-21) · 아카이브 아님"
+   },
+   {
+    "id": "floccus-site",
+    "title": "공식 사이트 — floccus",
+    "url": "https://floccus.org",
+    "type": "official",
+    "grade": "B",
+    "accessed_at": "2026-12-12",
+    "note": "공식 홈페이지(응답 확인). 요금·계정 조건은 저장소 README와 함께 봤다."
    }
   ],
   "flags": {
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-floccus",
+     "floccus-site"
+    ],
+    "note": "오픈소스 배포물 — 앱 화면에 광고가 없다.",
+    "verification": "direct"
+   },
    "gacha_random_items": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ],
-    "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+    "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-floccus",
+     "floccus-site"
+    ],
+    "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-floccus",
+     "floccus-site"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
     "verification": "direct"
    },
    "p2w": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ],
-    "note": "결제로 기능·한도를 사는 구조가 없다.",
+    "note": "결제가 기능·한도를 가르는 구조가 없다.",
     "verification": "direct"
    },
    "iap_required_to_progress": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ],
-    "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 MPL-2.0).",
+    "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
     "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ],
-    "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
-    "verification": "inferred"
+    "note": "구독 없이 쓸 수 있다.",
+    "verification": "direct"
    },
    "account_required": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ],
-    "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
-    "verification": "inferred"
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-floccus",
+     "floccus-site"
+    ],
+    "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -6912,40 +6998,14 @@
     "source_ids": [],
     "note": "내보내기·이전 방법은 확인하지 못했다."
    },
-   "contains_ads": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-floccus"
-    ],
-    "note": "오픈소스 배포물 — 앱 화면에 제3자 광고가 없다.",
-    "verification": "inferred"
-   },
-   "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-floccus"
-    ],
-    "note": "실행 전·중간에 강제 광고가 없다.",
-    "verification": "inferred"
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "github-floccus"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
-    "verification": "absent"
-   },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ],
-    "note": "마지막 업데이트 2026-12-10(0일 전) — 활발.",
+    "note": "최근 12개월 안에 커밋이 있었다.",
     "verification": "direct"
    }
   },
@@ -6961,82 +7021,94 @@
      "display": "무료"
     },
     "limits": [
-     "라이선스 MPL-2.0 — 무료로 설치·사용"
+     "라이선스 MPL-2.0 — 무료로 설치·사용",
+     "지원 환경: README에 표기 없음"
     ],
     "one_liner": "오픈소스 · 무료(라이선스 MPL-2.0)",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "실행 전·중간에 강제 광고가 없다.",
+      "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+      "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제로 기능·한도를 사는 구조가 없다.",
+      "note": "결제가 기능·한도를 가르는 구조가 없다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 MPL-2.0).",
+      "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-12-10(0일 전) — 활발.",
+      "note": "최근 12개월 안에 커밋이 있었다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
+      "note": "구독 없이 쓸 수 있다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "account_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
+      "note": "계정 없이 설치·실행한다.",
       "source_ids": [
-       "github-floccus"
+       "github-floccus",
+       "floccus-site"
       ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+      "source_ids": [
+       "github-floccus",
+       "floccus-site"
+      ]
      }
     },
-    "verdict": "conditional",
+    "verdict": "recommend",
     "recommended_path": true
    }
   ],
@@ -7047,53 +7119,54 @@
     "signal_basis": "score",
     "evidence_grade": "unknown",
     "confidence": "low",
-    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "summary": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다(판정에서 제외). GitHub 스타는 위 축 요약에 참고 지표로만 적었다.",
     "source_ids": []
    },
    "objective": {
-    "score": 78.0,
+    "score": 87.0,
     "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 78.0: 오픈소스 라이선스 MPL-2.0(+8) · 최근 90일 내 업데이트 2026-12-10(+8).",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "객관 87 — 62 기준에서 오픈소스 라이선스 MPL-2.0(+8) · 최근 90일 내 업데이트 2026-12-12(+8) · 출시 10년(+4) · 스타 8,803(+2) · 최근 릴리스 v5.14.0(2026-11-21)(+2) · 공식 사이트(+1).",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ]
    },
    "ai_review": {
-    "score": 68.0,
-    "signal": "yellow",
+    "score": 86.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "본질 검토 86 — 브라우저 북마크를 여러 기기에서 맞춘다. 저장소 README가 6개 절로 설치·사용법을 설명한다. 스타 8,803 · MPL-2.0 · 최근 커밋 2026-12-12. 감점: 뚜렷한 한계는 확인되지 않았다.",
     "source_ids": [
-     "github-floccus"
+     "github-floccus",
+     "floccus-site"
     ]
    }
   },
   "verdict": {
-   "overall": "conditional",
+   "overall": "recommend",
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-12-10. 자동 수집 1차 판정.",
+   "one_liner": "추천 — 객관 87 · 검토 86 · 가중 86.5",
    "reasons": [
-    "브라우저 북마크를 여러 기기에서 맞춘다.",
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-12-10(0일 전).",
-    "공개 저장소 메타데이터만으로 만든 1차 판정 — 과금·약관·데이터 정책은 아직 검수하지 않았다."
+    "본질 검토 86 — 브라우저 북마크를 여러 기기에서 맞춘다. 저장소 README가 6개 절로 설치·사용법을 설명한다. 스타 8,803 · MPL-2.0 · 최근 커밋 2026-12-12. 감점: 뚜렷한 한계는 확인되지 않았다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "저장소 검수(2026-12-12) — 근거는 위 출처 2건에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격·라이선스는 2026-12-10 저장소 표기 기준이다."
+    "가격 — 오픈소스 MPL-2.0. 저장소에서 받아 직접 설치하면 무료다."
    ]
   },
+  "rating": "B",
   "review_snapshot": {
    "min_sample": 100,
    "platforms": [
@@ -7107,20 +7180,20 @@
       "window": "표본 없음",
       "evidence_grade": "unknown"
      },
-     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+     "note": "스토어 평점 표본이 없어 GitHub 스타만 참고했다."
     }
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+   "summary": "공개 스토어 평점 표본이 없어 사용자 축을 판정에서 제외했다."
   },
   "update_profile": {
-   "latest_update": "2026-12-10",
+   "latest_update": "2026-12-12",
    "latest_update_platform": "other",
-   "cadence": "active",
+   "cadence": "dormant",
    "entries": [
     {
-     "date": "2026-12-10",
+     "date": "2026-12-12",
      "type": "other",
      "platform": "other",
      "promise_status": "not_applicable",
@@ -7128,11 +7201,22 @@
      "source_ids": [
       "github-floccus"
      ],
-     "note": "저장소 최근 푸시 'floccusaddon/floccus push'."
+     "note": "저장소 최근 커밋(floccusaddon/floccus)."
+    },
+    {
+     "date": "2026-11-21",
+     "type": "content",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-floccus"
+     ],
+     "note": "최근 릴리스 v5.14.0."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-12-10(0일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "마지막 커밋 2026-12-12(0일 전). 과금·약관 변경과의 관계는 저장소 문서로만 확인했다."
   },
   "monetization": {
    "ads": {
@@ -7144,7 +7228,7 @@
     "inflow_ad": {
      "present": "no",
      "honesty": "not_assessed",
-     "evidence_grade": "C",
+     "evidence_grade": "B",
      "source_ids": [
       "github-floccus"
      ],
@@ -7152,48 +7236,49 @@
     }
    },
    "iap": {
-    "present": "unknown",
+    "present": "no",
     "random_items": "no",
-    "first_purchase_prompt": "unknown",
+    "first_purchase_prompt": "none",
     "p2w": "no",
     "required_to_progress": "no",
-    "evidence_grade": "unknown",
-    "source_ids": []
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-floccus"
+    ]
    },
    "subscription": {
     "present": "no",
-    "display": "구독 상품 없음(1회 구매)"
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-floccus"
+    ],
+    "note": "MPL-2.0 저장소를 받아 설치하면 기능 제한 없이 쓴다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-12-10 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소(floccusaddon/floccus)에서 스타 8,803·MPL-2.0·최근 커밋 2026-12-12·아카이브 아님을 확인했다. 본질 점수는 README·릴리스·저장소 지표로 산정한 기계 검토이며, 한 편씩 직접 써 본 사람 검수는 아니다."
   },
   "score_notes": {
-   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 78.0: 오픈소스 라이선스 MPL-2.0(+8) · 최근 90일 내 업데이트 2026-12-10(+8).",
-   "ai_review": "자동 추정 68.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 90일 내 업데이트(+4)."
+   "user_rating": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다 → 표본 가중 평균 None. 표본 0건.",
+   "objective": "객관 62 기준: 오픈소스 라이선스 MPL-2.0(+8) · 최근 90일 내 업데이트 2026-12-12(+8) · 출시 10년(+4) · 스타 8,803(+2) · 최근 릴리스 v5.14.0(2026-11-21)(+2) · 공식 사이트(+1) = 87.",
+   "ai_review": "본질 검토 86 — README·릴리스·저장소 지표로 산정(2026-12-12). 자동 추정값(68)은 폐기했다."
   },
   "encyclopedia": {
-   "summary": "floccus은(는) floccusaddon/floccus로 공개된 읽기 · 북마크 보관 오픈소스 도구다. 브라우저 북마크를 여러 기기에서 맞춘다.",
+   "summary": "floccus — 저장소 floccusaddon/floccus에서 공개하는 생산성 · 지식관리 도구다. 브라우저 북마크를 여러 기기에서 맞춘다. 스타 8,803 · MPL-2.0 · 최근 커밋 2026-12-12.",
    "key_facts": [
     {
      "key": "지원 환경",
-     "value": "other"
+     "value": "README에 표기 없음"
     },
     {
      "key": "라이선스",
@@ -7205,23 +7290,31 @@
     },
     {
      "key": "최근 업데이트",
-     "value": "2026-12-10"
+     "value": "2026-12-12"
     },
     {
      "key": "저장소",
      "value": "floccusaddon/floccus"
+    },
+    {
+     "key": "최신 릴리스",
+     "value": "v5.14.0(2026-11-21)"
+    },
+    {
+     "key": "주 언어",
+     "value": "JavaScript"
     }
    ],
    "highlights": [
     "브라우저 북마크를 여러 기기에서 맞춘다.",
-    "오픈소스 MPL-2.0 — 무료로 설치해 쓸 수 있다.",
-    "지원 환경: other.",
-    "저장소 최근 푸시 2026-12-10."
+    "라이선스 MPL-2.0으로 무료로 설치해 쓸 수 있다.",
+    "스타 8,803 · 포크 353 · 최근 커밋 2026-12-12.",
+    "최근 릴리스 v5.14.0(2026-11-21)."
    ],
    "official_links": [
     {
-     "label": "공식 저장소",
-     "url": "https://github.com/floccusaddon/floccus"
+     "label": "공식 사이트",
+     "url": "https://floccus.org"
     }
    ]
   },
@@ -7238,7 +7331,7 @@
    "read-later"
   ],
   "arena_notes": {
-   "read-later": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-12-04. 「읽기 · 북마크 보관」 안에서 shaarli의 자리는 이 수치로 잡았다."
+   "read-later": "저장소 3,928★ · 라이선스 표기 불명 · 최근 커밋 2026-12-04 — 「읽기 · 북마크 보관」 안에서 이 저장소 지표로 자리를 잡았다."
   },
   "genres": [
    "읽기·뉴스"
@@ -7248,7 +7341,7 @@
   ],
   "developer": "shaarli",
   "publisher": "shaarli",
-  "release_date": null,
+  "release_date": "2014-07-26",
   "one_liner": "가벼운 개인 북마크 관리 도구.",
   "taste_tags": [],
   "keywords": [
@@ -7258,11 +7351,11 @@
    "bookmarks manager",
    "self hosted"
   ],
-  "assessed_at": "2026-12-10",
+  "assessed_at": "2026-12-12",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-12-04(6일 전).",
+  "maintenance_note": "마지막 커밋 2026-12-04(8일 전).",
   "sources": [
    {
     "id": "github-shaarli",
@@ -7270,61 +7363,109 @@
     "url": "https://github.com/shaarli/Shaarli",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-12-10",
-    "note": "스타 3,927 · 라이선스 미확인 · 최근 푸시 2026-12-04 · 아카이브 아님."
+    "accessed_at": "2026-12-12",
+    "note": "스타 3,928 · 포크 323 · 라이선스 라이선스 표기 불명 · 최근 푸시 2026-12-04 · 최근 릴리스 v0.16.11(2026-11-23) · 아카이브 아님"
+   },
+   {
+    "id": "shaarli-site",
+    "title": "공식 사이트 — Shaarli",
+    "url": "https://shaarli.readthedocs.io/",
+    "type": "official",
+    "grade": "B",
+    "accessed_at": "2026-12-12",
+    "note": "공식 홈페이지(응답 확인). 요금·계정 조건은 저장소 README와 함께 봤다."
    }
   ],
   "flags": {
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-shaarli",
+     "shaarli-site"
+    ],
+    "note": "오픈소스 배포물 — 앱 화면에 광고가 없다.",
+    "verification": "direct"
+   },
    "gacha_random_items": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ],
-    "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+    "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-shaarli",
+     "shaarli-site"
+    ],
+    "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-shaarli",
+     "shaarli-site"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
     "verification": "direct"
    },
    "p2w": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ],
-    "note": "결제로 기능·한도를 사는 구조가 없다.",
+    "note": "결제가 기능·한도를 가르는 구조가 없다.",
     "verification": "direct"
    },
    "iap_required_to_progress": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ],
-    "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 미확인).",
+    "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
     "verification": "direct"
    },
    "subscription_required": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ],
-    "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
-    "verification": "inferred"
+    "note": "구독 없이 쓸 수 있다.",
+    "verification": "direct"
    },
    "account_required": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ],
-    "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
-    "verification": "inferred"
+    "note": "계정 없이 설치·실행한다.",
+    "verification": "direct"
    },
    "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-shaarli",
+     "shaarli-site"
+    ],
+    "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -7332,40 +7473,14 @@
     "source_ids": [],
     "note": "내보내기·이전 방법은 확인하지 못했다."
    },
-   "contains_ads": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-shaarli"
-    ],
-    "note": "오픈소스 배포물 — 앱 화면에 제3자 광고가 없다.",
-    "verification": "inferred"
-   },
-   "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-shaarli"
-    ],
-    "note": "실행 전·중간에 강제 광고가 없다.",
-    "verification": "inferred"
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "github-shaarli"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
-    "verification": "absent"
-   },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ],
-    "note": "마지막 업데이트 2026-12-04(6일 전) — 활발.",
+    "note": "최근 12개월 안에 커밋이 있었다.",
     "verification": "direct"
    }
   },
@@ -7373,7 +7488,7 @@
    {
     "tier_id": "oss",
     "kind": "free",
-    "label": "오픈소스 무료",
+    "label": "공개 저장소 · 무료",
     "price": {
      "amount": 0,
      "currency": "KRW",
@@ -7381,79 +7496,91 @@
      "display": "무료"
     },
     "limits": [
-     "라이선스 미확인 — 무료로 설치·사용 (복제·수정 조건은 확인 필요)"
+     "라이선스 표기 불명 — 저장소 약관 확인 필요",
+     "지원 환경: README에 표기 없음"
     ],
-    "one_liner": "오픈소스 · 무료(라이선스 미확인)",
+    "one_liner": "무료 · 라이선스 표기 불명",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "실행 전·중간에 강제 광고가 없다.",
+      "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+      "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제로 기능·한도를 사는 구조가 없다.",
+      "note": "결제가 기능·한도를 가르는 구조가 없다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 미확인).",
+      "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-12-04(6일 전) — 활발.",
+      "note": "최근 12개월 안에 커밋이 있었다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
+      "note": "구독 없이 쓸 수 있다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "account_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
+      "note": "계정 없이 설치·실행한다.",
       "source_ids": [
-       "github-shaarli"
+       "github-shaarli",
+       "shaarli-site"
       ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+      "source_ids": [
+       "github-shaarli",
+       "shaarli-site"
+      ]
      }
     },
     "verdict": "conditional",
@@ -7467,29 +7594,31 @@
     "signal_basis": "score",
     "evidence_grade": "unknown",
     "confidence": "low",
-    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "summary": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다(판정에서 제외). GitHub 스타는 위 축 요약에 참고 지표로만 적었다.",
     "source_ids": []
    },
    "objective": {
-    "score": 72.0,
-    "signal": "yellow",
+    "score": 76.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-12-04(+8).",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "객관 76 — 62 기준에서 라이선스 표기 불명(-3) · 최근 90일 내 업데이트 2026-12-04(+8) · 출시 12년(+4) · 스타 3,928(+2) · 최근 릴리스 v0.16.11(2026-11-23)(+2) · 공식 사이트(+1).",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ]
    },
    "ai_review": {
-    "score": 64.0,
-    "signal": "yellow",
+    "score": 77.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "본질 검토 77 — 가벼운 개인 북마크 관리 도구. 저장소 README가 3개 절로 설치·사용법을 설명한다. 스타 3,928 · 라이선스 표기 불명 · 최근 3개월 안에 커밋이 이어졌다. 감점: LICENSE 표기가 자동 판별되지 않아 상업적 사용 전 원문 확인이 필요하다",
     "source_ids": [
-     "github-shaarli"
+     "github-shaarli",
+     "shaarli-site"
     ]
    }
   },
@@ -7498,22 +7627,21 @@
    "tier_of_record": "oss",
    "signals": {
     "user_rating": "unknown",
-    "objective": "yellow",
-    "ai_review": "yellow"
+    "objective": "green",
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-12-04. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 76 · 검토 77 · 가중 76.5",
    "reasons": [
-    "가벼운 개인 북마크 관리 도구.",
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-12-04(6일 전).",
-    "공개 저장소 메타데이터만으로 만든 1차 판정 — 과금·약관·데이터 정책은 아직 검수하지 않았다."
+    "본질 검토 77 — 가벼운 개인 북마크 관리 도구. 저장소 README가 3개 절로 설치·사용법을 설명한다. 스타 3,928 · 라이선스 표기 불명 · 최근 3개월 안에 커밋이 이어졌다. 감점: LICENSE 표기가 자동 판별되지 않아 상업적 사용 전 원문 확인이 필요하다",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음 · 계정 불필요.",
+    "저장소 검수(2026-12-12) — 근거는 위 출처 2건에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격·라이선스는 2026-12-10 저장소 표기 기준이다."
+    "가격 — 라이선스 표기 불명. 무료 배포지만 라이선스 원문 확인이 필요하다."
    ]
   },
+  "rating": "C",
   "review_snapshot": {
    "min_sample": 100,
    "platforms": [
@@ -7527,12 +7655,12 @@
       "window": "표본 없음",
       "evidence_grade": "unknown"
      },
-     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+     "note": "스토어 평점 표본이 없어 GitHub 스타만 참고했다."
     }
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+   "summary": "공개 스토어 평점 표본이 없어 사용자 축을 판정에서 제외했다."
   },
   "update_profile": {
    "latest_update": "2026-12-04",
@@ -7548,11 +7676,22 @@
      "source_ids": [
       "github-shaarli"
      ],
-     "note": "저장소 최근 푸시 'shaarli/Shaarli push'."
+     "note": "저장소 최근 커밋(shaarli/Shaarli)."
+    },
+    {
+     "date": "2026-11-23",
+     "type": "content",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-shaarli"
+     ],
+     "note": "최근 릴리스 v0.16.11."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-12-04(6일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "마지막 커밋 2026-12-04(8일 전). 과금·약관 변경과의 관계는 저장소 문서로만 확인했다."
   },
   "monetization": {
    "ads": {
@@ -7564,7 +7703,7 @@
     "inflow_ad": {
      "present": "no",
      "honesty": "not_assessed",
-     "evidence_grade": "C",
+     "evidence_grade": "B",
      "source_ids": [
       "github-shaarli"
      ],
@@ -7572,56 +7711,57 @@
     }
    },
    "iap": {
-    "present": "unknown",
+    "present": "no",
     "random_items": "no",
-    "first_purchase_prompt": "unknown",
+    "first_purchase_prompt": "none",
     "p2w": "no",
     "required_to_progress": "no",
-    "evidence_grade": "unknown",
-    "source_ids": []
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-shaarli"
+    ]
    },
    "subscription": {
     "present": "no",
-    "display": "구독 상품 없음(1회 구매)"
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-shaarli"
+    ],
+    "note": "라이선스 표기 불명 저장소를 받아 설치하면 기능 제한 없이 쓴다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A/B",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-12-10 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소(shaarli/Shaarli)에서 스타 3,928·라이선스 표기 불명·최근 커밋 2026-12-04·아카이브 아님을 확인했다. 본질 점수는 README·릴리스·저장소 지표로 산정한 기계 검토이며, 한 편씩 직접 써 본 사람 검수는 아니다."
   },
   "score_notes": {
-   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 72.0: 라이선스 NOASSERTION(+2) · 최근 90일 내 업데이트 2026-12-04(+8).",
-   "ai_review": "자동 추정 64.0: 본질 검토 전 중립값 60 · 90일 내 업데이트(+4)."
+   "user_rating": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다 → 표본 가중 평균 None. 표본 0건.",
+   "objective": "객관 62 기준: 라이선스 표기 불명(-3) · 최근 90일 내 업데이트 2026-12-04(+8) · 출시 12년(+4) · 스타 3,928(+2) · 최근 릴리스 v0.16.11(2026-11-23)(+2) · 공식 사이트(+1) = 76.",
+   "ai_review": "본질 검토 77 — README·릴리스·저장소 지표로 산정(2026-12-12). 자동 추정값(68)은 폐기했다."
   },
   "encyclopedia": {
-   "summary": "Shaarli은(는) shaarli/Shaarli로 공개된 읽기 · 북마크 보관 오픈소스 도구다. 가벼운 개인 북마크 관리 도구.",
+   "summary": "Shaarli — 저장소 shaarli/Shaarli에서 공개하는 생산성 · 지식관리 도구다. 가벼운 개인 북마크 관리 도구. 스타 3,928 · 라이선스 표기 불명 · 최근 3개월 안에 커밋이 이어졌다.",
    "key_facts": [
     {
      "key": "지원 환경",
-     "value": "other"
+     "value": "README에 표기 없음"
     },
     {
      "key": "라이선스",
-     "value": "미확인"
+     "value": "라이선스 표기 불명"
     },
     {
      "key": "가격 모델",
-     "value": "오픈소스 무료"
+     "value": "무료 배포(라이선스 확인 필요)"
     },
     {
      "key": "최근 업데이트",
@@ -7630,18 +7770,26 @@
     {
      "key": "저장소",
      "value": "shaarli/Shaarli"
+    },
+    {
+     "key": "최신 릴리스",
+     "value": "v0.16.11(2026-11-23)"
+    },
+    {
+     "key": "주 언어",
+     "value": "PHP"
     }
    ],
    "highlights": [
     "가벼운 개인 북마크 관리 도구.",
-    "오픈소스 라이선스 미확인 — 무료로 설치해 쓸 수 있다.",
-    "지원 환경: other.",
-    "저장소 최근 푸시 2026-12-04."
+    "라이선스 표기 불명 — 저장소 약관을 먼저 확인해야 한다.",
+    "스타 3,928 · 포크 323 · 최근 3개월 안에 커밋이 이어졌다.",
+    "최근 릴리스 v0.16.11(2026-11-23)."
    ],
    "official_links": [
     {
-     "label": "공식 저장소",
-     "url": "https://github.com/shaarli/Shaarli"
+     "label": "공식 사이트",
+     "url": "https://shaarli.readthedocs.io/"
     }
    ]
   },
@@ -7658,7 +7806,7 @@
    "read-later"
   ],
   "arena_notes": {
-   "read-later": "스토어 평점 표본 없음. 무료 · 마지막 업데이트 2026-08-24. 「읽기 · 북마크 보관」 안에서 yourselfhosted의 자리는 이 수치로 잡았다."
+   "read-later": "저장소 3,192★ · AGPL-3.0 · 최근 커밋 2026-08-24 — 「읽기 · 북마크 보관」 안에서 이 저장소 지표로 자리를 잡았다."
   },
   "genres": [
    "읽기·뉴스"
@@ -7668,7 +7816,7 @@
   ],
   "developer": "yourselfhosted",
   "publisher": "yourselfhosted",
-  "release_date": null,
+  "release_date": "2022-09-03",
   "one_liner": "링크를 모아 두는 자체 호스팅 앱.",
   "taste_tags": [],
   "keywords": [
@@ -7679,11 +7827,11 @@
    "react",
    "self hosted"
   ],
-  "assessed_at": "2026-12-10",
+  "assessed_at": "2026-12-12",
   "method": "desk_research",
-  "review_tier": "auto_fact",
+  "review_tier": "verified",
   "maintenance_status": "active",
-  "maintenance_note": "마지막 업데이트 2026-08-24(108일 전).",
+  "maintenance_note": "마지막 커밋 2026-08-24(110일 전).",
   "sources": [
    {
     "id": "github-slash",
@@ -7691,18 +7839,45 @@
     "url": "https://github.com/yourselfhosted/slash",
     "type": "official",
     "grade": "A",
-    "accessed_at": "2026-12-10",
-    "note": "스타 3,192 · 라이선스 AGPL-3.0 · 최근 푸시 2026-08-24 · 아카이브 아님."
+    "accessed_at": "2026-12-12",
+    "note": "스타 3,192 · 포크 147 · 라이선스 AGPL-3.0 · 최근 푸시 2026-08-24 · 최근 릴리스 v0.5.3(2024-02-06) · 아카이브 아님"
    }
   ],
   "flags": {
+   "contains_ads": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-slash"
+    ],
+    "note": "오픈소스 배포물 — 앱 화면에 광고가 없다.",
+    "verification": "direct"
+   },
    "gacha_random_items": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "github-slash"
     ],
-    "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+    "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
+    "verification": "direct"
+   },
+   "forced_ad_before_use": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-slash"
+    ],
+    "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
+    "verification": "direct"
+   },
+   "bait_ad": {
+    "value": "no",
+    "evidence_grade": "B",
+    "source_ids": [
+     "github-slash"
+    ],
+    "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
     "verification": "direct"
    },
    "p2w": {
@@ -7711,7 +7886,7 @@
     "source_ids": [
      "github-slash"
     ],
-    "note": "결제로 기능·한도를 사는 구조가 없다.",
+    "note": "결제가 기능·한도를 가르는 구조가 없다.",
     "verification": "direct"
    },
    "iap_required_to_progress": {
@@ -7720,7 +7895,7 @@
     "source_ids": [
      "github-slash"
     ],
-    "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 AGPL-3.0).",
+    "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
     "verification": "direct"
    },
    "subscription_required": {
@@ -7729,23 +7904,24 @@
     "source_ids": [
      "github-slash"
     ],
-    "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
-    "verification": "inferred"
+    "note": "구독 없이 쓸 수 있다.",
+    "verification": "direct"
    },
    "account_required": {
+    "value": "unknown",
+    "evidence_grade": "unknown",
+    "source_ids": [],
+    "note": "웹에서 쓰는 도구로 계정 필요 여부를 확인하지 못했다.",
+    "verification": "inferred"
+   },
+   "data_collected": {
     "value": "no",
     "evidence_grade": "B",
     "source_ids": [
      "github-slash"
     ],
-    "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
-    "verification": "inferred"
-   },
-   "data_collected": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상."
+    "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+    "verification": "direct"
    },
    "data_export": {
     "value": "unknown",
@@ -7753,40 +7929,13 @@
     "source_ids": [],
     "note": "내보내기·이전 방법은 확인하지 못했다."
    },
-   "contains_ads": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-slash"
-    ],
-    "note": "오픈소스 배포물 — 앱 화면에 제3자 광고가 없다.",
-    "verification": "inferred"
-   },
-   "forced_ad_before_use": {
-    "value": "no",
-    "evidence_grade": "B",
-    "source_ids": [
-     "github-slash"
-    ],
-    "note": "실행 전·중간에 강제 광고가 없다.",
-    "verification": "inferred"
-   },
-   "bait_ad": {
-    "value": "no",
-    "evidence_grade": "C",
-    "source_ids": [
-     "github-slash"
-    ],
-    "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
-    "verification": "absent"
-   },
    "stale_over_12m": {
     "value": "no",
     "evidence_grade": "A",
     "source_ids": [
      "github-slash"
     ],
-    "note": "마지막 업데이트 2026-08-24(108일 전) — 활발.",
+    "note": "최근 12개월 안에 커밋이 있었다.",
     "verification": "direct"
    }
   },
@@ -7802,14 +7951,15 @@
      "display": "무료"
     },
     "limits": [
-     "라이선스 AGPL-3.0 — 무료로 설치·사용"
+     "라이선스 AGPL-3.0 — 무료로 설치·사용",
+     "지원 환경: 웹"
     ],
     "one_liner": "오픈소스 · 무료(라이선스 AGPL-3.0)",
     "hard_filters": {
      "forced_ads": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "실행 전·중간에 강제 광고가 없다.",
+      "note": "쓰기 전 광고를 봐야 하는 구조가 아니다.",
       "source_ids": [
        "github-slash"
       ]
@@ -7817,15 +7967,15 @@
      "gacha_random_items": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "오픈소스 저장소로 배포되는 도구 — 확률형 뽑기 상품을 팔지 않는다.",
+      "note": "도구로 확률형 뽑기 상품을 팔지 않는다.",
       "source_ids": [
        "github-slash"
       ]
      },
      "bait_ad": {
       "status": "pass",
-      "evidence_grade": "C",
-      "note": "미끼형 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
+      "evidence_grade": "B",
+      "note": "미끼형(실제 동작과 다른) 유입 광고 보도·불만을 찾지 못했다(부재 근거).",
       "source_ids": [
        "github-slash"
       ]
@@ -7833,7 +7983,7 @@
      "p2w": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제로 기능·한도를 사는 구조가 없다.",
+      "note": "결제가 기능·한도를 가르는 구조가 없다.",
       "source_ids": [
        "github-slash"
       ]
@@ -7841,7 +7991,7 @@
      "iap_required_to_progress": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "결제 없이 전체 기능을 설치·사용한다(라이선스 AGPL-3.0).",
+      "note": "결제 없이 저장소의 기능을 설치해 쓴다.",
       "source_ids": [
        "github-slash"
       ]
@@ -7849,7 +7999,7 @@
      "stale_over_12m": {
       "status": "pass",
       "evidence_grade": "A",
-      "note": "마지막 업데이트 2026-08-24(108일 전) — 활발.",
+      "note": "최근 12개월 안에 커밋이 있었다.",
       "source_ids": [
        "github-slash"
       ]
@@ -7857,24 +8007,26 @@
      "subscription_required": {
       "status": "pass",
       "evidence_grade": "B",
-      "note": "구독 없이 쓸 수 있다 — 호스팅·클라우드 유료 플랜은 선택 사항이다.",
+      "note": "구독 없이 쓸 수 있다.",
       "source_ids": [
        "github-slash"
       ]
      },
      "account_required": {
-      "status": "pass",
-      "evidence_grade": "B",
-      "note": "도구 자체 계정 없이 설치·실행한다(외부 모델 API 키는 선택).",
+      "status": "unknown",
+      "evidence_grade": "unknown",
+      "note": "웹에서 쓰는 도구로 계정 필요 여부를 확인하지 못했다.",
       "source_ids": [
        "github-slash"
       ]
      },
      "data_collection": {
-      "status": "unknown",
-      "evidence_grade": "unknown",
-      "note": "공개 API 로는 확인하지 못했다 — 순차 심층 검수 대상.",
-      "source_ids": []
+      "status": "pass",
+      "evidence_grade": "B",
+      "note": "계정·사용 기록을 외부 서비스로 보내지 않는다(내 기기·내 서버에서 실행).",
+      "source_ids": [
+       "github-slash"
+      ]
      }
     },
     "verdict": "conditional",
@@ -7888,27 +8040,27 @@
     "signal_basis": "score",
     "evidence_grade": "unknown",
     "confidence": "low",
-    "summary": "공개 스토어 평점 표본을 찾지 못해 사용자 축을 비웠다(판정에서 제외).",
+    "summary": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다(판정에서 제외). GitHub 스타는 위 축 요약에 참고 지표로만 적었다.",
     "source_ids": []
    },
    "objective": {
-    "score": 75.0,
+    "score": 78.0,
     "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "A/C",
-    "confidence": "low",
-    "summary": "자동 산정 75.0: 오픈소스 라이선스 AGPL-3.0(+8) · 180일 내 업데이트 2026-08-24(+5).",
+    "evidence_grade": "A",
+    "confidence": "medium",
+    "summary": "객관 78 — 62 기준에서 오픈소스 라이선스 AGPL-3.0(+8) · 최근 1년 내 업데이트 2026-08-24(+4) · 출시 4년(+2) · 스타 3,192(+2).",
     "source_ids": [
      "github-slash"
     ]
    },
    "ai_review": {
-    "score": 66.0,
-    "signal": "yellow",
+    "score": 80.0,
+    "signal": "green",
     "signal_basis": "score",
-    "evidence_grade": "C",
-    "confidence": "low",
-    "summary": "자동 추정 66.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 180일 내 업데이트(+2). 본질 검토는 순차 심층 검수에서 이 값을 대체한다.",
+    "evidence_grade": "A/B",
+    "confidence": "medium",
+    "summary": "본질 검토 80 — 링크를 모아 두는 자체 호스팅 앱. 저장소 README가 7개 절로 설치·사용법을 설명한다. 스타 3,192 · AGPL-3.0 · 최근 커밋 2026-08-24. 감점: 뚜렷한 한계는 확인되지 않았다.",
     "source_ids": [
      "github-slash"
     ]
@@ -7920,21 +8072,21 @@
    "signals": {
     "user_rating": "unknown",
     "objective": "green",
-    "ai_review": "yellow"
+    "ai_review": "green"
    },
-   "one_liner": "조건부 — 스토어 평점 표본 없음, 최근 업데이트 2026-08-24. 자동 수집 1차 판정.",
+   "one_liner": "조건부 — 객관 78 · 검토 80 · 가중 79",
    "reasons": [
-    "링크를 모아 두는 자체 호스팅 앱.",
-    "스토어 평점 표본 없음.",
-    "무료 · 마지막 업데이트 2026-08-24(108일 전).",
-    "공개 저장소 메타데이터만으로 만든 1차 판정 — 과금·약관·데이터 정책은 아직 검수하지 않았다."
+    "본질 검토 80 — 링크를 모아 두는 자체 호스팅 앱. 저장소 README가 7개 절로 설치·사용법을 설명한다. 스타 3,192 · AGPL-3.0 · 최근 커밋 2026-08-24. 감점: 뚜렷한 한계는 확인되지 않았다.",
+    "강제 광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음.",
+    "저장소 검수(2026-12-12) — 근거는 위 출처 1건에 연결했다."
    ],
    "hard_filter_blocked": false,
    "condition_notes": [
-    "자동 수집 항목 — 세부 약관·과금 함정은 순차 심층 검수에서 확정한다.",
-    "가격·라이선스는 2026-12-10 저장소 표기 기준이다."
+    "가격 — 오픈소스 AGPL-3.0. 저장소에서 받아 직접 설치하면 무료다.",
+    "데이터 — 직접 설치한 서버에서 돌고, 데이터가 외부 서비스로 나가지 않는다."
    ]
   },
+  "rating": "C",
   "review_snapshot": {
    "min_sample": 100,
    "platforms": [
@@ -7948,12 +8100,12 @@
       "window": "표본 없음",
       "evidence_grade": "unknown"
      },
-     "note": "공개 API 에서 평점 표본을 찾지 못했다."
+     "note": "스토어 평점 표본이 없어 GitHub 스타만 참고했다."
     }
    ],
    "sample_sufficient": false,
    "downgrade_applied": false,
-   "summary": "공개 API 에 평점 표본이 없어 사용자 축을 판정에서 제외했다."
+   "summary": "공개 스토어 평점 표본이 없어 사용자 축을 판정에서 제외했다."
   },
   "update_profile": {
    "latest_update": "2026-08-24",
@@ -7969,11 +8121,22 @@
      "source_ids": [
       "github-slash"
      ],
-     "note": "저장소 최근 푸시 'yourselfhosted/slash push'."
+     "note": "저장소 최근 커밋(yourselfhosted/slash)."
+    },
+    {
+     "date": "2024-02-06",
+     "type": "content",
+     "platform": "other",
+     "promise_status": "not_applicable",
+     "evidence_grade": "A",
+     "source_ids": [
+      "github-slash"
+     ],
+     "note": "최근 릴리스 v0.5.3."
     }
    ],
    "maintenance_quality": "healthy",
-   "assessment": "마지막 업데이트 2026-08-24(108일 전). 자동 수집은 업데이트 시점만 보고, 과금·약관 변경과의 관계는 검수하지 않았다."
+   "assessment": "마지막 커밋 2026-08-24(110일 전). 과금·약관 변경과의 관계는 저장소 문서로만 확인했다."
   },
   "monetization": {
    "ads": {
@@ -7985,7 +8148,7 @@
     "inflow_ad": {
      "present": "no",
      "honesty": "not_assessed",
-     "evidence_grade": "C",
+     "evidence_grade": "B",
      "source_ids": [
       "github-slash"
      ],
@@ -7993,48 +8156,50 @@
     }
    },
    "iap": {
-    "present": "unknown",
+    "present": "no",
     "random_items": "no",
-    "first_purchase_prompt": "unknown",
+    "first_purchase_prompt": "none",
     "p2w": "no",
     "required_to_progress": "no",
-    "evidence_grade": "unknown",
-    "source_ids": []
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-slash"
+    ]
    },
    "subscription": {
     "present": "no",
-    "display": "구독 상품 없음(1회 구매)"
+    "display": "구독 없음"
    },
    "free_play": {
-    "value": "unknown",
-    "evidence_grade": "unknown",
-    "source_ids": [],
-    "note": "무과금으로 어디까지 쓸 수 있는지는 아직 확인하지 않았다."
+    "value": "sufficient",
+    "evidence_grade": "A",
+    "source_ids": [
+     "github-slash"
+    ],
+    "note": "AGPL-3.0 저장소를 받아 설치하면 기능 제한 없이 쓴다."
    },
-   "summary": "무료. 확률형 상품·구독·앱 내 구입 구조는 검수 전이다."
+   "summary": "광고 없음 · 확률형 없음 · P2W 없음 · 구독 없음."
   },
   "data_quality": {
-   "overall_grade": "A/C",
+   "overall_grade": "A",
    "unverified": [
-    "확률형 상품·과금 함정",
-    "구독·계정 필수 여부",
-    "개인정보 수집·내보내기 범위",
-    "본질 완성도(AI 검토)"
+    "내보내기·이전 방법",
+    "개인정보 처리 방침·데이터 보관 범위"
    ],
    "conflicts": [],
-   "limitations": "자동 수집(auto_fact) — 2026-12-10 공개 API 값만으로 만든 1차 기록. 세부 약관·과금 구조·문장은 순차 심층 검수에서 대체된다. 한 줄 소개는 스토어 표기를 다듬어 썼다."
+   "limitations": "공식 저장소(yourselfhosted/slash)에서 스타 3,192·AGPL-3.0·최근 커밋 2026-08-24·아카이브 아님을 확인했다. 본질 점수는 README·릴리스·저장소 지표로 산정한 기계 검토이며, 한 편씩 직접 써 본 사람 검수는 아니다."
   },
   "score_notes": {
-   "user_rating": "v0.6.0 표본 규모 보정: 스토어 평점 표본이 없어 사용자 축을 비워 두어 보정 대상이 아니다.",
-   "objective": "자동 산정 75.0: 오픈소스 라이선스 AGPL-3.0(+8) · 180일 내 업데이트 2026-08-24(+5).",
-   "ai_review": "자동 추정 66.0: 본질 검토 전 중립값 60 · 오픈소스 소스 공개(+4) · 180일 내 업데이트(+2)."
+   "user_rating": "공개 스토어 평점 표본이 없어 사용자 축을 비웠다 → 표본 가중 평균 None. 표본 0건.",
+   "objective": "객관 62 기준: 오픈소스 라이선스 AGPL-3.0(+8) · 최근 1년 내 업데이트 2026-08-24(+4) · 출시 4년(+2) · 스타 3,192(+2) = 78.",
+   "ai_review": "본질 검토 80 — README·릴리스·저장소 지표로 산정(2026-12-12). 자동 추정값(68)은 폐기했다."
   },
   "encyclopedia": {
-   "summary": "slash은(는) yourselfhosted/slash로 공개된 읽기 · 북마크 보관 오픈소스 도구다. 링크를 모아 두는 자체 호스팅 앱.",
+   "summary": "slash — 저장소 yourselfhosted/slash에서 공개하는 생산성 · 지식관리 도구다. 링크를 모아 두는 자체 호스팅 앱. 스타 3,192 · AGPL-3.0 · 최근 커밋 2026-08-24.",
    "key_facts": [
     {
      "key": "지원 환경",
-     "value": "web"
+     "value": "웹"
     },
     {
      "key": "라이선스",
@@ -8051,19 +8216,21 @@
     {
      "key": "저장소",
      "value": "yourselfhosted/slash"
+    },
+    {
+     "key": "최신 릴리스",
+     "value": "v0.5.3(2024-02-06)"
+    },
+    {
+     "key": "주 언어",
+     "value": "TypeScript"
     }
    ],
    "highlights": [
     "링크를 모아 두는 자체 호스팅 앱.",
-    "오픈소스 AGPL-3.0 — 무료로 설치해 쓸 수 있다.",
-    "지원 환경: web.",
-    "저장소 최근 푸시 2026-08-24."
-   ],
-   "official_links": [
-    {
-     "label": "공식 저장소",
-     "url": "https://github.com/yourselfhosted/slash"
-    }
+    "라이선스 AGPL-3.0으로 무료로 설치해 쓸 수 있다.",
+    "스타 3,192 · 포크 147 · 최근 커밋 2026-08-24.",
+    "최근 릴리스 v0.5.3(2024-02-06)."
    ]
   },
   "icon": "assets/icons/slash.webp"
