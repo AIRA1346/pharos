@@ -903,7 +903,7 @@ const M = {
     '완결성·접근성은 객관 축에만 두어 같은 사실을 두 번 깎지 않습니다. 확인하지 못한 것은 지어내지 않고 <code>unverified</code> 로 남기며, 출처는 Wikidata(등급 B)와 매칭되지 않은 작품의 파로스 자체 기록(등급 C)입니다.',
     'Completion and access live only on the objective axis, so the same fact is never deducted twice. What we could not verify is never invented — it stays <code>unverified</code> — and sources are Wikidata (grade B) or, for unmatched works, the Pharos internal record (grade C).',
   ],
-  /* v3.81 — 첫 화면 상단에 있던 `기준 v1.2.0 · 20,495건 · 비교군 101` 알약을 없애고, 그 정보를 방법론·정보 모달 맨 위에 모은다. */
+  /* v3.81 — 첫 화면 상단에 있던 `기준 · 총수 · 비교군` 알약을 없애고, 그 정보를 방법론·정보 모달 맨 위에 모은다(총수는 하드코딩하지 않고 데이터에서 센다). */
   'method.info.app': ['앱 버전', 'App version'],
   'method.info.criteria': ['평가 기준', 'Criteria'],
   'method.info.schema': ['데이터 스키마', 'Data schema'],
