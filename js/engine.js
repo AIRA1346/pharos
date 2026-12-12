@@ -1,4 +1,4 @@
-import { t, labeled, nfmt } from './i18n.js?v=3.95';
+import { t, labeled, nfmt } from './i18n.js?v=3.96';
 
 /**
  * Pharos 계산 엔진
@@ -500,11 +500,11 @@ export function evaluateTier(item, tier, settings) {
     rule = '1c';
   }
 
-  // ⑧ v3.87 게임 — 과금의 '존재'가 아니라 '강제성'으로 내린다. 필수 결제·P2W 신고·필수 구독은
-  //    거름이 아니라 '조건부'다(선택형 시즌 패스·확률형 optional 은 감점하지 않는다).
+  // ⑧ v3.87·v2.5.0 게임 — 과금의 '존재'가 아니라 '강제성'으로 내린다. 필수 결제·필수 구독은
+  //    거름이 아니라 '조건부'다. 선택형 P2W(경쟁·랭킹·엔드 수집)는 상한도 감점도 걸지 않는다 —
+  //    P2W 벽(core)은 하드 필터에서 이미 거름으로 잡히므로 여기서 다시 조건부로 내리지 않는다.
   if (item?.domain === 'game' && verdict !== 'avoid'
       && (flagValue(item, 'iap_required_to_progress') === 'yes'
-        || flagValue(item, 'p2w') === 'yes'
         || flagValue(item, 'subscription_required') === 'yes')) {
     verdict = 'conditional';
     rule = '1g';

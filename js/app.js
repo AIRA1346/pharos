@@ -14,17 +14,17 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=3.95';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=3.95';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=3.95';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=3.95';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=3.95';
-import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=3.95';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=3.95';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=3.95';
-import { hydrateIcons, setIcon } from './icons.js?v=3.95';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=3.95';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=3.95';
+import * as engine from './engine.js?v=3.96';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=3.96';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=3.96';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=3.96';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=3.96';
+import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=3.96';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=3.96';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=3.96';
+import { hydrateIcons, setIcon } from './icons.js?v=3.96';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=3.96';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=3.96';
 
 document.getElementById('bootNote')?.remove();
 

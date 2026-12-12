@@ -23,11 +23,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=3.95';
-import { icon } from './icons.js?v=3.95';
-import * as engine from './engine.js?v=3.95';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.95';
-import { searchRecords } from './data.js?v=3.95';
+import { t } from './i18n.js?v=3.96';
+import { icon } from './icons.js?v=3.96';
+import * as engine from './engine.js?v=3.96';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=3.96';
+import { searchRecords } from './data.js?v=3.96';
 
 /* ------------------------------------------------------------------ 상태 */
 
