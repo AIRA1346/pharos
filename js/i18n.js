@@ -818,8 +818,8 @@ const M = {
     'Pharos — a lighthouse for your next goal',
   ],
   'meta.ogDescription': [
-    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 44,154종을 사전처럼 찾아보는 도감은 상단 모드에서.',
-    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all 44,154 entries like an encyclopedia.',
+    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 44,151종을 사전처럼 찾아보는 도감은 상단 모드에서.',
+    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all 44,151 entries like an encyclopedia.',
   ],
 
   /* 판정 규칙 전문(방법론·계산 과정) */
