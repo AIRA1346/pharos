@@ -1586,7 +1586,7 @@
  },
  "x-pharos": {
   "schema_version": "0.4.0",
-  "app_version": "v3.99",
+  "app_version": "v4.00",
   "criteria_version": "v2.5.0",
   "criteria_doc": "docs/rating-v2.md",
   "client": {
@@ -1657,9 +1657,12 @@
       "en.wikipedia.org",
       "musicbrainz.org",
       "coverartarchive.org",
-      "openlibrary.org"
+      "openlibrary.org",
+      "ja.wikipedia.org",
+      "commons.wikimedia.org",
+      "upload.wikimedia.org"
      ],
-     "extra_hosts_note": "v3.86 — 음악은 크레딧·길이·발매 표기를 위키백과 인포박스로 확인한다. v3.92 — 음악 사전(music-archive)은 MusicBrainz(CC0)를 쓴다. v3.97 — 도서 서지는 Open Library(공개 서지 API)에서 읽고, 책 표지도 Open Library 표지 저장소에서 받는다. 커버 아트 아카이브는 v3.97 부터 '이미지 존재 여부'만이 아니라 앨범 커버 그림 자체를 받아 쓴다(아래 cover_images). 평점·순위·가사 DB는 여전히 금지다.",
+     "extra_hosts_note": "v3.86 — 음악은 크레딧·길이·발매 표기를 위키백과 인포박스로 확인한다. v3.92 — 음악 사전(music-archive)은 MusicBrainz(CC0)를 쓴다. v3.97 — 도서 서지는 Open Library(공개 서지 API)에서 읽고, 책 표지도 Open Library 표지 저장소에서 받는다. 커버 아트 아카이브는 v3.97 부터 '이미지 존재 여부'만이 아니라 앨범 커버 그림 자체를 받아 쓴다(아래 cover_images). 평점·순위·가사 DB는 여전히 금지다. v4.00 — 애니·만화 확장(2026-12-13)은 ja.wikipedia.org(일본어 표기 대조)와 Wikimedia Commons(자유 라이선스 표지 6장, upload.wikimedia.org)를 쓴다. 두 호스트를 extra_hosts 에 넣는다 — 위키백과·Commons 는 평점·판매 자료가 아니라 서지·표지 원본이다.",
      "cover_images": {
       "version": "v1.0.0",
       "note": "표지·커버는 판정 자료가 아니라 알아보기용 이미지다. 원본 URL·규격·수집일은 assets/icons/manifest.json 에 파일 단위로 남기고, 원본 출처는 항목의 sources 에도 함께 적는다.",
@@ -1675,13 +1678,20 @@
         "what": "앨범 커버",
         "basis": "Cover Art Archive(MusicBrainz·Internet Archive 공동) — release-group front-500. 이 아카이브는 이미지에 라이선스를 부여하지 않고 '각자 책임 아래 사용'으로 공개하며, 권리자가 요청하면 Internet Archive 가 내린다.",
         "size": "320×320 webp"
+       },
+       {
+        "host": "upload.wikimedia.org",
+        "what": "만화 표지",
+        "basis": "Wikimedia Commons — Wikidata P18 중 자유 라이선스(CC0·PD·CC BY-SA 4.0) 6장만 192×192 webp 로 줄여 받았다(2026-12-13). 라이선스·저작자·원본 크기는 assets/icons/manifest.json 에 파일 단위로 남긴다. 일본 만화 표지는 Commons 에 거의 없어(저작권) 이번 799종 중 6종만 아이콘이 있고 나머지는 이니셜 배지다.",
+        "size": "192×192 webp"
        }
       ],
       "rights": "표지·커버의 권리는 각 출판사·음반사·권리자에게 있다. 파로스는 작품을 알아보게 하는 용도로만 크기를 줄여 쓰고, 판매·재배포·인쇄물에 쓰지 않는다. 권리자의 삭제 요청이 오면 해당 파일·manifest 항목·항목의 icon 필드를 함께 지우고 카드는 이름 이니셜 배지로 돌아간다.",
       "not_used": [
        "알라딘·교보문고·예스24 표지(약관·저작권)",
        "AniList·MyAnimeList·Letterboxd·TMDB 포스터",
-       "Goodreads 표지"
+       "Goodreads 표지",
+       "Commons 에 없는 만화 표지의 임의 수집(출판사·서점 이미지)"
       ]
      },
      "unmatched": {
