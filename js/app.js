@@ -14,17 +14,17 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=4.02';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.02';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.02';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=4.02';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.02';
-import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=4.02';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=4.02';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.02';
-import { hydrateIcons, setIcon } from './icons.js?v=4.02';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.02';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.02';
+import * as engine from './engine.js?v=4.03';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.03';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.03';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PLAT_IDS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, pct, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, toggleTheme, writeStore } from './state.js?v=4.03';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.03';
+import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=4.03';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=4.03';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.03';
+import { hydrateIcons, setIcon } from './icons.js?v=4.03';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.03';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.03';
 
 document.getElementById('bootNote')?.remove();
 
@@ -158,6 +158,9 @@ function legacyMediaTarget(params) {
 function parseUrl() {
   const params = new URLSearchParams(location.search);
   const route = { view: 'home', domain: null, category: null, arena: null, item: null, compare: [], items: null };
+  // v4.03 — 플랫폼 필터는 도감·추천 공통 상태다. 주소에 없으면 '전체'로 돌아간다.
+  const platParam = params.get('plat');
+  state.plat = PLAT_IDS.includes(platParam) ? platParam : 'all';
   const tab = params.get('tab');
   const modeParam = params.get('mode') || params.get('view');
   const domainParam = params.get('domain');
@@ -235,7 +238,7 @@ function parseUrl() {
     const price = params.get('lh_price');
     if (price === 'free' || price === 'all') state.lh.filters.price = price;
     const platform = params.get('lh_platform');
-    if (platform === 'pc' || platform === 'mobile' || platform === 'all') state.lh.filters.platform = platform;
+    if (platform === 'pc' || platform === 'mobile' || platform === 'console' || platform === 'all') state.lh.filters.platform = platform;
     const difficulty = params.get('lh_diff');
     if (['chill', 'normal', 'hardcore', 'all'].includes(difficulty)) state.lh.filters.difficulty = difficulty;
   } else if (wantsCatalog || wantsRecommend) {
@@ -362,6 +365,8 @@ function urlForRoute() {
     params.set('mode', 'encyclopedia');
     // 도감의 '전체'는 domain=all 로 남긴다 — 빈 domain 은 기본 분야(게임)로 돌아오기 때문이다.
     params.set('domain', route.domain || 'all');
+    // v4.03 — 플랫폼 필터는 게임·앱·AI 도구에서만 주소에 남긴다(창작물은 칩이 없다).
+    if (state.plat !== 'all' && platSupported(route.domain)) params.set('plat', state.plat);
     if (state.enc.q.trim()) params.set('q', state.enc.q.trim());
     if (state.enc.sort !== ENC_DEFAULT_SORT) params.set('sort', state.enc.sort);
     const on = ENC_FILTERS.filter((key) => state.enc.filters[key]);
@@ -374,6 +379,8 @@ function urlForRoute() {
     params.set('domain', 'catalog');
   } else if (route.domain) {
     params.set('domain', route.domain);
+    // v4.03 — 추천의 분야·비교군 목록도 같은 플랫폼 필터를 주소에 남긴다.
+    if (state.plat !== 'all' && platSupported(route.domain)) params.set('plat', state.plat);
     if (route.category && !route.arena) params.set('category', route.category);
     if (route.arena) {
       params.set('arena', route.arena);
@@ -425,6 +432,9 @@ export async function render({ replace = false } = {}) {
     }
     if (seq !== renderSeq) return;
   }
+  // v4.03 — 창작물(영화·애니·만화·음악·드라마·도서)로 옮기면 플랫폼 필터를 푼다.
+  //   숨은 칩이 다음 게임 화면에서 되살아나지 않게 상태도 함께 되돌린다.
+  if (state.route.domain && !platSupported(state.route.domain)) state.plat = 'all';
   syncUrl(replace || state.route.item ? 'replace' : 'push');
   renderDomainTabs();
   renderDomainFilter();
@@ -1412,6 +1422,14 @@ async function onClick(event) {
       return goRecommend(null);
     }
     if (kind === 'enc-domain') return goEncyclopedia(action.dataset.domain || null);
+    if (kind === 'plat') {
+      event.preventDefault();
+      const next = action.dataset.plat || 'all';
+      state.plat = PLAT_IDS.includes(next) ? next : 'all';
+      state.enc.limit = ENC_PAGE;
+      render({ replace: true });
+      return;
+    }
     if (kind === 'enc-genre') {
       event.preventDefault();
       const next = action.dataset.genre || null;

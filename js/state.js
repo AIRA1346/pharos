@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=4.02';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.02';
+import * as engine from './engine.js?v=4.03';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.03';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -59,6 +59,43 @@ export const SORT_KEYS = ['score', 'score-asc', 'risk', 'name'];
 // v3.75 — `pharos`(파로스 평가순): 판정(🟢→🟡→🔴) → 표시 점수 → 근거 등급 순.
 //   기본값은 그대로 `scale`(인기·규모순)이고, 선택지로만 더한다.
 export const ENC_SORTS = ['scale', 'pharos', 'book', 'name', 'newest'];
+
+/* v4.03 — 플랫폼 필터(도감·추천 공통). 게임·앱·AI 도구의 플랫폼 계열만 다룬다.
+   `nomobile` 은 '모바일 제외' = 전체 − 모바일(칩 하나로 끝내려고 계산값으로 둔다). */
+export const PLAT_IDS = ['all', 'pc', 'mobile', 'console', 'nomobile'];
+/** 플랫폼 필터를 쓰는 분야 — 창작물은 감상 경로가 플랫폼이 아니라 칩을 숨긴다. */
+export const PLAT_DOMAINS = ['game', 'app', 'ai'];
+export const platSupported = (domain) => PLAT_DOMAINS.includes(domain);
+/** 그 분야에서 의미 있는 플랫폼 칩 — 앱·AI 에는 콘솔 판본이 없으므로 콘솔 칩을 숨긴다. */
+export const platKeysFor = (domain) => (domain === 'game' ? PLAT_IDS : PLAT_IDS.filter((key) => key !== 'console'));
+export const platLabel = (key) => t(`plat.${key}`);
+
+/**
+ * 레코드가 플랫폼 계열에 맞는가. 저장 platforms 는 계열 표기(pc·mobile·console)이고,
+ * 비교군 상세 항목은 원본 표기(steam·android·console …)다 — 둘 다 받는다.
+ */
+export const platMatches = (item, plat) => {
+  if (!plat || plat === 'all') return true;
+  const domain = item?.domain;
+  if (domain && !platSupported(domain)) return true;
+  const families = platformFamiliesOf(item);
+  if (plat === 'nomobile') return !families.includes('mobile');
+  return families.includes(plat);
+};
+
+/** 원본 platforms → 계열. 인덱스 레코드는 이미 계열이지만 원본 값도 같은 함수로 받는다. */
+export function platformFamiliesOf(item) {
+  const stored = Array.isArray(item?.platforms) ? item.platforms : [];
+  const low = stored.map((p) => String(p).toLowerCase());
+  const out = [];
+  const pcKeys = ['pc', 'steam', 'windows', 'macos', 'linux'];
+  // 앱·AI 의 GitHub 발 `other`(데스크톱·셀프호스트)와 `web`(브라우저)은 PC 계열로 본다(v4.03).
+  const extra = item?.domain === 'app' || item?.domain === 'ai' ? ['other', 'web'] : [];
+  if (low.some((p) => pcKeys.includes(p) || extra.includes(p))) out.push('pc');
+  if (low.some((p) => p === 'mobile' || p === 'android' || p === 'ios')) out.push('mobile');
+  if (low.includes('console')) out.push('console');
+  return out;
+}
 // v3.58 — 도감 기본 정렬은 '인기·규모순'. '사전 등재 우선' 은 알파벳 특수문자 작품(.hack//G.U. …)을
 // 맨 앞에 세워 첫 화면이 "꼬마 작품" 으로 보이던 문제가 있어 선택지로만 남긴다.
 export const ENC_DEFAULT_SORT = 'scale';
@@ -93,6 +130,8 @@ export const state = {
   route: { view: 'home', domain: null, category: null, arena: null, item: null, compare: [], items: null },
   query: '',
   sort: 'score',
+  /** v4.03 — 플랫폼 필터(all·pc·mobile·console·nomobile). 도감과 추천이 같은 값을 쓴다. */
+  plat: 'all',
   showAvoided: true,
   /** 📖 도감 모드 — 검색어·정렬·필터·대분류/비교군·지금까지 그린 장수(더 보기). */
   enc: {

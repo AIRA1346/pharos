@@ -6,12 +6,12 @@
  * 새로고침해도 우회되지 않는다. 목표 데이터는 data/lighthouse-quests.json 을 지연 로딩한다.
  */
 
-import * as engine from './engine.js?v=4.02';
-import { t, getLang } from './i18n.js?v=4.02';
-import { $, LS, displayName, esc, iconHtml, indexReady, indexRecords, locale, num, readStore, recordById, state, writeStore } from './state.js?v=4.02';
-import { showDetail } from './detail.js?v=4.02';
-import { loadSearchIndex } from './data.js?v=4.02';
-import { syncUrl, toast } from './app.js?v=4.02';
+import * as engine from './engine.js?v=4.03';
+import { t, getLang } from './i18n.js?v=4.03';
+import { $, LS, displayName, esc, iconHtml, indexReady, indexRecords, locale, num, readStore, recordById, state, writeStore } from './state.js?v=4.03';
+import { showDetail } from './detail.js?v=4.03';
+import { loadSearchIndex } from './data.js?v=4.03';
+import { syncUrl, toast } from './app.js?v=4.03';
 
 const LH_TIERS = [1, 2, 3];
 
@@ -32,8 +32,12 @@ export const LH_REROLL_COOLDOWN_MS = 60 * 1000;
 
 const LH_WORK_DOMAINS = ['game', 'anime', 'movie', 'manga'];
 
-/** 인덱스의 게임 플랫폼 표기(PC·모바일)를 등대 필터와 같은 이름으로 좁힌다. */
-const lhGamePlatforms = (rec) => (Array.isArray(rec?.platforms) ? rec.platforms.filter((p) => p === 'pc' || p === 'mobile') : []);
+/** 인덱스의 게임 플랫폼 표기(PC·모바일·콘솔)를 등대 필터와 같은 이름으로 좁힌다. */
+const LH_GAME_PLATFORMS = ['pc', 'mobile', 'console'];
+const lhGamePlatforms = (rec) =>
+  Array.isArray(rec?.platforms) ? rec.platforms.filter((p) => LH_GAME_PLATFORMS.includes(p)) : [];
+/** 플랫폼 값 → 화면 라벨. */
+const lhPlatformLabel = (p) => (p === 'pc' ? 'PC' : p === 'console' ? t('lh.opt.console') : t('lh.opt.mobile'));
 
 /** 서약·분야 화면의 단계 표식 — 조건 단계(1~3)와 숫자를 섞지 않으려고 문자열로 둔다. */
 export const LH_PLEDGE = 'pledge';
@@ -126,7 +130,8 @@ function lhEasterEntry(rec) {
     id: rec.id,
     category: rec.domain,
     free_to_play: rec.domain === 'game' ? Boolean(rec.free) : null,
-    platforms: platforms.length ? platforms : (rec.domain === 'game' ? ['pc'] : []),
+    // v4.03 — 플랫폼을 모르는 작품을 'PC'로 채우지 않는다(콘솔 전용이 PC로 보이던 버그).
+    platforms,
     quests: [],
     badge: rec.verdict === 'recommend' ? 'recommend' : 'caution',
     why: '',
@@ -161,7 +166,7 @@ function lhLoadState() {
   const filters = raw.filters || {};
   if (LH_CATEGORIES.includes(filters.category)) state.lh.filters.category = filters.category;
   if (filters.price === 'free' || filters.price === 'all') state.lh.filters.price = filters.price;
-  if (['pc', 'mobile', 'all'].includes(filters.platform)) state.lh.filters.platform = filters.platform;
+  if (['pc', 'mobile', 'console', 'all'].includes(filters.platform)) state.lh.filters.platform = filters.platform;
   if (filters.tier !== undefined) state.lh.filters.tier = lhTierValue(filters.tier, state.lh.filters.tier);
   if (LH_DIFFICULTIES.includes(filters.difficulty)) state.lh.filters.difficulty = filters.difficulty;
   if (Array.isArray(raw.history)) {
@@ -208,7 +213,7 @@ function lhLoadState() {
       filters: {
         category: LH_CATEGORIES.includes(current.filters?.category) ? current.filters.category : null,
         price: current.filters?.price === 'free' ? 'free' : 'all',
-        platform: ['pc', 'mobile'].includes(current.filters?.platform) ? current.filters.platform : 'all',
+        platform: ['pc', 'mobile', 'console'].includes(current.filters?.platform) ? current.filters.platform : 'all',
         tier: lhTierValue(current.filters?.tier, Number(current.tier)),
         difficulty: LH_DIFFICULTIES.includes(current.filters?.difficulty) ? current.filters.difficulty : 'all',
       },
@@ -418,7 +423,7 @@ export function lhPick(group, value) {
     if (value === 'all') state.lh.filters.tier = 'all';
     else if (LH_TIERS.includes(Number(value))) state.lh.filters.tier = Number(value);
     else return;
-  } else if (group === 'platform' && ['all', 'pc', 'mobile'].includes(value)) {
+  } else if (group === 'platform' && ['all', 'pc', 'mobile', 'console'].includes(value)) {
     state.lh.filters.platform = value;
   } else if (group === 'price' && ['all', 'free'].includes(value)) {
     state.lh.filters.price = value;
@@ -868,10 +873,11 @@ function lhPlatformPanelHtml() {
   const { platform, price } = state.lh.filters;
   return `
     <h1 class="lh-q" tabindex="-1">${esc(t('lh.q.platform'))}</h1>
-    <div class="lh-choices" role="radiogroup" aria-label="${esc(t('lh.q.platform'))}">
+    <div class="lh-choices lh-choices--plat" role="radiogroup" aria-label="${esc(t('lh.q.platform'))}">
       ${lhChoiceButton({ group: 'platform', value: 'all', label: t('lh.any.label'), sub: t('lh.opt.allSub'), active: platform === 'all' })}
       ${lhChoiceButton({ group: 'platform', value: 'pc', label: 'PC', sub: t('lh.opt.pcSub'), active: platform === 'pc' })}
       ${lhChoiceButton({ group: 'platform', value: 'mobile', label: t('lh.opt.mobile'), sub: t('lh.opt.mobileSub'), active: platform === 'mobile' })}
+      ${lhChoiceButton({ group: 'platform', value: 'console', label: t('lh.opt.console'), sub: t('lh.opt.consoleSub'), active: platform === 'console' })}
     </div>
     <h2 class="lh-q lh-q--sub">${esc(t('lh.q.price'))}</h2>
     <div class="lh-choices lh-choices--seg" role="radiogroup" aria-label="${esc(t('lh.q.price'))}">
@@ -952,7 +958,7 @@ function lhSummaryText(index) {
   lhFlow().forEach((kind, i) => {
     if (i + 1 >= index) return;
     if (kind === 'platform') {
-      parts.push(platform === 'pc' ? 'PC' : platform === 'mobile' ? t('lh.opt.mobile') : t('lh.sum.platformAll'));
+      parts.push(platform === 'all' ? t('lh.sum.platformAll') : lhPlatformLabel(platform));
       parts.push(price === 'free' ? t('lh.price.free') : t('lh.sum.priceAll'));
     } else if (kind === 'time') {
       const tierMeta = lhTierMeta(tier);
@@ -1024,7 +1030,7 @@ function lhResultHtml() {
     ? (entry.free_to_play ? t('lh.badge.free') : t('lh.badge.paid'))
     : lhMediaStatusChip(rec);
   const platformChip = isGame
-    ? `<span class="lh-chip">${esc(entry.platforms.map((p) => (p === 'pc' ? 'PC' : t('lh.opt.mobile'))).join(' · '))}</span>`
+    ? `<span class="lh-chip">${esc(entry.platforms.map(lhPlatformLabel).join(' · '))}</span>`
     : '';
   const catLabel = state.cat.categoryLabel(rec.category);
   // v3.75 — 상세에 들어가지 않고도 바로 보관·공유할 수 있게 결과 카드 안에 두 버튼을 둔다.

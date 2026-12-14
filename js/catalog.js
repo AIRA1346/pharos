@@ -6,14 +6,14 @@
  * DOM 으로 조립한다. 상세 모달은 detail.js 가 연다.
  */
 
-import * as engine from './engine.js?v=4.02';
-import { searchIntent, searchRecords } from './data.js?v=4.02';
-import { t, labeled, days } from './i18n.js?v=4.02';
-import { $, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.02';
-import { ensureIndex } from './app.js?v=4.02';
-import { icon } from './icons.js?v=4.02';
-import { openDetail } from './detail.js?v=4.02';
-import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.02';
+import * as engine from './engine.js?v=4.03';
+import { searchIntent, searchRecords } from './data.js?v=4.03';
+import { t, labeled, days } from './i18n.js?v=4.03';
+import { $, platKeysFor, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.03';
+import { ensureIndex } from './app.js?v=4.03';
+import { icon } from './icons.js?v=4.03';
+import { openDetail } from './detail.js?v=4.03';
+import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.03';
 
 /* v3.56 — 등대 탭 아이콘. v3.67 부터 세 축(등대·추천·도감)의 아이콘을 js/icons.js 한 곳에서
    같은 규격(24×24 · stroke 1.9 · currentColor)으로 관리한다. */
@@ -443,12 +443,14 @@ function pickTileHtml(rec) {
 /** 장르 한 블록 — 장르 이름(헤더 클릭 = 비교군 이동)과 추천 타일 줄. */
 function genreBlockHtml(arena, options = {}) {
   const stat = (state.core.index?.arena_stats || state.core.summary?.arena_stats || {})[arena.id];
-  const picks = arenaPickRecords(arena.id, options.limit ?? 4);
+  // v4.03 — 플랫폼 칩이 켜져 있으면 대표 타일도 그 계열 작품만 남기고, 건수도 그 계열로 센다.
+  const plat = options.plat && options.plat !== 'all' ? options.plat : null;
+  const picks = arenaPickRecords(arena.id, options.limit ?? 4).filter((rec) => !plat || platMatches(rec, plat));
+  const count = stat ? arenaPlatCount(stat, plat) : picks.length;
   if (!picks.length) {
     // v3.92 — 음악 사전(music-archive)처럼 등급 없이 자동 수록한 서가는 추천 타일이 없다.
     //   그냥 빈 칸으로 사라지면 추천 화면에서 그 서가가 없는 것처럼 보이므로,
     //   "몇 곡이 있는지 + 도감으로 가는 길" 한 줄만 그린다.
-    const count = stat?.count || 0;
     if (!count) return '';
     const cat = state.cat.category(arena.category);
     const kicker = options.kicker
@@ -472,7 +474,6 @@ function genreBlockHtml(arena, options = {}) {
   const kicker = options.kicker
     ? `${state.cat.domainLabel(arena.domain)} · ${cat?.label || arena.category}`
     : cat?.label || arena.category;
-  const count = stat?.count ?? picks.length;
   const go = `data-action="arena" data-domain="${esc(arena.domain)}" data-arena="${esc(arena.id)}"`;
   return `
   <article class="genre-block" data-arena="${esc(arena.id)}">
@@ -603,6 +604,43 @@ export function renderHomeSearch() {
 
 /* ------------------------------------------------------- 도메인·대분류·비교군 */
 
+/* v4.03 — 추천 화면의 플랫폼 칩. 도감과 같은 상태(state.plat)를 쓰고 같은 규격(.enc-*)을 입는다. */
+function platChipsHtml(counts, extraClass = '', domain = 'game') {
+  return `<div class="enc-bar${extraClass ? ` ${extraClass}` : ''}"><div class="enc-plats" role="group" aria-label="${esc(t('plat.aria'))}">${
+    platKeysFor(domain).map((key) => {
+      const on = state.plat === key;
+      return `<button type="button" class="enc-plat-chip${on ? ' is-on' : ''}" data-action="plat" data-plat="${key}"
+        aria-pressed="${on}" title="${esc(t('plat.hint'))}"><span>${esc(platLabel(key))}</span><b>${num(counts?.[key] || 0)}</b></button>`;
+    }).join('')
+  }</div></div>`;
+}
+
+/** 비교군 통계(검색 인덱스·첫 화면 요약)의 플랫폼별 건수를 더해 분야 전체 수를 만든다. */
+function domainPlatCounts(domain) {
+  const stats = state.core.index?.arena_stats || state.core.summary?.arena_stats || {};
+  const counts = { all: 0, pc: 0, mobile: 0, console: 0, nomobile: 0 };
+  for (const arena of state.cat.arenasOf(domain)) {
+    const stat = stats[arena.id];
+    if (!stat) continue;
+    const total = stat.count || 0;
+    const plat = stat.platforms || {};
+    counts.all += total;
+    counts.pc += plat.pc || 0;
+    counts.mobile += plat.mobile || 0;
+    counts.console += plat.console || 0;
+    counts.nomobile += total - (plat.mobile || 0);
+  }
+  return counts;
+}
+
+/** 지금 플랫폼 칩에 맞는 건수 — 비교군 통계가 어떤 플랫폼 계열로 몇 건인지. */
+const arenaPlatCount = (stat, plat) => {
+  if (!stat || !plat || plat === 'all') return stat?.count || 0;
+  const counts = stat.platforms || {};
+  if (plat === 'nomobile') return (stat.count || 0) - (counts.mobile || 0);
+  return counts[plat] || 0;
+};
+
 export function renderDomain() {
   const dom = state.cat.domain(state.route.domain);
   const categories = state.cat.categoriesOf(dom.id);
@@ -610,6 +648,12 @@ export function renderDomain() {
   const pack = state.cat.filterPack(dom.filter_pack);
   const stats = state.core.index?.arena_stats || state.core.summary?.arena_stats || {};
   const total = arenas.reduce((sum, arena) => sum + (stats[arena.id]?.count || 0), 0);
+  // v4.03 — 플랫폼 칩(게임·앱·AI). 고른 계열로 낼 수 없는 장르는 숨기고, 장르 통계·타일도 그 계열로 센다.
+  const platPlaced = platSupported(dom.id) && state.plat !== 'all';
+  const shownArenas = platPlaced
+    ? arenas.filter((arena) => arenaPlatCount(stats[arena.id], state.plat) > 0)
+    : arenas;
+  const platCounts = platSupported(dom.id) ? domainPlatCounts(dom.id) : null;
   $('view').innerHTML = `
   <section class="level">
     ${unifiedSearchFormHtml(' home-search--slim')}
@@ -640,7 +684,8 @@ export function renderDomain() {
           : `<span class="chip chip--muted" title="${esc(t('promise.software.chipTitle'))}">${esc(t('domain.filterPack', { pack: pack?.label || dom.filter_pack }))}</span>`}
       </div>
     </header>
-    <div class="genre-list">${arenas.map((arena) => genreBlockHtml(arena)).join('')}</div>
+    ${platCounts ? platChipsHtml(platCounts, '', dom.id) : ''}
+    <div class="genre-list">${shownArenas.map((arena) => genreBlockHtml(arena, { plat: platPlaced ? state.plat : null })).join('')}</div>
   </section>`;
   wireUnifiedSearch();
 }
@@ -679,6 +724,8 @@ export async function renderArena(seq) {
   const cat = state.cat.category(arena.category);
   const pack = state.cat.filterPack(state.cat.domain(arena.domain)?.filter_pack);
   const promiseMedia = engine.isMediaDomain(arena.domain);
+  // v4.03 — 게임·앱·AI 비교군 목록의 플랫폼 칩(도감과 같은 상태를 쓴다).
+  const platCounts = platSupported(arena.domain) ? arenaPlatCounts(items) : null;
   $('view').innerHTML = `
   <section class="level">
     <header class="level-head level-head--arena">
@@ -707,6 +754,7 @@ export async function renderArena(seq) {
       </div>
       <label class="check-row"><input type="checkbox" id="showAvoided" ${state.showAvoided ? 'checked' : ''} /><span>${esc(t('arena.showAvoided'))}</span></label>
       <span class="panel-hint" id="listCount">${esc(t('arena.listCount'))}</span>
+      ${platCounts ? platChipsHtml(platCounts, 'enc-bar--arena', arena.domain) : ''}
     </div>
     <div id="arenaResults"></div>
   </section>`;
@@ -726,8 +774,20 @@ export async function renderArena(seq) {
   renderArenaResults();
 }
 
+function arenaPlatCounts(items) {
+  const counts = { all: items.length, pc: 0, mobile: 0, console: 0, nomobile: 0 };
+  for (const item of items) {
+    const families = platformFamiliesOf(item);
+    if (families.includes('pc')) counts.pc += 1;
+    if (families.includes('mobile')) counts.mobile += 1;
+    if (families.includes('console')) counts.console += 1;
+    if (!families.includes('mobile')) counts.nomobile += 1;
+  }
+  return counts;
+}
+
 function arenaPool() {
-  const items = state.arenaItems || [];
+  const items = (state.arenaItems || []).filter((item) => platMatches(item, state.plat));
   if (!state.query.trim() || !indexReady()) return items;
   const rows = searchRecords(state.core.index, state.cat, state.query, { intent: false }).map((row) => row.record.id);
   const allowed = new Set(rows.filter((id) => recordById(id)?.arenas.includes(state.route.arena)));
@@ -924,6 +984,15 @@ function cardTagsHtml(view) {
   return tags.join('');
 }
 
+/** v4.03 — 추천 카드 포스터 우하단의 플랫폼 표식. */
+function cardPlatMark(item) {
+  if (!platSupported(item.domain)) return '';
+  const families = platformFamiliesOf(item);
+  if (!families.length) return '';
+  const labels = families.map((key) => platLabel(key));
+  return `<span class="enc-plat" title="${esc(t('plat.markAria', { plats: labels.join(' · ') }))}">${esc(labels.join('·'))}</span>`;
+}
+
 function cardHtml(view) {
   const { item, recordTier, recordEval } = view;
   const pending = view.pending;
@@ -952,7 +1021,7 @@ function cardHtml(view) {
   <article class="card card--${tone}" role="button" tabindex="0" data-item="${esc(item.id)}" data-id="${esc(item.id)}"
            data-rating="${esc(pending ? 'pending' : rating)}"
            aria-label="${esc(`${item.name} — ${aria}`)}">
-    <div class="card-poster"${posterSrc ? ` style="--poster:url('${esc(posterSrc)}')"` : ''}>${iconHtml(item, 'poster')}</div>
+    <div class="card-poster"${posterSrc ? ` style="--poster:url('${esc(posterSrc)}')"` : ''}>${iconHtml(item, 'poster')}${cardPlatMark(item)}</div>
     <header class="card-head">
       <div class="card-name-text">
         <h3>${esc(item.name)}</h3>

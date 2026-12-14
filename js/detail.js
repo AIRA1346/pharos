@@ -9,14 +9,14 @@
  * 이 파일은 조립만 한다. 계산은 engine.js, 문구는 i18n.js, 상태는 state.js.
  */
 
-import * as engine from './engine.js?v=4.02';
-import { t, labeled } from './i18n.js?v=4.02';
-import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=4.02';
-import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=4.02';
-import { render, syncUrl } from './app.js?v=4.02';
-import { icon } from './icons.js?v=4.02';
-import { correctionFormUrl } from './feedback.js?v=4.02';
-import { iconOf, startViewTransition } from './vt.js?v=4.02';
+import * as engine from './engine.js?v=4.03';
+import { t, labeled } from './i18n.js?v=4.03';
+import { $, L, RULE_INDEX, contract, criteriaVersion, esc, iconHtml, num, pct, recordById, safeUrl, settings, state } from './state.js?v=4.03';
+import { computeViews, maintenanceChip, reviewTierChip } from './catalog.js?v=4.03';
+import { render, syncUrl } from './app.js?v=4.03';
+import { icon } from './icons.js?v=4.03';
+import { correctionFormUrl } from './feedback.js?v=4.03';
+import { iconOf, startViewTransition } from './vt.js?v=4.03';
 
 /**
  * 카드(또는 목록 항목)를 눌러 상세를 열 때, 그 카드의 포스터가 모달 아이콘으로 이어지게 한다.
@@ -262,6 +262,18 @@ function sectionProfile(view) {
   const rows = (enc.key_facts || [])
     .filter((row) => row && row.key && row.value != null && String(row.value).trim())
     .map((row) => ({ key: String(row.key), value: String(row.value), note: row.note ? String(row.note) : '' }));
+  // v4.03 — 사전의 플랫폼 줄이 '콘솔'로만 적혔으면, 확인된 기종을 그 자리에 덧붙인다(별도 줄을 만들지 않는다).
+  const models = engine.consoleModels(item);
+  const modelText = models.length > 6
+    ? `${models.slice(0, 6).join(' · ')} ${t('plat.moreModels', { n: models.length - 6 })}`
+    : models.join(' · ');
+  if (models.length) {
+    for (const row of rows) {
+      if (FACT_MATCH.platforms.test(row.key) && row.value.includes('콘솔') && !row.value.includes('(')) {
+        row.value = row.value.replace('콘솔', `콘솔 (${modelText})`);
+      }
+    }
+  }
   const known = rows.slice();
   const has = (concept) => known.some((row) => FACT_MATCH[concept].test(row.key));
   const add = (concept, key, value, note = '') => {
@@ -276,7 +288,7 @@ function sectionProfile(view) {
   add(
     'platforms',
     t(media ? 'media.critRoutes' : 'enc.field.platforms'),
-    (item.platforms || []).map((p) => engine.PLATFORM_LABEL[p] || p).join(' · '),
+    engine.platformListText(item),
   );
   add('price', t('enc.field.price'), view.recordTier?.price?.display || '', view.tierEvals.length > 1 ? t('profile.priceNote') : '');
   if (media) {

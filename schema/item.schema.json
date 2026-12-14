@@ -101,6 +101,16 @@
     "$ref": "#/$defs/platform"
    }
   },
+  "console_platforms": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 12,
+   "uniqueItems": true,
+   "items": {
+    "$ref": "#/$defs/consolePlatform"
+   },
+   "description": "콘솔 세부 기종(v4.03). platforms 에 \"console\" 이 있는 게임에만 쓰는 선택 필드다. 무료 공개 출처(Wikidata P400 — 폐기 표시된 주장 제외 · 위키백과)로 확인된 기종만 넣고, 확인하지 못한 작품은 이 필드를 두지 않아 화면에 일반 \"콘솔\"로만 나온다. 화면 필터는 여전히 \"콘솔\" 하나이고, 이 값은 작품 상세 카드의 기종 표기에만 쓴다."
+  },
   "developer": {
    "type": "string"
   },
@@ -1582,11 +1592,42 @@
      "maximum": 100
     }
    }
+  },
+  "consolePlatform": {
+   "type": "string",
+   "enum": [
+    "switch",
+    "switch2",
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "ps1",
+    "psp",
+    "vita",
+    "xbox-series",
+    "xbox-one",
+    "xbox-360",
+    "xbox",
+    "wii-u",
+    "wii",
+    "gamecube",
+    "n64",
+    "snes",
+    "nes",
+    "3ds",
+    "ds",
+    "gba",
+    "gameboy",
+    "dreamcast",
+    "saturn"
+   ],
+   "description": "콘솔 기종 코드 — switch(Nintendo Switch) · switch2 · ps5~ps1(PlayStation 세대) · psp · vita · xbox-series · xbox-one · xbox-360 · xbox · wii-u · wii · gamecube · n64 · snes · nes · 3ds · ds · gba · gameboy · dreamcast · saturn."
   }
  },
  "x-pharos": {
   "schema_version": "0.4.0",
-  "app_version": "v4.02",
+  "app_version": "v4.03",
   "criteria_version": "v2.5.0",
   "criteria_doc": "docs/rating-v2.md",
   "client": {

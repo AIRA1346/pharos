@@ -2022,7 +2022,7 @@ table.data td.tier-name { font-weight: 700; color: var(--ink); }
 
 /* ------------------------------------------------------ 도메인·대분류 화면 */
 
-.level { display: grid; gap: 20px; }
+.level { display: grid; gap: 20px; min-width: 0; }
 .level-head { padding: 8px 0 2px; }
 .level-head h1 { font-size: clamp(22px, 2.8vw, 30px); }
 .level-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
@@ -3961,6 +3961,8 @@ html[data-theme="light"] .lh-pledge-rune img {
 .lh-choices.lh-choices--seg > :first-child { grid-column: auto; }
 .lh-choices--tiers { grid-template-columns: minmax(0, 1fr); }
 .lh-choices--diff { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* v4.03 — 플랫폼 답 네 장: 상관없이(한 줄) · PC | 모바일 · 콘솔(한 줄). */
+.lh-choices--plat > :last-child { grid-column: 1 / -1; }
 .lh-cat,
 .lh-choice {
   display: grid;
@@ -4303,6 +4305,7 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 /* ------------------------------------------------------------ 검색·정렬·필터 */
 
 .enc-toolbar {
+  min-width: 0;
   position: sticky;
   top: 36px;
   z-index: 6;
@@ -4362,6 +4365,33 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 .enc-toolbar .select-label { display: none; }
 .enc-toolbar .select-row select { height: 32px; padding: 0 8px; font-size: 12px; border-radius: 9px; }
 .enc-filters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+/* v4.03 — 필터 + 플랫폼 칩을 한 줄에 둔다. 모바일에서는 이 줄만 가로로 스크롤되어 상단 높이가 늘지 않는다. */
+.enc-bar { display: flex; align-items: center; gap: 4px; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.enc-bar::-webkit-scrollbar { display: none; }
+.enc-bar .enc-filters { flex: none; flex-wrap: nowrap; }
+.enc-bar--arena { flex: 1 1 100%; margin-top: 2px; }
+.enc-plats { display: flex; align-items: center; gap: 4px; flex: none; }
+.enc-plat-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.enc-plat-chip b { font-family: var(--mono); font-size: 9.5px; font-weight: 600; color: var(--unknown); }
+.enc-plat-chip:hover { color: var(--ink); border-color: var(--line-strong); }
+.enc-plat-chip:focus-visible { outline: 2px solid var(--sea); outline-offset: 1px; }
+.enc-plat-chip.is-on { color: var(--beam); border-color: var(--beam); background: var(--beam-soft); }
+.enc-plat-chip.is-on b { color: var(--beam); }
 .enc-filter {
   display: inline-flex;
   align-items: center;
@@ -4378,7 +4408,18 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 .enc-filter:hover { color: var(--ink); border-color: var(--line-strong); }
 .enc-filter:has(input:checked) { color: var(--beam); border-color: var(--beam); background: var(--beam-soft); }
 .enc-filter input { accent-color: var(--beam); margin: 0; width: 12px; height: 12px; }
-.enc-count { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.enc-count {
+  position: sticky;
+  right: 0;
+  margin-left: auto;
+  flex: none;
+  padding-left: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  background: var(--panel-solid);
+}
 
 /* ------------------------------------------------------ 장르·비교군 칩 바 */
 
@@ -4442,6 +4483,7 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 
 /* 카드의 주인공 — 정사각 포스터. 이미지가 없으면 이름 첫 글자 배지가 그 자리를 지킨다. */
 .item-icon--poster {
+  position: relative;
   display: grid;
   flex: none;
   width: 100%;
@@ -4464,6 +4506,25 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 }
 html[data-theme="light"] .item-icon--poster { box-shadow: 0 1px 3px rgba(20, 32, 44, 0.14); }
 html[data-theme="light"] .enc-card:hover .item-icon--poster { box-shadow: 0 6px 16px rgba(20, 32, 44, 0.18); }
+
+/* v4.03 — 카드 포스터 우하단의 플랫폼 표식(PC·모바일·콘솔). */
+.enc-plat {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 1;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(8, 12, 18, 0.74);
+  color: #e8eef6;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html[data-theme="light"] .enc-plat { background: rgba(255, 255, 255, 0.86); color: #1b2733; box-shadow: 0 1px 2px rgba(20, 32, 44, 0.18); }
 
 /* 완결된 작품만 포스터 좌상단에 아주 작게 — 배지를 더 얹지 않는다. */
 .enc-done-chip {
@@ -4640,6 +4701,10 @@ html[data-theme="light"] .enc-grade {
   .enc-toolbar .select-row select { width: 100%; }
   .enc-filters { flex: 0 1 auto; gap: 3px; }
   .enc-filter { height: 26px; padding: 0 8px; font-size: 11px; }
+  .enc-bar { flex: 1 1 100%; width: 100%; min-width: 0; gap: 3px; }
+  .enc-plat-chip { height: 26px; padding: 0 8px; font-size: 11px; }
+  .enc-plat-chip b { font-size: 9px; }
+  .enc-plat { right: 3px; bottom: 3px; padding: 0 4px; font-size: 8.5px; }
   .enc-count { margin-left: auto; }
   .enc-genre { height: 25px; padding: 0 9px; font-size: 11px; }
   .enc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 7px; }

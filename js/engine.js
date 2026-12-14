@@ -1,4 +1,4 @@
-import { t, labeled, nfmt } from './i18n.js?v=4.02';
+import { t, labeled, nfmt } from './i18n.js?v=4.03';
 
 /**
  * Pharos 계산 엔진
@@ -165,6 +165,57 @@ export const PLATFORM_LABEL = {
   get streaming() { return t('platform.streaming'); },
   get print() { return t('platform.print'); },
 };
+
+/* v4.03 — 콘솔 세부 기종 표기. 고유명이라 언어와 무관하게 같은 이름을 쓴다. */
+export const CONSOLE_LABEL = {
+  switch: 'Switch',
+  'switch2': 'Switch 2',
+  ps5: 'PS5',
+  ps4: 'PS4',
+  ps3: 'PS3',
+  ps2: 'PS2',
+  ps1: 'PS1',
+  psp: 'PSP',
+  vita: 'PS Vita',
+  'xbox-series': 'Xbox Series',
+  'xbox-one': 'Xbox One',
+  'xbox-360': 'Xbox 360',
+  xbox: 'Xbox',
+  'wii-u': 'Wii U',
+  wii: 'Wii',
+  gamecube: 'GameCube',
+  n64: 'N64',
+  snes: 'SNES',
+  nes: 'NES',
+  '3ds': '3DS',
+  ds: 'DS',
+  gba: 'GBA',
+  gameboy: 'Game Boy',
+  dreamcast: 'Dreamcast',
+  saturn: 'Saturn',
+};
+
+/** 콘솔 기종 목록 — 데이터에 확인된 기종만(없으면 빈 배열). */
+export const consoleModels = (item) => (item?.console_platforms || []).map((key) => CONSOLE_LABEL[key] || key);
+
+/**
+ * 작품의 플랫폼 표기 한 줄. platforms 를 라벨로 바꾸고, 콘솔이 있으면 확인된 기종을 괄호로 덧붙인다.
+ * 기종이 확인되지 않은 작품은 그냥 '콘솔'로 남긴다(없다고 단정하지 않는다).
+ */
+export function platformListText(item) {
+  const models = consoleModels(item);
+  // 기종이 많은 작품(마인크래프트 등)은 여섯 개까지만 적고 나머지는 수로 줄인다 — 상세 표가 넘치지 않게.
+  const shown = models.length > 6 ? `${models.slice(0, 6).join(' · ')} ${t('plat.moreModels', { n: models.length - 6 })}` : models.join(' · ');
+  const toolDomain = item?.domain === 'app' || item?.domain === 'ai';
+  return (item?.platforms || [])
+    .map((p) => {
+      if (p === 'console' && models.length) return `${PLATFORM_LABEL.console} (${shown})`;
+      // 앱·AI 의 other(GitHub 발 데스크톱·셀프호스트)는 PC 계열로 보여 준다(v4.03).
+      if (p === 'other' && toolDomain) return t('platform.pcDesktop');
+      return PLATFORM_LABEL[p] || p;
+    })
+    .join(' · ');
+}
 
 export const EXPOSURE_LABEL = {
   get none() { return t('exposure.none'); },

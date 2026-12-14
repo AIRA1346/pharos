@@ -23,11 +23,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.02';
-import { icon } from './icons.js?v=4.02';
-import * as engine from './engine.js?v=4.02';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, state } from './state.js?v=4.02';
-import { searchRecords } from './data.js?v=4.02';
+import { t } from './i18n.js?v=4.03';
+import { icon } from './icons.js?v=4.03';
+import * as engine from './engine.js?v=4.03';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platSupported, platformFamiliesOf, state } from './state.js?v=4.03';
+import { searchRecords } from './data.js?v=4.03';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -61,8 +61,8 @@ const passesEncFilters = (rec) => {
   return true;
 };
 
-/** 분야·장르·비교군 칸 안에서 훑는 기본 목록(검색어가 없을 때). */
-function inScope(rec) {
+/** 분야·장르·비교군·도감 필터 범위(플랫폼 필터는 따로 건다) — 칩 건수도 이 범위로 센다. */
+function inScopeBase(rec) {
   if (state.route.domain && rec.domain !== state.route.domain) return false;
   if (state.enc.genre && !chipIdsOf(rec).includes(state.enc.genre)) return false;
   if (state.enc.category && rec.category !== state.enc.category) return false;
@@ -70,6 +70,13 @@ function inScope(rec) {
   if (state.enc.exclude && rec.category === state.enc.exclude) return false;
   if (state.enc.arena && !(rec.arenas || []).includes(state.enc.arena)) return false;
   return passesEncFilters(rec);
+}
+
+/** 분야·장르·비교군 칸 안에서 훑는 기본 목록(검색어가 없을 때). */
+function inScope(rec) {
+  if (!inScopeBase(rec)) return false;
+  // v4.03 — 플랫폼 칩(전체·PC·모바일·콘솔·모바일 제외). 창작물 7분야에서는 칩을 숨기고 거르지도 않는다.
+  return platMatches(rec, state.plat);
 }
 
 function collator() {
@@ -103,7 +110,7 @@ export function encPool() {
   const q = state.enc.q.trim();
   const hits = q ? searchRecords(state.core?.index, state.cat, q) : null;
   const rows = hits
-    ? hits.map((row) => row.record).filter(passesEncFilters)
+    ? hits.map((row) => row.record).filter(passesEncFilters).filter((rec) => platMatches(rec, state.plat))
     : indexRecords().filter(inScope);
   const cmp = collator();
   const byName = (a, b) => cmp.compare(a.name, b.name);
@@ -200,6 +207,15 @@ function subLine(rec) {
   return genres || yearOf(rec);
 }
 
+/** 카드 아래 구석의 플랫폼 표식 — 목록에서 어디서 할 수 있는지 바로 보이게. */
+function platMark(rec) {
+  if (!platSupported(rec.domain)) return '';
+  const families = platformFamiliesOf(rec);
+  if (!families.length) return '';
+  const labels = families.map((key) => platLabel(key));
+  return `<span class="enc-plat" title="${esc(t('plat.markAria', { plats: labels.join(' · ') }))}">${esc(labels.join('·'))}</span>`;
+}
+
 function encCard(rec) {
   const src = posterSrc(rec.icon);
   const name = displayName(rec);
@@ -223,7 +239,7 @@ function encCard(rec) {
     aria-label="${esc(t('encmode.cardAria', { name }))}">
     <span class="item-icon item-icon--poster" data-initial="${esc(initial)}" data-len="${initialLen}" aria-hidden="true">${
       src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''
-    }</span>
+    }${platMark(rec)}</span>
     <div class="enc-card-body">
       <h3 class="enc-card-title" title="${esc(name)}">${esc(name)}</h3>
       <p class="enc-card-sub">${esc(subLine(rec))}</p>
@@ -299,6 +315,22 @@ function chipChip(chip, count) {
   const selected = state.enc.genre === chip.id;
   return `<button type="button" class="enc-genre${selected ? ' is-on' : ''}" data-action="enc-genre" data-genre="${esc(chip.id)}"
     aria-pressed="${selected ? 'true' : 'false'}"><span>${esc(state.lang === 'en' ? chip.label_en || chip.label : chip.label)}</span><b>${num(count)}</b></button>`;
+}
+
+/**
+ * v4.03 — 플랫폼 칩. 기존 정렬·필터 줄에 붙여 모바일 상단 높이를 늘리지 않는다(가로 스크롤).
+ * 칩은 단일 선택이고 기본값은 '전체'다. '모바일 제외'는 전체 − 모바일을 계산해 보여 준다.
+ */
+function platBar(records) {
+  const domain = state.route.domain;
+  if (!domain || !platSupported(domain)) return '';
+  const scoped = records.filter(inScopeBase);
+  const count = (plat) => scoped.reduce((n, rec) => n + (platMatches(rec, plat) ? 1 : 0), 0);
+  return `<div class="enc-plats" role="group" aria-label="${esc(t('plat.aria'))}">${platKeysFor(domain).map((key) => {
+    const on = state.plat === key;
+    return `<button type="button" class="enc-plat-chip${on ? ' is-on' : ''}" data-action="plat" data-plat="${key}"
+      aria-pressed="${on}" title="${esc(t('plat.hint'))}"><span>${esc(platLabel(key))}</span><b>${num(count(key))}</b></button>`;
+  }).join('')}</div>`;
 }
 
 /* ------------------------------------------------------------- 결과 그리기 */
@@ -391,8 +423,11 @@ export function renderEncyclopedia() {
             `<option value="${key}" ${state.enc.sort === key ? 'selected' : ''}>${esc(t(`encmode.sort.${key}`))}</option>`,
         ).join('')}</select>
       </div>
-      <div class="enc-filters">${ENC_FILTERS.map(filterCell).join('')}</div>
-      <span class="enc-count" id="encCount"></span>
+      <div class="enc-bar">
+        <div class="enc-filters">${ENC_FILTERS.map(filterCell).join('')}</div>
+        ${platBar(records)}
+        <span class="enc-count" id="encCount"></span>
+      </div>
     </div>
 
     ${genreBox(records)}
