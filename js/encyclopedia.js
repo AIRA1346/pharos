@@ -23,11 +23,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.05';
-import { icon } from './icons.js?v=4.05';
-import * as engine from './engine.js?v=4.05';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platSupported, platformFamiliesOf, state } from './state.js?v=4.05';
-import { searchRecords } from './data.js?v=4.05';
+import { t } from './i18n.js?v=4.06';
+import { icon } from './icons.js?v=4.06';
+import * as engine from './engine.js?v=4.06';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platSupported, platformFamiliesOf, state } from './state.js?v=4.06';
+import { searchRecords } from './data.js?v=4.06';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -169,12 +169,15 @@ function chipTableOf(domain) {
     byId.set(chip.id, chip);
     for (const alias of chip.aliases || [chip.label]) byAlias.set(normTag(alias), chip.id);
   }
-  const table = { chips, byAlias, byId };
+  /* v4.06 — 태그로 칩을 하나도 못 정한 항목의 마지막 보조. 아레나(비교군) 라벨이 그 칩 이름을
+     그대로 이르고 아레나 안 점유율이 70% 이상일 때만 데이터 쪽에서 짝을 지어 둔다(arena_fallback). */
+  const fallback = data.arena_fallback?.domains?.[domain] || null;
+  const table = { chips, byAlias, byId, fallback };
   chipTable.set(domain, table);
   return table;
 }
 
-/** 레코드의 장르 태그 → 표준 칩 id 목록(칩 순서). 별칭에 없는 태그는 버린다. */
+/** 레코드의 장르 태그 → 표준 칩 id 목록(칩 순서). 별칭에 없는 태그는 버리고, 아무것도 없으면 아레나 보조. */
 export function chipIdsOf(rec) {
   const table = chipTableOf(rec?.domain);
   if (!table) return [];
@@ -182,6 +185,10 @@ export function chipIdsOf(rec) {
   for (const tag of rec.genres || []) {
     const id = table.byAlias.get(normTag(tag));
     if (id) ids.add(id);
+  }
+  if (!ids.size && table.fallback) {
+    const id = table.fallback[(rec.arenas || [])[0]];
+    if (id && table.byId.has(id)) ids.add(id);
   }
   return [...ids].sort((a, b) => (table.byId.get(a)?.order ?? 99) - (table.byId.get(b)?.order ?? 99));
 }
