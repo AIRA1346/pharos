@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=4.08';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.08';
+import * as engine from './engine.js?v=4.09';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.09';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -60,27 +60,69 @@ export const SORT_KEYS = ['score', 'score-asc', 'risk', 'name'];
 //   기본값은 그대로 `scale`(인기·규모순)이고, 선택지로만 더한다.
 export const ENC_SORTS = ['scale', 'pharos', 'book', 'name', 'newest'];
 
-/* v4.03 — 플랫폼 필터(도감·추천 공통). 게임·앱·AI 도구의 플랫폼 계열만 다룬다.
-   `nomobile` 은 '모바일 제외' = 전체 − 모바일(칩 하나로 끝내려고 계산값으로 둔다). */
-export const PLAT_IDS = ['all', 'pc', 'mobile', 'console', 'nomobile'];
+/* v4.09 — 플랫폼 필터(도감·추천 공통)는 단일 선택이 아니라 '계열을 켜고 끄는' 토글이다(사용자 지시).
+   기본은 PC·모바일·콘솔 셋 다 켜짐(= 전체)이고, 끈 계열만 빼고 보여 준다.
+     · 모바일을 끄면 PC·콘솔만  = 모바일 제외
+     · PC·모바일을 끄면 콘솔만
+     · 마지막 남은 하나를 끄려 하면 셋 다 켜짐(전체)으로 돌아간다 — 빈 화면을 만들지 않는다.
+   앱·AI 에는 콘솔 판본이 없으므로 콘솔 칩을 숨기고 PC·모바일 둘만 쓴다. */
+export const PLAT_FAMILIES = ['pc', 'mobile', 'console'];
 /** 플랫폼 필터를 쓰는 분야 — 창작물은 감상 경로가 플랫폼이 아니라 칩을 숨긴다. */
 export const PLAT_DOMAINS = ['game', 'app', 'ai'];
 export const platSupported = (domain) => PLAT_DOMAINS.includes(domain);
-/** 그 분야에서 의미 있는 플랫폼 칩 — 앱·AI 에는 콘솔 판본이 없으므로 콘솔 칩을 숨긴다. */
-export const platKeysFor = (domain) => (domain === 'game' ? PLAT_IDS : PLAT_IDS.filter((key) => key !== 'console'));
+/** 그 분야에서 의미 있는 플랫폼 칩 — 게임만 콘솔까지 셋. */
+export const platKeysFor = (domain) => (domain === 'game' ? PLAT_FAMILIES : PLAT_FAMILIES.filter((key) => key !== 'console'));
 export const platLabel = (key) => t(`plat.${key}`);
+/** 그 분야에서 지금 켜져 있는 계열 — 상태에 아무것도 없으면(숨은 계열) 분야 기본값으로 본다. */
+export function platsOn(domain) {
+  const keys = platKeysFor(domain || 'game');
+  const on = keys.filter((key) => state.plat.includes(key));
+  return on.length ? on : keys.slice();
+}
+/** 분야의 계열이 전부 켜져 있는가 = 플랫폼으로 좁히지 않은 상태. */
+export const platsAllOn = (domain) => {
+  const keys = platKeysFor(domain || 'game');
+  return keys.every((key) => state.plat.includes(key));
+};
+/** 주소에 남길 plat 값 — 전부 켜짐이면 빈 문자열(기본값은 주소에 쓰지 않는다). */
+export const platParamOf = (domain) => (platsAllOn(domain) ? '' : platsOn(domain).join(','));
+/** 주소의 plat — v4.09 `pc,console`(켜진 계열). 옛 단일 선택 값(all·pc·mobile·console·nomobile)도 받는다. */
+export function parsePlats(raw, domain) {
+  const keys = platKeysFor(domain || 'game');
+  const value = String(raw || '').trim().toLowerCase();
+  if (!value || value === 'all') return keys.slice();
+  if (value === 'nomobile') return keys.filter((key) => key !== 'mobile');
+  const picked = value.split(',').map((part) => part.trim()).filter((key) => keys.includes(key));
+  return picked.length ? keys.filter((key) => picked.includes(key)) : keys.slice();
+}
+/** 칩 하나를 켜고 끈다. 마지막 하나를 끄려 하면 전체로 돌아간다. */
+export function togglePlat(key, domain) {
+  const keys = platKeysFor(domain || 'game');
+  if (!keys.includes(key)) return false;
+  const on = platsOn(domain);
+  if (on.includes(key)) state.plat = on.length <= 1 ? keys.slice() : on.filter((item) => item !== key);
+  else state.plat = keys.filter((item) => item === key || on.includes(item));
+  return true;
+}
 
 /**
  * 레코드가 플랫폼 계열에 맞는가. 저장 platforms 는 계열 표기(pc·mobile·console)이고,
  * 비교군 상세 항목은 원본 표기(steam·android·console …)다 — 둘 다 받는다.
+ * plats 는 켜진 계열 배열(또는 옛 단일 값 문자열).
  */
-export const platMatches = (item, plat) => {
-  if (!plat || plat === 'all') return true;
+export const platMatches = (item, plats = state.plat) => {
   const domain = item?.domain;
   if (domain && !platSupported(domain)) return true;
+  const keys = platKeysFor(domain || 'game');
+  let on;
+  if (Array.isArray(plats)) on = keys.filter((key) => plats.includes(key));
+  else if (!plats || plats === 'all') on = keys.slice();
+  else if (plats === 'nomobile') on = keys.filter((key) => key !== 'mobile');
+  else on = keys.filter((key) => key === plats);
+  if (!on.length || on.length === keys.length) return true;
   const families = platformFamiliesOf(item);
-  if (plat === 'nomobile') return !families.includes('mobile');
-  return families.includes(plat);
+  if (!families.length) return false;
+  return on.some((key) => families.includes(key));
 };
 
 /** 원본 platforms → 계열. 인덱스 레코드는 이미 계열이지만 원본 값도 같은 함수로 받는다. */
@@ -130,8 +172,8 @@ export const state = {
   route: { view: 'home', domain: null, category: null, arena: null, item: null, compare: [], items: null },
   query: '',
   sort: 'score',
-  /** v4.03 — 플랫폼 필터(all·pc·mobile·console·nomobile). 도감과 추천이 같은 값을 쓴다. */
-  plat: 'all',
+  /** v4.09 — 플랫폼 토글(켜진 계열 배열). 도감과 추천이 같은 값을 쓴다. 기본은 셋 다 켜짐. */
+  plat: ['pc', 'mobile', 'console'],
   showAvoided: true,
   /** 📖 도감 모드 — 검색어·정렬·필터·대분류/비교군·지금까지 그린 장수(더 보기). */
   enc: {

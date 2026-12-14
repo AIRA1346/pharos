@@ -6,14 +6,14 @@
  * DOM 으로 조립한다. 상세 모달은 detail.js 가 연다.
  */
 
-import * as engine from './engine.js?v=4.08';
-import { searchIntent, searchRecords } from './data.js?v=4.08';
-import { t, labeled, days } from './i18n.js?v=4.08';
-import { $, platKeysFor, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.08';
-import { ensureIndex } from './app.js?v=4.08';
-import { icon } from './icons.js?v=4.08';
-import { openDetail } from './detail.js?v=4.08';
-import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.08';
+import * as engine from './engine.js?v=4.09';
+import { searchIntent, searchRecords } from './data.js?v=4.09';
+import { t, labeled, days } from './i18n.js?v=4.09';
+import { $, platKeysFor, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platsAllOn, platsOn, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.09';
+import { ensureIndex } from './app.js?v=4.09';
+import { icon } from './icons.js?v=4.09';
+import { openDetail } from './detail.js?v=4.09';
+import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.09';
 
 /* v3.56 — 등대 탭 아이콘. v3.67 부터 세 축(등대·추천·도감)의 아이콘을 js/icons.js 한 곳에서
    같은 규격(24×24 · stroke 1.9 · currentColor)으로 관리한다. */
@@ -444,7 +444,7 @@ function pickTileHtml(rec) {
 function genreBlockHtml(arena, options = {}) {
   const stat = (state.core.index?.arena_stats || state.core.summary?.arena_stats || {})[arena.id];
   // v4.03 — 플랫폼 칩이 켜져 있으면 대표 타일도 그 계열 작품만 남기고, 건수도 그 계열로 센다.
-  const plat = options.plat && options.plat !== 'all' ? options.plat : null;
+  const plat = Array.isArray(options.plat) && options.plat.length ? options.plat : null;
   const picks = arenaPickRecords(arena.id, options.limit ?? 4).filter((rec) => !plat || platMatches(rec, plat));
   const count = stat ? arenaPlatCount(stat, plat) : picks.length;
   if (!picks.length) {
@@ -604,41 +604,46 @@ export function renderHomeSearch() {
 
 /* ------------------------------------------------------- 도메인·대분류·비교군 */
 
-/* v4.03 — 추천 화면의 플랫폼 칩. 도감과 같은 상태(state.plat)를 쓰고 같은 규격(.enc-*)을 입는다. */
+/* v4.09 — 추천 화면의 플랫폼 토글. 도감과 같은 상태(state.plat)를 쓰고 같은 규격(.enc-*)을 입는다. */
 function platChipsHtml(counts, extraClass = '', domain = 'game') {
+  const on = platsOn(domain);
   return `<div class="enc-bar${extraClass ? ` ${extraClass}` : ''}"><div class="enc-plats" role="group" aria-label="${esc(t('plat.aria'))}">${
     platKeysFor(domain).map((key) => {
-      const on = state.plat === key;
-      return `<button type="button" class="enc-plat-chip${on ? ' is-on' : ''}" data-action="plat" data-plat="${key}"
-        aria-pressed="${on}" title="${esc(t('plat.hint'))}"><span>${esc(platLabel(key))}</span><b>${num(counts?.[key] || 0)}</b></button>`;
+      const active = on.includes(key);
+      return `<button type="button" class="enc-plat-chip${active ? ' is-on' : ''}" data-action="plat" data-plat="${key}"
+        aria-pressed="${active}" title="${esc(t('plat.hint'))}"><span>${esc(platLabel(key))}</span><b>${num(counts?.[key] || 0)}</b></button>`;
     }).join('')
   }</div></div>`;
 }
 
-/** 비교군 통계(검색 인덱스·첫 화면 요약)의 플랫폼별 건수를 더해 분야 전체 수를 만든다. */
+/** 계열 여럿을 켠 상태의 건수 키 — 인덱스의 platform_sets 와 같은 순서(사전순 + '+' 연결). */
+const platSetKey = (plats) => [...plats].sort().join('+');
+
+/**
+ * 비교군 통계(검색 인덱스·첫 화면 요약)의 계열별 건수를 더해 분야 전체 수를 만든다.
+ * 칩 하나의 숫자는 그 계열만 켰을 때의 수, 여럿을 켠 수는 비교군마다 미리 센 platform_sets 를 더한다.
+ */
 function domainPlatCounts(domain) {
   const stats = state.core.index?.arena_stats || state.core.summary?.arena_stats || {};
-  const counts = { all: 0, pc: 0, mobile: 0, console: 0, nomobile: 0 };
+  const counts = { pc: 0, mobile: 0, console: 0 };
   for (const arena of state.cat.arenasOf(domain)) {
     const stat = stats[arena.id];
     if (!stat) continue;
-    const total = stat.count || 0;
-    const plat = stat.platforms || {};
-    counts.all += total;
-    counts.pc += plat.pc || 0;
-    counts.mobile += plat.mobile || 0;
-    counts.console += plat.console || 0;
-    counts.nomobile += total - (plat.mobile || 0);
+    for (const key of Object.keys(counts)) counts[key] += arenaPlatCount(stat, [key]);
   }
   return counts;
 }
 
-/** 지금 플랫폼 칩에 맞는 건수 — 비교군 통계가 어떤 플랫폼 계열로 몇 건인지. */
-const arenaPlatCount = (stat, plat) => {
-  if (!stat || !plat || plat === 'all') return stat?.count || 0;
-  const counts = stat.platforms || {};
-  if (plat === 'nomobile') return (stat.count || 0) - (counts.mobile || 0);
-  return counts[plat] || 0;
+/** 지금 켜진 계열 조합에 맞는 건수 — 비교군 통계 platform_sets 에서 그 조합을 꺼낸다. */
+const arenaPlatCount = (stat, plats) => {
+  if (!stat) return 0;
+  if (!Array.isArray(plats) || !plats.length) return stat.count || 0;
+  const keys = platKeysFor(stat.domain || 'game');
+  const on = keys.filter((key) => plats.includes(key));
+  if (!on.length || on.length === keys.length) return stat.count || 0;
+  const sets = stat.platform_sets || {};
+  if (on.length === 1) return (stat.platforms || {})[on[0]] ?? sets[platSetKey(on)] ?? 0;
+  return sets[platSetKey(on)] ?? 0;
 };
 
 export function renderDomain() {
@@ -649,9 +654,10 @@ export function renderDomain() {
   const stats = state.core.index?.arena_stats || state.core.summary?.arena_stats || {};
   const total = arenas.reduce((sum, arena) => sum + (stats[arena.id]?.count || 0), 0);
   // v4.03 — 플랫폼 칩(게임·앱·AI). 고른 계열로 낼 수 없는 장르는 숨기고, 장르 통계·타일도 그 계열로 센다.
-  const platPlaced = platSupported(dom.id) && state.plat !== 'all';
-  const shownArenas = platPlaced
-    ? arenas.filter((arena) => arenaPlatCount(stats[arena.id], state.plat) > 0)
+  const platPlaced = platSupported(dom.id) && !platsAllOn(dom.id);
+  const plats = platPlaced ? platsOn(dom.id) : null;
+  const shownArenas = plats
+    ? arenas.filter((arena) => arenaPlatCount(stats[arena.id], plats) > 0)
     : arenas;
   const platCounts = platSupported(dom.id) ? domainPlatCounts(dom.id) : null;
   $('view').innerHTML = `
@@ -685,7 +691,7 @@ export function renderDomain() {
       </div>
     </header>
     ${platCounts ? platChipsHtml(platCounts, '', dom.id) : ''}
-    <div class="genre-list">${shownArenas.map((arena) => genreBlockHtml(arena, { plat: platPlaced ? state.plat : null })).join('')}</div>
+    <div class="genre-list">${shownArenas.map((arena) => genreBlockHtml(arena, { plat: plats })).join('')}</div>
   </section>`;
   wireUnifiedSearch();
 }
@@ -775,13 +781,10 @@ export async function renderArena(seq) {
 }
 
 function arenaPlatCounts(items) {
-  const counts = { all: items.length, pc: 0, mobile: 0, console: 0, nomobile: 0 };
+  const counts = { pc: 0, mobile: 0, console: 0 };
   for (const item of items) {
     const families = platformFamiliesOf(item);
-    if (families.includes('pc')) counts.pc += 1;
-    if (families.includes('mobile')) counts.mobile += 1;
-    if (families.includes('console')) counts.console += 1;
-    if (!families.includes('mobile')) counts.nomobile += 1;
+    for (const key of Object.keys(counts)) if (families.includes(key)) counts[key] += 1;
   }
   return counts;
 }

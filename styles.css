@@ -4703,11 +4703,14 @@ html[data-theme="light"] .enc-grade {
   .enc-filters { flex: 0 1 auto; gap: 3px; }
   .enc-filter { height: 26px; padding: 0 8px; font-size: 11px; }
   .enc-bar { flex: 1 1 100%; width: 100%; min-width: 0; gap: 3px; }
+  /* v4.09 — 좁은 화면에서는 플랫폼 토글을 줄 맨 앞에 둔다(스크롤하지 않아도 PC·모바일·콘솔이 보이게). */
+  .enc-bar .enc-plats { order: -1; }
   .enc-plat-chip { height: 26px; padding: 0 8px; font-size: 11px; }
   .enc-plat-chip b { font-size: 9px; }
   .enc-plat { right: 3px; bottom: 3px; padding: 0 4px; font-size: 8.5px; }
-  /* v4.03 — 모바일에서는 결과 수를 숨긴다. 칩 자체가 건수를 들고 있고, 이 줄에 두면 칩을 가린다. */
-  .enc-count { display: none; }
+  /* v4.09 — 모바일에서는 플랫폼 토글 바로 뒤에 결과 수를 붙인다(켠 만큼 몇 종인지 즉시 보이게).
+     칩이 줄 앞으로 나왔으므로 수가 칩을 가리지 않는다. */
+  .enc-bar .enc-count { position: static; order: -1; margin-left: 2px; padding-left: 2px; background: none; font-size: 10.5px; }
   .enc-genre { height: 25px; padding: 0 9px; font-size: 11px; }
   .enc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 7px; }
   .enc-card { gap: 5px; }

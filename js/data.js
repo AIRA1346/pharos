@@ -12,7 +12,7 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
-import { factsClean } from './facts.js?v=4.08';
+import { factsClean } from './facts.js?v=4.09';
 
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
@@ -547,7 +547,12 @@ const USE_ARENAS = new Map([
   ['헬스', ['health-fitness']], ['운동', ['health-fitness']], ['러닝', ['health-fitness']],
   ['터미널', ['dev-terminals-git']], ['슈터', ['fps-shooters']], ['fps', ['fps-shooters']],
   ['메트로배니아', ['metroidvania-platformer']], ['로그라이크', ['action-roguelike', 'roguelike-deckbuilder']],
-  ['소울라이크', ['soulslike']], ['jrpg', ['anime-jrpg']], ['mmorpg', ['pc-mmorpg', 'mobile-cross-mmorpg']],
+  ['소울라이크', ['soulslike']], ['jrpg', ['anime-jrpg']], ['mmorpg', ['mmorpg']],
+  // v4.09 — 플랫폼 접두를 뗀 새 비교군도 낱말로 찾히게 한다.
+  ['가챠', ['gacha-collect-rpg']], ['수집형', ['gacha-collect-rpg']], ['방치형', ['idle-clicker']],
+  ['클리커', ['idle-clicker']], ['러너', ['casual-arcade-runner']], ['타워디펜스', ['tower-defense']],
+  ['디펜스', ['tower-defense']], ['매치3', ['match3-casual-puzzle']], ['moba', ['moba-arena']],
+  ['트럭', ['driving-sim']], ['운송', ['driving-sim']], ['4x', ['base-building-strategy']],
   ['웹툰앱', ['reading-comics-webtoon']], ['전자책', ['reading-ebooks-news']], ['스트리밍', ['streaming-video']],
 ]);
 

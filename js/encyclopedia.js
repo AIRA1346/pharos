@@ -23,11 +23,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.08';
-import { icon } from './icons.js?v=4.08';
-import * as engine from './engine.js?v=4.08';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platSupported, platformFamiliesOf, state } from './state.js?v=4.08';
-import { searchRecords } from './data.js?v=4.08';
+import { t } from './i18n.js?v=4.09';
+import { icon } from './icons.js?v=4.09';
+import * as engine from './engine.js?v=4.09';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.09';
+import { searchRecords } from './data.js?v=4.09';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -327,18 +327,20 @@ function chipChip(chip, count) {
 }
 
 /**
- * v4.03 — 플랫폼 칩. 기존 정렬·필터 줄에 붙여 모바일 상단 높이를 늘리지 않는다(가로 스크롤).
- * 칩은 단일 선택이고 기본값은 '전체'다. '모바일 제외'는 전체 − 모바일을 계산해 보여 준다.
+ * v4.09 — 플랫폼 토글. 기존 정렬·필터 줄에 붙여 모바일 상단 높이를 늘리지 않는다(가로 스크롤).
+ * PC·모바일·콘솔 세 칩을 각각 켜고 끄며, 기본은 전부 켜짐(전체)이다. 앱·AI 는 콘솔 칩을 숨긴다.
+ * 칩의 숫자는 그 계열로 낼 수 있는 작품 수다(다른 칩을 끈 것과 무관하게 그 계열 자체의 수).
  */
 function platBar(records) {
   const domain = state.route.domain;
   if (!domain || !platSupported(domain)) return '';
   const scoped = records.filter(inScopeBase);
-  const count = (plat) => scoped.reduce((n, rec) => n + (platMatches(rec, plat) ? 1 : 0), 0);
+  const count = (key) => scoped.reduce((n, rec) => n + (platMatches(rec, [key]) ? 1 : 0), 0);
+  const on = platsOn(domain);
   return `<div class="enc-plats" role="group" aria-label="${esc(t('plat.aria'))}">${platKeysFor(domain).map((key) => {
-    const on = state.plat === key;
-    return `<button type="button" class="enc-plat-chip${on ? ' is-on' : ''}" data-action="plat" data-plat="${key}"
-      aria-pressed="${on}" title="${esc(t('plat.hint'))}"><span>${esc(platLabel(key))}</span><b>${num(count(key))}</b></button>`;
+    const active = on.includes(key);
+    return `<button type="button" class="enc-plat-chip${active ? ' is-on' : ''}" data-action="plat" data-plat="${key}"
+      aria-pressed="${active}" title="${esc(t('plat.hint'))}"><span>${esc(platLabel(key))}</span><b>${num(count(key))}</b></button>`;
   }).join('')}</div>`;
 }
 
