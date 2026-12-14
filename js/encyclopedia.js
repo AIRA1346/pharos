@@ -23,11 +23,11 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.07';
-import { icon } from './icons.js?v=4.07';
-import * as engine from './engine.js?v=4.07';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platSupported, platformFamiliesOf, state } from './state.js?v=4.07';
-import { searchRecords } from './data.js?v=4.07';
+import { t } from './i18n.js?v=4.08';
+import { icon } from './icons.js?v=4.08';
+import * as engine from './engine.js?v=4.08';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platSupported, platformFamiliesOf, state } from './state.js?v=4.08';
+import { searchRecords } from './data.js?v=4.08';
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -165,19 +165,14 @@ function chipTableOf(domain) {
   const chips = data.domains[domain].chips || [];
   const byAlias = new Map();
   const byId = new Map();
-  /* v4.06.2 — 영문 모드에서는 레코드의 장르가 영어 표기(data.js 가 영문 오버레이로 바꾼다)라
-     한국어 별칭표에 걸리지 않는다. 칩의 영문 이름(label_en)도 함께 걸어 두어 영문 모드에서도
-     장르 칩이 한국어 모드와 같은 수로 걸리게 했다. */
-  const byAliasEn = new Map();
   for (const chip of chips) {
     byId.set(chip.id, chip);
     for (const alias of chip.aliases || [chip.label]) byAlias.set(normTag(alias), chip.id);
-    if (chip.label_en) byAliasEn.set(normTag(chip.label_en), chip.id);
   }
   /* v4.06 — 태그로 칩을 하나도 못 정한 항목의 마지막 보조. 아레나(비교군) 라벨이 그 칩 이름을
      그대로 이르고 아레나 안 점유율이 70% 이상일 때만 데이터 쪽에서 짝을 지어 둔다(arena_fallback). */
   const fallback = data.arena_fallback?.domains?.[domain] || null;
-  const table = { chips, byAlias, byAliasEn, byId, fallback };
+  const table = { chips, byAlias, byId, fallback };
   chipTable.set(domain, table);
   return table;
 }
@@ -187,9 +182,10 @@ export function chipIdsOf(rec) {
   const table = chipTableOf(rec?.domain);
   if (!table) return [];
   const ids = new Set();
-  for (const tag of rec.genres || []) {
-    const key = normTag(tag);
-    const id = table.byAlias.get(key) || table.byAliasEn.get(key);
+  /* v4.07 — 영문 모드의 rec.genres 는 영어 표기라 별칭표(한국어)에 걸리지 않는다.
+     data.js 가 남긴 원본 한국어 배열(genresKo)이 있으면 그쪽으로 견줘 두 언어의 칩이 같아진다. */
+  for (const tag of rec.genresKo || rec.genres || []) {
+    const id = table.byAlias.get(normTag(tag));
     if (id) ids.add(id);
   }
   if (!ids.size && table.fallback) {

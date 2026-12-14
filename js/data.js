@@ -12,7 +12,7 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
-import { factsClean } from './facts.js?v=4.07';
+import { factsClean } from './facts.js?v=4.08';
 
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
@@ -234,6 +234,9 @@ export function localizeIndex(index, catalog, en, contract = null) {
     }
     if (t.one_liner) rec.one_liner = t.one_liner;
     rec.tagline = t.tiers?.[rec.tier_of_record] || t.tagline || rec.tagline;
+    /* v4.07 — 장르 칩은 한국어 원본 태그로 견준다. 화면에 보이는 genres 만 영문으로 바꾸고,
+       원본은 genresKo 에 남겨 영문 모드에서도 한국어 모드와 같은 칩이 걸리게 한다. */
+    rec.genresKo = rec.genres || [];
     if (Array.isArray(t.genres)) rec.genres = t.genres;
     else rec.genres = (rec.genres || []).map((g) => core.genres?.[g] || g);
     if (t.developer) rec.developer = t.developer;
