@@ -4409,11 +4409,12 @@ body.is-encyclopedia .view { padding-top: 4px; gap: 10px; }
 .enc-filter:has(input:checked) { color: var(--beam); border-color: var(--beam); background: var(--beam-soft); }
 .enc-filter input { accent-color: var(--beam); margin: 0; width: 12px; height: 12px; }
 .enc-count {
+  /* v4.03 — 가로 스크롤 칩 줄의 오른쪽에 붙어 있다. 스크롤해도 늘 보이게 sticky 로 둔다. */
   position: sticky;
   right: 0;
   margin-left: auto;
   flex: none;
-  padding-left: 6px;
+  padding-left: 8px;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--muted);
@@ -4705,7 +4706,8 @@ html[data-theme="light"] .enc-grade {
   .enc-plat-chip { height: 26px; padding: 0 8px; font-size: 11px; }
   .enc-plat-chip b { font-size: 9px; }
   .enc-plat { right: 3px; bottom: 3px; padding: 0 4px; font-size: 8.5px; }
-  .enc-count { margin-left: auto; }
+  /* v4.03 — 모바일에서는 결과 수를 숨긴다. 칩 자체가 건수를 들고 있고, 이 줄에 두면 칩을 가린다. */
+  .enc-count { display: none; }
   .enc-genre { height: 25px; padding: 0 9px; font-size: 11px; }
   .enc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 7px; }
   .enc-card { gap: 5px; }
