@@ -20,8 +20,8 @@ const M = {
   'skip.link': ['본문으로 건너뛰기', 'Skip to content'],
   'brand.home': ['파로스 등대 홈', 'Pharos Lighthouse home'],
   'brand.tagline': [
-    '별점 대신, 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화·음악·드라마·도서 선별',
-    'Apps, games, AI tools, films, anime, manga and music filtered by your standards, not star ratings',
+    '별점 대신, 내 기준으로 거르는 앱·게임·AI 도구·영화·애니·만화·드라마·음악·도서 선별',
+    'Apps, games, AI tools, films, anime, manga, drama, music and books filtered by your standards, not star ratings',
   ],
   'brand.sub': ['파로스', ''],
   'nav.domains': ['분야 선택', 'Choose a field'],
@@ -814,11 +814,11 @@ const M = {
 
   /* 페이지 메타 */
   'meta.title': [
-    '파로스 Pharos — 오늘 도전할 목표를 비추는 등대 · 앱·게임·AI 도구·영화·애니·만화·음악·드라마·도서 선별',
+    '파로스 Pharos — 오늘 도전할 목표를 비추는 등대 · 앱·게임·AI 도구·영화·애니·만화·드라마·음악·도서 선별',
     'Pharos — a lighthouse for your next goal · apps, games, AI tools, films, anime, manga and music screened',
   ],
   'meta.description': [
-    '오늘 뭐 하지? 파로스 등대는 가격·플랫폼·기간을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·AI 도구·영화·애니·만화·음악·드라마·도서은 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 모든 계산은 브라우저에서 실시간으로 이뤄집니다.',
+    '오늘 뭐 하지? 파로스 등대는 가격·플랫폼·기간을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·AI 도구·영화·애니·만화·음악·드라마·도서는 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 모든 계산은 브라우저에서 실시간으로 이뤄집니다.',
     'What do I play tonight? Pick price, platform and length, and the Pharos Lighthouse shines on one vetted masterwork and a real goal inside it. Apps, games, AI tools, films, anime, manga and music are screened by combining user ratings, objective trust metrics and AI review with your own weights, then applying hard filters — forced ads, gacha items, opaque credits. Every calculation runs live in your browser.',
   ],
   'meta.ogTitle': [
@@ -826,8 +826,8 @@ const M = {
     'Pharos — a lighthouse for your next goal',
   ],
   'meta.ogDescription': [
-    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 44,143종을 사전처럼 찾아보는 도감은 상단 모드에서.',
-    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all 44,143 entries like an encyclopedia.',
+    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 앱·게임·AI 도구·영화·애니·만화·드라마·음악·도서 44,141종을 사전처럼 찾아보는 도감은 상단 모드에서.',
+    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all 44,141 entries across apps, games, AI tools, films, anime, manga, drama, music and books like an encyclopedia.',
   ],
 
   /* 판정 규칙 전문(방법론·계산 과정) */
