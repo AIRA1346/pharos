@@ -14,17 +14,17 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=4.09';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.09';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.09';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.09';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.09';
-import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=4.09';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=4.09';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.09';
-import { hydrateIcons, setIcon } from './icons.js?v=4.09';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.09';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.09';
+import * as engine from './engine.js?v=4.15.1';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.15.1';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.15.1';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.15.1';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.15.1';
+import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=4.15.1';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=4.15.1';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.15.1';
+import { hydrateIcons, setIcon } from './icons.js?v=4.15.1';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.15.1';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.15.1';
 
 document.getElementById('bootNote')?.remove();
 
@@ -80,7 +80,18 @@ function urlNeedsIndex() {
     || mode === 'encyclopedia' || mode === 'saved' || params.get('domain') === 'saved');
 }
 
+/* v4.15.1 — 이중 부팅 가드.
+   엔트리(index.html)와 모듈 안의 import 가 서로 다른 `?v=` 로 app.js 를 부르면 같은 파일이
+   다른 URL 로 두 번 로드되어 이 init() 이 두 번 돌았다(v4.10~v4.15). 그러면 document 클릭
+   리스너가 2개 붙어, 장르·플랫폼·등대 선택 같은 '토글' 클릭이 두 번 적용되어 스스로 취소됐다
+   (장르 칩을 눌러도 화면만 다시 그려지고 필터가 걸리지 않던 증상).
+   데이터도 두 번 받았다. 이제 첫 부팅만 허용하고, 중복 부팅은 경고만 남기고 건너뛴다. */
 async function init() {
+  if (window.__pharosBooted) {
+    console.warn('[pharos] app.js 가 두 번 로드되었습니다 — 중복 부팅을 건너뜁니다.', import.meta.url);
+    return;
+  }
+  window.__pharosBooted = true;
   state.lang = initLang();
   initTheme();
   applyStaticI18n();
