@@ -1,4 +1,4 @@
-import { t, labeled, nfmt } from './i18n.js?v=4.21';
+import { t, labeled, nfmt } from './i18n.js?v=4.22';
 
 /**
  * Pharos 계산 엔진
