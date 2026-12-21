@@ -6,12 +6,12 @@
  * 새로고침해도 우회되지 않는다. 목표 데이터는 data/lighthouse-quests.json 을 지연 로딩한다.
  */
 
-import * as engine from './engine.js?v=4.27';
-import { t, getLang } from './i18n.js?v=4.27';
-import { $, LS, displayName, esc, iconHtml, indexReady, indexRecords, locale, num, readStore, recordById, state, writeStore } from './state.js?v=4.27';
-import { showDetail } from './detail.js?v=4.27';
-import { loadSearchIndex } from './data.js?v=4.27';
-import { syncUrl, toast } from './app.js?v=4.27';
+import * as engine from './engine.js?v=4.28';
+import { t, getLang } from './i18n.js?v=4.28';
+import { $, LS, displayName, esc, iconHtml, indexReady, indexRecords, locale, num, readStore, recordById, state, writeStore } from './state.js?v=4.28';
+import { showDetail } from './detail.js?v=4.28';
+import { loadSearchIndex } from './data.js?v=4.28';
+import { syncUrl, toast } from './app.js?v=4.28';
 
 const LH_TIERS = [1, 2, 3];
 
