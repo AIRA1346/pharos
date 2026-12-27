@@ -5987,3 +5987,505 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
 .item-icon--poster[data-len="long"]::before {
   font-size: 10px; line-height: 1.3; padding: 7px; letter-spacing: 0;
 }
+
+/* ==========================================================================
+   등대 v4.46 — 1화면 단순 추천 + 시네마틱 뽑기 연출
+   ① 분야 칩 → ② 추천 받기 → ③ 카드(포스터·제목·등급·한 줄 소개·버튼 2개)
+   세부 조건은 접힌 `고급 필터` 안에만 둔다. 연출은 is-playing / is-revealed /
+   is-done 클래스 전환으로 돌고, 카드 높이를 차지한 채 겹쳐서 CLS 가 없다.
+   ========================================================================== */
+.lh--v446 {
+  display: grid;
+  gap: clamp(12px, 1.8vh, 20px);
+  align-content: start;
+  width: 100%;
+  max-width: 780px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(2px, 1.4vh, 14px) 0 12px;
+}
+.lh-hero-s {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px 8px 0;
+  text-align: center;
+}
+.lh-symbol--s { margin-bottom: 2px; }
+.lh-symbol--s img { height: clamp(68px, 11vh, 98px); }
+.lh-hero-s .lh-landing-kicker { margin: 0; font-size: 10.5px; }
+.lh-hero-s .lh-landing-title {
+  gap: 2px;
+  font-size: clamp(22px, 3.2vw, 32px);
+  line-height: 1.18;
+}
+.lh-hero-s .lh-landing-lede {
+  max-width: 58ch;
+  margin: 2px 0 0;
+  font-size: clamp(12px, 1.25vw, 13.5px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.lh-hero-s .lh-easter-badge { margin-top: 2px; }
+.lh-hero-s .lh-easter-note { margin-top: 4px; }
+
+/* --- 1화면 조작 허브 ------------------------------------------------------ */
+.lh-hub {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(420px 180px at 100% 0%, var(--beam-soft), transparent 70%),
+    var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+.lh-fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.lh-field {
+  min-width: 0;
+  padding: 9px 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-hover-out) var(--ease-out), background var(--dur-hover-out) var(--ease-out), color var(--dur-hover-out) var(--ease-out);
+}
+.lh-field:hover { border-color: var(--line-strong); color: var(--ink); }
+.lh-field.is-on {
+  border-color: var(--beam);
+  background: var(--beam-soft);
+  color: var(--beam);
+  box-shadow: inset 0 0 0 1px var(--beam);
+}
+.lh-field:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
+.lh-go {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 14px 34px -18px var(--beam);
+}
+.lh-go:focus-visible { outline: 2px solid var(--beam); outline-offset: 3px; }
+.lh-adv-btn {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0.86;
+}
+.lh-adv-btn:hover,
+.lh-adv-btn[aria-expanded="true"] { color: var(--ink-2); }
+.lh-adv-btn:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
+.lh-adv-caret { display: inline-block; font-size: 10px; transition: transform var(--dur-panel) var(--ease-out); }
+.lh-adv-btn[aria-expanded="true"] .lh-adv-caret { transform: rotate(180deg); }
+.lh-adv-badge {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--beam-soft);
+  color: var(--beam);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+.lh-adv {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  animation: lh-adv-in 0.2s var(--ease-out) both;
+}
+.lh-adv[hidden] { display: none; }
+@keyframes lh-adv-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.lh-adv-row { display: grid; gap: 6px; min-width: 0; }
+.lh-adv-label { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lh-adv-opts { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.lh-opt {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-solid);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-hover-out) var(--ease-out), background var(--dur-hover-out) var(--ease-out), color var(--dur-hover-out) var(--ease-out);
+}
+.lh-opt:hover { border-color: var(--line-strong); color: var(--ink); }
+.lh-opt.is-on { border-color: var(--beam); background: var(--beam-soft); color: var(--beam); font-weight: 700; }
+.lh-opt:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
+.lh-pool { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+/* --- 무대(결과 카드 · 연출 오버레이) -------------------------------------- */
+.lh-stage {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  --cine-hot: 244, 183, 94;
+  --cine-beam: 244, 183, 94;
+  --cine-flare: 255, 224, 171;
+}
+.lh-stage.is-hi { --cine-hot: 255, 196, 92; --cine-beam: 255, 214, 140; --cine-flare: 255, 238, 200; }
+.lh-stage.is-lo { --cine-hot: 143, 199, 255; --cine-beam: 143, 199, 255; --cine-flare: 214, 236, 255; }
+.lh-idle {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 16px 15px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+  text-align: center;
+}
+.lh-idle p { max-width: 46ch; margin: 0; font-size: 12.5px; line-height: 1.6; text-wrap: balance; }
+.lh-idle-mark { font-size: 15px; color: var(--beam); opacity: 0.8; }
+
+.lh-rec {
+  position: relative;
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(520px 220px at 100% 0%, var(--beam-soft), transparent 70%),
+    var(--panel);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  outline: none;
+}
+.lh-rec:focus { outline: none; }
+.lh-rec.is-hi {
+  border-color: rgba(244, 183, 94, 0.42);
+  box-shadow: 0 0 0 1px rgba(244, 183, 94, 0.16), 0 22px 60px -28px rgba(244, 183, 94, 0.55), var(--shadow-soft);
+}
+html[data-theme="light"] .lh-rec.is-hi {
+  border-color: rgba(143, 90, 13, 0.42);
+  box-shadow: 0 0 0 1px rgba(143, 90, 13, 0.14), 0 18px 44px -26px rgba(143, 90, 13, 0.45), var(--shadow-soft);
+}
+.lh-rec.is-hi::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  right: -22%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 108, 0.22), rgba(255, 205, 108, 0.05) 45%, transparent 70%);
+  pointer-events: none;
+}
+html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(circle, rgba(244, 183, 94, 0.2), rgba(244, 183, 94, 0.05) 45%, transparent 70%); }
+.lh-rec > * { position: relative; }
+.lh-rec-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.lh-rec-poster { flex: none; }
+.lh-rec-poster .item-icon {
+  width: 88px;
+  height: 118px;
+  border-radius: 12px;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.6);
+}
+.lh-rec-poster .item-icon::before { font-size: 28px; }
+.lh-rec-id { display: grid; gap: 5px; min-width: 0; }
+.lh-rec-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lh-rec-title { margin: 0; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.lh-rec-meta { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.lh-rec-tag { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.lh-rec-line { margin: 1px 0 0; font-size: 15px; font-weight: 500; line-height: 1.62; letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+.lh-rec-why { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.lh-rec-why b { margin-right: 4px; font-weight: 700; color: var(--beam); }
+.lh-rec-cond {
+  margin: 0;
+  padding: 7px 10px;
+  border-left: 3px solid #c98a3a;
+  border-radius: 6px;
+  background: rgba(201, 138, 58, 0.09);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.lh-rec-cond b { margin-right: 4px; font-weight: 700; color: #a86f26; }
+[data-theme="dark"] .lh-rec-cond b { color: #e6b070; }
+.lh-rec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 2px; }
+.lh-rec-actions .primary-btn { flex: 1 1 150px; justify-content: center; padding: 12px 18px; }
+.lh-rec-actions .ghost-btn { flex: 1 1 130px; justify-content: center; }
+.lh-stage.is-playing .lh-easter-banner { opacity: 0; }
+
+/* --- 시네마틱 뽑기 연출 (약 1.8초) --------------------------------------- */
+.lh-cine {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border-radius: var(--radius);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  contain: layout paint;
+}
+.lh-stage.is-playing .lh-cine { opacity: 1; visibility: visible; }
+.lh-stage.is-revealed .lh-cine { opacity: 0; transition: opacity 0.46s var(--ease-out) 0.14s; }
+.lh-stage.is-done .lh-cine { display: none; }
+.lh-stage.is-playing .lh-rec { opacity: 0; }
+.lh-cine > * { position: absolute; }
+
+.lh-cine-bg {
+  inset: 0;
+  background: radial-gradient(90% 70% at 50% 52%, rgba(22, 44, 78, 0.96) 0%, rgba(6, 14, 28, 0.985) 58%, #02060d 100%);
+  opacity: 0;
+}
+.lh-stage.is-playing .lh-cine-bg { animation: lh-bg-in 0.42s ease-out both; }
+@keyframes lh-bg-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lh-cine-ripple {
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--cine-beam), 0.5);
+  box-shadow: 0 0 26px rgba(var(--cine-beam), 0.18), inset 0 0 22px rgba(var(--cine-beam), 0.12);
+  opacity: 0;
+}
+.lh-stage.is-playing .lh-cine-ripple { animation: lh-ripple 0.72s var(--ease-out) both; }
+.lh-stage.is-playing .lh-cine-ripple--2 { animation-delay: 0.16s; }
+@keyframes lh-ripple {
+  0% { transform: scale(0.18); opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.lh-cine-beam {
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  height: 74px;
+  margin: -37px 0 0 -75%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--cine-beam), 0) 8%, rgba(var(--cine-beam), 0.82) 50%, rgba(var(--cine-beam), 0) 92%, transparent 100%);
+  filter: blur(10px);
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.lh-stage.is-playing .lh-cine-beam--a { animation: lh-beam-a 0.62s var(--ease-in-out) both; }
+.lh-stage.is-playing .lh-cine-beam--b { animation: lh-beam-b 0.58s var(--ease-in-out) 0.05s both; }
+@keyframes lh-beam-a {
+  0% { transform: rotate(-72deg) scaleX(0.12); opacity: 0; }
+  22% { opacity: 0.95; }
+  62% { transform: rotate(16deg) scaleX(1.05); opacity: 0.9; }
+  86% { transform: rotate(52deg) scaleX(0.5); opacity: 0.55; }
+  100% { transform: rotate(74deg) scaleX(0.05); opacity: 0; }
+}
+@keyframes lh-beam-b {
+  0% { transform: rotate(80deg) scaleX(0.1); opacity: 0; }
+  25% { opacity: 0.7; }
+  70% { transform: rotate(-8deg) scaleX(0.9); opacity: 0.65; }
+  100% { transform: rotate(-46deg) scaleX(0.05); opacity: 0; }
+}
+
+.lh-cine-slot { inset: 0; }
+.lh-cine-thumb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74px;
+  height: 100px;
+  margin: -50px 0 0 -37px;
+  opacity: 0;
+  transform: translateY(10px) rotate(var(--rot, 0deg)) scale(0.86);
+  will-change: transform, opacity;
+}
+.lh-cine-thumb .item-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--cine-beam), 0.25);
+}
+.lh-cine-thumb .item-icon::before { font-size: 26px; }
+.lh-stage.is-playing .lh-cine-thumb { animation: lh-thumb 0.086s linear both; animation-delay: calc(0.5s + var(--i) * 0.074s); }
+@keyframes lh-thumb {
+  0% { opacity: 0; transform: translateY(14px) rotate(var(--rot, 0deg)) scale(0.86); }
+  22% { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); }
+  78% { opacity: 1; transform: translateY(-2px) rotate(var(--rot, 0deg)) scale(1.02); }
+  100% { opacity: 0; transform: translateY(-14px) rotate(var(--rot, 0deg)) scale(1.05); filter: blur(1.5px); }
+}
+
+.lh-cine-core {
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--cine-hot), 0.95) 0%, rgba(var(--cine-hot), 0.5) 22%, rgba(var(--cine-hot), 0.16) 46%, transparent 68%);
+  filter: blur(2px);
+  opacity: 0;
+  transform: scale(0.2);
+  will-change: transform, opacity;
+}
+.lh-stage.is-playing .lh-cine-core { animation: lh-core 1.2s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes lh-core {
+  0% { opacity: 0; transform: scale(0.18); }
+  30% { opacity: 0.28; transform: scale(0.42); }
+  72% { opacity: 0.62; transform: scale(0.86); }
+  92% { opacity: 0.95; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1.22); filter: blur(0) brightness(1.35); }
+}
+
+.lh-cine-ring {
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--cine-flare), 0.85);
+  box-shadow: 0 0 30px rgba(var(--cine-hot), 0.55), inset 0 0 24px rgba(var(--cine-hot), 0.35);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.lh-stage.is-playing .lh-cine-ring { animation: lh-ring 0.62s var(--ease-out) 1.16s both; }
+@keyframes lh-ring {
+  0% { opacity: 0; transform: scale(0.08); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+.lh-cine-flare {
+  left: 50%;
+  top: 50%;
+  width: 170%;
+  height: 3px;
+  margin: -1.5px 0 0 -85%;
+  background: linear-gradient(90deg, transparent, rgba(var(--cine-flare), 0.95) 50%, transparent);
+  box-shadow: 0 0 24px 4px rgba(var(--cine-hot), 0.6);
+  opacity: 0;
+  transform: scaleX(0.05);
+  will-change: transform, opacity;
+}
+.lh-stage.is-playing .lh-cine-flare { animation: lh-flare 0.56s var(--ease-out) 1.17s both; }
+@keyframes lh-flare {
+  0% { opacity: 0; transform: scaleX(0.05); }
+  26% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.25); }
+}
+
+.lh-cine-shimmer {
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 200, 0.16) 35%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 236, 200, 0.16) 65%, transparent);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translateX(-140%) skewX(-18deg);
+  will-change: transform, opacity;
+}
+.lh-stage.is-hi.is-playing .lh-cine-shimmer { animation: lh-shimmer 0.72s var(--ease-out) 1.14s both; }
+@keyframes lh-shimmer {
+  0% { opacity: 0; transform: translateX(-140%) skewX(-18deg); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(320%) skewX(-18deg); }
+}
+
+/* 카드 언베일 + S·A 골드 오라 셰인 */
+.lh-stage.is-revealed .lh-rec { animation: lh-rec-unveil 0.58s var(--ease-out) both; }
+@keyframes lh-rec-unveil {
+  0% { opacity: 0; transform: translateY(10px) scale(0.965); filter: blur(7px) brightness(1.35); }
+  55% { opacity: 1; filter: blur(0) brightness(1.08); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.lh-stage.is-soft .lh-rec { animation: lh-rec-soft 0.24s ease-out both; }
+@keyframes lh-rec-soft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lh-rec.is-hi::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  z-index: 2;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 224, 150, 0.08) 42%, rgba(255, 246, 220, 0.16) 50%, rgba(255, 224, 150, 0.08) 58%, transparent);
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translateX(-160%) skewX(-16deg);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.lh-stage.is-revealed .lh-rec.is-hi::after { animation: lh-card-sheen 1.05s var(--ease-out) 0.12s both; }
+@keyframes lh-card-sheen {
+  0% { opacity: 0; transform: translateX(-160%) skewX(-16deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(360%) skewX(-16deg); }
+}
+
+@media (max-width: 720px) {
+  .lh--v446 { gap: 11px; padding-top: 0; }
+  .lh-hero-s { gap: 3px; padding: 0 4px; }
+  .lh-symbol--s img { height: 62px; }
+  .lh-hero-s .lh-landing-title { font-size: 21px; letter-spacing: -0.03em; }
+  .lh-hero-s .lh-landing-lede { font-size: 12px; line-height: 1.55; }
+  .lh-hub { padding: 11px; gap: 8px; border-radius: 16px; }
+  .lh-fields { gap: 5px; }
+  .lh-field { font-size: 12px; padding: 9px 1px; border-radius: 11px; }
+  .lh-go { padding: 13px 16px; font-size: 15.5px; }
+  .lh-rec { padding: 15px 14px 14px; gap: 10px; }
+  .lh-rec-head { gap: 12px; }
+  .lh-rec-poster .item-icon { width: 74px; height: 100px; border-radius: 11px; }
+  .lh-rec-poster .item-icon::before { font-size: 24px; }
+  .lh-rec-title { font-size: 20px; }
+  .lh-rec-line { font-size: 14.5px; }
+  .lh-cine-thumb { width: 66px; height: 90px; margin: -45px 0 0 -33px; }
+  .lh-cine-thumb .item-icon::before { font-size: 22px; }
+}

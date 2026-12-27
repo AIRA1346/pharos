@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=4.45';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.45';
+import * as engine from './engine.js?v=4.46';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.46';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -201,21 +201,18 @@ export const state = {
   lastFocus: null,
   lh: {
     data: null,
-    /** v3.80 — 랜딩용 요약(counts·예시 목표). 본 데이터는 목표 탐색 시점에 받는다. */
+    /** v4.46 — 랜딩 숫자(엄선 작품 수)용 2KB 요약. 본 데이터는 등대 화면이 열릴 때 받는다. */
     summary: null,
-    step: 0,
-    filters: { category: null, price: 'all', platform: 'all', tier: 'all', difficulty: 'all' },
+    /** v4.46 — 1화면 등대: 분야 칩(기본 전체)과 접힌 고급 필터 조건. */
+    filters: { category: 'all', price: 'all', platform: 'all', tier: 'all', difficulty: 'all' },
+    /** 지금 비추고 있는 작품 { item_id, category, mode?, drawn_at, filters }. */
     current: null,
-    history: [],
-    skips: 0,
     lastItemId: null,
-    /** v3.78 — 리롤 쿨타임 기준 시각(ms). 목표를 뽑은 시점 + 60초. localStorage 에 남긴다. */
-    rerollReadyAt: null,
+    /** 고급 필터 펼침 여부(기본 접힘 · 세션 메모리). */
+    advOpen: false,
     /** v3.65 — 등대 10클릭 이스터에그. true 면 명작 큐레이션 대신 전체 도감에서 뽑는다(세션 메모리). */
     easter: false,
     markClicks: 0,
-    /** 항해 서약 체크 — 저장하지 않는다. 목표 탐색을 누를 때마다 새로 서약한다. */
-    pledgeAccepted: false,
   },
 };
 

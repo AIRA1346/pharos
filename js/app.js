@@ -6,7 +6,7 @@
  *   - state.js      공유 상태·localStorage·테마·언어
  *   - catalog.js    상단·홈·도메인·대분류·비교군·카드·비교
  *   - detail.js     상세 모달(사전·판정·근거)
- *   - lighthouse.js 등대 서약·위저드·잠금·리롤
+ *   - lighthouse.js 등대 1화면 추천·시네마틱 연출
  *
  * 데이터
  *   - data/catalog.json          도메인·대분류·비교군 정의(어디에 무엇이 있는가)
@@ -14,18 +14,18 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=4.45';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.45';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.45';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.45';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.45';
-import { renderEncyclopedia, renderEncResults, resetEncState, loadMoreEnc } from './encyclopedia.js?v=4.45';
-import { stopMore } from './infinite.js?v=4.45';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=4.45';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.45';
-import { hydrateIcons, setIcon } from './icons.js?v=4.45';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.45';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.45';
+import * as engine from './engine.js?v=4.46';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.46';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.46';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.46';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.46';
+import { renderEncyclopedia, renderEncResults, resetEncState, loadMoreEnc } from './encyclopedia.js?v=4.46';
+import { stopMore } from './infinite.js?v=4.46';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=4.46';
+import { ensureLighthouseData, hydrateLighthouseState, lhDraw, lhPick, lhPokeMark, lhToggleAdv, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.46';
+import { hydrateIcons, setIcon } from './icons.js?v=4.46';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.46';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.46';
 
 document.getElementById('bootNote')?.remove();
 
@@ -381,7 +381,7 @@ function urlForRoute() {
   } else if (route.view === 'lighthouse') {
     params.set('domain', 'lighthouse');
     const { tier, price, platform, difficulty, category } = state.lh.filters;
-    if (category) params.set('lh_cat', category);
+    if (category && category !== 'all') params.set('lh_cat', category);
     if (tier !== 'all') params.set('lh_tier', String(tier));
     if (price !== 'all') params.set('lh_price', price);
     if (platform !== 'all') params.set('lh_platform', platform);
@@ -558,7 +558,6 @@ function goHome() {
 /** 기본 화면인 등대 — 로고·첫 탭이 가리킨다. */
 function goLighthouse() {
   state.query = '';
-  state.lh.step = 0;
   state.route = { view: 'lighthouse', domain: null, category: null, arena: null, item: null, compare: [], items: null };
   return renderWithTransition();
 }
@@ -1312,7 +1311,7 @@ async function onClick(event) {
   // `?` 팝업은 바깥을 누르면 닫힌다(팝업 안 항목은 각자 닫고 해당 화면을 연다).
   if (!target.closest?.('#helpMenu')) closeHelpMenu();
 
-  // 등대 — 위저드 단계 이동·분야 선택·조건 선택·추첨·완료·광고 슬롯·상세 열기
+  // 등대(v4.46) — 1화면: 분야 칩 · 고급 필터 · 추천 받기 · 다른 추천 · 자세히 보기
   // v3.65 — 등대 그림 10번 클릭 이스터에그(명작 모드 ↔ 대항해 모드)
   const lhMark = target.closest('[data-lh-mark]');
   if (lhMark) {
@@ -1320,27 +1319,14 @@ async function onClick(event) {
     lhPokeMark();
     return;
   }
-  const lhGoto = target.closest('[data-lh-goto]');
-  if (lhGoto) {
-    const to = lhGoto.dataset.lhGoto;
-    // v3.80 — 랜딩의 `목표 탐색`을 누른 순간 본 데이터를 받기 시작한다(서약 화면은 기다리지 않는다).
-    if (to === LH_PLEDGE) ensureLighthouseData();
-    lhSetStep(to === LH_PLEDGE || to === LH_CATEGORY ? to : Number(to));
-    return;
-  }
   const lhCat = target.closest('[data-lh-cat]');
   if (lhCat) {
     lhPick('category', lhCat.dataset.lhCat);
     return;
   }
-  const lhOath = target.closest('[data-lh-oath]');
-  if (lhOath) {
-    // 체크 없이는 서약할 수 없다 — 버튼이 disabled 라 보통은 닿지 않는다.
-    if (lhOath.disabled || !state.lh.pledgeAccepted) {
-      document.querySelector('[data-lh-oath-check]')?.focus?.({ preventScroll: true });
-      return;
-    }
-    lhSetStep(LH_CATEGORY);
+  const lhAdv = target.closest('[data-lh-adv]');
+  if (lhAdv) {
+    lhToggleAdv();
     return;
   }
   const lhPickBtn = target.closest('[data-lh-pick]');
@@ -1353,15 +1339,10 @@ async function onClick(event) {
     if (!lhDrawBtn.disabled) lhDraw();
     return;
   }
-  const lhDone = target.closest('[data-lh-complete]');
-  if (lhDone) {
-    lhComplete();
-    return;
-  }
   const lhRerollBtn = target.closest('[data-lh-reroll]');
   if (lhRerollBtn) {
     event.preventDefault();
-    if (!lhRerollBtn.disabled) lhReroll();
+    lhDraw();
     return;
   }
   const lhDetail = target.closest('[data-lh-detail]');
@@ -1684,13 +1665,6 @@ function onInput(event) {
 
 function onChange(event) {
   const target = event.target;
-  if (target.matches?.('input[data-lh-oath-check]')) {
-    state.lh.pledgeAccepted = Boolean(target.checked);
-    document.querySelector('.lh--pledge')?.classList.toggle('is-sworn', state.lh.pledgeAccepted);
-    const go = document.querySelector('[data-lh-oath]');
-    if (go) go.disabled = !state.lh.pledgeAccepted;
-    return;
-  }
   if (target.matches?.('input[data-compare]')) {
     toggleCompare(target.dataset.compare);
     return;
