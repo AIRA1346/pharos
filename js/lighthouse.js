@@ -16,13 +16,13 @@
  *        대항해 모드(등대 그림 10클릭)는 전체 도감(검색 인덱스)에서 뽑는다.
  */
 
-import * as engine from './engine.js?v=4.47';
-import { t, getLang } from './i18n.js?v=4.47';
-import { $, LS, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, num, readStore, recordById, state, writeStore } from './state.js?v=4.47';
-import { showDetail } from './detail.js?v=4.47';
-import { loadSearchIndex } from './data.js?v=4.47';
-import { syncUrl, toast } from './app.js?v=4.47';
-import { LH_LINES } from './lighthouse-lines.js?v=4.47';
+import * as engine from './engine.js?v=4.48';
+import { t, getLang } from './i18n.js?v=4.48';
+import { $, LS, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, num, readStore, recordById, state, writeStore } from './state.js?v=4.48';
+import { showDetail } from './detail.js?v=4.48';
+import { loadSearchIndex } from './data.js?v=4.48';
+import { syncUrl, toast } from './app.js?v=4.48';
+import { LH_LINES } from './lighthouse-lines.js?v=4.48';
 
 /** 분야 칩 — 전체 · 게임 · 애니 · 영화 · 만화 */
 const LH_CATEGORY_IDS = ['all', 'game', 'anime', 'movie', 'manga'];
