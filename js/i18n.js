@@ -1445,30 +1445,29 @@ const M = {
   'tag.windows-only': ['윈도우 전용', 'Windows only'],
   'tag.empty': ['취향 태그 없음', 'No taste tags'],
 
-  /* 등대(Lighthouse) v4.46 — 1화면 추천: 분야 칩 → 추천 받기 → 카드 + 시네마틱 연출 */
+  /* 등대(Lighthouse) v4.49 — 1화면 추천: 분야 칩 → 추천 받기 → 카드 + 시네마틱 연출.
+     작품 수 숫자(414종·44,748종)는 상단 설명·카운터에서 모두 걷고, 짧은 한 줄 설명만 둔다. */
   'lh.kicker': ['LIGHTHOUSE · 등대', 'LIGHTHOUSE'],
   'lh.landing.l1': ['지금 해볼 만한 명작', 'One masterpiece.'],
   'lh.landing.l2': ['작품 하나를 비춥니다', 'One pick for tonight.'],
-  'lh.landing.lede': [
-    '별점이 아니라 조건으로 검증한 명작 {m}종에서, 오늘 볼 작품 하나를 골라 줍니다. 살 만한지 궁금하면 {n}종을 같은 조건으로 거른 비교·도감도 바로 옆에 있습니다.',
-    'From {m} masterpieces verified by conditions rather than star ratings, the lighthouse picks one work for today. Wondering what is actually worth buying? The same filters cover {n} entries next door.',
-  ],
+  'lh.landing.lede': ['오늘 볼 작품 하나를 골라 줍니다.', 'Picks one standout title to try tonight.'],
   /* v3.65 — 등대 10클릭 이스터에그: 대항해 모드(전체 도감 랜덤) */
   'lh.easter.markAria': ['등대', 'Lighthouse'],
   'lh.easter.badge': ['🌊 대항해 모드', '🌊 Voyage Mode'],
   'lh.easter.l1': ['명작 너머의', 'Beyond the masterworks,'],
   'lh.easter.l2': ['한 작품을 비춥니다', 'one entry at random'],
+  'lh.easter.lede': ['전체 도감에서 한 작품을 무작위로 골라 줍니다.', 'Picks one random entry from the whole catalog.'],
   'lh.easter.note': [
-    '지금은 명작 {m}종이 아니라 전체 도감 {n}종에서, 고른 분야·조건에 맞는 작품을 무작위로 고릅니다.',
-    'Not the {m} curated masterworks — a random draw from all {n} entries that match your field and conditions.',
+    '지금은 명작 목록이 아니라 전체 도감에서, 고른 분야·조건에 맞는 작품을 무작위로 고릅니다.',
+    'Not the curated masterworks — a random draw from the whole catalog that matches your field and conditions.',
   ],
   'lh.easter.backNote': ['등대를 다시 10번 누르면 명작 모드로 돌아옵니다.', 'Tap the lighthouse 10 more times to return to masterworks.'],
   'lh.easter.loading': ['전체 도감을 불러오는 중…', 'Loading the whole catalog…'],
-  'lh.easter.resultNote': ['등대 큐레이션이 아닌 전체 도감 {n}종에서 뽑았습니다.', 'Drawn from all {n} entries, not the curated list.'],
+  'lh.easter.resultNote': ['등대 큐레이션이 아닌 전체 도감에서 뽑았습니다.', 'Drawn from the whole catalog, not the curated list.'],
   'lh.easter.why': ['명작 목록이 아니라 전체 도감에서 무작위로 뽑힌 작품입니다.', 'Picked at random from the whole catalog, not the masterwork list.'],
   'lh.easter.condition': ['도감 판정이 조건부·거름인 작품입니다 — 자세히 보기에서 사유를 확인하세요.',
     'The catalog verdict for this entry is conditional or filtered out — open the details for the reason.'],
-  'lh.easter.count': ['전체 도감에서 조건에 맞는 작품 {n}종', '{n} entries in the whole catalog match'],
+  'lh.easter.count': ['전체 도감에서 조건에 맞는 작품이 있습니다.', 'Entries in the whole catalog match.'],
 
   /* 1화면 조작 — 분야 칩 · 추천 받기 · 고급 필터 */
   'lh.fields.aria': ['분야 선택', 'Choose a field'],
@@ -1493,7 +1492,7 @@ const M = {
   'lh.adv.chill': ['가볍게', 'Light'],
   'lh.adv.normal': ['보통', 'Medium'],
   'lh.adv.deep': ['깊게', 'Deep'],
-  'lh.adv.count': ['조건에 맞는 작품 {n}종', '{n} works match'],
+  'lh.adv.count': ['조건에 맞는 작품이 있습니다.', 'Works match these filters.'],
   'lh.adv.zero': ['이 조합에 맞는 작품이 없습니다.', 'No work matches this combination.'],
   'lh.adv.zeroHint': ['조건을 바꿔 보세요.', 'Try another combination.'],
   'lh.opt.mobile': ['모바일', 'Mobile'],
@@ -1506,7 +1505,7 @@ const M = {
   'lh.caution.title': ['인기는 높지만 시작 전에 알아야 할 조건이 있다 — 아래 문장을 함께 읽어 주세요.',
     'Popular, but there is a condition to know before you start — read the line below.'],
   'lh.catalog.kicker': ['전체 카탈로그 · CATALOG', 'FULL CATALOG'],
-  'lh.catalog.link': ['{n}개 앱·게임·AI 도구·작품 직접 비교해 보기', 'Compare all {n} apps, games, AI tools and works'],
+  'lh.catalog.link': ['앱·게임·AI 도구·작품 직접 비교해 보기', 'Compare apps, games, AI tools and works'],
   'lh.catalog.sub': ['장르별 추천부터 3축 근거까지 — 등대 뒤의 파로스 전체 데이터',
     'Genre picks, three-axis scores and evidence — the whole Pharos dataset'],
   'lh.crumbNote': ['분야를 고르고 추천 받기를 누르면 엄선한 명작 하나를 비춥니다.',

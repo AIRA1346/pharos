@@ -1,7 +1,17 @@
 /**
- * Pharos — 등대(Lighthouse) v4.46: 1화면 단순 추천 + 시네마틱 뽑기 연출.
+ * Pharos — 등대(Lighthouse) v4.49: 모바일 한 화면 완결 개편 + 시네마틱 뽑기 연출.
  *
- * 바뀐 점 (v4.46)
+ * 바뀐 점 (v4.49)
+ *  - 상단 설명에서 작품 수 숫자(414종 · 44,748종)를 없애고 짧은 한 줄 설명만 둔다.
+ *    고급 필터 안쪽의 작품 수 카운터 · 대항해 모드 문구 · 전체 카탈로그 배너 문구의 숫자도 함께 걷었다.
+ *  - 모바일(390×844 · 360×740)에서 세로 스크롤 없이 화면 하나로 끝난다.
+ *    · 초기: 인라인 심볼 + 짧은 타이틀 + 한 줄 설명 + 분야 칩 5개 + `추천 받기` + `고급 필터 ▾`.
+ *    · 결과: 위쪽을 `is-result` 컴팩트 모드로 접는다 — 심볼·킥커 한 줄, 작은 분야 칩 바, 작은 `고급 필터`만 남기고
+ *      큰 히어로 · 설명 · `추천 받기` 버튼은 숨긴다(카드 안 `다른 추천`이 같은 역할). 결과 카드가 잘림 없이 다 보인다.
+ *    · 카드 소개·이유 문장은 line-clamp 로 높이를 고정하고, 전체 문장은 `자세히 보기` 상세 모달에서 본다.
+ *  - 시네마틱 연출(약 1.8초)은 v4.46 그대로다.
+ *
+ * v4.46 바뀐 점
  *  - 항해 서약 · 단계별 위저드 · 퀘스트(목표 문구/완료) · 잠금 · 1분 리롤 쿨타임을 모두 걷어 냈다.
  *  - 한 화면에서 분야 칩(전체·게임·애니·영화·만화)을 고르고 `추천 받기` 한 번으로 엄선 414종 중
  *    한 작품을 비춘다. 세부 조건(플랫폼·가격·분량·분위기)은 접힌 `고급 필터` 안에 있다.
@@ -16,13 +26,13 @@
  *        대항해 모드(등대 그림 10클릭)는 전체 도감(검색 인덱스)에서 뽑는다.
  */
 
-import * as engine from './engine.js?v=4.48';
-import { t, getLang } from './i18n.js?v=4.48';
-import { $, LS, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, num, readStore, recordById, state, writeStore } from './state.js?v=4.48';
-import { showDetail } from './detail.js?v=4.48';
-import { loadSearchIndex } from './data.js?v=4.48';
-import { syncUrl, toast } from './app.js?v=4.48';
-import { LH_LINES } from './lighthouse-lines.js?v=4.48';
+import * as engine from './engine.js?v=4.49';
+import { t, getLang } from './i18n.js?v=4.49';
+import { $, LS, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, readStore, recordById, state, writeStore } from './state.js?v=4.49';
+import { showDetail } from './detail.js?v=4.49';
+import { loadSearchIndex } from './data.js?v=4.49';
+import { syncUrl, toast } from './app.js?v=4.49';
+import { LH_LINES } from './lighthouse-lines.js?v=4.49';
 
 /** 분야 칩 — 전체 · 게임 · 애니 · 영화 · 만화 */
 const LH_CATEGORY_IDS = ['all', 'game', 'anime', 'movie', 'manga'];
@@ -256,12 +266,6 @@ function lhPruneCurrent() {
     lhSaveState();
   }
 }
-
-/** 전체 도감 종수 — 대항해 모드 문구·랜딩 숫자. */
-const lhTotalItems = () => Number(state.core?.summary?.counts?.items || 0);
-
-/** 엄선 작품 수 — 본 데이터가 없으면 요약 파일의 counts 를 쓴다. */
-const lhCuratedItems = () => Number(state.lh.data?.counts?.items || state.lh.summary?.counts?.items || 0);
 
 /* ------------------------------------------------------------------ 추첨 풀 */
 
@@ -590,17 +594,18 @@ function lhAdvPanelHtml() {
   }
   let poolLine;
   if (easter) {
+    // v4.49 — 작품 수 숫자는 노출하지 않는다. 조건에 맞는 작품이 있는지만 알린다.
     const n = indexReady() ? lhEasterCandidates().length : -1;
     poolLine = n < 0
       ? esc(t('lh.easter.loading'))
       : n
-        ? esc(t('lh.easter.count', { n }))
+        ? esc(t('lh.easter.count'))
         : `${esc(t('lh.adv.zero'))} ${esc(t('lh.adv.zeroHint'))}`;
   } else if (!state.lh.data) {
     poolLine = esc(t('lh.toast.loading'));
   } else {
     const n = lhPoolEntries().length;
-    poolLine = n ? esc(t('lh.adv.count', { n })) : `${esc(t('lh.adv.zero'))} ${esc(t('lh.adv.zeroHint'))}`;
+    poolLine = n ? esc(t('lh.adv.count')) : `${esc(t('lh.adv.zero'))} ${esc(t('lh.adv.zeroHint'))}`;
   }
   return `
     <div class="lh-adv" id="lhAdv"${state.lh.advOpen ? '' : ' hidden'}>
@@ -609,16 +614,17 @@ function lhAdvPanelHtml() {
     </div>`;
 }
 
-function lhHubHtml() {
+function lhHubHtml(compact = false) {
   const cat = LH_CATEGORY_IDS.includes(state.lh.filters.category) ? state.lh.filters.category : 'all';
   const advOn = lhAdvActiveCount();
   const open = Boolean(state.lh.advOpen);
+  // v4.49 — 결과가 떠 있는 컴팩트 모드에서는 큰 `추천 받기` 버튼을 숨긴다(카드 안 `다른 추천`이 같은 역할).
   return `
-    <div class="lh-hub">
+    <div class="lh-hub${compact ? ' lh-hub--compact' : ''}">
       <div class="lh-fields" role="radiogroup" aria-label="${esc(t('lh.fields.aria'))}">
         ${LH_CATEGORY_IDS.map((id) => `<button type="button" class="lh-field${cat === id ? ' is-on' : ''}" role="radio" aria-checked="${cat === id ? 'true' : 'false'}" data-lh-cat="${id}">${esc(t(`lh.cat.${id}`))}</button>`).join('')}
       </div>
-      <button type="button" class="primary-btn lh-go" data-lh-draw>${esc(t('lh.draw'))}</button>
+      ${compact ? '' : `<button type="button" class="primary-btn lh-go" data-lh-draw>${esc(t('lh.draw'))}</button>`}
       <button type="button" class="lh-adv-btn" data-lh-adv aria-expanded="${open ? 'true' : 'false'}" aria-controls="lhAdv">${esc(t('lh.adv.toggle'))}${advOn ? `<span class="lh-adv-badge" aria-hidden="true">${advOn}</span>` : ''}<span class="lh-adv-caret" aria-hidden="true">▾</span></button>
       ${lhAdvPanelHtml()}
     </div>`;
@@ -643,10 +649,20 @@ function lhCineHtml(thumbs) {
       </div>`;
 }
 
-function lhResultStageHtml(current) {
-  if (!current) {
-    return `<div class="lh-stage lh-stage--idle" data-lh-stage><div class="lh-idle"><span class="lh-idle-mark" aria-hidden="true">✦</span><p>${esc(t('lh.idleHint'))}</p></div></div>`;
+/** 지금 결과 카드를 실제로 그릴 수 있는 상태인가(데이터·인덱스 준비 포함). */
+function lhHasCard(current) {
+  if (!current) return false;
+  if (current.mode === 'easter') {
+    if (!indexReady()) return false;
+  } else if (!state.lh.data) {
+    return false;
   }
+  return Boolean(lhEntryById(current.item_id) && recordById(current.item_id));
+}
+
+function lhResultStageHtml(current) {
+  // v4.49 — 추천 전에는 빈 무대 안내 상자를 그리지 않는다(한 줄 설명이 같은 안내를 한다).
+  if (!current) return '';
   const entry = lhEntryById(current.item_id);
   const rec = recordById(current.item_id);
   if (!state.lh.data && current.mode !== 'easter') {
@@ -655,9 +671,7 @@ function lhResultStageHtml(current) {
   if ((!entry || !rec) && current.mode === 'easter' && !indexReady()) {
     return `<div class="lh-stage" data-lh-stage><div class="lh-empty"><span class="lh-empty-glyph" aria-hidden="true">🌊</span><h1>${esc(t('lh.easter.loading'))}</h1></div></div>`;
   }
-  if (!entry || !rec) {
-    return `<div class="lh-stage lh-stage--idle" data-lh-stage><div class="lh-idle"><span class="lh-idle-mark" aria-hidden="true">✦</span><p>${esc(t('lh.idleHint'))}</p></div></div>`;
-  }
+  if (!entry || !rec) return '';
   const grade = String(rec.rating || '').toUpperCase();
   const hi = grade === 'S' || grade === 'A';
   const easter = Boolean(entry.easter);
@@ -682,7 +696,7 @@ function lhResultStageHtml(current) {
   const tagline = String(displayTagline(rec) || '').trim();
   return `
     <div class="lh-stage${hi ? ' is-hi' : ' is-lo'}" data-lh-stage data-lh-grade="${esc(grade)}">
-      ${easter ? `<div class="lh-easter-banner"><span class="lh-easter-chip">${esc(t('lh.easter.badge'))}</span><p>${esc(t('lh.easter.resultNote', { n: num(lhTotalItems()) }))}</p></div>` : ''}
+      ${easter ? `<div class="lh-easter-banner"><span class="lh-easter-chip">${esc(t('lh.easter.badge'))}</span><p>${esc(t('lh.easter.resultNote'))}</p></div>` : ''}
       <article class="lh-rec${hi ? ' is-hi' : ' is-lo'}" tabindex="-1" data-lh-card data-lh-item="${esc(entry.id)}" data-lh-category-view="${esc(entry.category)}" data-lh-grade="${esc(grade)}">
         <div class="lh-rec-head">
           <div class="lh-rec-poster">${iconHtml(rec, 'detail')}</div>
@@ -714,7 +728,7 @@ function lhCatalogBanner() {
       <a class="lh-catalog-banner" href="?lang=${esc(state.lang)}&domain=catalog" data-action="catalog">
         <span class="lh-catalog-main">
           <span class="lh-catalog-kicker">${esc(t('lh.catalog.kicker'))}</span>
-          <strong class="lh-catalog-link">${esc(t('lh.catalog.link', { n: num(state.core?.summary?.counts?.items || 0) }))}<span class="lh-catalog-arrow" aria-hidden="true">→</span></strong>
+          <strong class="lh-catalog-link">${esc(t('lh.catalog.link'))}<span class="lh-catalog-arrow" aria-hidden="true">→</span></strong>
         </span>
         <span class="lh-catalog-sub">${esc(t('lh.catalog.sub'))}</span>
       </a>`;
@@ -722,24 +736,33 @@ function lhCatalogBanner() {
 
 function lhScreenHtml() {
   const easter = state.lh.easter;
+  const current = state.lh.current;
+  // 결과 카드가 떠 있으면 `is-result` — 위쪽 제어 영역을 컴팩트하게 접는다.
+  const compact = lhHasCard(current);
+  const title1 = t(easter ? 'lh.easter.l1' : 'lh.landing.l1');
+  const title2 = t(easter ? 'lh.easter.l2' : 'lh.landing.l2');
   return `
-    <section class="lh lh--v446${easter ? ' lh--easter' : ''}">
+    <section class="lh lh--v449${compact ? ' is-result' : ''}${easter ? ' lh--easter' : ''}">
       <header class="lh-hero-s">
-        <picture class="lh-symbol lh-symbol--s" data-lh-mark role="button" tabindex="0" aria-label="${esc(t('lh.easter.markAria'))}">
-          <source srcset="./assets/brand/pharos-lighthouse.webp" type="image/webp" />
-          <img src="./assets/brand/pharos-lighthouse.png" alt="" width="406" height="560" aria-hidden="true" decoding="async" fetchpriority="high" />
-        </picture>
-        ${easter ? `<span class="lh-easter-badge">${esc(t('lh.easter.badge'))}</span>` : ''}
-        <p class="lh-landing-kicker">${esc(t('lh.kicker'))}</p>
-        <h1 class="lh-landing-title">
-          <span>${esc(t(easter ? 'lh.easter.l1' : 'lh.landing.l1'))}</span>
-          <span class="hl">${esc(t(easter ? 'lh.easter.l2' : 'lh.landing.l2'))}</span>
+        <div class="lh-hero-bar">
+          <picture class="lh-symbol lh-symbol--s" data-lh-mark role="button" tabindex="0" aria-label="${esc(t('lh.easter.markAria'))}">
+            <source srcset="./assets/brand/pharos-lighthouse.webp" type="image/webp" />
+            <img src="./assets/brand/pharos-lighthouse.png" alt="" width="406" height="560" aria-hidden="true" decoding="async" fetchpriority="high" />
+          </picture>
+          <p class="lh-landing-kicker">${esc(t('lh.kicker'))}</p>
+          ${easter ? `<span class="lh-easter-badge">${esc(t('lh.easter.badge'))}</span>` : ''}
+        </div>
+        ${compact
+    ? `<h1 class="sr-only">${esc(title1)} ${esc(title2)}</h1>`
+    : `<h1 class="lh-landing-title">
+          <span>${esc(title1)}</span>
+          <span class="hl">${esc(title2)}</span>
         </h1>
-        <p class="lh-landing-lede">${t('lh.landing.lede', { m: num(lhCuratedItems()), n: num(lhTotalItems()) })}</p>
-        ${easter ? `<p class="lh-easter-note">${esc(t('lh.easter.note', { m: num(lhCuratedItems()), n: num(lhTotalItems()) }))}<br />${esc(t('lh.easter.backNote'))}</p>` : ''}
+        <p class="lh-landing-lede">${esc(t(easter ? 'lh.easter.lede' : 'lh.landing.lede'))}</p>
+        ${easter ? `<p class="lh-easter-note">${esc(t('lh.easter.note'))}<br />${esc(t('lh.easter.backNote'))}</p>` : ''}`}
       </header>
-      ${lhHubHtml()}
-      ${lhResultStageHtml(state.lh.current)}
+      ${lhHubHtml(compact)}
+      ${lhResultStageHtml(current)}
       ${lhCatalogBanner()}
     </section>`;
 }
