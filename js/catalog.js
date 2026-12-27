@@ -6,14 +6,15 @@
  * DOM 으로 조립한다. 상세 모달은 detail.js 가 연다.
  */
 
-import * as engine from './engine.js?v=4.43';
-import { searchIntent, searchRecords } from './data.js?v=4.43';
-import { t, labeled, days } from './i18n.js?v=4.43';
-import { $, platKeysFor, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platsAllOn, platsOn, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.43';
-import { ensureIndex } from './app.js?v=4.43';
-import { icon } from './icons.js?v=4.43';
-import { openDetail } from './detail.js?v=4.43';
-import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.43';
+import * as engine from './engine.js?v=4.44';
+import { searchIntent, searchRecords } from './data.js?v=4.44';
+import { t, labeled, days } from './i18n.js?v=4.44';
+import { $, HOME_GENRE_PAGE, platKeysFor, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platsAllOn, platsOn, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.44';
+import { ensureIndex } from './app.js?v=4.44';
+import { icon } from './icons.js?v=4.44';
+import { openDetail } from './detail.js?v=4.44';
+import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.44';
+import { observeMore } from './infinite.js?v=4.44';
 
 /* v3.56 — 등대 탭 아이콘. v3.67 부터 세 축(등대·추천·도감)의 아이콘을 js/icons.js 한 곳에서
    같은 규격(24×24 · stroke 1.9 · currentColor)으로 관리한다. */
@@ -245,6 +246,12 @@ function homeGenreMoreHtml(total) {
     <p class="genre-more-done" id="genreDone" ${done ? '' : 'hidden'}>${esc(t('home.genreAllShown', { n: num(total) }))}</p>`;
 }
 
+/** v4.44 — '더 보기' 버튼을 눌렀을 때와 같은 동작(홈 장르 목록을 한 라운드 12개 더 그리기). 스크롤 자동 로딩도 이걸 부른다. */
+function loadMoreGenres() {
+  state.homeGenres += HOME_GENRE_PAGE;
+  renderHomeGenres({ focus: false });
+}
+
 /** '더 보기'를 눌렀을 때 — 목록만 다시 그리고 버튼의 숫자를 고친다(스크롤·포커스 유지). */
 export function renderHomeGenres({ focus = false } = {}) {
   const list = $('genreList');
@@ -260,6 +267,8 @@ export function renderHomeGenres({ focus = false } = {}) {
   if (more) more.hidden = shown >= total;
   if (done) done.hidden = shown < total;
   if (focus && more && !more.hidden) more.focus({ preventScroll: true });
+  // v4.44 — 스크롤이 '더 보기' 버튼(화면 아래 200px 안)에 닿으면 다음 라운드를 자동으로 불러온다.
+  observeMore(more, loadMoreGenres);
 }
 
 export function renderHome() {
@@ -326,6 +335,8 @@ export function renderHome() {
   </section>`;
 
   wireUnifiedSearch();
+  // v4.44 — 홈을 처음 그린 뒤에도 장르 목록의 '더 보기' 자동 로딩을 연결한다.
+  observeMore($('genreMore'), loadMoreGenres);
 }
 
 /**

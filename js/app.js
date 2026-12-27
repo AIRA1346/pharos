@@ -14,17 +14,18 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=4.43';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.43';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.43';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.43';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.43';
-import { renderEncyclopedia, renderEncResults, resetEncState } from './encyclopedia.js?v=4.43';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=4.43';
-import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.43';
-import { hydrateIcons, setIcon } from './icons.js?v=4.43';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.43';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.43';
+import * as engine from './engine.js?v=4.44';
+import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.44';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.44';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.44';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.44';
+import { renderEncyclopedia, renderEncResults, resetEncState, loadMoreEnc } from './encyclopedia.js?v=4.44';
+import { stopMore } from './infinite.js?v=4.44';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=4.44';
+import { LH_CATEGORY, LH_PLEDGE, ensureLighthouseData, hydrateLighthouseState, lhComplete, lhDraw, lhPick, lhPokeMark, lhReroll, lhSetStep, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.44';
+import { hydrateIcons, setIcon } from './icons.js?v=4.44';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.44';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.44';
 
 document.getElementById('bootNote')?.remove();
 
@@ -452,6 +453,8 @@ export let renderSeq = 0;
 
 export async function render({ replace = false } = {}) {
   const seq = ++renderSeq;
+  // v4.44 — 화면을 갈아끼우기 전에 이전 화면의 스크롤 자동 로딩(IntersectionObserver)을 끊는다.
+  stopMore();
   if (routeNeedsIndex(state.route) && !state.core.index) {
     showSkeleton(8, t('search.loading'));
     try {
@@ -1516,8 +1519,8 @@ async function onClick(event) {
       return;
     }
     if (kind === 'enc-more') {
-      state.enc.limit += ENC_PAGE;
-      renderEncResults();
+      // v4.44 — 버튼을 눌러도 스크롤 자동 로딩과 같은 함수를 쓴다.
+      loadMoreEnc();
       return;
     }
     if (kind === 'enc-clear') {

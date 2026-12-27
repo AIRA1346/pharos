@@ -23,11 +23,18 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.43';
-import { icon } from './icons.js?v=4.43';
-import * as engine from './engine.js?v=4.43';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.43';
-import { searchRecords } from './data.js?v=4.43';
+import { t } from './i18n.js?v=4.44';
+import { icon } from './icons.js?v=4.44';
+import * as engine from './engine.js?v=4.44';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.44';
+import { searchRecords } from './data.js?v=4.44';
+import { observeMore, stopMore } from './infinite.js?v=4.44';
+
+/** v4.44 — '더 보기' 버튼을 눌렀을 때와 같은 동작(다음 묶음 120종 더 그리기). 스크롤 자동 로딩도 이걸 부른다. */
+function loadMoreEnc() {
+  state.enc.limit += ENC_PAGE;
+  renderEncResults();
+}
 
 /* ------------------------------------------------------------------ 상태 */
 
@@ -381,7 +388,12 @@ export function renderEncResults() {
     done.hidden = limit < pool.length;
     done.textContent = t('encmode.allShown', { n: num(pool.length) });
   }
+  // v4.44 — 스크롤이 '더 보기' 버튼(화면 아래 200px 안)에 닿으면 다음 묶음을 자동으로 불러온다.
+  //   다시 그릴 때마다 이전 관찰자를 끊고 새로 연결하며, 다 보였으면(버튼 hidden) 관찰하지 않는다.
+  observeMore(more, loadMoreEnc);
 }
+
+export { loadMoreEnc, stopMore };
 
 /* ------------------------------------------------------------------ 화면 */
 
