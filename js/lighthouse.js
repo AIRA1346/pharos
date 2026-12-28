@@ -1,15 +1,22 @@
 /**
- * Pharos — 등대(Lighthouse) v4.49: 모바일 한 화면 완결 개편 + 시네마틱 뽑기 연출.
+ * Pharos — 등대(Lighthouse) v4.50: 등대를 화면의 주인공으로 복원한 리듬 재배치 + 시네마틱 뽑기 연출.
  *
- * 바뀐 점 (v4.49)
+ * 바뀐 점 (v4.50)
+ *  - v4.49 에서 22px 인라인 아이콘으로 줄었던 등대를 다시 화면의 주인공으로 되돌렸다.
+ *    · 초기: 가운데 정렬 큰 등대(모바일 72px · 데스크톱 88~96px) + 앰버 후광 + `LIGHTHOUSE · 등대` 킥커
+ *      + 짧은 헤드라인 + 한 줄 설명. 터치 영역 80×80(모바일) · 104×104(데스크톱).
+ *    · 결과: 히어로 바 — 등대(모바일 58px · 데스크톱 64px) + 킥커. 터치 영역 66×66(모바일) · 72×72(데스크톱).
+ *      결과를 보는 중에도 등대를 누를 수 있고, 10번째 클릭에 대항해 모드가 전환된다.
+ *    · 등대를 누를 때마다 is-tap 빛 파동/펄스 피드백이 돈다(10클릭 대항해 모드의 손맛).
+ *  - 결과 카드: 포스터 확대(모바일 92px 폭) · 소개 최대 4줄 · 추천 이유 최대 4줄 · 주의 조건 최대 3줄,
+ *    버튼 46~48px. 잘리지 않고 다 읽힌다(극단적으로 긴 EN 문장만 안전장치 clamp).
+ *  - 초기 화면은 뷰포트 안 세로 가운데 정렬, 결과 화면은 390×844 카탈로그 배너까지 한 화면,
+ *    360×740 은 버튼 bottom ≤ 740 보장(짧은 화면 미디어 쿼리로 등대·패딩 축소).
+ *  - 숫자 제거 원칙(작품 수 숫자 없음) · 시네마틱 연출(약 1.8초) 유지.
+ *
+ * v4.49 바뀐 점
  *  - 상단 설명에서 작품 수 숫자(414종 · 44,748종)를 없애고 짧은 한 줄 설명만 둔다.
- *    고급 필터 안쪽의 작품 수 카운터 · 대항해 모드 문구 · 전체 카탈로그 배너 문구의 숫자도 함께 걷었다.
- *  - 모바일(390×844 · 360×740)에서 세로 스크롤 없이 화면 하나로 끝난다.
- *    · 초기: 인라인 심볼 + 짧은 타이틀 + 한 줄 설명 + 분야 칩 5개 + `추천 받기` + `고급 필터 ▾`.
- *    · 결과: 위쪽을 `is-result` 컴팩트 모드로 접는다 — 심볼·킥커 한 줄, 작은 분야 칩 바, 작은 `고급 필터`만 남기고
- *      큰 히어로 · 설명 · `추천 받기` 버튼은 숨긴다(카드 안 `다른 추천`이 같은 역할). 결과 카드가 잘림 없이 다 보인다.
- *    · 카드 소개·이유 문장은 line-clamp 로 높이를 고정하고, 전체 문장은 `자세히 보기` 상세 모달에서 본다.
- *  - 시네마틱 연출(약 1.8초)은 v4.46 그대로다.
+ *  - 모바일 한 화면 완결을 위해 상단을 컴팩트 모드로 접고 카드 문장을 2줄 clamp 로 고정했다(이번에 다시 푼다).
  *
  * v4.46 바뀐 점
  *  - 항해 서약 · 단계별 위저드 · 퀘스트(목표 문구/완료) · 잠금 · 1분 리롤 쿨타임을 모두 걷어 냈다.
@@ -26,13 +33,13 @@
  *        대항해 모드(등대 그림 10클릭)는 전체 도감(검색 인덱스)에서 뽑는다.
  */
 
-import * as engine from './engine.js?v=4.49';
-import { t, getLang } from './i18n.js?v=4.49';
-import { $, LS, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, readStore, recordById, state, writeStore } from './state.js?v=4.49';
-import { showDetail } from './detail.js?v=4.49';
-import { loadSearchIndex } from './data.js?v=4.49';
-import { syncUrl, toast } from './app.js?v=4.49';
-import { LH_LINES } from './lighthouse-lines.js?v=4.49';
+import * as engine from './engine.js?v=4.50';
+import { t, getLang } from './i18n.js?v=4.50';
+import { $, LS, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, readStore, recordById, state, writeStore } from './state.js?v=4.50';
+import { showDetail } from './detail.js?v=4.50';
+import { loadSearchIndex } from './data.js?v=4.50';
+import { syncUrl, toast } from './app.js?v=4.50';
+import { LH_LINES } from './lighthouse-lines.js?v=4.50';
 
 /** 분야 칩 — 전체 · 게임 · 애니 · 영화 · 만화 */
 const LH_CATEGORY_IDS = ['all', 'game', 'anime', 'movie', 'manga'];
@@ -330,18 +337,31 @@ function lhEnsureEasterIndex() {
 /* ------------------------------------------------------------------- 동작 */
 
 /**
- * 등대 그림 두드리기 — 10번째 클릭에서 명작 모드 ↔ 대항해 모드를 바꾼다.
- * 3번째부터는 작은 반동(is-poked)으로만 반응하고, 10번에 도달해야 모드가 바뀐다.
+ * 등대 그림 두드리기 — 클릭할 때마다 빛 파동(is-tap)이 돌고, 10번째 클릭에서 명작 모드 ↔ 대항해 모드를 바꾼다.
+ * v4.50 — 결과를 보고 있을 때도(히어로 바의 등대) 똑같이 동작한다.
  */
 export function lhPokeMark() {
-  if (state.lh.current) return;
   state.lh.markClicks += 1;
-  if (state.lh.markClicks < LH_EASTER_CLICKS) {
-    if (state.lh.markClicks >= 3) document.querySelector('.lh-symbol')?.classList.add('is-poked');
-    return;
+  const mark = document.querySelector('.lh-symbol');
+  if (mark) {
+    mark.classList.remove('is-tap');
+    void mark.offsetWidth; // 애니메이션 재시작
+    mark.classList.add('is-tap');
   }
+  if (state.lh.markClicks < LH_EASTER_CLICKS) return;
   state.lh.markClicks = 0;
   state.lh.easter = !state.lh.easter;
+  // 대항해 모드에서 빠져나올 때, 대항해 전용으로 뽑은 카드면 비운다(큐레이션에 있는 작품이면 일반 카드로 이어 간다).
+  const cur = state.lh.current;
+  if (!state.lh.easter && cur?.mode === 'easter') {
+    const curated = lhEntryById(cur.item_id);
+    if (curated) {
+      state.lh.current = { item_id: curated.id, category: curated.category, drawn_at: cur.drawn_at, filters: { ...state.lh.filters } };
+    } else {
+      state.lh.current = null;
+    }
+    lhSaveState();
+  }
   if (state.lh.easter) lhEnsureEasterIndex();
   renderLighthouse();
 }
@@ -742,13 +762,13 @@ function lhScreenHtml() {
   const title1 = t(easter ? 'lh.easter.l1' : 'lh.landing.l1');
   const title2 = t(easter ? 'lh.easter.l2' : 'lh.landing.l2');
   return `
-    <section class="lh lh--v449${compact ? ' is-result' : ''}${easter ? ' lh--easter' : ''}">
-      <header class="lh-hero-s">
-        <div class="lh-hero-bar">
-          <picture class="lh-symbol lh-symbol--s" data-lh-mark role="button" tabindex="0" aria-label="${esc(t('lh.easter.markAria'))}">
-            <source srcset="./assets/brand/pharos-lighthouse.webp" type="image/webp" />
-            <img src="./assets/brand/pharos-lighthouse.png" alt="" width="406" height="560" aria-hidden="true" decoding="async" fetchpriority="high" />
-          </picture>
+    <section class="lh lh--v450${compact ? ' is-result' : ''}${easter ? ' lh--easter' : ''}">
+      <header class="lh-masthead">
+        <picture class="lh-symbol" data-lh-mark role="button" tabindex="0" aria-label="${esc(t('lh.easter.markAria'))}">
+          <source srcset="./assets/brand/pharos-lighthouse.webp" type="image/webp" />
+          <img src="./assets/brand/pharos-lighthouse.png" alt="" width="406" height="560" aria-hidden="true" decoding="async" fetchpriority="high" />
+        </picture>
+        <div class="lh-masthead-meta">
           <p class="lh-landing-kicker">${esc(t('lh.kicker'))}</p>
           ${easter ? `<span class="lh-easter-badge">${esc(t('lh.easter.badge'))}</span>` : ''}
         </div>

@@ -5989,87 +5989,174 @@ body.has-compare-bar .site-footer { padding-bottom: 120px; }
 }
 
 /* ==========================================================================
-   등대 v4.49 — 모바일 한 화면 완결 개편
+   등대 v4.50 — 등대를 화면의 주인공으로 복원한 리듬 재배치
    --------------------------------------------------------------------------
-   지적(2026-12-28 사용자 피드백 + v4.48 실측):
-     · 상단 설명의 '414종 · 44,748종' 숫자가 읽기를 무겁게 만든다 → 숫자 없이 한 줄 설명만.
-     · 큰 심볼 + 2줄 헤드라인 + 3줄 설명 + 넓은 제어 박스가 위쪽 절반 이상을 차지해
-       결과 카드 하단 `다른 추천` / `자세히 보기 →` 버튼이 화면 밖으로 잘린다
-       (v4.48 실측 390×844: 버튼 bottom 816/840 · 360×740: 840 > 740).
+   배경(v4.49 사용자 피드백):
+     · 결과 화면의 등대가 22px 인라인 아이콘으로 줄어 "등대가 아예 작아져 버렸다".
+     · 소개·이유가 2줄 line-clamp 로 잘리고, 상단은 위쪽에 몰리고 아래 약 375px 은 빈 공간.
    처방:
-     ① 숫자 제거 · 문장 한 줄 — 심볼을 킥커 옆 인라인 잠금장치로 빼고 타이틀·설명 높이를 줄인다.
-     ② 추천 전(초기): 인라인 심볼 + 짧은 타이틀 + 한 줄 설명 + 5칩 + `추천 받기` + 작은 `고급 필터 ▾`.
-        빈 무대 안내 상자(.lh-idle)는 걷는다.
-     ③ 추천 후(.is-result): 위쪽을 컴팩트하게 접는다 — 심볼·킥커 한 줄, 작은 5칩 바, 작은 `고급 필터 ▾`만 남기고
-        히어로 제목·설명·`추천 받기` 버튼은 숨긴다(카드 안 `다른 추천`이 같은 역할).
-        카드의 소개·이유 문장은 2줄 line-clamp 로 높이를 고정한다 — 전체 문장은 `자세히 보기` 상세 모달에서 본다.
-     ④ 시네마틱 연출(약 1.8초)은 is-playing → is-revealed → is-done 3단계 그대로, 컴팩트 무대 크기에 맞춰 축소.
+     ① 초기: 가운데 정렬 큰 등대(모바일 72px · 데스크톱 88~92px) + amber halo + 킥커 + 헤드라인 + 한 줄 설명.
+        터치 영역 80×80(모바일) · 104×104(데스크톱). 클릭마다 빛 파동 펄스(is-tap)로 10클릭 대항해 모드의 손맛.
+     ② 결과: 세련된 히어로 바 — 가운데 등대(모바일 58px · 데스크톱 64px) + `LIGHTHOUSE · 등대`.
+        터치 영역 66×66(모바일, 짧은 화면 56×56) · 72×72(데스크톱). 결과를 보는 중에도 등대 탭으로 대항해 모드 전환이 동작한다.
+     ③ 카드: 포스터 모바일 92px 폭, 소개 최대 4줄 · 이유 최대 4줄 · 주의 조건 최대 3줄, 버튼 46~48px.
+     ④ 초기 화면은 뷰포트 안 세로 가운데 정렬, 결과 화면은 390×844 에서 카탈로그 배너까지 한 화면,
+        360×740 은 버튼 bottom ≤ 740 보장(짧은 화면 미디어 쿼리로 등대·패딩 축소).
+     ⑤ 시네마틱 연출(약 1.8초, is-playing → is-revealed → is-done)은 새 무대 크기에 맞춰 키웠다.
    ========================================================================== */
 
 /* 등대 뷰에서만 상단 여백을 살짝 조인다 — 전역 헤더·다른 탭은 그대로. */
 body.is-lighthouse .topbar { padding-top: 6px; padding-bottom: 4px; }
 body.is-lighthouse .view { padding-top: 2px; }
 
-.lh--v449 {
+.lh--v450 {
+  --lh-mark-h: clamp(84px, 11vh, 96px);
+  --lh-mark-hit: 104px;
+  --lh-mark-h-res: 64px;
+  --lh-mark-hit-res: 72px;
   display: grid;
-  gap: clamp(10px, 1.5vh, 16px);
-  align-content: start;
+  align-content: center;
+  gap: clamp(14px, 2.4vh, 22px);
   width: 100%;
-  max-width: 780px;
+  max-width: 860px;
   min-width: 0;
+  min-height: calc(100dvh - 88px);
   margin: 0 auto;
-  padding: clamp(0px, 0.8vh, 8px) 0 12px;
+  padding: 12px 0 22px;
 }
 
-/* --- 히어로(초기) · 컴팩트 바(결과) ---------------------------------------- */
-.lh-hero-s {
+/* 결과 화면은 위에서부터 자연스럽게 — 한 화면에 카드·배너까지. */
+.lh--v450.is-result {
+  align-content: start;
+  gap: clamp(10px, 1.5vh, 13px);
+  min-height: 0;
+  padding-top: 4px;
+  padding-bottom: 16px;
+}
+
+/* --- 히어로: 등대가 화면의 주인공 ---------------------------------------- */
+.lh-masthead {
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: 8px;
   min-width: 0;
-  padding: 2px 8px 0;
+  padding: 0 8px;
   text-align: center;
 }
-.lh-hero-bar {
+.lh--v450 .lh-symbol {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: var(--lh-mark-hit);
+  height: var(--lh-mark-hit);
+  margin: 0;
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+}
+/* 은은한 앰버 후광 — 큰 등대 뒤로 빛이 번진다. */
+.lh--v450 .lh-symbol::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 56%, rgba(244, 183, 94, 0.34), rgba(244, 183, 94, 0.1) 46%, transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.lh--v450 .lh-symbol img { display: block; height: var(--lh-mark-h); width: auto; }
+
+/* 클릭할 때마다 미세한 빛 파동 + 숨쉬는 반동(is-tap). */
+.lh--v450 .lh-symbol.is-tap { animation: lh-tap 0.46s var(--ease-out); }
+@keyframes lh-tap {
+  0% { transform: scale(1); }
+  28% { transform: scale(0.93); }
+  62% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+.lh--v450 .lh-symbol.is-tap::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 208, 120, 0.8);
+  box-shadow: 0 0 24px rgba(244, 183, 94, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  animation: lh-tap-ring 0.58s var(--ease-out) both;
+}
+@keyframes lh-tap-ring {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  55% { opacity: 0.45; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+.lh--v450 .lh-symbol.is-tap::before { animation: lh-tap-halo 0.58s var(--ease-out) both; }
+@keyframes lh-tap-halo {
+  0% { transform: scale(0.88); opacity: 0.5; }
+  42% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.lh-masthead-meta {
+  display: flex;
   flex-wrap: wrap;
-  gap: 3px 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
   min-width: 0;
 }
-.lh-hero-bar .lh-symbol--s { margin: 0; }
-.lh-symbol--s img { height: clamp(46px, 6.2vh, 62px); }
-.lh-hero-s .lh-landing-kicker { margin: 0; font-size: 10.5px; }
-.lh-hero-s .lh-landing-title {
-  gap: 2px;
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.16;
-  letter-spacing: -0.03em;
+.lh--v450 .lh-landing-kicker {
+  margin: 0;
+  font-size: clamp(11px, 1vw, 12px);
+  letter-spacing: 0.2em;
 }
-.lh-hero-s .lh-landing-lede {
-  max-width: 48ch;
-  margin: 1px 0 0;
-  font-size: clamp(12px, 1.2vw, 13.5px);
-  line-height: 1.5;
+.lh--v450 .lh-landing-title {
+  gap: 2px;
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.lh--v450 .lh-landing-lede {
+  max-width: 46ch;
+  margin: 2px 0 0;
+  font-size: clamp(13.5px, 1.15vw, 15px);
+  line-height: 1.55;
   color: var(--ink-2);
   text-wrap: balance;
 }
-.lh-hero-s .lh-easter-badge { margin: 0; }
-.lh-hero-s .lh-easter-note { margin-top: 4px; }
+.lh--v450 .lh-easter-badge { margin: 0; }
+.lh--v450 .lh-easter-note { margin-top: 2px; }
+.lh--v450.lh--easter .lh-symbol::before {
+  background: radial-gradient(circle at 50% 56%, rgba(255, 205, 108, 0.55), rgba(255, 205, 108, 0.16) 44%, transparent 72%);
+  filter: blur(14px);
+}
+.lh--v450.lh--easter .lh-symbol {
+  filter: drop-shadow(0 0 18px rgba(255, 198, 92, 0.5)) drop-shadow(0 14px 30px rgba(0, 0, 0, 0.5));
+}
 
-/* 결과 화면: 히어로를 한 줄 잠금장치로 접는다. */
-.lh--v449.is-result .lh-hero-s { padding-top: 0; }
-.lh--v449.is-result .lh-hero-bar { gap: 6px; }
-.lh--v449.is-result .lh-symbol--s img { height: 26px; }
-.lh--v449.is-result .lh-hero-s .lh-landing-kicker { font-size: 10px; letter-spacing: 0.16em; }
+/* 결과 화면 히어로 바 — 등대(56~64px) + 킥커 한 줄. 결과 중에도 등대가 주인공이자 스위치다. */
+.lh--v450.is-result .lh-masthead { gap: 2px; }
+.lh--v450.is-result .lh-symbol {
+  width: var(--lh-mark-hit-res);
+  height: var(--lh-mark-hit-res);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+}
+.lh--v450.is-result .lh-symbol img { height: var(--lh-mark-h-res); }
+.lh--v450.is-result .lh-symbol::before {
+  inset: -8%;
+  filter: blur(9px);
+  background: radial-gradient(circle at 50% 56%, rgba(244, 183, 94, 0.32), rgba(244, 183, 94, 0.09) 48%, transparent 72%);
+}
+.lh--v450.is-result .lh-landing-kicker { font-size: 10px; letter-spacing: 0.18em; }
 
 /* --- 1화면 조작 허브 ------------------------------------------------------ */
 .lh-hub {
   display: grid;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
-  padding: 12px;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
@@ -6085,14 +6172,14 @@ body.is-lighthouse .view { padding-top: 2px; }
 }
 .lh-field {
   min-width: 0;
-  min-height: 38px;
-  padding: 8px 2px;
+  min-height: 42px;
+  padding: 9px 2px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   color: var(--ink-2);
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -6112,9 +6199,10 @@ body.is-lighthouse .view { padding-top: 2px; }
 .lh-field:focus-visible { outline: 2px solid var(--beam); outline-offset: 2px; }
 .lh-go {
   width: 100%;
-  padding: 12px 20px;
-  border-radius: 13px;
-  font-size: 15.5px;
+  min-height: 52px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-size: 16px;
   font-weight: 700;
   box-shadow: 0 14px 34px -18px var(--beam);
 }
@@ -6124,17 +6212,18 @@ body.is-lighthouse .view { padding-top: 2px; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 24px;
   padding: 2px 8px;
   border: 0;
   border-radius: 8px;
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
-  opacity: 0.86;
+  opacity: 0.88;
 }
 .lh-adv-btn:hover,
 .lh-adv-btn[aria-expanded="true"] { color: var(--ink-2); }
@@ -6157,7 +6246,7 @@ body.is-lighthouse .view { padding-top: 2px; }
   display: grid;
   gap: 10px;
   min-width: 0;
-  padding: 11px 11px 9px;
+  padding: 12px 12px 10px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
@@ -6172,13 +6261,13 @@ body.is-lighthouse .view { padding-top: 2px; }
 .lh-adv-label { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .lh-adv-opts { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .lh-opt {
-  padding: 6px 10px;
+  padding: 7px 11px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--panel-solid);
   color: var(--ink-2);
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
@@ -6192,14 +6281,14 @@ body.is-lighthouse .view { padding-top: 2px; }
 /* 결과 화면: 허브를 얇게 접는다 — 작은 5칩 바 + 오른쪽 작은 고급 필터. */
 .lh-hub--compact {
   gap: 2px;
-  padding: 6px 8px 3px;
-  border-radius: 14px;
+  padding: 7px 9px 3px;
+  border-radius: 15px;
   background: var(--panel);
   box-shadow: none;
 }
-.lh-hub--compact .lh-fields { gap: 4px; }
-.lh-hub--compact .lh-field { min-height: 32px; padding: 5px 1px; border-radius: 10px; font-size: 12px; }
-.lh-hub--compact .lh-adv-btn { justify-self: end; min-height: 22px; padding: 1px 4px; font-size: 10.5px; }
+.lh-hub--compact .lh-fields { gap: 5px; }
+.lh-hub--compact .lh-field { min-height: 36px; padding: 6px 1px; border-radius: 10px; font-size: 12.5px; }
+.lh-hub--compact .lh-adv-btn { justify-self: end; min-height: 24px; padding: 1px 4px; font-size: 11px; }
 
 /* --- 무대(결과 카드 · 연출 오버레이) -------------------------------------- */
 .lh-stage {
@@ -6230,13 +6319,13 @@ body.is-lighthouse .view { padding-top: 2px; }
 .lh-rec {
   position: relative;
   display: grid;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
-  padding: 15px 17px 14px;
+  padding: 18px 22px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background:
-    radial-gradient(520px 220px at 100% 0%, var(--beam-soft), transparent 70%),
+    radial-gradient(560px 240px at 100% 0%, var(--beam-soft), transparent 70%),
     var(--panel);
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -6264,16 +6353,16 @@ html[data-theme="light"] .lh-rec.is-hi {
 }
 html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(circle, rgba(244, 183, 94, 0.2), rgba(244, 183, 94, 0.05) 45%, transparent 70%); }
 .lh-rec > * { position: relative; }
-.lh-rec-head { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.lh-rec-head { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .lh-rec-poster { flex: none; }
-.lh-rec-poster .item-icon {
-  width: 82px;
-  height: 110px;
-  border-radius: 12px;
-  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.6);
+.lh--v450 .lh-rec-poster .item-icon {
+  width: 100px;
+  height: 134px;
+  border-radius: 14px;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6);
 }
-.lh-rec-poster .item-icon::before { font-size: 26px; }
-.lh-rec-id { display: grid; gap: 4px; min-width: 0; }
+.lh--v450 .lh-rec-poster .item-icon::before { font-size: 30px; }
+.lh-rec-id { display: grid; gap: 5px; min-width: 0; }
 .lh-rec-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .lh-rec-title {
   margin: 0;
@@ -6281,7 +6370,7 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  font-size: clamp(19px, 2.1vw, 23px);
+  font-size: clamp(21px, 2.2vw, 26px);
   line-height: 1.2;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -6292,7 +6381,7 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -6303,57 +6392,59 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-/* 한 줄 소개·추천 이유는 2줄로 높이를 고정한다(긴 문장이 버튼을 밀어내지 않게). */
+/* 한 줄 소개 — 최대 4줄(일반 작품은 전체가 다 읽힌다). 극단적으로 긴 문장만 안전장치. */
 .lh-rec-line {
   margin: 1px 0 0;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.58;
   letter-spacing: -0.01em;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
+/* 추천 이유 — 최대 4줄. */
 .lh-rec-why {
   margin: 0;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   overflow: hidden;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.lh-rec-why b { margin-right: 4px; font-weight: 700; color: var(--beam); }
+/* 주의 조건 — 최대 3줄. */
+.lh-rec-cond {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  padding: 7px 10px;
+  border-left: 3px solid #c98a3a;
+  border-radius: 6px;
+  background: rgba(201, 138, 58, 0.09);
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
-.lh-rec-why b { margin-right: 4px; font-weight: 700; color: var(--beam); }
-.lh-rec-cond {
-  margin: 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  padding: 6px 9px;
-  border-left: 3px solid #c98a3a;
-  border-radius: 6px;
-  background: rgba(201, 138, 58, 0.09);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--ink-2);
-  overflow-wrap: anywhere;
-}
 .lh-rec-cond b { margin-right: 4px; font-weight: 700; color: #a86f26; }
 [data-theme="dark"] .lh-rec-cond b { color: #e6b070; }
-.lh-rec-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: 2px; }
-.lh-rec-actions .primary-btn { flex: 1 1 0; justify-content: center; min-height: 44px; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
-.lh-rec-actions .ghost-btn { flex: 0 0 auto; justify-content: center; min-height: 44px; padding: 10px 14px; border-radius: 12px; font-size: 13px; }
+.lh-rec-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin-top: 4px; }
+.lh-rec-actions .primary-btn { flex: 1 1 0; justify-content: center; min-height: 48px; padding: 12px 16px; border-radius: 13px; font-size: 15px; }
+.lh-rec-actions .ghost-btn { flex: 0 0 auto; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 13px; font-size: 14px; }
 .lh-stage.is-playing .lh-easter-banner { opacity: 0; }
 
 /* --- 시네마틱 뽑기 연출 (약 1.8초) --------------------------------------- */
@@ -6408,8 +6499,8 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   left: 50%;
   top: 50%;
   width: 150%;
-  height: 74px;
-  margin: -37px 0 0 -75%;
+  height: 80px;
+  margin: -40px 0 0 -75%;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent 0%, rgba(var(--cine-beam), 0) 8%, rgba(var(--cine-beam), 0.82) 50%, rgba(var(--cine-beam), 0) 92%, transparent 100%);
   filter: blur(10px);
@@ -6438,9 +6529,9 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 70px;
-  height: 94px;
-  margin: -47px 0 0 -35px;
+  width: 78px;
+  height: 104px;
+  margin: -52px 0 0 -39px;
   opacity: 0;
   transform: translateY(10px) rotate(var(--rot, 0deg)) scale(0.86);
   will-change: transform, opacity;
@@ -6452,7 +6543,7 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--cine-beam), 0.25);
 }
-.lh-cine-thumb .item-icon::before { font-size: 24px; }
+.lh-cine-thumb .item-icon::before { font-size: 26px; }
 .lh-stage.is-playing .lh-cine-thumb { animation: lh-thumb 0.086s linear both; animation-delay: calc(0.5s + var(--i) * 0.074s); }
 @keyframes lh-thumb {
   0% { opacity: 0; transform: translateY(14px) rotate(var(--rot, 0deg)) scale(0.86); }
@@ -6464,9 +6555,9 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
 .lh-cine-core {
   left: 50%;
   top: 50%;
-  width: 240px;
-  height: 240px;
-  margin: -120px 0 0 -120px;
+  width: 280px;
+  height: 280px;
+  margin: -140px 0 0 -140px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--cine-hot), 0.95) 0%, rgba(var(--cine-hot), 0.5) 22%, rgba(var(--cine-hot), 0.16) 46%, transparent 68%);
   filter: blur(2px);
@@ -6486,9 +6577,9 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
 .lh-cine-ring {
   left: 50%;
   top: 50%;
-  width: 110px;
-  height: 110px;
-  margin: -55px 0 0 -55px;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
   border-radius: 50%;
   border: 2px solid rgba(var(--cine-flare), 0.85);
   box-shadow: 0 0 30px rgba(var(--cine-hot), 0.55), inset 0 0 24px rgba(var(--cine-hot), 0.35);
@@ -6575,69 +6666,136 @@ html[data-theme="light"] .lh-rec.is-hi::before { background: radial-gradient(cir
   100% { opacity: 0; transform: translateX(360%) skewX(-16deg); }
 }
 
+/* 데스크톱: 카탈로그 배너를 한 단계 얇게 — 1280×800 에서 EN 최장 카드도 배너까지 한 화면. */
+@media (min-width: 721px) {
+  .lh--v450 .lh-catalog-banner { padding: 12px 18px; }
+}
+
 /* --- 좁은 화면(≤720px): 390×844 · 360×740 한 화면 완결 --------------------- */
 @media (max-width: 720px) {
   body.is-lighthouse .topbar { padding: 4px 12px 2px; gap: 3px 6px; }
   body.is-lighthouse #domainTabs { margin-top: 0; }
   body.is-lighthouse .view { padding-top: 1px; }
 
-  .lh--v449 { gap: 8px; padding-top: 0; }
-  .lh-hero-s { gap: 2px; padding: 0 4px; }
-  .lh-hero-bar { gap: 2px 6px; }
-  .lh-symbol--s img { height: 44px; }
-  .lh-hero-s .lh-landing-kicker { font-size: 10px; letter-spacing: 0.14em; }
-  .lh-hero-s .lh-landing-title { font-size: 21px; letter-spacing: -0.03em; line-height: 1.14; }
-  .lh-hero-s .lh-landing-lede { font-size: 12px; line-height: 1.45; }
-  .lh--v449.is-result .lh-symbol--s img { height: 22px; }
-  .lh--v449.is-result .lh-hero-s .lh-landing-kicker { font-size: 9.5px; letter-spacing: 0.14em; }
+  .lh--v450 {
+    --lh-mark-h: 72px;
+    --lh-mark-hit: 80px;
+    --lh-mark-h-res: 58px;
+    --lh-mark-hit-res: 66px;
+    gap: 12px;
+    min-height: calc(100dvh - 86px);
+    padding: 4px 0 14px;
+  }
+  .lh--v450.is-result {
+    gap: 10px;
+    min-height: 0;
+    padding-top: 6px;
+    padding-bottom: 12px;
+  }
 
-  .lh-hub { padding: 9px 9px 8px; gap: 7px; border-radius: 15px; }
-  .lh-fields { gap: 4px; }
-  .lh-field { min-height: 35px; padding: 6px 1px; border-radius: 10px; font-size: 12px; }
-  /* EN 라벨(Games · Movies)은 360px 에서 칸 폭을 3px 넘는다 — 한 단계 줄여 안쪽에 담는다. */
+  .lh-masthead { gap: 5px; padding: 0 4px; }
+  .lh--v450 .lh-landing-kicker { font-size: 10.5px; letter-spacing: 0.18em; }
+  .lh--v450 .lh-landing-title { font-size: 26px; line-height: 1.14; letter-spacing: -0.035em; }
+  .lh--v450 .lh-landing-lede { font-size: 13px; line-height: 1.5; }
+  .lh--v450 .lh-easter-note { font-size: 11.5px; line-height: 1.55; padding: 8px 12px; }
+  .lh--v450.is-result .lh-masthead { gap: 2px; }
+  .lh--v450.is-result .lh-landing-kicker { font-size: 10px; letter-spacing: 0.18em; }
+
+  .lh-hub { padding: 11px 10px 9px; gap: 9px; border-radius: 16px; }
+  .lh-fields { gap: 5px; }
+  .lh-field { min-height: 40px; padding: 8px 1px; border-radius: 11px; font-size: 13px; }
+  /* EN 라벨(Games · Movies)은 360px 에서 칸 폭을 넘는다 — 한 단계 줄여 안쪽에 담는다. */
   html[lang="en"] .lh-field { font-size: 11px; letter-spacing: -0.01em; }
-  .lh-go { padding: 11px 14px; border-radius: 12px; font-size: 15px; }
-  .lh-adv-btn { font-size: 11px; }
-  .lh-adv { padding: 9px 9px 8px; gap: 8px; border-radius: 11px; }
-  .lh-opt { padding: 5px 9px; font-size: 11.5px; }
+  /* EN 문장은 같은 뜻도 1.3~2배 길다 — 결과 카드 글자를 한 단계 조여 4줄 안에 더 담는다. */
+  html[lang="en"] .lh-rec-line { font-size: 14.5px; line-height: 1.54; }
+  html[lang="en"] .lh-rec-why { font-size: 11.5px; line-height: 1.56; }
+  html[lang="en"] .lh-rec-cond { font-size: 11px; line-height: 1.48; }
+  .lh-go { min-height: 50px; padding: 13px 16px; border-radius: 13px; font-size: 16px; }
+  .lh-adv-btn { font-size: 11.5px; min-height: 24px; }
+  .lh-adv { padding: 10px 10px 9px; gap: 9px; border-radius: 12px; }
+  .lh-opt { padding: 6px 10px; font-size: 12px; }
   .lh-pool { font-size: 11.5px; }
 
-  .lh-hub--compact { padding: 6px 7px 2px; gap: 1px; border-radius: 13px; }
-  .lh-hub--compact .lh-fields { gap: 3px; }
-  .lh-hub--compact .lh-field { min-height: 31px; padding: 5px 1px; font-size: 11.5px; border-radius: 9px; }
-  .lh-hub--compact .lh-adv-btn { min-height: 22px; padding: 1px 4px; font-size: 10.5px; }
+  .lh-hub--compact { padding: 8px 9px 3px; gap: 2px; border-radius: 14px; }
+  .lh-hub--compact .lh-fields { gap: 4px; }
+  .lh-hub--compact .lh-field { min-height: 36px; padding: 6px 1px; font-size: 12px; border-radius: 10px; }
+  .lh-hub--compact .lh-adv-btn { min-height: 24px; padding: 1px 4px; font-size: 10.5px; }
 
   .lh-stage { gap: 8px; }
-  .lh-rec { padding: 12px 13px 12px; gap: 7px; border-radius: 16px; }
-  .lh-rec-head { gap: 11px; }
-  .lh-rec-poster .item-icon { width: 74px; height: 100px; border-radius: 10px; }
-  .lh-rec-poster .item-icon::before { font-size: 22px; }
-  .lh-rec-id { gap: 3px; }
-  .lh-rec-chips { gap: 4px; }
-  .lh-rec-title { font-size: 19px; }
-  .lh-rec-meta { font-size: 11.5px; }
-  .lh-rec-tag { font-size: 11.5px; }
-  .lh-rec-line { font-size: 14.5px; line-height: 1.5; }
-  .lh-rec-why { font-size: 12px; line-height: 1.5; }
-  .lh-rec-cond { padding: 5px 8px; font-size: 11.5px; line-height: 1.45; }
-  .lh-rec-actions { gap: 7px; margin-top: 1px; }
-  .lh-rec-actions .primary-btn { min-height: 42px; padding: 9px 12px; font-size: 13.5px; }
-  .lh-rec-actions .ghost-btn { min-height: 42px; padding: 9px 12px; font-size: 12.5px; }
+  .lh-rec { padding: 18px 15px 13px; gap: 9px; border-radius: 18px; }
+  .lh-rec-head { gap: 14px; }
+  .lh--v450 .lh-rec-poster .item-icon { width: 94px; height: 126px; border-radius: 12px; }
+  .lh--v450 .lh-rec-poster .item-icon::before { font-size: 28px; }
+  .lh-rec-id { gap: 4px; }
+  .lh-rec-chips { gap: 5px; }
+  .lh-rec-title { font-size: 20px; }
+  .lh-rec-meta { font-size: 12px; }
+  .lh-rec-tag { font-size: 12px; }
+  .lh-rec-line { font-size: 15.5px; line-height: 1.58; }
+  .lh-rec-why { font-size: 12px; line-height: 1.58; }
+  .lh-rec-cond { padding: 5px 9px; font-size: 11.5px; line-height: 1.5; }
+  .lh-rec-actions { gap: 8px; margin-top: 4px; }
+  .lh-rec-actions .primary-btn { min-height: 46px; padding: 11px 14px; border-radius: 12px; font-size: 15px; }
+  .lh-rec-actions .ghost-btn { min-height: 46px; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; }
 
-  .lh-cine-thumb { width: 58px; height: 80px; margin: -40px 0 0 -29px; }
-  .lh-cine-thumb .item-icon::before { font-size: 20px; }
-  .lh-cine-core { width: 210px; height: 210px; margin: -105px 0 0 -105px; }
-  .lh-cine-ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+  .lh-cine-thumb { width: 62px; height: 84px; margin: -42px 0 0 -31px; }
+  .lh-cine-thumb .item-icon::before { font-size: 22px; }
+  .lh-cine-core { width: 240px; height: 240px; margin: -120px 0 0 -120px; }
+  .lh-cine-ring { width: 104px; height: 104px; margin: -52px 0 0 -52px; }
 
-  .lh-catalog-banner { padding: 10px 13px; gap: 4px 14px; border-radius: 14px; }
+  .lh-catalog-banner { padding: 7px 13px; gap: 1px 14px; border-radius: 14px; }
   .lh-catalog-link { font-size: 13px; }
   .lh-catalog-sub { font-size: 11px; }
 }
 
-/* --- 아주 좁은 화면(≤370px) ---------------------------------------------- */
-@media (max-width: 370px) {
-  .lh-hero-s .lh-landing-title { font-size: 20px; }
-  .lh-hero-s .lh-landing-lede { font-size: 11.5px; }
-  .lh-hub--compact .lh-field { font-size: 11px; }
-  html[lang="en"] .lh-field { font-size: 10px; }
+/* --- 소형 기기(360×740 급): 등대·여백을 한 단계 줄여 버튼까지 한 화면에 --- */
+@media (max-width: 720px) and (max-height: 760px), (max-width: 360px) {
+  .lh--v450 {
+    --lh-mark-h: 64px;
+    --lh-mark-hit: 74px;
+    --lh-mark-h-res: 48px;
+    --lh-mark-hit-res: 56px;
+    gap: 9px;
+    min-height: calc(100dvh - 86px);
+    padding: 2px 0 12px;
+  }
+  .lh--v450.is-result { gap: 6px; min-height: 0; padding-top: 0; }
+  .lh-masthead { gap: 4px; }
+  .lh--v450.is-result .lh-masthead { gap: 0; }
+  .lh--v450 .lh-landing-title { font-size: 24px; }
+  .lh--v450 .lh-landing-lede { font-size: 12.5px; }
+  .lh-hub { padding: 9px 9px 8px; gap: 8px; }
+  .lh-field { min-height: 36px; font-size: 12.5px; }
+  .lh-go { min-height: 46px; padding: 11px 14px; font-size: 15px; }
+  .lh-hub--compact { padding: 4px 7px 0; }
+  .lh-hub--compact .lh-field { min-height: 30px; font-size: 11.5px; border-radius: 9px; }
+  .lh-hub--compact .lh-adv-btn { min-height: 22px; }
+  .lh-rec { padding: 11px 12px 11px; gap: 5px; }
+  .lh-rec-head { gap: 11px; }
+  .lh--v450 .lh-rec-poster .item-icon { width: 84px; height: 112px; border-radius: 11px; }
+  .lh--v450 .lh-rec-poster .item-icon::before { font-size: 25px; }
+  .lh-rec-title { font-size: 19px; }
+  .lh-rec-line { font-size: 14.5px; line-height: 1.5; }
+  .lh-rec-why { font-size: 11.5px; line-height: 1.5; }
+  .lh-rec-cond { padding: 4px 8px; font-size: 11px; line-height: 1.45; }
+  .lh-rec-actions { gap: 7px; margin-top: 2px; }
+  .lh-rec-actions .primary-btn { min-height: 46px; }
+  .lh-rec-actions .ghost-btn { min-height: 46px; }
+  .lh-catalog-banner { padding: 8px 13px; border-radius: 13px; }
+  .lh-catalog-link { font-size: 13px; }
+  .lh-catalog-sub { font-size: 11px; }
+}
+
+/* EN · 390×844 급(짧은 화면 제외): 간격을 1px 씩 조여 EN 최장 카드도 배너가 820 수준에 닿는다. */
+@media (max-width: 720px) and (min-width: 361px) and (min-height: 761px) {
+  html[lang="en"] .lh--v450.is-result { gap: 9px; }
+  html[lang="en"] .lh-rec { gap: 8px; padding-bottom: 12px; }
+  html[lang="en"] .lh-rec-actions { margin-top: 3px; }
+}
+
+/* 등대 탭 펄스도 모션 최소화 설정을 존중한다. */
+@media (prefers-reduced-motion: reduce) {
+  .lh--v450 .lh-symbol.is-tap,
+  .lh--v450 .lh-symbol.is-tap::before,
+  .lh--v450 .lh-symbol.is-tap::after { animation: none; }
 }

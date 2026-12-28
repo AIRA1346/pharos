@@ -1445,7 +1445,7 @@ const M = {
   'tag.windows-only': ['윈도우 전용', 'Windows only'],
   'tag.empty': ['취향 태그 없음', 'No taste tags'],
 
-  /* 등대(Lighthouse) v4.49 — 1화면 추천: 분야 칩 → 추천 받기 → 카드 + 시네마틱 연출.
+  /* 등대(Lighthouse) v4.50 — 1화면 추천: 분야 칩 → 추천 받기 → 카드 + 시네마틱 연출.
      작품 수 숫자(414종·44,748종)는 상단 설명·카운터에서 모두 걷고, 짧은 한 줄 설명만 둔다. */
   'lh.kicker': ['LIGHTHOUSE · 등대', 'LIGHTHOUSE'],
   'lh.landing.l1': ['지금 해볼 만한 명작', 'One masterpiece.'],
