@@ -23,12 +23,12 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.52';
-import { icon } from './icons.js?v=4.52';
-import * as engine from './engine.js?v=4.52';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.52';
-import { searchRecords } from './data.js?v=4.52';
-import { observeMore, stopMore } from './infinite.js?v=4.52';
+import { t } from './i18n.js?v=4.53';
+import { icon } from './icons.js?v=4.53';
+import * as engine from './engine.js?v=4.53';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.53';
+import { searchRecords } from './data.js?v=4.53';
+import { observeMore, stopMore } from './infinite.js?v=4.53';
 
 /** v4.44 — '더 보기' 버튼을 눌렀을 때와 같은 동작(다음 묶음 120종 더 그리기). 스크롤 자동 로딩도 이걸 부른다. */
 function loadMoreEnc() {
