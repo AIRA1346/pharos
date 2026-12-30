@@ -4548,6 +4548,31 @@ html[data-theme="light"] .enc-done-chip {
   color: #1b2431;
 }
 
+/* v4.56 — 도감 검색 결과 카드의 분야 배지(교차 분야 결과를 구분). 포스터 좌하단, 플랫폼 표식(우하단)과 반대쪽. */
+.enc-domain-badge {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  z-index: 1;
+  max-width: calc(100% - 8px);
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(8, 12, 18, 0.78);
+  color: #ffd88f;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+html[data-theme="light"] .enc-domain-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: #6b4a12;
+}
+
 /* v3.95 — 포스터 우상단 등급 배지를 '솔리드 둥근 사각'으로 바꿨다(사용자 선택 1번).
    v3.94 는 반투명 검정(rgba(8,10,14,.72)) + backdrop-filter 위에 등급색 글자만 얹었는데,
    모바일 다크 모드에서 그 배경이 흰 판으로 떠 버렸다(2026-12-11 스크린샷: 채움 ≈ 흰색 70%,

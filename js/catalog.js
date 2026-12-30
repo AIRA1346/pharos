@@ -6,15 +6,15 @@
  * DOM 으로 조립한다. 상세 모달은 detail.js 가 연다.
  */
 
-import * as engine from './engine.js?v=4.55';
-import { searchIntent, searchRecords } from './data.js?v=4.55';
-import { t, labeled, days } from './i18n.js?v=4.55';
-import { $, HOME_GENRE_PAGE, platKeysFor, PRESETS, SORT_KEYS, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platsAllOn, platsOn, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, sortLabel, state } from './state.js?v=4.55';
-import { ensureIndex } from './app.js?v=4.55';
-import { icon } from './icons.js?v=4.55';
-import { openDetail } from './detail.js?v=4.55';
-import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.55';
-import { observeMore } from './infinite.js?v=4.55';
+import * as engine from './engine.js?v=4.56';
+import { searchIntent, searchRecords } from './data.js?v=4.56';
+import { t, labeled, days } from './i18n.js?v=4.56';
+import { $, HOME_GENRE_PAGE, platKeysFor, PRESETS, SORT_KEYS, archiveSummaryCount, contract, criteriaVersion, displayName, displayTagline, esc, iconHtml, indexReady, indexRecords, locale, num, orderedDomains, platLabel, platMatches, platsAllOn, platsOn, platSupported, platformFamiliesOf, presetLabelOf, recordById, settingsFor, shortText, signboardCounts, sortLabel, state } from './state.js?v=4.56';
+import { ensureArchive, ensureIndex } from './app.js?v=4.56';
+import { icon } from './icons.js?v=4.56';
+import { openDetail } from './detail.js?v=4.56';
+import { navigate, render, renderSeq, syncUrl, toast } from './app.js?v=4.56';
+import { observeMore } from './infinite.js?v=4.56';
 
 /* v3.56 — 등대 탭 아이콘. v3.67 부터 세 축(등대·추천·도감)의 아이콘을 js/icons.js 한 곳에서
    같은 규격(24×24 · stroke 1.9 · currentColor)으로 관리한다. */
@@ -86,13 +86,20 @@ export function renderDomainFilter() {
 }
 
 let encCountCache = null;
+let encCountCacheKey = '';
 
-/** 도감 모드의 분야별 수록 수 — 인덱스는 판마다 같으므로 한 번만 센다. */
+/** 도감 모드의 분야별 수록 수 — 인덱스와 아카이브 로딩 상태가 바뀌면 다시 센다(v4.56). */
 function encDomainCounts() {
-  if (encCountCache) return encCountCache;
+  const key = `${indexReady() ? indexRecords().length : 0}:${state.core?.archiveLoaded ? 1 : 0}`;
+  if (encCountCache && encCountCacheKey === key) return encCountCache;
   const counts = {};
   for (const rec of indexRecords()) counts[rec.domain] = (counts[rec.domain] || 0) + 1;
+  if (indexReady() && !state.core?.archiveLoaded) {
+    const extra = archiveSummaryCount();
+    if (extra) counts.music = (counts.music || 0) + extra;
+  }
   encCountCache = counts;
+  encCountCacheKey = key;
   return counts;
 }
 
@@ -189,6 +196,7 @@ function wireUnifiedSearch() {
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!indexReady()) await ensureIndex();
+    if (state.query.trim() && !state.core.archiveLoaded) await ensureArchive();
     const rows = searchRecords(state.core.index, state.cat, state.query);
     if (rows.length === 1) openDetail(rows[0].record.id);
   });
@@ -278,6 +286,7 @@ export function renderHome() {
   const gapItems = (summary.gap_report.items || []).slice(0, gapLimit).map(recordById).filter(Boolean);
   const lastAssessed = summary.last_assessed;
   const counts = summary.counts;
+  const sb = signboardCounts();
 
   $('view').innerHTML = `
   <section class="home">
@@ -293,9 +302,9 @@ export function renderHome() {
       </div>
       ${unifiedSearchFormHtml()}
       <div class="hero-meta">
-        <span>${t('home.meta.items', { n: num(counts.items) })}</span>
+        <span>${t('home.meta.breakdown', { total: num(sb.total), graded: num(sb.graded), archive: num(sb.archive) })}</span>
         <span>${t('home.meta.domains', { n: counts.domains })}</span>
-        <span>${t('home.meta.arenas', { n: counts.arenas })}</span>
+        <span>${t('home.meta.arenasSplit', { n: num(sb.compare), a: num(sb.archiveArenas) })}</span>
         <span>${esc(t('home.meta.schema', { v: criteriaVersion() }))}</span>
         ${lastAssessed ? `<span>${esc(t('home.meta.lastAssessed', { date: lastAssessed }))}</span>` : ''}
         <span class="hero-meta-actions">
@@ -572,6 +581,10 @@ export function renderHomeSearch() {
       t('search.loading'),
     )}</p>`;
     return;
+  }
+  // v4.56 — 통합 검색은 전체 분야(음악 아카이브 포함)에서 찾는다. 아직 아카이브가 없으면 받아서 다시 그린다.
+  if (!state.core.archiveLoaded) {
+    ensureArchive().then(() => { if (state.query.trim()) renderHomeSearch(); }).catch(() => {});
   }
   const rows = searchRecords(state.core.index, state.cat, q);
   const intent = searchIntent(state.core.index, state.cat, q);

@@ -23,12 +23,12 @@
  *     같은 칩을 두 번 누르면 그 장르만 빼고 보는 '제외', 세 번째에 해제된다.
  */
 
-import { t } from './i18n.js?v=4.55';
-import { icon } from './icons.js?v=4.55';
-import * as engine from './engine.js?v=4.55';
-import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.55';
-import { searchRecords } from './data.js?v=4.55';
-import { observeMore, stopMore } from './infinite.js?v=4.55';
+import { t } from './i18n.js?v=4.56';
+import { icon } from './icons.js?v=4.56';
+import * as engine from './engine.js?v=4.56';
+import { $, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, archiveSummaryCount, displayName, esc, indexRecords, num, platKeysFor, platLabel, platMatches, platsOn, platSupported, platformFamiliesOf, state } from './state.js?v=4.56';
+import { searchRecords } from './data.js?v=4.56';
+import { observeMore, stopMore } from './infinite.js?v=4.56';
 
 /** v4.44 — '더 보기' 버튼을 눌렀을 때와 같은 동작(다음 묶음 120종 더 그리기). 스크롤 자동 로딩도 이걸 부른다. */
 function loadMoreEnc() {
@@ -140,6 +140,11 @@ export function encPool() {
 export function domainCounts() {
   const counts = {};
   for (const rec of indexRecords()) counts[rec.domain] = (counts[rec.domain] || 0) + 1;
+  // v4.56 — 음악 아카이브가 아직 지연 로딩 전이면 요약의 아카이브 건수를 음악 칸에 더한다.
+  if (!state.core?.archiveLoaded) {
+    const extra = archiveSummaryCount();
+    if (extra) counts.music = (counts.music || 0) + extra;
+  }
   return counts;
 }
 
@@ -232,9 +237,13 @@ function platMark(rec) {
   return `<span class="enc-plat" title="${esc(t('plat.markAria', { plats: labels.join(' · ') }))}">${esc(labels.join('·'))}</span>`;
 }
 
-function encCard(rec) {
+function encCard(rec, { showDomain = false } = {}) {
   const src = posterSrc(rec.icon);
   const name = displayName(rec);
+  // v4.56 — 도감 검색은 전체 분야에서 찾는다. 결과 카드에 그 작품의 분야를 붙여 교차 분야 결과를 구분한다.
+  const domainBadge = showDomain
+    ? `<span class="enc-domain-badge enc-domain-badge--${esc(rec.domain)}" title="${esc(t('encmode.domainBadge'))}">${esc(state.cat.domainLabel(rec.domain))}</span>`
+    : '';
   // v3.90 — 이미지가 없는 카드는 한 글자 대신 짧은 이름표를 쓴다(드라마·도서처럼 포스터가 드문 분야에서
   //   빈 카드가 늘어서지 않게). 첫 낱말을 6자까지.
   const initial = shortMonogram(name);
@@ -255,7 +264,7 @@ function encCard(rec) {
     aria-label="${esc(t('encmode.cardAria', { name }))}">
     <span class="item-icon item-icon--poster" data-initial="${esc(initial)}" data-len="${initialLen}" aria-hidden="true">${
       src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''
-    }${platMark(rec)}</span>
+    }${platMark(rec)}${domainBadge}</span>
     <div class="enc-card-body">
       <h3 class="enc-card-title" title="${esc(name)}">${esc(name)}</h3>
       <p class="enc-card-sub">${esc(subLine(rec))}</p>
@@ -358,21 +367,19 @@ export function renderEncResults() {
   if (!grid) return;
   const pool = encPool();
   const limit = Math.min(state.enc.limit, pool.length);
-  grid.innerHTML = pool.slice(0, limit).map(encCard).join('');
+  const searching = Boolean(state.enc.q.trim());
+  grid.innerHTML = pool.slice(0, limit).map((rec) => encCard(rec, { showDomain: searching })).join('');
   const empty = $('encEmpty');
   if (empty) empty.hidden = pool.length > 0;
 
   const count = $('encCount');
   if (count) {
     const allTotal = state.core?.summary?.counts?.items ?? indexRecords().length;
-    const searching = Boolean(state.enc.q.trim());
     const domainTotal = state.route.domain ? (domainCounts()[state.route.domain] ?? allTotal) : allTotal;
-    const total = num(searching ? allTotal : domainTotal);
-    // 검색어가 있으면 분야 칩을 넘어 전체에서 찾으므로, 분야를 고른 상태에서는 범위를 밝힌다.
-    const base =
-      searching && state.route.domain
-        ? t('encmode.countAll', { shown: num(pool.length), n: total })
-        : t('encmode.count', { shown: num(pool.length), n: total });
+    // v4.56 — 검색 결과 카운터는 실제 검색 범위(전체 분야)와 일치시킨다. 분야를 고른 상태여도 검색은 전체에서 찾는다.
+    const base = searching
+      ? t('encmode.countAll', { shown: num(pool.length), n: num(allTotal) })
+      : t('encmode.count', { shown: num(pool.length), n: num(domainTotal) });
     // 기본 정렬일 때 검색은 관련도 순서를 그대로 보여 준다.
     count.textContent = searching && state.enc.sort === ENC_DEFAULT_SORT ? `${base} · ${t('encmode.relevance')}` : base;
   }

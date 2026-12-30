@@ -12,7 +12,7 @@
  *              그래서 상세 문장·출처·축 서술 같은 큰 텍스트는 그 비교군을 열 때만 내려온다.
  */
 
-import { factsClean } from './facts.js?v=4.55';
+import { factsClean } from './facts.js?v=4.56';
 
 export const DATA_PATHS = {
   catalog: './data/catalog.json',
@@ -316,10 +316,11 @@ let indexPromise = null;
 
 /* v3.92 — 음악 사전 색인 연동.
 
-   MusicBrainz(CC0)로 자동 수록한 4,000곡대 음악 사전은 search-index.json 에 넣지 않는다(첫 화면 16MB 유지).
-   대신 data/music/archive/index.json(배열 레코드 150B/곡)을 검색 인덱스와 함께 한 번만 받아
-   메모리의 레코드 목록에 합친다. 그래서 음악 탭을 열거나 통합 검색을 할 때 — 즉 검색 인덱스가
-   필요한 모든 자리에서 — 사전 곡이 같은 목록으로 검색·도감·장르 칩에 잡힌다.
+   MusicBrainz(CC0)로 자동 수록한 음악 아카이브(20,128곡)는 search-index.json 에 넣지 않는다.
+   data/music/archive/index.json(배열 레코드 150B/곡, 약 2.2MB)을 검색 인덱스에 합쳐
+   검색·도감·장르 칩에서 같은 목록으로 보이게 한다.
+   v4.56 — 이 파일은 2.2MB 라서 검색 인덱스와 함께 받지 않고 loadArchiveIndex 로 미룬다:
+   음악 도감·전체 도감·검색(통합·도감)·보관함처럼 그 곡이 실제로 필요한 순간에만 받는다.
    상세 화면은 비교군 파일(data/music/archive/mb-*.json)을 그때 지연 로딩한다(기존 arenaStore). */
 const ARCHIVE_CATEGORY = 'music-archive';
 
@@ -372,13 +373,10 @@ export function loadSearchIndex(core) {
   indexPromise = Promise.all([
     fetchJson(DATA_PATHS.searchIndex),
     core?.en?.core ? fetchJson(DATA_PATHS.enIndex).catch(() => null) : Promise.resolve(null),
-    fetchJson(DATA_PATHS.archiveIndex).catch(() => null),
   ])
-    .then(([index, enIndex, archive]) => {
+    .then(([index, enIndex]) => {
       const en = core?.en?.core ? { core: core.en.core, index: enIndex } : null;
       const localized = localizeIndex(index, core.raw.catalog, en, core.contract);
-      const archiveCount = mergeArchiveIndex(localized, archive);
-      if (archiveCount && core) core.archiveCount = archiveCount;
       if (core) {
         core.index = localized;
         if (en) core.en = { ...core.en, index: enIndex };
@@ -390,6 +388,31 @@ export function loadSearchIndex(core) {
       throw err;
     });
   return indexPromise;
+}
+
+/**
+ * v4.56 — 음악 아카이브 색인 지연 로딩. 검색 인덱스(main)가 먼저 있어야 합칠 수 있다.
+ * 한 번 합치면 core.archiveLoaded=true 로 표시해 다시 받지 않는다.
+ */
+let archivePromise = null;
+
+export function loadArchiveIndex(core) {
+  if (!core) return Promise.resolve(0);
+  if (core.archiveLoaded) return Promise.resolve(core.archiveCount || 0);
+  if (!core.index) return Promise.reject(new Error('search index not loaded'));
+  if (archivePromise) return archivePromise;
+  archivePromise = fetchJson(DATA_PATHS.archiveIndex)
+    .then((archive) => {
+      const added = mergeArchiveIndex(core.index, archive);
+      core.archiveLoaded = true;
+      core.archiveCount = added;
+      return added;
+    })
+    .catch((err) => {
+      archivePromise = null;
+      throw err;
+    });
+  return archivePromise;
 }
 
 /** 비교군 파일 경로 — data_file 은 catalog.json 이 있는 폴더(data/) 기준 상대경로다. */

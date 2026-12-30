@@ -14,18 +14,18 @@
  *   - data/{domain}/{arena}.json 비교군 항목 전체 — 목록·상세·비교에서만 지연 로딩
  */
 
-import * as engine from './engine.js?v=4.55';
-import { loadCore, loadSearchIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.55';
-import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.55';
-import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.55';
-import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.55';
-import { renderEncyclopedia, renderEncResults, resetEncState, loadMoreEnc } from './encyclopedia.js?v=4.55';
-import { stopMore } from './infinite.js?v=4.55';
-import { closeDetail, openDetail, showDetail } from './detail.js?v=4.55';
-import { ensureLighthouseData, hydrateLighthouseState, lhDraw, lhPick, lhPokeMark, lhToggleAdv, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.55';
-import { hydrateIcons, setIcon } from './icons.js?v=4.55';
-import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.55';
-import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.55';
+import * as engine from './engine.js?v=4.56';
+import { loadCore, loadSearchIndex, loadArchiveIndex, createCatalogView, createArenaStore, searchRecords } from './data.js?v=4.56';
+import { t, labeled, initLang, applyStaticI18n } from './i18n.js?v=4.56';
+import { $, DEFAULT_DOMAIN, ENC_DEFAULT_SORT, ENC_FILTERS, ENC_PAGE, ENC_SORTS, HOME_GENRE_PAGE, LS, PRESETS, applyDocumentLang, appVersion, contract, criteriaVersion, esc, indexRecords, initTheme, loadPrefs, num, parsePlats, pct, platParamOf, platSupported, presetHintOf, presetLabelOf, recordById, savePrefs, signboardCounts, state, switchLang, togglePlat, toggleTheme, writeStore } from './state.js?v=4.56';
+import { computeViews, presetLabel, renderArena, renderArenaResults, renderBreadcrumb, renderCategory, renderCompare, renderCompareBar, renderDatasetChip, renderDomain, renderDomainFilter, renderDomainTabs, renderHome, renderHomeGenres, renderHomeSearch, renderSaved, toggleCompare } from './catalog.js?v=4.56';
+import { renderEncyclopedia, renderEncResults, resetEncState, loadMoreEnc } from './encyclopedia.js?v=4.56';
+import { stopMore } from './infinite.js?v=4.56';
+import { closeDetail, openDetail, showDetail } from './detail.js?v=4.56';
+import { ensureLighthouseData, hydrateLighthouseState, lhDraw, lhPick, lhPokeMark, lhToggleAdv, loadLighthouseSummary, openLighthouseDetail, renderLighthouse } from './lighthouse.js?v=4.56';
+import { hydrateIcons, setIcon } from './icons.js?v=4.56';
+import { FORM_TYPE, formUrl, openFormUrl } from './feedback.js?v=4.56';
+import { startViewTransition, viewTransitionsReady } from './vt.js?v=4.56';
 
 document.getElementById('bootNote')?.remove();
 
@@ -46,6 +46,23 @@ export function ensureIndex() {
     });
   }
   return indexTask;
+}
+
+/* v4.56 — 음악 아카이브 색인(약 2.2MB) 지연 로딩. 검색 인덱스 다음에 한 번만 받는다. */
+let archiveTask = null;
+
+export function ensureArchive() {
+  if (!state.core) return Promise.resolve(0);
+  if (state.core.archiveLoaded) return Promise.resolve(state.core.archiveCount || 0);
+  if (!archiveTask) {
+    archiveTask = ensureIndex()
+      .then(() => loadArchiveIndex(state.core))
+      .catch((err) => {
+        archiveTask = null;
+        throw err;
+      });
+  }
+  return archiveTask;
 }
 
 /** 가벼운 스켈레톤 — 빈 화면 대신 카드 자리와 안내 한 줄을 보여 준다. */
@@ -79,6 +96,35 @@ function urlNeedsIndex() {
   const mode = params.get('mode') || params.get('view');
   return Boolean(params.get('item') || params.get('compare') || params.get('q')
     || mode === 'encyclopedia' || mode === 'saved' || params.get('domain') === 'saved');
+}
+
+/**
+ * v4.56 — 이 화면이 음악 아카이브 색인까지 요구하는가.
+ *   · 음악 도감·전체 도감 · 도감 검색어
+ *   · 홈·분야 통합 검색(전체 분야에서 찾는다)
+ *   · 보관함(저장된 음악 트랙 id 조회)
+ * 비음악 도감 탭(게임·영화 등)과 등대·비교군 화면은 아카이브를 받지 않는다.
+ */
+function routeNeedsArchive(route) {
+  if (!route) return false;
+  if (route.view === 'encyclopedia') {
+    if (state.enc.q.trim()) return true;
+    return route.domain === 'music' || route.domain == null;
+  }
+  if (route.view === 'saved') return true;
+  if (!route.arena && state.query.trim()) return true;
+  return false;
+}
+
+function urlNeedsArchive() {
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode') || params.get('view');
+  const domain = params.get('domain');
+  if (params.get('q')) return true;
+  if ((params.get('item') || '').startsWith('mb-')) return true;
+  if (mode === 'encyclopedia' && (domain === 'music' || domain === 'all' || domain === 'catalog')) return true;
+  if (mode === 'saved' || domain === 'saved' || params.get('tab') === 'saved' || params.get('items') !== null) return true;
+  return false;
 }
 
 /* v4.15.1 — 이중 부팅 가드.
@@ -131,6 +177,14 @@ async function init() {
       return;
     }
   }
+  if (urlNeedsArchive()) {
+    try {
+      await ensureArchive();
+    } catch (err) {
+      renderFatal(err);
+      return;
+    }
+  }
   await applyUrl();
 
   window.Pharos = {
@@ -145,6 +199,7 @@ async function init() {
       toggleCompare,
       search: async (q) => {
         if (!state.core.index) await ensureIndex();
+        if (String(q || '').trim() && !state.core.archiveLoaded) await ensureArchive();
         return searchRecords(state.core.index, state.cat, q);
       },
       ensureIndex: () => ensureIndex(),
@@ -455,10 +510,13 @@ export async function render({ replace = false } = {}) {
   const seq = ++renderSeq;
   // v4.44 — 화면을 갈아끼우기 전에 이전 화면의 스크롤 자동 로딩(IntersectionObserver)을 끊는다.
   stopMore();
-  if (routeNeedsIndex(state.route) && !state.core.index) {
+  const needIndex = routeNeedsIndex(state.route) && !state.core.index;
+  const needArchive = routeNeedsArchive(state.route) && !state.core.archiveLoaded;
+  if (needIndex || needArchive) {
     showSkeleton(8, t('search.loading'));
     try {
       await ensureIndex();
+      if (needArchive) await ensureArchive();
     } catch (err) {
       renderFatal(err);
       return;
@@ -923,14 +981,16 @@ function buildMethodBody() {
     personal_fit: t('method.b.fit'),
   };
   // v3.81 — 첫 화면 상단 알약을 걷어낸 자리의 정보(앱·기준·스키마 버전·수록 수·비교군)를 모달 맨 위에 모은다.
+  // v4.56 — 수록 수는 '등급 검수 + 음악 아카이브'로 나눠 적고, 비교군은 아카이브를 뺀 페이지 수와 함께 보여 준다.
   const counts = state.core.summary?.counts || state.core.index?.counts || { items: 0, arenas: 0 };
+  const sb = signboardCounts();
   const schemaVer = `v${String(contract().schema_version || '0.4.0').replace(/^v/, '')}`;
   const infoRows = [
     [t('method.info.app'), appVersion()],
     [t('method.info.criteria'), criteriaVersion()],
     [t('method.info.schema'), schemaVer],
-    [t('method.info.items'), t('method.info.itemsValue', { n: num(counts.items) })],
-    [t('method.info.arenas'), t('method.info.arenasValue', { n: num(counts.arenas) })],
+    [t('method.info.items'), `${t('method.info.itemsValue', { n: num(counts.items) })} · ${t('method.info.itemsSplit', { graded: num(sb.graded), archive: num(sb.archive) })}`],
+    [t('method.info.arenas'), `${t('method.info.arenasValue', { n: num(counts.arenas) })} (${t('method.info.arenasSplit', { c: num(sb.compare), a: num(sb.archiveArenas) })})`],
   ];
   $('methodBody').innerHTML = `
     <div class="method-version method-info">
@@ -1629,6 +1689,7 @@ async function searchWhenReady(kind) {
   }
   try {
     await ensureIndex();
+    if (state.query.trim() && !state.core.archiveLoaded) await ensureArchive();
   } catch {
     toast(t('error.data'));
     return;
@@ -1641,11 +1702,17 @@ function onInput(event) {
   const target = event.target;
   if (target.id === 'homeSearch') {
     state.query = target.value;
-    if (state.core.index || !state.query.trim()) renderHomeSearch();
-    else searchWhenReady('home');
+    if (!state.query.trim()) renderHomeSearch();
+    else if (!state.core.index || !state.core.archiveLoaded) searchWhenReady('home');
+    else renderHomeSearch();
   } else if (target.id === 'encSearch') {
     state.enc.q = target.value;
     state.enc.limit = ENC_PAGE;
+    // v4.56 — 도감 검색은 전체 분야에서 찾는다. 아카이브 곡도 결과에 들어가게 검색 시 지연 로딩한다.
+    if (state.enc.q.trim() && !state.core.archiveLoaded) {
+      const q = state.enc.q;
+      ensureArchive().then(() => { if (state.enc.q === q) renderEncResults(); }).catch(() => {});
+    }
     renderEncResults();
     const clear = document.querySelector('[data-action="enc-clear"]');
     if (clear) clear.hidden = !state.enc.q;

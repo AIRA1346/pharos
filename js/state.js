@@ -5,8 +5,8 @@
  * 공용 포매터($·esc·iconHtml … ) 처럼 여러 화면이 함께 쓰는 것만 모은다.
  */
 
-import * as engine from './engine.js?v=4.55';
-import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.55';
+import * as engine from './engine.js?v=4.56';
+import { t, labeled, nfmt, setLang, getLang } from './i18n.js?v=4.56';
 
 export const LS = {
   theme: 'pharos-theme',
@@ -278,6 +278,47 @@ export const indexRecords = () => state.core?.index?.items || [];
 
 /** 검색 인덱스가 도착했는가 — 도감·검색은 이것이 참일 때만 전체 목록을 훑을 수 있다. */
 export const indexReady = () => Boolean(state.core?.index);
+
+/**
+ * v4.56 — 음악 아카이브(20,128곡)가 아직 지연 로딩 전일 때, 요약의 아카이브 비교군 건수 합.
+ * 도감 분야 칩·카운터가 아카이브를 받기 전에도 음악 전체 건수를 보여 주게 한다.
+ */
+export function archiveSummaryCount() {
+  const stats = state.core?.summary?.arena_stats || {};
+  const arenas = state.cat?.catalog?.arenas || state.core?.catalog?.arenas || [];
+  let n = 0;
+  for (const arena of arenas) if (arena.category === 'music-archive') n += stats[arena.id]?.count || 0;
+  return n;
+}
+
+/**
+ * v4.56 — 간판 수치를 정직하게 나눈 값. 모두 첫 화면 요약(arena_stats)만으로 센다.
+ *   total   = 전체 수록(등급 검수 + 미검수 + 음악 아카이브)
+ *   graded  = 등급 검수 — 음악을 뺀 비교군의 (건수 − 미검수)
+ *   archive = 음악 아카이브(등급 없는 자동 수록 트랙)
+ *   compare = 음악 아카이브를 뺀 비교군 수(정적 비교군 페이지와 같은 정의)
+ */
+export function signboardCounts() {
+  const stats = state.core?.summary?.arena_stats || {};
+  const arenas = state.cat?.catalog?.arenas || state.core?.catalog?.arenas || [];
+  let graded = 0;
+  let archive = 0;
+  let compare = 0;
+  let archiveArenas = 0;
+  for (const arena of arenas) {
+    const stat = stats[arena.id] || {};
+    const count = stat.count || 0;
+    if (arena.category === 'music-archive') {
+      archive += count;
+      archiveArenas += 1;
+      continue;
+    }
+    compare += 1;
+    if (arena.domain !== 'music') graded += Math.max(0, count - (stat.pending || 0));
+  }
+  const total = state.core?.summary?.counts?.items ?? graded + archive;
+  return { total, graded, archive, compare, archiveArenas };
+}
 
 /** 첫 화면 요약의 최소 레코드(추천 타일·갭 리포트·등대 작품) — 인덱스 없이도 이름·아이콘·판정이 있다. */
 export const summaryRecords = () => state.core?.summary?.records || [];

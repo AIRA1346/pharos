@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v3.83 (정적 검색 페이지 6,844개 · 20,495종 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v4.56 (정적 작품 페이지 10,758개 · 비교군 116개 + 음악 아카이브 12개 · 44,876종 = 등급 검수 22,958종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 판정·신호는 브라우저에서 `schema/item.schema.json` 의 `x-pharos.client` 계약대로
@@ -15,6 +15,16 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v4.56 — 독립 리뷰 1차 수정 (2026-12-30)
+
+- **간판 수치 정직 분리** — 홈·메타·방법론 정보에서 총 **44,876종 = 등급 검수 22,958종 + 음악 아카이브 20,128곡**을 나눠 적고, 비교군 수를 통일했다: **비교군 116개**(정적 비교군 페이지) + **음악 아카이브 12개** = 아레나 128개. 홈·방법론의 '126' 표기를 없앴다.
+- **등대 첫 화면 차별점 한 줄** — v4.50 한 화면 레이아웃 그대로, lede 에 "오늘 볼 작품 하나를 골라 줍니다 — 강제 광고·P2W 벽·계정 강제는 등급과 별개로 거릅니다."를 넣었다.
+- **확률형 뽑기 필터 일관성** — `data/game/gacha-collect-rpg.json` 41종 중 `flag=unknown` 5종(Fate/Grand Order · Wuthering Waves · Umamusume · Pokemon GO · Love and Deepspace)을 2026-12-30 Google Play 공개 고지('In-App Purchases (Includes Random Items)')로 확인해 `gacha_random_items=yes · impact=optional · free_play=sufficient`로 채웠다. 판정 기준(본질 경험 `core_experience` — 무과금으로 본장·본질 경험을 즐길 수 있으면 optional, 진행이 막히면 core)을 방법론 모달(i18n)에 명시하고, "기본 필터 적중 없음"이라 적혀 있으면서 확률형이 있다고 한 모순 8종(limbus-company · nikke · blue-archive · starsavior · morimens + 위 3종)의 사유 문구를 "확률형 뽑기 있음 — 선택 과금(impact: optional)"으로 정리했다. 등급 이동 0건(추천 14 · 조건부 5 · 거름 22 유지).
+- **표본 사실·템플릿 누수 정정** — 1917(영화): 수상 7→8건 · 위키백과 언어판 61→56 · key_facts 라벨 '방영·출간'→'개봉'. 007-first-light: 스팀 리뷰 21,885→21,691건 · 최근 4,894→4,533건(리뷰 스냅샷과 일치), EN reasons "with Korean support"→"without Korean support". naruto: 언어판 122→107개(사이트링크 122개는 위키인용집 포함으로 병기). the-vegetarian 포함 도서 468종의 '방송·구독/방영·출간' 템플릿 누수(가격 표시·maintenance_note·update_profile·monetization·sources) 정정 + EN 40종의 'broadcast' 문구 정리. okami-hd 등 USD 가격을 ₩로 반올림해 적은 게임 10종의 arena_notes·one_liner 가격 표기 정정. `index.html` bootNote 개발자 안내 → 일반 사용자 안내.
+- **og:image** — `assets/brand/og-image.png`(1200×630, HTML+Pretendard 렌더) 신규 제작 — 다크 네이비 + 등대 + '등급 검수 22,958종 · 음악 아카이브 20,128곡' 칩.
+- **도감 UX·경량화** — 도감 검색 결과 카드에 분야 배지(KO/EN)를 붙이고, 검색 카운터를 실제 범위("전체 44,876종 중 N건 — 분야 필터와 무관하게 전체 분야에서 찾음")로 맞췄다. `data/music/archive/index.json`(약 2.2MB)은 비음악 도감 탭에서 받지 않고 음악 도감·전체 도감·검색·보관함처럼 필요한 순간에만 받는다(`loadArchiveIndex`/`ensureArchive`). 도감 분야 칩의 음악 20,211·전체 44,876은 요약(arena_stats)으로 미리 보여 준다.
+- **빌드·검증** — `?v=4.55`→`?v=4.56` 전수, `schema/item.schema.json` app_version v4.56. validate.py · validate_ensplit · check_module_graph · gen_index --check PASS. 정적 작품 페이지 10,758장 · 비교군 116장 + 색인 1장 재생성, sitemap 10,876 URL(lastmod 2026-12-30).
 
 ## v3.83 — 등급 S·A·B·C·D 전환 · 점수 표시 폐지 (2026-12-09)
 

@@ -83,6 +83,8 @@ const M = {
   'home.search.aria': ['통합 검색', 'Search all entries'],
   'home.search.btn': ['검색', 'Search'],
   'home.meta.items': ['<b>{n}</b>건 평가', '<b>{n}</b> entries rated'],
+  'home.meta.breakdown': ['<b>{total}</b>종 수록 — 등급 검수 <b>{graded}</b>종 · 음악 아카이브 <b>{archive}</b>곡', '<b>{total}</b> entries — <b>{graded}</b> graded · <b>{archive}</b> music archive tracks'],
+  'home.meta.arenasSplit': ['비교군 <b>{n}</b>개 · 음악 아카이브 <b>{a}</b>개', '<b>{n}</b> arenas · <b>{a}</b> music archives'],
   'home.meta.domains': ['<b>{n}</b>도메인', '<b>{n}</b> domains'],
   'home.meta.arenas': ['<b>{n}</b>비교군', '<b>{n}</b> arenas'],
   'home.meta.schema': ['기준 {v}', 'Criteria {v}'],
@@ -470,7 +472,8 @@ const M = {
   'plat.markAria': ['플랫폼 {plats}', 'Platforms: {plats}'],
   'plat.moreModels': ['외 {n}', '+{n} more'],
   'encmode.count': ['{shown} / {n}종', '{shown} / {n}'],
-  'encmode.countAll': ['전체 {n}종 중 {shown}건', '{shown} of {n} across all fields'],
+  'encmode.countAll': ['전체 {n}종 중 {shown}건 — 분야 필터와 무관하게 전체 분야에서 찾음', '{shown} of {n} across all fields — search ignores the field filter'],
+  'encmode.domainBadge': ['분야', 'Field'],
   'encmode.relevance': ['관련도순', 'by relevance'],
   'encmode.filteredCount': ['{shown}종 표시', '{shown} shown'],
   'encmode.empty': ['조건에 맞는 항목이 없습니다. 필터를 풀거나 검색어를 지워 보세요.', 'Nothing matches. Clear a filter or the search.'],
@@ -781,7 +784,7 @@ const M = {
     'No cookies · No personal data collected — only anonymous visit stats (Cloudflare Web Analytics). Theme, criteria, saved entries and Lighthouse progress stay in this browser (localStorage) and are never sent to a server. Only when you press a correction report is what you type sent to Google Forms.',
   ],
   'footer.method': ['방법론 및 정보', 'Method & info'],
-  'footer.compareIndex': ['비교군 색인 (126)', 'Arena index (126)'],
+  'footer.compareIndex': ['비교군 색인 (116)', 'Arena index (116)'],
   'footer.feedback': ['정정 제보·의견', 'Corrections & feedback'],
 
   /* 보관함 모드(v3.78) — 추천 아래가 아니라 독립 화면. 공유 링크는 ?domain=saved&items=… */
@@ -815,16 +818,16 @@ const M = {
     'Pharos — a lighthouse for your next goal · apps, games, AI tools, films, anime, manga and music screened',
   ],
   'meta.description': [
-    '오늘 뭐 하지? 파로스 등대는 가격·플랫폼·기간을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·AI 도구·영화·애니·만화·음악·드라마·도서는 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 모든 계산은 브라우저에서 실시간으로 이뤄집니다.',
-    'What do I play tonight? Pick price, platform and length, and the Pharos Lighthouse shines on one vetted masterwork and a real goal inside it. Apps, games, AI tools, films, anime, manga and music are screened by combining user ratings, objective trust metrics and AI review with your own weights, then applying hard filters — forced ads, gacha items, opaque credits. Every calculation runs live in your browser.',
+    '오늘 뭐 하지? 파로스 등대는 가격·플랫폼·기간을 고르면 검증한 명작 중 하나와 그 안의 실제 목표를 퀘스트로 비춥니다. 앱·게임·AI 도구·영화·애니·만화·음악·드라마·도서는 사용자 평가·객관 신뢰 지표·AI 검토를 내 가중치로 합치고, 강제 광고·확률형 아이템·불투명 크레딧 같은 절대 거름 조건을 적용해 선별합니다. 등급 검수 22,958종과 음악 아카이브 20,128곡(총 44,876종)을 담았고, 모든 계산은 브라우저에서 실시간으로 이뤄집니다.',
+    'What do I play tonight? Pick price, platform and length, and the Pharos Lighthouse shines on one vetted masterwork and a real goal inside it. Apps, games, AI tools, films, anime, manga and music are screened by combining user ratings, objective trust metrics and AI review with your own weights, then applying hard filters — forced ads, gacha items, opaque credits. The catalog holds 22,958 graded entries plus a 20,128-track music archive (44,876 in total). Every calculation runs live in your browser.',
   ],
   'meta.ogTitle': [
     '파로스 Pharos — 오늘 도전할 목표를 비추는 등대',
     'Pharos — a lighthouse for your next goal',
   ],
   'meta.ogDescription': [
-    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 앱·게임·AI 도구·영화·애니·만화·드라마·음악·도서 44,876종을 사전처럼 찾아보는 도감은 상단 모드에서.',
-    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse all 44,876 entries across apps, games, AI tools, films, anime, manga, drama, music and books like an encyclopedia.',
+    '조건만 고르면 명작 한 편과 그 안의 실제 목표 하나를 비춥니다. 별점 대신 조건(광고·과금·계정·수명)으로 거르는 추천과, 등급 검수 22,958종 · 음악 아카이브 20,128곡(총 44,876종)을 사전처럼 찾아보는 도감은 상단 모드에서.',
+    'Pick your terms and get one masterwork and a real goal inside it. Screen by conditions — ads, monetization, accounts, lifecycle — in Recommendations, or browse 22,958 graded entries and a 20,128-track music archive (44,876 in total) like an encyclopedia.',
   ],
 
   /* 판정 규칙 전문(방법론·계산 과정) */
@@ -915,7 +918,9 @@ const M = {
   'method.info.items': ['수록 작품', 'Entries'],
   'method.info.arenas': ['비교군', 'Arenas'],
   'method.info.itemsValue': ['{n}종', '{n} entries'],
+  'method.info.itemsSplit': ['등급 검수 {graded}종 · 음악 아카이브 {archive}곡', 'graded {graded} · music archive {archive}'],
   'method.info.arenasValue': ['{n}개', '{n} arenas'],
+  'method.info.arenasSplit': ['비교군 {c}개 · 음악 아카이브 {a}개', '{c} arenas · {a} music archives'],
   'method.info.note': [
     '평가 기준은 criteria.md, 데이터 스키마는 item.schema.json 을 따릅니다. 규칙 문구의 v0.3·v0.5 같은 번호는 그 규칙이 처음 정해진 개정판입니다.',
     'Criteria follow criteria.md and the data schema follows item.schema.json. Numbers such as v0.3 or v0.5 inside rule notes mark the revision where that rule was introduced.',
@@ -957,8 +962,8 @@ const M = {
   ],
   'method.d.title': ['확률형·P2W 강도 3단계', 'Gacha and P2W strength in three levels'],
   'method.d.note1': [
-    '상점에 확률형·P2W 상품이 <b>하나라도 있으면 거름</b>이 아니라, 그 상품을 사지 않아도 게임이 성립하는지를 먼저 봅니다. 필터 상태는 <code>fail</code> 로 남겨 상품이 있다는 사실을 숨기지 않고, 판정만 강도에 따라 나뉩니다.',
-    'It is not <b>“any gacha or P2W item means filtered out”</b>: what matters is whether the game still works without buying it. The filter status stays <code>fail</code>, so the existence of the item is never hidden; only the verdict depends on strength.',
+    '상점에 확률형·P2W 상품이 <b>하나라도 있으면 거름</b>이 아니라, 그 상품을 사지 않아도 게임이 성립하는지를 먼저 봅니다. 필터 상태는 <code>fail</code> 로 남겨 상품이 있다는 사실을 숨기지 않고, 판정만 강도에 따라 나뉩니다. 기준은 그 게임의 <b>본질 경험</b>(예: 스토리·전투·탐험·육성)을 무과금으로 온전히 누릴 수 있는지입니다 — 부가·경쟁 구간의 과금은 선택이고, 본질 경험을 막는 뽑기·과금 벽만 거릅니다.',
+    'It is not <b>“any gacha or P2W item means filtered out”</b>: what matters is whether the game still works without buying it. The filter status stays <code>fail</code>, so the existence of the item is never hidden; only the verdict depends on strength. The test is whether the game’s <b>core experience</b> (story, combat, exploration, raising, and so on) can be enjoyed in full without paying — spending in optional or competitive segments is a choice, and only a gacha or paywall that blocks the core experience is filtered out.',
   ],
   'method.d.impact': ['impact', 'impact'],
   'method.d.means': ['뜻', 'Meaning'],
@@ -970,8 +975,8 @@ const M = {
   'method.d.core': ['과금·확률형 뽑기 없이는 성장 벽에 막히거나 진행·경쟁이 실질적으로 불가능하다', 'Without paying or pulling, a progression wall blocks you and progress or competition is effectively impossible'],
   'method.d.coreV': ['거름 — 등급 D', 'Filtered out — grade D'],
   'method.d.note2': [
-    '근거는 <code>monetization.free_play</code>(무과금 충분성)에 남깁니다. <code>impact: optional</code> 이면 무과금으로 충분하다는 근거가 있어야 하고 검증기가 이를 확인합니다. ‘내 기준 미세조정’의 <code>strict_monetization</code>(기본 OFF)을 켜면 optional 까지 상품 존재만으로 거릅니다 — v0.3.1 과 같은 동작입니다.',
-    'The evidence lives in <code>monetization.free_play</code> (free-play sufficiency). An <code>impact: optional</code> requires evidence that free play is sufficient, and the validator enforces it. Switching on <code>strict_monetization</code> in “Tune my criteria” (off by default) filters even optional items just for existing — the old v0.3.1 behaviour.',
+    '근거는 <code>monetization.free_play</code>(무과금 충분성)에 남깁니다. <code>impact: optional</code> 이면 무과금으로 충분하다는 근거가 있어야 하고 검증기가 이를 확인합니다. <b>core</b> 는 무과금으로 본편·핵심 콘텐츠 진행이나 성장이 막히는 경우, <b>optional</b> 는 무과금으로 본편·본질 경험을 즐길 수 있고 뽑기가 캐릭터 수집 가속·최상위 경쟁 같은 선택 구간에 있는 경우입니다. ‘내 기준 미세조정’의 <code>strict_monetization</code>(기본 OFF)을 켜면 optional 까지 상품 존재만으로 거릅니다 — v0.3.1 과 같은 동작입니다.',
+    'The evidence lives in <code>monetization.free_play</code> (free-play sufficiency). An <code>impact: optional</code> requires evidence that free play is sufficient, and the validator enforces it. <b>core</b> means free play is blocked from the main content or progression; <b>optional</b> means the main game and core experience are playable free while gacha sits in optional segments such as collection speed-up or top-rank competition. Switching on <code>strict_monetization</code> in “Tune my criteria” (off by default) filters even optional items just for existing — the old v0.3.1 behaviour.',
   ],
   'method.e.title': ['판정 규칙 (위에서부터 먼저 맞는 것)', 'Verdict rules (first match from the top)'],
   'method.e.note': [
@@ -994,9 +999,9 @@ const M = {
   'method.g.hard': ['하드 필터', 'Hard filter'],
   'method.g.hardD': ['등급과 무관하게 거르는 절대 조건(강제 광고·확률형 뽑기·P2W·계정 필수 등).', 'An absolute condition that filters regardless of grade (forced ads, gacha pulls, P2W, mandatory accounts).'],
   'method.g.optional': ['선택 과금(impact: optional)', 'Optional spend (impact: optional)'],
-  'method.g.optionalD': ['상점에 확률형·P2W 상품이 있어도 인게임 재화·무과금으로 본편을 충분히 즐길 수 있는 상태. 기본 모드에서는 거르지 않고 「선택 과금 · 무과금 가능」 배지로 알립니다.', 'Gacha or P2W items exist, yet in-game currency or free play is enough for the main game. The default mode badges it rather than filtering it out.'],
+  'method.g.optionalD': ['(본질 경험 기준) 상점에 확률형·P2W 상품이 있어도 인게임 재화·무과금으로 본편·본질 경험을 충분히 즐길 수 있는 상태. 기본 모드에서는 거르지 않고 「선택 과금 · 무과금 가능」 배지로 알립니다.', '(core-experience test) Gacha or P2W items exist, yet in-game currency or free play is enough for the main game and its core experience. The default mode badges it rather than filtering it out.'],
   'method.g.core': ['핵심 과금(impact: core)', 'Core monetization (impact: core)'],
-  'method.g.coreD': ['과금·확률형 뽑기 없이는 성장 벽에 막히거나 진행·경쟁이 실질적으로 불가능한 상태. 기본 모드에서도 거름입니다.', 'Without paying or pulling, a progression wall blocks you and progress or competition is effectively impossible. Filtered out even in the default mode.'],
+  'method.g.coreD': ['(본질 경험 기준) 과금·확률형 뽑기 없이는 성장 벽에 막히거나 진행·경쟁이 실질적으로 불가능한 상태. 기본 모드에서도 거름입니다.', '(core-experience test) Without paying or pulling, a progression wall blocks you or progress and competition are effectively impossible. Filtered out even in the default mode.'],
   'method.g.strictmon': ['strict_monetization', 'strict_monetization'],
   'method.g.strictmonD': ['‘내 기준 미세조정’의 토글(기본 OFF). 켜면 상품이 있기만 해도 거름 — v0.3.1 과 같은 동작입니다.', 'A toggle in “Tune my criteria” (off by default). When on, merely selling the items filters the tier out — the old v0.3.1 behaviour.'],
   'method.g.strict': ['엄격 모드', 'Strict mode'],
@@ -1450,7 +1455,7 @@ const M = {
   'lh.kicker': ['LIGHTHOUSE · 등대', 'LIGHTHOUSE'],
   'lh.landing.l1': ['지금 해볼 만한 명작', 'One masterpiece.'],
   'lh.landing.l2': ['작품 하나를 비춥니다', 'One pick for tonight.'],
-  'lh.landing.lede': ['오늘 볼 작품 하나를 골라 줍니다.', 'Picks one standout title to try tonight.'],
+  'lh.landing.lede': ['오늘 볼 작품 하나를 골라 줍니다 — 강제 광고·P2W 벽·계정 강제는 등급과 별개로 거릅니다.', 'Picks one standout title to try tonight — forced ads, P2W walls and forced accounts are filtered out regardless of grade.'],
   /* v3.65 — 등대 10클릭 이스터에그: 대항해 모드(전체 도감 랜덤) */
   'lh.easter.markAria': ['등대', 'Lighthouse'],
   'lh.easter.badge': ['🌊 대항해 모드', '🌊 Voyage Mode'],
