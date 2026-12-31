@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v4.57 (정적 작품 페이지 10,782개 · 비교군 116개 + 음악 아카이브 12개 · 44,900종 = 등급 검수 22,982종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v4.58 (정적 작품 페이지 10,808개 · 비교군 116개 + 음악 아카이브 12개 · 44,926종 = 등급 검수 23,008종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 판정·신호는 브라우저에서 `schema/item.schema.json` 의 `x-pharos.client` 계약대로
@@ -15,6 +15,14 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v4.58 — 36회차 정기 검수·추가 (2026-12-31)
+
+- **`drama-korea` 191종 정기 검수** — 내부 일관성(`check_int.py`) **NO ISSUES**(191종 · 아이콘 153 · active 3) · Wikidata CC0 191종 + ko/en 위키백과 382문서 대조(위키백과 언어판 수 191/191 · Wikidata 수상 수 191/191 일치 · 방영 상태 전환 0). 확정 수정 1종: `love-in-the-moonlight` **20화 → 18화 (+ 스페셜 2화)** — ko/en 위키백과 "18부작·18 episodes"(2016-08-22~10-18, 스페셜 2회) 확인, Wikidata P1113=20 오류. KO/EN 미러 수정.
+- **잔존 과제 정리** — `tokyo-love-story-drama` 드라마 전용 QID(Q130345128) 확인 결과 sitelinks 0(위키백과 문서 없음) → 기존 보류 유지 · `work-r46` 사본 `fetch46.py`의 SPARQL zhWiki OPTIONAL 바인딩 누락 수정.
+- **신규 드라마 26종** — **korea 13 · ott 13** (korea 191→204 · ott 191→204). `review_tier=verified`·KO/EN 완비·Wikidata CC0 + 위키백과 대조·문서 N 공정성 규칙 26/26. 등급 신규 **B 3 · C 23**, 판정 추천 20 · 조건부 6. 포스터 21종 확보(webp, 눈 확인).
+- **등급 재계산** — 드라마 793→**819종** (S6 · A82 · B246 · C485). 기존 이동 9건(korea C→B 4 · anglo C→B 2 · ott `narcos` B→A · `star-trek-strange-new-worlds` C→B · asia `kangxi-dynasty` B→A).
+- **빌드·검증** — `?v=4.57`→`?v=4.58` **50곳**(index.html 4 · js 8파일 46), `44,900`→`44,926` 8곳, `22,982`→`23,008` 9곳, `schema/item.schema.json` app_version v4.58. validate.py · validate_ensplit · check_module_graph · gen_index --check PASS. 정적 작품 페이지 **10,808장** · 비교군 116 + 색인 117 · sitemap **10,926 URL** · 아이콘 41,167→**41,188** · content_hash `cebcc450…`.
 
 ## v4.57 — 35회차 정기 검수·추가 (2026-12-31)
 
