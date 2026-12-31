@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v4.58 (정적 작품 페이지 10,808개 · 비교군 116개 + 음악 아카이브 12개 · 44,926종 = 등급 검수 23,008종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v4.59 (정적 작품 페이지 10,832개 · 비교군 116개 + 음악 아카이브 12개 · 44,950종 = 등급 검수 23,032종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 판정·신호는 브라우저에서 `schema/item.schema.json` 의 `x-pharos.client` 계약대로
@@ -15,6 +15,13 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v4.59 — 37회차 정기 검수·추가 (2027-01-01)
+
+- **`drama-anglo` 정기 검수** — 내부 일관성(`check_int.py`) **NO ISSUES**(225종 · 아이콘 22 · active 20). Wikidata CC0 201종 + ko/en 위키백과 402문서 대조: 위키백과 언어판 수 201/201(사이트링크 변동 3종 `the-wonder-years` 24↔25 · `firefly` 39↔40 · `parks-and-recreation` 39↔40은 기존 관찰 유지) · 방영일·화수·시즌 수 정규식 대조 불일치 0 · **확정 수정 0종 · 방영 상태 전환 0종**. 20 active 종의 다음 시즌 근거 전부 확인. 보류: `the-orville` 시즌 4 개발 중(2026 현재 미확정) · `fargo-tv` 공식 리뉴얼 없음 · `doctor-who` 입찰(tender) 대기 · `glee` 2027 리바이벌은 별도 작품.
+- **신규 anglo 드라마 24종** — anglo **201→225**. `review_tier=verified`·KO/EN 완비·Wikidata CC0 + 위키백과 대조·문서 N 공정성 규칙 24/24. 등급 신규 **A 3**(`the-twilight-zone`·`fawlty-towers`·`i-claudius`) · **B 2**(`i-love-lucy`·`the-prisoner`) · **C 19**. 판정 추천 18 · 조건부 6. 포스터 4종 확보(`girls-hbo`·`the-strain`·`banshee`·`warehouse-13`, webp, 눈 확인).
+- **등급 재계산** — 드라마 819→**843종** (S6 · A85 · B253 · C499). 기존 이동 5건(C→B): korea `divorce-attorney-shin` · anglo `slow-horses` · ott `ahsoka-series`·`star-trek-picard` · asia `bump-off-lover`.
+- **빌드·검증** — `?v=4.58`→`?v=4.59` **50곳**(index.html 4 · js 8파일 46), `44,926`→`44,950` 8곳, `23,008`→`23,032` 9곳, `schema/item.schema.json` app_version v4.59. validate.py · validate_ensplit · check_module_graph · gen_index --check PASS. 정적 작품 페이지 **10,832장** · 비교군 116 + 색인 117 · sitemap **10,950 URL**(lastmod 2027-01-01) · 아이콘 41,188→**41,192** · content_hash `660a5aeb…`.
 
 ## v4.58 — 36회차 정기 검수·추가 (2026-12-31)
 
