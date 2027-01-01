@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v4.60 (정적 작품 페이지 10,858개 · 비교군 116개 + 음악 아카이브 12개 · 44,976종 = 등급 검수 23,058종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v4.61 (정적 작품 페이지 10,884개 · 비교군 116개 + 음악 아카이브 12개 · 45,002종 = 등급 검수 23,084종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 판정·신호는 브라우저에서 `schema/item.schema.json` 의 `x-pharos.client` 계약대로
@@ -15,6 +15,13 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v4.61 — 39회차 정기 검수·추가 (2027-01-02)
+
+- **`drama-korea` 217종 정기 검수** — 내부 일관성(`check_int.py`) **NO ISSUES**(217종 · 아이콘 177 · active 3). Wikidata CC0 217종 + ko/en 위키백과 434문서 대조: 위키백과 언어판 수 217/217 정합 · Wikidata P166 수상 수 217/217 일치 · 방영일·화수·시즌 수 대조 **확정 수정 0종 · 방영 상태 전환 0종**. active 3종(`extraordinary-attorney-woo`·`moving-2023`·`reborn-rich`) 전부 다음 시즌 근거 확인. 확정 오류 없음 — Wikidata 날짜·화수 오류(`stove-league` 2019-11-00 · `dae-jang-geum` 2003-10-15 · `the-king-eternal-monarch` 2015년 · `secret-garden-kr` 2010-07-03 · `arthdal-chronicles` 종료 2019-07-07)와 ko/en 위키 날짜 불일치(`descendants-of-the-sun`·`dream-high`·`coffee-prince`·`hospital-playlist`·`mouse-2021`·`hur-jun-2000` 등)는 기록만. 범위 밖 확인: `the-kominsky-method`·`the-act-hulu` Wikidata P166 여전히 0건 → 수정 없음.
+- **신규 드라마 26종** — **asia 20 · korea 3 · ott 3** (asia 210→230 · korea 217→220 · ott 217→220 · anglo 225 그대로). `review_tier=verified`·KO/EN 완비·Wikidata CC0 + 위키백과 대조·문서 N 공정성 규칙 26/26. 등급 신규 **A 1**(`asura-2025`) · **B 10** · **C 15**. 판정 추천 22 · 조건부 4(`scholar-walks-the-night`·`agent-from-above-tw`·`the-lost-tomb`·`zero-day-netflix`). 포스터 21종 확보(webp, 눈 확인; 미확보 5종).
+- **등급 재계산** — 드라마 869→**895종** (S6 · A90 · B269 · C530). 기존 이동 2건(B→A): anglo `the-night-of`·`the-golden-girls` (A 상한 109→112 증가분).
+- **빌드·검증** — `?v=4.60`→`?v=4.61` **50곳**(index.html 4 · js 8파일 46), `44,976`→`45,002` 8곳, `23,058`→`23,084` 9곳, `schema/item.schema.json` app_version v4.61. validate.py · validate_ensplit · check_module_graph · gen_index --check PASS. 정적 작품 페이지 **10,884장** · 비교군 116 + 색인 117 · sitemap **11,002 URL**(lastmod 2027-01-02) · 아이콘 41,209→**41,230** · content_hash `57d52e71…`.
 
 ## v4.60 — 38회차 정기 검수·추가 (2027-01-01)
 
