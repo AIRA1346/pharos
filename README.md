@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v4.59 (정적 작품 페이지 10,832개 · 비교군 116개 + 음악 아카이브 12개 · 44,950종 = 등급 검수 23,032종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v4.60 (정적 작품 페이지 10,858개 · 비교군 116개 + 음악 아카이브 12개 · 44,976종 = 등급 검수 23,058종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 판정·신호는 브라우저에서 `schema/item.schema.json` 의 `x-pharos.client` 계약대로
@@ -15,6 +15,13 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v4.60 — 38회차 정기 검수·추가 (2027-01-01)
+
+- **`drama-ott` 정기 검수** — 내부 일관성(`check_int.py`) **NO ISSUES**(217종 · 아이콘 99 · active 39). Wikidata CC0 204종 + ko/en 위키백과 392문서 대조: 위키백과 언어판 수 204/204 정합(사이트링크 변동 1종 `the-pitt` 26↔27은 +6 구간 동일 → 점수 영향 0) · Wikidata P166 수상 수 204/204 일치 · 방영일·화수·시즌 수 대조 **확정 수정 0종 · 방영 상태 전환 0종**. 36 active 종 다음 시즌 근거 전부 확인. 보류: `the-orville` 시즌 4 개발 중(2026 현재 미확정) · `the-mandalorian` 극장판 전환 뒤 시리즈 종결 여부는 active 유지(사용자 판단 대기) · `the-politician` 시즌 3 공식 발표 없음.
+- **신규 드라마 26종** — **korea 13 · ott 13** (korea 204→217 · ott 204→217). `review_tier=verified`·KO/EN 완비·Wikidata CC0 + 위키백과 대조·문서 N 공정성 규칙 26/26. 등급 신규 **A 2**(`sangdo-drama`·`my-brilliant-friend`) · **B 7** · **C 17**. 판정 추천 24 · 조건부 2(`the-last-empress`·`bel-ami-drama`). 포스터 17종 확보(webp, 눈 확인).
+- **등급 재계산** — 드라마 843→**869종** (S6 · A87 · B261 · C515). 기존 이동 1건(C→B): korea `resident-playbook`.
+- **빌드·검증** — `?v=4.59`→`?v=4.60` **50곳**(index.html 4 · js 8파일 46), `44,950`→`44,976` 8곳, `23,032`→`23,058` 9곳, `schema/item.schema.json` app_version v4.60. validate.py · validate_ensplit · check_module_graph · gen_index --check PASS. 정적 작품 페이지 **10,858장** · 비교군 116 + 색인 117 · sitemap **10,976 URL**(lastmod 2027-01-01) · 아이콘 41,192→**41,209** · content_hash `1f883b18…`.
 
 ## v4.59 — 37회차 정기 검수·추가 (2027-01-01)
 
