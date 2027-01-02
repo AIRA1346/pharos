@@ -1,4 +1,4 @@
-# 파로스 Pharos — 정적 웹 v4.61 (정적 작품 페이지 10,884개 · 비교군 116개 + 음악 아카이브 12개 · 45,002종 = 등급 검수 23,084종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
+# 파로스 Pharos — 정적 웹 v4.62 (정적 작품 페이지 10,910개 · 비교군 116개 + 음악 아카이브 12개 · 45,028종 = 등급 검수 23,110종 + 음악 아카이브 20,128곡 · KO/EN · 등급 S·A·B·C·D · 스키마 v0.4.0)
 
 빌드 도구 없이 **순수 HTML/CSS/ES Module** 만으로 동작하는 파로스 프론트엔드입니다.
 서버는 파일만 배포하고, 판정·신호는 브라우저에서 `schema/item.schema.json` 의 `x-pharos.client` 계약대로
@@ -15,6 +15,14 @@ v3.5 는 **2단계 발행 구조**를 드러냅니다. 항목에는 선택 필�
 `auto_fact`(공개 스토어·저장소 API 로 대량 적재한 1차 판정)는 카드에 점선 **`자동 수집` 배지**,
 상세 모달 상단에 "공개 스토어·저장소 API 데이터 기반 1차 판정이며, 세부 약관·과금 함정은 순차 검수 중" 안내가 붙습니다.
 확인하지 못한 값은 지어내지 않고 ⚪(`unknown`)로 두며, 배지·안내 문자열은 `js/i18n.js`(`reviewTier.badge`·`reviewTier.notice`)에 있습니다.
+
+## v4.62 — 40회차 정기 검수·추가 (2027-01-02)
+
+- **`drama-anglo` 225종 정기 검수** — 내부 일관성(`check_int.py`) **NO ISSUES**(225종 · 아이콘 22 · active 20). Wikidata CC0 225종 + ko/en 위키백과 444문서 대조(빈 응답 순차 재요청으로 0건 보강): 위키백과 언어판 수 225/225 정합 · Wikidata P166 수상 수 225/225 일치. `compare41.py` flag 13건 전부 benign/기존 관찰(WD 종료일 8종 · WD 시작일 2종 · `wd no end but completed` 3종 · `agents-of-shield`·`knight-rider` 기존 확인). 도입부·화수·시즌 정규식 대조에서 **확정 오류 0 · 방영 상태 전환 0** — active 20종 전부 다음 시즌 근거 확인(`black-mirror` 시즌 8 · `true-detective` 시즌 5 2027 · `the-last-of-us-tv` 시즌 3 2027 · `severance` 시즌 3 · `ted-lasso` 시즌 5 2027 · `house-of-the-dragon` 최종 시즌 4 2028 · `american-horror-story` 시즌 14 · `criminal-minds` 시즌 20 · `greys-anatomy` 시즌 23 · `shogun-2024` 시즌 2 · `the-white-lotus` 시즌 4 · `fallout-2024` 시즌 3 2027 · `slow-horses` 시리즈 7~10 · `abbott-elementary` 시즌 6 · `line-of-duty` 시리즈 7 2027 · `doctor-who` · `ncis` · `big-little-lies` · `its-always-sunny-in-philadelphia` · `fargo-tv`). 완결작의 2026 리뉴얼·리바이벌은 별도 작품·영화로 확인(`scrubs` 2026 리바이벌 시즌 2 2026-09 반영 유지 · `glee` 2027 리바이벌 별도 · `girls-hbo` 2027 리바이벌 별도 · `malcolm-in-the-middle` 2026 리바이벌 별도 · `the-x-files` Coogler 리부트 별도 · `prison-break: black creek` 별도). 외부 사이트링크 변동 3종(`the-wonder-years` 24↔25 · `firefly` 39↔40 · `parks-and-recreation` 39↔40 — +4 구간 동일로 점수 불변)과 Wikidata P166 수상 수 차이 4종(`the-sopranos`·`black-mirror`·`friends`·`the-last-of-us-tv` — 모두 2건 이상 구간으로 점수 불변)은 미수정 기록.
+- `the-kominsky-method`·`the-act-hulu`(ott) Wikidata P166·P1411 0건 유지 · `the-mandalorian` active 유지(사용자 판단 대기) — 상태 변경 없이 기록만.
+- **신규 드라마 26종** — **korea 13 · ott 13** (korea 220→233 · ott 220→233 · anglo 225 · asia 230). `review_tier=verified`·KO/EN 완비(EN 한글 0)·Wikidata CC0 + 위키백과 대조·문서 N 공정성 규칙 26/26. 등급 신규 **A 1**(`move-to-heaven`) · **B 4**(`see-you-in-my-19th-life`·`a-series-of-unfortunate-events`·`devs`·`extracurricular`) · **C 21**. 판정 추천 18 · 조건부 8(`diary-of-a-night-watchman`·`my-lovely-girl`·`hyde-jekyll-me`·`radio-romance`·`backstreet-rookie`·`fate-the-winx-saga`·`cursed-2020`·`the-witcher-blood-origin`). 포스터 22종 확보(85%, webp, 눈 확인) — 미확보 4종(`goddess-of-fire`·`diary-of-a-night-watchman`은 가로 포스터만, `hsmtmts`·`fate-the-winx-saga`는 로고·타이틀 카드만).
+- **등급 재계산** — 드라마 895→**921종** (S6 · A93 · B277 · C545). 기존 이동 8건: C→B 6(korea `the-fiery-priest` · anglo `westworld-series`·`euphoria` · ott `young-royals` · asia `go-ahead`·`yoshitsune-2005`) · B→A 2(anglo `rome-hbo` · asia `all-is-well`).
+- **빌드·검증** — `?v=4.61`→`?v=4.62` **50곳**(index.html 4 · js 8파일 46), `45,002`→`45,028` 8곳, `23,084`→`23,110` 9곳, `schema/item.schema.json` app_version v4.62. validate.py · validate_ensplit · check_module_graph · gen_index --check PASS. 정적 작품 페이지 **10,910장** · 비교군 116 + 색인 117 · sitemap **11,028 URL**(lastmod 2027-01-02) · 아이콘 41,230→**41,252**(드라마 432→454) · content_hash `6e433ee1…`.
 
 ## v4.61 — 39회차 정기 검수·추가 (2027-01-02)
 
